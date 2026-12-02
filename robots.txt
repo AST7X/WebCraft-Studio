@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ast7x.github.io/webcraftstudio/sitemap.xml
