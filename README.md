@@ -2,17 +2,38 @@
 
 Site de WebCraftStudio : https://ast7x.github.io/WebCraftStudio/
 
-## Organisation des fichiers
+## Comment le site est organisé
 
-| Fichier | Rôle |
+Le contenu se modifie dans `source/`, puis on reconstruit le site avec une commande.
+En-tête, menu, pied de page et bouton WhatsApp sont communs à toutes les pages : ils se changent une seule fois,
+dans `outils/construire_site.py`.
+
+| Dossier / fichier | Rôle |
 |---|---|
-| `index.html` | Le site principal (accueil, services, tarifs, contact…, chaque section s'affiche via `#nom`) |
-| `css/site.css` | La feuille de style unique, partagée par l'accueil et les articles |
-| `js/stats.js` | Statistiques de visite (GoatCounter), désactivées tant qu'aucun code n'est renseigné |
-| `blog/*.html` | Une page par article de blog (générées, voir plus bas) |
-| `fonts/` | Les polices Barlow et Barlow Condensed, hébergées sur le site (licence `fonts/OFL.txt`) |
-| `logo.svg` | Le logo, utilisé dans l'en-tête des articles |
-| `outils/generer_blog.py` | Génère les articles, la liste du blog dans `index.html` et `sitemap.xml` |
+| `source/pages/*.html` | Le contenu de chaque page (`accueil.html` devient `index.html`, `blog.html` devient `blog/index.html`, les autres gardent leur nom) |
+| `source/blog/*.html` | Un fichier par article de blog |
+| `source/intro-accueil.html` | L'intro animée affichée à la première visite de l'accueil |
+| `outils/construire_site.py` | Construit toutes les pages, le `sitemap.xml` et le `robots.txt`. Contient aussi les **réglages** : adresse du site, e-mail, téléphone |
+| `css/site.css` | La feuille de style unique |
+| `js/site.js` | Le script commun (simulateur de prix, formulaire, animations) |
+| `js/stats.js` | Statistiques de visite (GoatCounter) |
+| `fonts/`, `logo.svg`, `favicon.svg` | Polices (licence `fonts/OFL.txt`) et logos |
+
+Les fichiers `.html` à la racine et dans `blog/` sont **produits par le script** : ne les modifiez pas à la main,
+vos changements seraient effacés à la prochaine construction.
+
+### Reconstruire le site après une modification
+
+```
+python3 outils/construire_site.py
+```
+
+### Ajouter un article de blog
+
+1. Copiez un fichier de `source/blog/`, par exemple `prix-site-web-mali.html`, sous un nouveau nom
+   (ce nom devient l'adresse de l'article : `blog/mon-article.html`).
+2. Changez le bloc d'informations en haut (titre, description, catégorie, durée de lecture, date, résumé) et le texte.
+3. Lancez `python3 outils/construire_site.py`. L'article apparaît dans la liste du blog et dans le sitemap.
 
 ## Activer les statistiques de visite
 
@@ -20,14 +41,48 @@ Site de WebCraftStudio : https://ast7x.github.io/WebCraftStudio/
 2. Dans `js/stats.js`, écrivez ce code : `var WCS_GOATCOUNTER = "webcraftstudio";`
 3. Publiez. Les visites s'affichent sur `https://webcraftstudio.goatcounter.com`.
 
-Sont mesurés : les pages vues (y compris `#tarifs`, `#contact`…) et les clics vers WhatsApp, le téléphone et l'e-mail,
-sous forme d'événements comme `whatsapp/tarifs` (la partie après `/` indique la page d'où vient le clic).
-GoatCounter n'utilise pas de cookie.
+Sont mesurés : les pages vues et les clics vers WhatsApp, le téléphone et l'e-mail, sous forme d'événements
+comme `whatsapp/tarifs` (la partie après `/` indique la page d'où vient le clic). GoatCounter n'utilise pas de cookie.
 
-## Ajouter un article de blog
+## Passer à un vrai nom de domaine (ex. `webcraftstudio.com`)
 
-1. Dans `outils/generer_blog.py`, ajoutez un bloc à la liste `ARTICLES` (en copiant un article existant).
-2. Lancez `python3 outils/generer_blog.py`.
+### 1. Acheter le domaine
+Chez un bureau d'enregistrement (registrar) : Cloudflare, Namecheap, OVH, Porkbun… Un `.com` coûte en général
+autour de 10 à 15 € par an. Vérifiez le prix du **renouvellement**, pas seulement celui de la première année.
+Si possible, payez la carte ou le compte au nom de l'entreprise et gardez précieusement l'accès : le domaine, c'est votre adresse.
 
-Le script crée la page `blog/<slug>.html`, met à jour la liste des articles dans `index.html`
-(entre les marqueurs `BLOG:DEBUT` et `BLOG:FIN`) et le `sitemap.xml`.
+### 2. Faire pointer le domaine vers GitHub Pages
+Dans la zone DNS du domaine, chez le registrar, créez :
+
+| Type | Nom | Valeur |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `ast7x.github.io` |
+
+(Valeurs officielles de GitHub, à revérifier sur https://docs.github.com/pages, rubrique « custom domain ».)
+
+### 3. Déclarer le domaine sur GitHub
+Dans le dépôt qui publie le site : **Settings → Pages → Custom domain**, saisissez `webcraftstudio.com`,
+enregistrez, attendez la vérification (de quelques minutes à 24 h), puis cochez **Enforce HTTPS**.
+GitHub ajoute alors un fichier `CNAME` au dépôt : gardez-le.
+
+### 4. Mettre à jour le site
+Dans `outils/construire_site.py`, changez `ADRESSE_SITE = "https://webcraftstudio.com/"`, puis reconstruisez.
+Toutes les adresses (canonical, aperçus de partage, sitemap, robots.txt) sont mises à jour d'un coup.
+Pensez ensuite à déclarer le nouveau site dans Google Search Console et à y envoyer le `sitemap.xml`.
+
+## Avoir un e-mail pro (ex. `contact@webcraftstudio.com`)
+
+Deux solutions simples (les offres changent souvent, vérifiez les conditions du moment) :
+
+- **Recevoir seulement, gratuit** : la redirection d'e-mails de votre registrar (Cloudflare Email Routing, Namecheap, Porkbun…
+  la proposent souvent). Les messages envoyés à `contact@…` arrivent dans votre Gmail actuel.
+  Pour répondre depuis cette adresse, il faut en plus un service d'envoi (SMTP) configuré dans Gmail (« Envoyer des e-mails en tant que »).
+- **Une vraie boîte mail** : Zoho Mail (offre gratuite limitée selon les pays), Google Workspace ou Microsoft 365 (payants, quelques euros
+  par mois et par adresse). Le service vous donne des enregistrements DNS (MX, SPF, DKIM) à ajouter chez le registrar.
+
+Une fois l'adresse prête, changez `EMAIL = "contact@webcraftstudio.com"` dans `outils/construire_site.py` et reconstruisez :
+l'e-mail est mis à jour sur toutes les pages.
