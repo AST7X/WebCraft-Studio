@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chez Mariam – démo</title>
+<meta name="description" content="Site de démonstration réalisé par WebCraftStudio : un restaurant fictif avec menu, panier, commande et réservation sur WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion : la vitrine chaleureuse d'un maquis de Bamako, appétissante et simple à utiliser au téléphone
+   IDEA une nappe en bogolan dressée avec les plats du jour, et une carte qu'on commande comme on parle au serveur
+   PICTURE un bandeau de table vue de dessus, les plats dessinés en rangée sur le bogolan ; chaque plat du menu a son assiette
+   COLOUR terre de bogolan #2a1810 en grands bandeaux, blanc, ocre #e3a21a, piment #c4361c pour l'action
+   TYPE Unbounded (titres) + Figtree (texte)
+   LAYOUT ordinateur : titre en haut du bandeau, table pleine largeur dessous, puis menu à gauche et panier collant à droite ; téléphone : tout empilé, barre panier en bas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a110c);--ink:light-dark(#22150e,#f6ece1);--muted:light-dark(#6b5446,#c9b5a5);--card:light-dark(#fbf3e8,#25180f);--line:light-dark(#ead9c6,#3d2a1d);--chili:light-dark(#c4361c,#ff7a57);--on-chili:light-dark(#fff,#1a110c);--earth:#2a1810;--ochre:#e3a21a;--cream:#f6ece1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Figtree,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.demo{background:var(--ochre);color:#2a1810;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.demo a{font-weight:700}
+.top{position:sticky;top:0;z-index:20;background:var(--earth);color:var(--cream);border-bottom:1px solid #4a3020}
+.top .in{display:flex;align-items:center;gap:20px;height:60px;padding-inline:max(5vw,16px);max-width:none}
+.brand{font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--ochre)}
+.top nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto}
+.top nav a{text-decoration:none;font-weight:600;opacity:.85;white-space:nowrap;padding:10px 0}
+.top nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--chili);color:var(--on-chili);font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.hero{background:var(--earth);color:var(--cream)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:800}
+.hero p{margin:12px 0 0;max-width:56ch;color:#e6d5c3;font-size:17px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 14px;border-radius:999px;background:#3d2618;font-weight:600;font-size:14px}
+.status i{width:9px;height:9px;border-radius:50%;background:#e3a21a}
+.status.open i{background:#5cc46f}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.table{display:block;width:100%;height:clamp(170px,24vw,300px);background:var(--earth)}
+.sect h2{font-size:clamp(26px,3.6vw,38px)}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.today{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:22px;padding:16px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.today svg{width:84px;height:84px}
+.today b{display:block;font-size:13px;color:var(--chili);font-weight:700}
+.today h3{font-size:20px;margin:2px 0}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start;margin-top:26px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;position:sticky;top:60px;z-index:5;background:var(--bg);padding-top:8px}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{margin-top:22px}
+.cat h3{font-size:18px;margin-bottom:10px}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.dish{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.dish svg{width:76px;height:76px}
+.dish h4{margin:0;font-size:17px;line-height:1.25}
+.dish p{margin:4px 0 10px;color:var(--muted);font-size:14px;line-height:1.4}
+.dish .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.step{display:inline-flex;align-items:center;border-radius:999px;background:var(--ink);color:var(--bg)}
+.step button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.step span{min-width:22px;text-align:center;font-weight:700}
+.cart{position:sticky;top:76px;padding:20px;border-radius:22px;background:var(--earth);color:var(--cream)}
+.cart h3{font-size:20px}
+.lines{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;font-size:15px}
+.lines .q{color:var(--ochre);font-weight:700}
+.empty{color:#cdb8a6;margin:14px 0}
+.sum{border-top:1px solid #4a3020;padding-top:10px;display:grid;gap:4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum .tot{font-size:20px;font-weight:700;margin-top:4px}
+.sum span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 10px;padding:4px;border-radius:999px;background:#3d2618}
+.modes button{min-height:40px;border:0;border-radius:999px;background:none;color:var(--cream);font-weight:700;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--cream);color:var(--earth)}
+.f{display:grid;gap:5px;margin-top:10px;font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-weight:400}
+.cart .f input,.cart .f select,.cart .f textarea{background:#fffaf3;color:#22150e;border-color:#5a3d2a}
+.cart .btn{width:100%;margin-top:14px}
+.note{font-size:13px;color:#cdb8a6;margin:10px 0 0}
+.free{font-size:13px;color:var(--ochre);margin-top:6px}
+.bar{display:none}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px}
+.box{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.box h3{font-size:18px;margin-bottom:12px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.now td{font-weight:700;color:var(--chili)}
+.zones{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.zones li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.zones li span:last-child{white-space:nowrap;font-weight:600}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pay b{padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);font-size:14px}
+.box p{margin:0 0 10px;color:var(--muted)}
+.resa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end}
+.end{background:var(--earth);color:var(--cream)}
+.end .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.end h2{font-size:clamp(24px,3.4vw,36px)}
+.end p{color:#e6d5c3;margin:10px 0 0;max-width:60ch}
+.end .btn{background:var(--ochre);color:#2a1810}
+footer{padding:22px max(5vw,16px) 90px;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:900px){
+  .shop{grid-template-columns:minmax(0,1fr)}
+  .cart{position:static}
+  .bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--earth);color:var(--cream);box-shadow:0 10px 30px rgba(0,0,0,.3);text-decoration:none;font-weight:700}
+  .bar[hidden]{display:none}
+  .bar .btn{min-height:44px}
+  #bar-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:600px){
+  .top nav{display:none}
+  .hero .in,.end .in{grid-template-columns:minmax(0,1fr)}
+  .today{grid-template-columns:auto minmax(0,1fr)}
+  .today .btn{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.steam{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration réalisé par <a href="https://ast7x.github.io/WebCraftStudio/">WebCraftStudio</a>. Le restaurant, ses plats et ses prix sont des exemples.</div>
+
+<header class="top"><div class="in">
+  <a class="brand" href="#accueil">Chez <span>Mariam</span></a>
+  <nav aria-label="Menu"><a href="#menu">La carte</a><a href="#commande">Commander</a><a href="#infos">Horaires et livraison</a><a href="#reserver">Réserver</a></nav>
+</div></header>
+
+<main>
+<section class="hero band" id="accueil" style="padding-bottom:20px"><div class="in">
+  <div>
+    <div class="status" id="status"><i></i><span>…</span></div>
+    <h1>Chez Mariam, la cuisine malienne de chez nous</h1>
+    <p>Riz au gras, tô, capitaine braisé et jus de bissap maison, à Hamdallaye ACI 2000. Sur place, à emporter ou livré chez vous à Bamako.</p>
+  </div>
+  <div class="row"><a class="btn" href="#menu">Voir la carte</a><a class="btn alt" href="#reserver">Réserver une table</a></div>
+</div></section>
+<svg class="table" id="table" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Une table dressée avec les plats de Chez Mariam sur une nappe en bogolan"></svg>
+
+<section class="band sect" id="menu"><div class="in">
+  <h2>La carte</h2>
+  <p class="lead">Ajoutez vos plats, choisissez livraison ou à emporter, et votre commande part sur WhatsApp, déjà rédigée.</p>
+  <div class="today" id="today"></div>
+  <div class="shop">
+    <div>
+      <div class="tabs" id="tabs" role="toolbar" aria-label="Catégories"></div>
+      <div id="cats"></div>
+    </div>
+    <aside class="cart" id="commande" aria-label="Votre commande">
+      <h3>Votre commande</h3>
+      <ul class="lines" id="lines"></ul>
+      <p class="empty" id="empty">Votre panier est vide. Touchez « Ajouter » sur un plat.</p>
+      <div class="modes" role="group" aria-label="Mode"><button type="button" id="m-liv" aria-pressed="true">Livraison</button><button type="button" id="m-emp" aria-pressed="false">À emporter</button></div>
+      <label class="f" id="f-zone">Quartier<select id="zone"></select></label>
+      <label class="f">Votre nom<input id="nom" autocomplete="name" placeholder="Ex. Awa Traoré"></label>
+      <label class="f" id="f-adr">Repère pour le livreur<input id="adr" placeholder="Ex. rue derrière la pharmacie, portail bleu"></label>
+      <label class="f">Remarque<input id="rem" placeholder="Ex. sans piment, couverts en plus"></label>
+      <div class="sum" style="margin-top:14px">
+        <div><span>Sous-total</span><span id="s-sub">0 FCFA</span></div>
+        <div id="r-liv"><span>Livraison</span><span id="s-liv">–</span></div>
+        <div class="tot"><span>Total</span><span id="s-tot">0 FCFA</span></div>
+      </div>
+      <p class="free" id="free"></p>
+      <a class="btn" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Envoyer la commande sur WhatsApp</a>
+      <p class="note">Démonstration : la commande est envoyée à WebCraftStudio. Sur votre propre site, elle arrive directement sur votre WhatsApp.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band sect" id="infos" style="padding-top:0"><div class="in">
+  <h2>Horaires et livraison</h2>
+  <div class="info">
+    <div class="box"><h3>Horaires</h3><table class="hours" id="hours"></table></div>
+    <div class="box"><h3>Livraison à Bamako</h3><ul class="zones" id="zones"></ul><p style="margin:12px 0 0">Livraison offerte dès 15 000 FCFA. Délai habituel : 30 à 50 minutes.</p></div>
+    <div class="box"><h3>Nous trouver</h3><p>Hamdallaye ACI 2000, à côté de la station-service, Bamako.</p><p>Téléphone et WhatsApp : <b style="white-space:nowrap">+223 79 30 38 41</b></p>
+      <div class="pay"><b>Orange Money</b><b>Moov Money</b><b>Espèces</b></div>
+      <p style="margin-top:14px"><a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Hamdallaye+ACI+2000+Bamako" target="_blank" rel="noopener">Itinéraire sur Google Maps</a></p></div>
+  </div>
+</div></section>
+
+<section class="band sect" id="reserver" style="padding-top:0"><div class="in">
+  <div class="box">
+    <h2 style="font-size:clamp(22px,3vw,30px)">Réserver une table</h2>
+    <p style="margin:8px 0 16px">Un anniversaire, une réunion de famille ? Indiquez le jour et le nombre de personnes, nous confirmons sur WhatsApp.</p>
+    <div class="resa">
+      <label class="f">Jour<input type="date" id="r-date"></label>
+      <label class="f">Heure<select id="r-heure"></select></label>
+      <label class="f">Personnes<select id="r-pers"></select></label>
+      <a class="btn" id="r-send" href="#" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="end band"><div class="in">
+  <div><h2>Vous avez un restaurant ? Ce site peut être le vôtre.</h2><p>Votre carte avec vos photos et vos prix, la commande sur votre WhatsApp, vos horaires et votre plan d'accès. Livré en 14 jours par WebCraftStudio, paiement par Orange Money.</p></div>
+  <a class="btn" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20j%E2%80%99ai%20vu%20la%20d%C3%A9mo%20%C2%AB%20Chez%20Mariam%20%C2%BB%20et%20je%20veux%20un%20site%20comme%20celui-ci%20pour%20mon%20restaurant" target="_blank" rel="noopener">Je veux ce site</a>
+</div></section>
+</main>
+<footer>Chez Mariam est un restaurant fictif. Démonstration conçue par WebCraftStudio, Bamako.</footer>
+<a class="bar" id="bar" href="#commande" hidden><span id="bar-t">Panier</span><span class="btn">Commander</span></a>
+
+<script>
+{
+const WA="https://wa.me/22379303841?text=";
+const fmt=n=>n.toLocaleString("fr-FR").replace(/ | /g," ")+" FCFA";
+/* Les plats : b = couleur du plat, g = grains, c = morceaux, x = garniture, k = forme */
+const MENU=[
+ {cat:"Plats",items:[
+  {id:"riz",n:"Riz au gras au poulet",d:"Le zamè de Mariam : riz cuisiné à la tomate, poulet et légumes.",p:3000,b:"#d9822b",g:"#f2b35c",c:"#8a4a22",x:"#4f8a3a"},
+  {id:"to",n:"Tô sauce gombo",d:"Boule de tô de mil, sauce gombo et viande de bœuf.",p:2000,b:"#5b7a2a",g:"#7d9a3e",c:"#6b3418",x:"#efe6d2",k:"to"},
+  {id:"tig",n:"Tiguadèguè na",d:"Sauce arachide onctueuse au bœuf, servie avec du riz blanc.",p:2500,b:"#b8642a",g:"#cf8040",c:"#6b3418",x:"#f6f1e6",k:"half"},
+  {id:"yassa",n:"Poulet yassa",d:"Poulet mariné au citron et aux oignons fondants, riz blanc.",p:3500,b:"#f1e3b5",g:"#fbf3d6",c:"#9a5a26",x:"#e8c75a"},
+  {id:"fak",n:"Fakoye au mouton",d:"Sauce de feuilles à la mode songhaï, mouton tendre, riz.",p:3000,b:"#3e5a22",g:"#58782f",c:"#7a3f1c",x:"#f6f1e6",k:"half"},
+  {id:"fonio",n:"Fonio au poisson",d:"Fonio vapeur, poisson du fleuve et sauce tomate légère.",p:3000,b:"#e9d7a6",g:"#d4bd82",c:"#c46a32",x:"#c4361c"}]},
+ {cat:"Grillades",items:[
+  {id:"cap",n:"Capitaine braisé",d:"Poisson du fleuve Niger entier, braisé, avec alloco ou attiéké.",p:7500,b:"#9a6a3a",g:"#7a4f28",c:"#3a2414",x:"#f2d23c",k:"fish"},
+  {id:"broch",n:"Brochettes de mouton",d:"Quatre brochettes grillées au feu de bois, oignons et piment.",p:2500,b:"#8a4a22",g:"#a8622e",c:"#5a2c12",x:"#4f8a3a",k:"skewer"},
+  {id:"poulet",n:"Demi-poulet braisé",d:"Poulet mariné aux épices, braisé lentement.",p:4000,b:"#a85a24",g:"#c97a3a",c:"#5a2c12",x:"#4f8a3a"}]},
+ {cat:"Accompagnements",items:[
+  {id:"alloco",n:"Alloco",d:"Bananes plantains frites, bien dorées.",p:1000,b:"#e0a13a",g:"#f2c060",c:"#b8701e",x:"#e0a13a"},
+  {id:"att",n:"Attiéké",d:"Semoule de manioc, oignons et tomate.",p:1000,b:"#f3ecd0",g:"#e2d6a6",c:"#c4361c",x:"#4f8a3a"},
+  {id:"sal",n:"Salade maison",d:"Laitue, tomate, concombre et vinaigrette citron.",p:1500,b:"#7cad45",g:"#9cc85e",c:"#d2382a",x:"#f2f0e0"}]},
+ {cat:"Boissons",items:[
+  {id:"bis",n:"Jus de bissap",d:"Fleurs d'hibiscus, menthe, bien frais. 50 cl.",p:500,b:"#8e1230",g:"#b52348",k:"glass"},
+  {id:"ging",n:"Jus de gingembre",d:"Gingembre frais pressé, citron. 50 cl.",p:500,b:"#e6c77a",g:"#f2dc9c",k:"glass"},
+  {id:"tomi",n:"Jus de tamarin",d:"Le tomi maison, doux et acidulé. 50 cl.",p:500,b:"#6b3a1e",g:"#8a5230",k:"glass"},
+  {id:"eau",n:"Eau minérale",d:"Bouteille de 50 cl.",p:500,b:"#cfe8f5",g:"#e8f4fa",k:"glass"}]},
+ {cat:"Desserts",items:[
+  {id:"degue",n:"Dégué",d:"Lait caillé sucré et grains de mil, servi très frais.",p:1000,b:"#f3ead8",g:"#d8c08a",c:"#d8c08a",x:"#f3ead8"},
+  {id:"mangue",n:"Salade de mangues",d:"Mangues de saison, citron vert et menthe.",p:1000,b:"#f2a22a",g:"#f8c24a",c:"#e08a1a",x:"#4f8a3a",k:"cubes"}]}];
+const ALL=MENU.flatMap(c=>c.items);
+const byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
+const ZONES=[["Hamdallaye, ACI 2000",500],["Badalabougou, Lafiabougou, Djicoroni",1000],["Kalaban Coura, Faladié, Sotuba",1500],["Autre quartier (prix confirmé sur WhatsApp)",null]];
+const FREE=15000;
+const DAYS=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const HOURS=[[17*60,23*60],[690,1350],[690,1350],[690,1350],[690,1350],[690,1350],[690,1350]];
+const PDJ=["riz","to","tig","fonio","fak","cap","yassa"];
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+" h "+String(m%60).padStart(2,"0");
+
+/* ---------- Dessin des plats (vue de dessus, lumière en haut à gauche) ---------- */
+function rnd(seed){let s=0;for(const ch of seed)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;return()=>(s=s*16807%2147483647)/2147483647}
+function dish(it,cx,cy,R){
+  const r=rnd(it.id),k=it.k||"plate";let g=`<ellipse cx="${cx+R*.12}" cy="${cy+R*.16}" rx="${R}" ry="${R*.96}" fill="#000" opacity=".28"/>`;
+  if(k==="glass"){
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R*.8}" fill="#f7f3ee" opacity=".9"/><circle cx="${cx}" cy="${cy}" r="${R*.68}" fill="${it.b}"/>`;
+    for(let i=0;i<3;i++){const a=r()*6.3,d=R*.3*r();g+=`<rect x="${cx+Math.cos(a)*d-R*.13}" y="${cy+Math.sin(a)*d-R*.13}" width="${R*.26}" height="${R*.26}" rx="${R*.05}" fill="#fff" opacity=".45" transform="rotate(${r()*90} ${cx} ${cy})"/>`}
+    return g+`<path d="M${cx-R*.5} ${cy-R*.3}A${R*.6} ${R*.6} 0 0 1 ${cx-R*.1} ${cy-R*.58}" stroke="#fff" stroke-width="${R*.08}" fill="none" stroke-linecap="round" opacity=".7"/>`;
+  }
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f4efe6"/><circle cx="${cx}" cy="${cy}" r="${R*.8}" fill="#e8dfd0"/><path d="M${cx-R*.86} ${cy-R*.3}A${R*.92} ${R*.92} 0 0 1 ${cx-R*.2} ${cy-R*.88}" stroke="#fff" stroke-width="${R*.06}" fill="none" stroke-linecap="round"/>`;
+  if(k==="fish"){
+    g+=`<g transform="rotate(-18 ${cx} ${cy})"><ellipse cx="${cx-R*.05}" cy="${cy}" rx="${R*.62}" ry="${R*.3}" fill="${it.b}"/><path d="M${cx+R*.5} ${cy}l${R*.3} -${R*.24}v${R*.48}z" fill="${it.g}"/>`;
+    for(let i=0;i<5;i++)g+=`<path d="M${cx-R*.4+i*R*.18} ${cy-R*.24}l${R*.08} ${R*.48}" stroke="${it.c}" stroke-width="${R*.05}" opacity=".6"/>`;
+    g+=`<circle cx="${cx-R*.5}" cy="${cy-R*.06}" r="${R*.05}" fill="#fff"/></g>`;
+    for(let i=0;i<3;i++)g+=`<circle cx="${cx-R*.35+i*R*.3}" cy="${cy+R*.52}" r="${R*.13}" fill="${it.x}" stroke="#fff" stroke-width="${R*.03}"/>`;
+    return g;
+  }
+  if(k==="skewer"){
+    for(let j=0;j<2;j++){const y=cy-R*.2+j*R*.4;g+=`<path d="M${cx-R*.7} ${y}H${cx+R*.7}" stroke="#c8a77a" stroke-width="${R*.05}"/>`;
+      for(let i=0;i<4;i++)g+=`<rect x="${cx-R*.55+i*R*.3}" y="${y-R*.12}" width="${R*.22}" height="${R*.24}" rx="${R*.05}" fill="${i%2?it.g:it.b}"/>`}
+    for(let i=0;i<6;i++)g+=`<circle cx="${cx-R*.5+r()*R}" cy="${cy+R*.5+r()*R*.1}" r="${R*.05}" fill="${it.x}"/>`;
+    return g;
+  }
+  if(k==="half"){g+=`<path d="M${cx} ${cy-R*.7}A${R*.7} ${R*.7} 0 0 1 ${cx} ${cy+R*.7}Z" fill="${it.b}"/><path d="M${cx} ${cy-R*.7}A${R*.7} ${R*.7} 0 0 0 ${cx} ${cy+R*.7}Z" fill="${it.x}"/>`;
+    for(let i=0;i<40;i++){const a=r()*3.14-1.57,d=R*.65*Math.sqrt(r());g+=`<ellipse cx="${cx-Math.cos(a)*d}" cy="${cy+Math.sin(a)*d}" rx="${R*.035}" ry="${R*.02}" fill="#e6ddc8"/>`}
+    for(let i=0;i<5;i++){const a=r()*3.14-1.57,d=R*.45*r();g+=`<circle cx="${cx+Math.cos(a)*d+R*.08}" cy="${cy+Math.sin(a)*d}" r="${R*.1}" fill="${it.c}"/>`}
+    return g;
+  }
+  if(k==="to"){g+=`<circle cx="${cx}" cy="${cy}" r="${R*.7}" fill="${it.b}"/>`;
+    for(let i=0;i<14;i++){const a=r()*6.3,d=R*(.45+r()*.2);g+=`<circle cx="${cx+Math.cos(a)*d}" cy="${cy+Math.sin(a)*d}" r="${R*.05}" fill="${it.g}"/>`}
+    g+=`<circle cx="${cx-R*.05}" cy="${cy-R*.04}" r="${R*.38}" fill="${it.x}"/><circle cx="${cx-R*.16}" cy="${cy-R*.16}" r="${R*.14}" fill="#fff" opacity=".6"/>`;
+    for(let i=0;i<3;i++){const a=r()*6.3;g+=`<circle cx="${cx+Math.cos(a)*R*.55}" cy="${cy+Math.sin(a)*R*.55}" r="${R*.09}" fill="${it.c}"/>`}
+    return g;
+  }
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R*.7}" fill="${it.b}"/>`;
+  if(k==="cubes"){for(let i=0;i<12;i++){const a=r()*6.3,d=R*.5*Math.sqrt(r());g+=`<rect x="${cx+Math.cos(a)*d-R*.09}" y="${cy+Math.sin(a)*d-R*.09}" width="${R*.18}" height="${R*.18}" rx="${R*.03}" fill="${i%2?it.g:it.c}"/>`}
+    return g+`<path d="M${cx+R*.2} ${cy-R*.4}q${R*.15} -${R*.1} ${R*.25} ${R*.05}" stroke="${it.x}" stroke-width="${R*.08}" fill="none" stroke-linecap="round"/>`}
+  for(let i=0;i<46;i++){const a=r()*6.3,d=R*.66*Math.sqrt(r());g+=`<ellipse cx="${cx+Math.cos(a)*d}" cy="${cy+Math.sin(a)*d}" rx="${R*.04}" ry="${R*.022}" fill="${it.g}" transform="rotate(${r()*180} ${cx+Math.cos(a)*d} ${cy+Math.sin(a)*d})"/>`}
+  for(let i=0;i<4;i++){const a=r()*6.3,d=R*.4*r();g+=`<ellipse cx="${cx+Math.cos(a)*d}" cy="${cy+Math.sin(a)*d}" rx="${R*.15}" ry="${R*.11}" fill="${it.c}"/>`}
+  for(let i=0;i<5;i++){const a=r()*6.3,d=R*.55*r();g+=`<circle cx="${cx+Math.cos(a)*d}" cy="${cy+Math.sin(a)*d}" r="${R*.05}" fill="${it.x}"/>`}
+  return g;
+}
+const icon=(it,s=76)=>`<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true">${dish(it,47,47,42)}</svg>`;
+
+/* ---------- La table du bandeau : nappe en bogolan et plats en rangée ---------- */
+{
+  const t=document.getElementById("table");
+  let s=`<defs><pattern id="bg" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#3a2214"/><path d="M0 30h60M30 0v60" stroke="#e9d9c0" stroke-width="2" opacity=".35"/><path d="M8 8l14 14M38 8l14 14M8 38l14 14M38 38l14 14" stroke="#e9d9c0" stroke-width="3" opacity=".5"/><circle cx="30" cy="30" r="4" fill="#e3a21a" opacity=".8"/></pattern></defs>`;
+  s+=`<rect width="1200" height="300" fill="url(#bg)"/><rect y="0" width="1200" height="18" fill="#2a1810"/><rect y="282" width="1200" height="18" fill="#2a1810" opacity=".6"/>`;
+  const row=["bis","to","riz","cap","yassa","degue","ging","broch","tig","alloco","tomi"];
+  row.forEach((id,i)=>{const it=byId[id],gl=it.k==="glass",R=gl?50:(i%2?92:104);const x=40+i*112+(i%2)*6,y=gl?(i%3?100:200):150;s+=dish(it,x,y,R)});
+  t.innerHTML=s;
+}
+
+/* ---------- Ouvert / fermé et horaires ---------- */
+const now=new Date(),dow=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+{
+  const [o,c]=HOURS[dow],open=mins>=o&&mins<c,st=document.getElementById("status");
+  st.classList.toggle("open",open);
+  let txt;
+  if(open)txt="Ouvert maintenant · jusqu’à "+hm(c);
+  else if(mins<o)txt="Fermé · ouvre aujourd’hui à "+hm(o);
+  else txt="Fermé · ouvre demain à "+hm(HOURS[(dow+1)%7][0]);
+  st.querySelector("span").textContent=txt;
+  const order=[1,2,3,4,5,6,0];
+  document.getElementById("hours").innerHTML=order.map(d=>`<tr class="${d===dow?"now":""}"><td>${DAYS[d]}${d===dow?" (aujourd’hui)":""}</td><td>${hm(HOURS[d][0])} – ${hm(HOURS[d][1])}</td></tr>`).join("");
+  document.getElementById("zones").innerHTML=ZONES.map(z=>`<li><span>${z[0].replace(/ \(.*/,"")}</span><span>${z[1]==null?"sur devis":fmt(z[1])}</span></li>`).join("");
+}
+
+/* ---------- Panier (gardé dans ce navigateur) ---------- */
+let cart={},mode="liv";
+try{const sv=JSON.parse(localStorage.getItem("chezmariam")||"{}");cart=sv.cart||{};mode=sv.mode||"liv"}catch(e){}
+for(const k in cart)if(!byId[k]||!(cart[k]>0))delete cart[k];
+const save=()=>{try{localStorage.setItem("chezmariam",JSON.stringify({cart,mode}))}catch(e){}};
+
+/* Plat du jour */
+{
+  const it=byId[PDJ[dow]];
+  document.getElementById("today").innerHTML=`${icon(it,84)}<div><b>Plat du jour · ${DAYS[dow].toLowerCase()}</b><h3>${it.n}</h3><span class="price">${fmt(it.p)}</span></div><button class="btn" type="button" data-add="${it.id}">Ajouter au panier</button>`;
+}
+
+/* Onglets et cartes des plats */
+{
+  document.getElementById("tabs").innerHTML=`<button class="tab" type="button" aria-pressed="true" data-cat="">Tout</button>`+MENU.map(c=>`<button class="tab" type="button" aria-pressed="false" data-cat="${c.cat}">${c.cat}</button>`).join("");
+  document.getElementById("cats").innerHTML=MENU.map(c=>`<section class="cat" data-c="${c.cat}"><h3>${c.cat}</h3><div class="dishes">${c.items.map(it=>`<article class="dish">${icon(it)}<div><h4>${it.n}</h4><p>${it.d}</p><div class="foot"><span class="price">${fmt(it.p)}</span><span class="ctl" data-ctl="${it.id}"></span></div></div></article>`).join("")}</div></section>`).join("");
+}
+const zoneSel=document.getElementById("zone");
+zoneSel.innerHTML=ZONES.map((z,i)=>`<option value="${i}">${z[0]}${z[1]==null?"":" · "+fmt(z[1])}</option>`).join("");
+
+function render(){
+  document.querySelectorAll("[data-ctl]").forEach(el=>{
+    const id=el.dataset.ctl,q=cart[id]||0;
+    el.innerHTML=q?`<span class="step"><button type="button" data-dec="${id}" aria-label="Retirer un ${byId[id].n}">−</button><span aria-live="polite">${q}</span><button type="button" data-add="${id}" aria-label="Ajouter un ${byId[id].n}">+</button></span>`:`<button class="add" type="button" data-add="${id}">Ajouter</button>`;
+  });
+  const ids=Object.keys(cart),count=ids.reduce((a,k)=>a+cart[k],0),sub=ids.reduce((a,k)=>a+cart[k]*byId[k].p,0);
+  document.getElementById("lines").innerHTML=ids.map(k=>`<li><span><span class="q">${cart[k]} ×</span> ${byId[k].n}</span><span class="price">${fmt(cart[k]*byId[k].p)}</span></li>`).join("");
+  document.getElementById("empty").hidden=count>0;
+  const liv=mode==="liv",z=ZONES[+zoneSel.value];
+  let fee=0,feeTxt="–";
+  if(liv&&count){if(sub>=FREE){feeTxt="offerte"}else if(z[1]==null){feeTxt="sur devis"}else{fee=z[1];feeTxt=fmt(fee)}}
+  document.getElementById("r-liv").hidden=!liv;
+  document.getElementById("f-zone").hidden=!liv;document.getElementById("f-adr").hidden=!liv;
+  document.getElementById("s-sub").textContent=fmt(sub);
+  document.getElementById("s-liv").textContent=feeTxt;
+  document.getElementById("s-tot").textContent=fmt(sub+fee)+(liv&&count&&z[1]==null&&sub<FREE?" + livraison":"");
+  document.getElementById("free").textContent=liv&&count&&sub<FREE?"Plus que "+fmt(FREE-sub)+" pour la livraison offerte.":"";
+  document.getElementById("m-liv").setAttribute("aria-pressed",liv);document.getElementById("m-emp").setAttribute("aria-pressed",!liv);
+  const send=document.getElementById("send");
+  send.setAttribute("aria-disabled",count?"false":"true");
+  const v=id=>document.getElementById(id).value.trim();
+  let m="[Démo WebCraftStudio] Bonjour Chez Mariam, voici ma commande :\n\n"+ids.map(k=>"• "+cart[k]+" × "+byId[k].n+" ("+fmt(cart[k]*byId[k].p)+")").join("\n")+"\n\nSous-total : "+fmt(sub);
+  if(liv)m+="\nLivraison : "+feeTxt+"\nTotal : "+document.getElementById("s-tot").textContent+"\n\nMode : livraison\nQuartier : "+z[0]+(v("adr")?"\nRepère : "+v("adr"):"");
+  else m+="\nTotal : "+fmt(sub)+"\n\nMode : à emporter";
+  if(v("nom"))m+="\nNom : "+v("nom");
+  if(v("rem"))m+="\nRemarque : "+v("rem");
+  send.href=count?WA+encodeURIComponent(m):"#";
+  const bar=document.getElementById("bar");bar.hidden=!count;
+  document.getElementById("bar-t").textContent=count+" article"+(count>1?"s":"")+" · "+fmt(sub);
+  save();
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]"),d=e.target.closest("[data-dec]"),t=e.target.closest("[data-cat]");
+  if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;render()}
+  if(d){const id=d.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id];render()}
+  if(t){const c=t.dataset.cat;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b===t));document.querySelectorAll(".cat").forEach(s=>s.hidden=!!c&&s.dataset.c!==c)}
+  if(e.target.closest("#send")&&document.getElementById("send").getAttribute("aria-disabled")==="true")e.preventDefault();
+});
+document.getElementById("m-liv").onclick=()=>{mode="liv";render()};
+document.getElementById("m-emp").onclick=()=>{mode="emp";render()};
+["zone","nom","adr","rem"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+
+/* ---------- Réservation ---------- */
+{
+  const dt=document.getElementById("r-date"),hr=document.getElementById("r-heure"),pr=document.getElementById("r-pers"),rs=document.getElementById("r-send");
+  const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  dt.value=iso(now);dt.min=iso(now);
+  pr.innerHTML=Array.from({length:12},(_,i)=>`<option${i===1?" selected":""}>${i+1}</option>`).join("")+"<option>Plus de 12</option>";
+  const slots=()=>{const d=new Date(dt.value+"T12:00"),w=isNaN(d)?dow:d.getDay(),[o,c]=HOURS[w],keep=hr.value,start=dt.value===iso(now)?Math.max(o,Math.ceil((mins+30)/30)*30):o;let h="";for(let m=start;m<=c-60;m+=30)h+=`<option>${hm(m)}</option>`;hr.innerHTML=h||"<option>Complet pour aujourd’hui</option>";if([...hr.options].some(x=>x.value===keep))hr.value=keep};
+  const upd=()=>{const d=new Date(dt.value+"T12:00");const jour=isNaN(d)?dt.value:d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+    rs.href=WA+encodeURIComponent("[Démo WebCraftStudio] Bonjour Chez Mariam, je souhaite réserver une table pour "+pr.value+" personne"+(pr.value==="1"?"":"s")+" le "+jour+" à "+hr.value+".")};
+  dt.addEventListener("input",()=>{slots();upd()});hr.addEventListener("input",upd);pr.addEventListener("input",upd);
+  slots();upd();
+}
+render();
+}
+</script>
+</body>
+</html>
