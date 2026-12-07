@@ -102,3 +102,7 @@ Cinq thèmes, choisis par l'adresse :
 | Express | fast-food, dibiterie, burgers, pizzas | `demo/restaurant/?theme=express` |
 
 Pour livrer un vrai client : copier le dossier, mettre son thème par défaut (bloc `:root` en haut du CSS), retirer le bandeau « exemple », le sélecteur de thème et la partie « Vous avez un restaurant ? », puis remplacer le numéro WhatsApp (`WA`), le restaurant (`SHOPS` : nom, textes, carte), les quartiers (`ZONES`) et les horaires (`HOURS`).
+
+## Simulateur de prix (`source/pages/tarifs.html`)
+
+Les prix du simulateur sont dans les attributs `data-p` des cases (en FCFA). Ceux des nouvelles options (réservation 25 000, séance photo 20 000, fiche Google Maps 15 000) sont des propositions : à ajuster dans `source/pages/tarifs.html`, puis relancer `python3 outils/construire_site.py`. Les options conseillées par activité sont dans `data-rec` (boutons « Votre activité »).

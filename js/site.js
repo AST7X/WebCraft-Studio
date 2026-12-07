@@ -15,24 +15,47 @@ if(window.wcsPage)wcsPage(location.pathname);
 /* ---------- Simulateur de prix (tarifs) ---------- */
 var sim=document.getElementById("sim");
 if(sim){
-  var f=function(n){return n.toLocaleString("fr-FR")};
+  var f=function(n){return n.toLocaleString("fr-FR").replace(/ | /g," ")},$s=function(q){return sim.querySelector(q)};
+  var auto=false;
   var calc=function(){
-    var p=sim.querySelector('input[name="pk"]:checked');
-    var t=+p.dataset.p,L=[p.dataset.n+" ("+f(+p.dataset.p)+" FCFA)"];
-    sim.querySelectorAll(".ex:checked").forEach(function(c){t+=+c.dataset.p;L.push(c.dataset.n+" (+"+f(+c.dataset.p)+" FCFA)")});
+    var cmd=$s('.ex[value="cmd"]');
+    var p=$s('input[name="pk"]:checked'),act=$s('input[name="act"]:checked');
+    var t=+p.dataset.p,L=[[ "Formule "+p.dataset.n,+p.dataset.p]],j=+p.dataset.j;
+    sim.querySelectorAll(".ex:checked").forEach(function(c){if(+c.dataset.p){t+=+c.dataset.p;L.push([c.dataset.n,+c.dataset.p])}else L.push([c.dataset.n,0]);if(c.value==="resa")j+=3;if(c.value==="photos")j+=2});
     var pg=Math.max(0,parseInt(document.getElementById("s-pg").value)||0);
-    if(pg){t+=pg*10000;L.push(pg+" page(s) supplémentaire(s) (+"+f(pg*10000)+" FCFA)")}
+    if(pg){t+=pg*10000;L.push([pg+" page"+(pg>1?"s":"")+" en plus",pg*10000]);j+=pg}
     var m=document.getElementById("s-mt").checked;
-    document.getElementById("s-tot").textContent=f(t)+" FCFA";
-    document.getElementById("s-mo").textContent=m?"+ 15 000 FCFA par mois (maintenance)":"";
-    return {t:t,L:L,m:m};
+    document.getElementById("s-tot").textContent=f(t)+" FCFA";document.getElementById("s-mini-t").textContent=f(t)+" FCFA";
+    document.getElementById("s-list").innerHTML=L.map(function(x){return "<li><span>"+x[0]+"</span><b>"+(x[1]?f(x[1])+" FCFA":"incluse")+"</b></li>"}).join("");
+    document.getElementById("s-dep").textContent=f(Math.round(t/2))+" FCFA";
+    document.getElementById("s-del").textContent="environ "+j+" jours";
+    document.getElementById("s-mo").hidden=!m;
+    var note=document.getElementById("s-note");note.hidden=!(cmd.checked&&auto);note.textContent="La commande en ligne demande la formule Boutique : nous l’avons choisie pour vous.";
+    var d=document.getElementById("s-demo");d.hidden=!(act&&act.dataset.demo);if(act&&act.dataset.demo)d.href=act.dataset.demo;
+    sim.querySelectorAll(".ft").forEach(function(l){l.classList.toggle("is-rec",!!act&&act.dataset.rec.split(",").indexOf(l.querySelector("input").value)>-1)});
+    return {t:t,L:L,m:m,j:j,act:act,p:p};
   };
-  sim.addEventListener("input",calc);
+  sim.addEventListener("change",function(e){
+    var x=e.target;
+    if(x.name==="act"){var rec=x.dataset.rec.split(",");sim.querySelectorAll(".ex").forEach(function(c){c.checked=rec.indexOf(c.value)>-1});$s('input[name="pk"][data-p="'+x.dataset.base+'"]').checked=true;auto=false}
+    if(x.name==="pk"){auto=false;if(x.dataset.n!=="Boutique")$s('.ex[value="cmd"]').checked=false}
+    if(x.value==="cmd"&&x.checked&&!$s('input[name="pk"][data-n="Boutique"]').checked){$s('input[name="pk"][data-n="Boutique"]').checked=true;auto=true}
+    calc();
+  });
+  document.getElementById("s-pg").addEventListener("input",calc);
   document.getElementById("s-go").addEventListener("click",function(){
     var r=calc();
-    var msg="Bonjour WebCraftStudio,\n\nJ’ai utilisé le simulateur de prix :\n• "+r.L.join("\n• ")+(r.m?"\n• Maintenance mensuelle (15 000 FCFA/mois)":"")+"\n\nTotal estimé : "+f(r.t)+" FCFA\n\nPouvez-vous me confirmer le devis ?";
+    var msg="Bonjour WebCraftStudio,\n\nJ’ai utilisé le simulateur de prix"+(r.act?" pour mon activité : "+r.act.dataset.n:"")+".\n\n"+r.L.map(function(x){return "• "+x[0]+(x[1]?" : "+f(x[1])+" FCFA":" (incluse)")}).join("\n")+(r.m?"\n• Maintenance : 15 000 FCFA par mois":"")+"\n\nTotal estimé : "+f(r.t)+" FCFA\nAcompte (50 %) : "+f(Math.round(r.t/2))+" FCFA\nDélai estimé : environ "+r.j+" jours\n\nPouvez-vous me confirmer le devis ?";
+    if(window.wcsEvent)wcsEvent("simulateur-envoi");
     openWA(WA+encodeURIComponent(msg));
   });
+  /* Téléphone : petit total qui suit pendant qu'on coche */
+  var mini=document.getElementById("s-mini"),vis={main:false,sum:false};
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target===sim.querySelector(".sim-sum")?"sum":"main"]=e.isIntersecting});mini.classList.toggle("on",vis.main&&!vis.sum)});
+    io.observe(sim.querySelector(".sim-main"));io.observe(sim.querySelector(".sim-sum"));
+  }
+  mini.addEventListener("click",function(){sim.querySelector(".sim-sum").scrollIntoView({behavior:"smooth",block:"start"})});
   calc();
 }
 
