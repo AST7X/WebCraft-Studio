@@ -42,6 +42,7 @@ MENU = [
     ("accueil", "", "Accueil", '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'),
     ("services", "services.html", "Services", '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
     ("realisations", "realisations.html", "Projets", '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),
+    ("demos", "demos.html", "Démos", '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/>'),
     ("tarifs", "tarifs.html", "Tarifs", '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>'),
     ("blog", "blog/", "Blog", '<path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
     ("apropos", "a-propos.html", "À propos", ""),
