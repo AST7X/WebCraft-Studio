@@ -30,7 +30,25 @@
   --earth:#b5161b;--earth2:#8c0f13;--ochre:#ffc72c;--on-acc:#2b0a0b;--cream:#fff7ea;--soft:#ffe0d6;--hf:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--hw1:800;--em:normal}
 :root[data-style=prestige] .hero .btn:not(.alt){background:var(--ochre);color:var(--on-acc)}
 /* Sélecteur de thème (outil de démonstration) */
-.thb{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 0;white-space:nowrap}
+.thb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;border:0;border-radius:999px;background:var(--on-acc);color:var(--ochre);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.thb svg{width:18px;height:18px}
+.thb i{display:inline-flex}.thb i b{width:12px;height:12px;border-radius:50%;margin-left:-4px;box-shadow:0 0 0 2px var(--on-acc)}
+/* Bande « 5 styles » sous l'accueil */
+.styles{background:var(--ochre);color:var(--on-acc);padding:14px max(5vw,16px)}
+.styles .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.styles p{margin:0;font-size:16px}
+@media (max-width:600px){.styles .lg{display:none}.styles .in{flex-wrap:nowrap}.styles p{flex:none;max-width:84px;line-height:1.2;font-size:14px}}
+.sty{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
+.sty button{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px 0 7px;border-radius:999px;border:0;background:rgba(255,255,255,.55);color:var(--on-acc);font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,transform .2s}
+.sty button:hover{transform:translateY(-1px);background:rgba(255,255,255,.8)}
+.sty button[aria-pressed=true]{background:var(--on-acc);color:var(--ochre)}
+.sty i{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+/* Bouton flottant Thèmes */
+.thf{position:fixed;left:18px;bottom:18px;z-index:31;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--ochre);color:var(--on-acc);font-weight:700;cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
+.thf:hover{transform:translateY(-2px)}
+.thf svg{width:24px;height:24px}
+@media (max-width:980px){.thf{width:56px;padding:0;justify-content:center}.thf span{display:none}body.hasbar .thf{display:none}}
+.ph{object-fit:cover;border-radius:50%;display:block}
 .ths{display:grid;gap:10px;margin-top:16px}
 .th{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;width:100%;padding:12px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);text-align:left;cursor:pointer}
 .th[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -305,7 +323,7 @@ footer a{color:var(--cream)}
 </script>
 </head>
 <body>
-<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Chez Mariam</span> est un restaurant imaginaire<span class="lg"> : nom, plats, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open>Changer le thème</button><a href="#exemple">Le même pour mon restaurant →</a></div></div>
+<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Chez Mariam</span> est un restaurant imaginaire<span class="lg"> : nom, plats, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>Changer le thème<i id="thbDots"></i></button><a href="#exemple">Le même pour mon restaurant →</a></div></div>
 
 <header class="top"><div class="in">
   <a class="brand" href="#accueil" data-t="brand">Chez <span>Mariam</span></a>
@@ -329,6 +347,7 @@ footer a{color:var(--cream)}
   <div class="row"><a class="btn" href="#carte">Commander</a><a class="btn alt" href="#reserver">Réserver une table</a></div>
 </div></section>
 <svg class="table" id="table" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Une table dressée avec les plats du restaurant"></svg>
+<section class="styles" aria-label="Styles du site"><div class="in"><p><b>Ce site existe en 5 styles</b><span class="lg"> : touchez pour changer</span></p><div class="sty" id="sty"></div></div></section>
 
 <section class="band sect" id="carte"><div class="in">
   <div class="mhead">
@@ -433,6 +452,7 @@ footer a{color:var(--cream)}
 </main>
 
 <footer><div class="in"><span><span data-t="name">Chez Mariam</span> est un restaurant imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraftStudio/">WebCraftStudio</a>, Bamako · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
+<button class="thf" type="button" data-theme-open aria-label="Changer le thème du site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg><span>Thèmes</span></button>
 <a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire au restaurant sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1 1c-.7.7-1.8.9-2.7.5-3.4-1.4-6-4-7.4-7.4-.4-.9-.2-2 .5-2.7z" fill="currentColor"/></svg><span>Une question ?</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="bar" id="bar" type="button" hidden><span id="bar-t">Panier</span><span>Panier →</span></button>
@@ -506,7 +526,7 @@ const OPTS={
   menu:{t:"Formule",c:[["Seul",0],["Menu frites + boisson",1500]],d:0},
   sauce:{t:"Sauce",c:[["Maison",0],["Ketchup",0],["Mayonnaise",0],["Piment",0]],d:0},
   taillep:{t:"Taille",c:[["Moyenne",0],["Grande",2000]],d:0}};
-/* La carte. b = couleur du plat, g = grains, c = morceaux, x = garniture, k = forme du dessin, o = options, t = étiquettes */
+/* La carte. img = photo du plat (facultatif, remplace le dessin), b = couleur du plat, g = grains, c = morceaux, x = garniture, k = forme du dessin, o = options, t = étiquettes */
 /* Un restaurant d'exemple par thème : nom, textes et carte changent avec le thème */
 const SHOPS={
 bogolan:{q:"poisson",name:"Chez Mariam",brand:'Chez <span>Mariam</span>',eye:"Cuisine malienne · Bamako",
@@ -735,7 +755,7 @@ function dish(it,cx,cy,R){
   for(let i=0;i<5;i++){const [x,y]=pt(R*.55*r(),r()*6.3);g+=`<circle cx="${x}" cy="${y}" r="${R*.05}" fill="${it.x}"/>`}
   return g;
 }
-const icon=(it,s=84)=>`<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true">${dish(it,47,47,42)}</svg>`;
+const icon=(it,s=84)=>it.img?`<img class="ph" src="${it.img}" alt="" width="${s}" height="${s}" loading="lazy">`:`<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true">${dish(it,47,47,42)}</svg>`;
 const steam=(x,y)=>`<g class="steam" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round">${[-18,0,18].map(d=>`<path d="M${x+d} ${y}q-9 -14 0 -28t0 -28"/>`).join("")}</g>`;
 
 /* ---------- La table du bandeau ---------- */
@@ -894,6 +914,7 @@ function setTheme(k){
   try{localStorage.setItem("chezmariam-theme",k)}catch(e){}
   try{const u=new URL(location.href);u.searchParams.set("theme",k);history.replaceState(null,"",u)}catch(e){}
   useShop(k);
+  if(typeof toast==="function")toast("Thème "+THEMES.find(t=>t[0]===shopKey)[1]+" : "+SHOP.name);
 }
 function useShop(k){
   shopKey=SHOPS[k]?k:"bogolan";SHOP=SHOPS[shopKey];MENU=SHOP.menu;
@@ -906,6 +927,8 @@ function drawThemes(){
   const c=curTheme();
   $("ths").innerHTML=THEMES.map(([k,n,d,f,col])=>`<button class="th" type="button" data-set-theme="${k}" aria-pressed="${k===c}"><span class="sw" style="background:${col[0]};color:${col[1]};font-family:${f};font-weight:600">Aa</span><span><b>${n}</b><small>${d}</small><span class="dots">${col.map(x=>`<i style="background:${x}"></i>`).join("")}</span></span></button>`).join("");
   $("pth").innerHTML=THEMES.map(([k,n])=>`<button type="button" data-set-theme="${k}" aria-pressed="${k===c}">${n}</button>`).join("");
+  $("sty").innerHTML=THEMES.map(([k,n,d,f,col])=>`<button type="button" data-set-theme="${k}" aria-pressed="${k===c}" title="${d}"><i style="background:linear-gradient(135deg,${col[0]} 50%,${col[1]} 50%)"></i>${n}</button>`).join("");
+  $("thbDots").innerHTML=THEMES.map(t=>`<b style="background:${t[4][1]}"></b>`).join("");
 }
 document.addEventListener("click",e=>{const o=e.target.closest("[data-theme-open]"),st=e.target.closest("[data-set-theme]");
   if(o){const d=o.closest("dialog");if(d)d.close();dlgOpen($("thDlg"))}
