@@ -305,10 +305,10 @@ footer a{color:var(--cream)}
 </script>
 </head>
 <body>
-<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> Chez Mariam est un restaurant imaginaire<span class="lg"> : nom, plats, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open>Changer le thème</button><a href="#exemple">Le même pour mon restaurant →</a></div></div>
+<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Chez Mariam</span> est un restaurant imaginaire<span class="lg"> : nom, plats, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open>Changer le thème</button><a href="#exemple">Le même pour mon restaurant →</a></div></div>
 
 <header class="top"><div class="in">
-  <a class="brand" href="#accueil">Chez <span>Mariam</span></a>
+  <a class="brand" href="#accueil" data-t="brand">Chez <span>Mariam</span></a>
   <nav aria-label="Menu"><a href="#carte">La carte</a><a href="#traiteur">Traiteur</a><a href="#infos">Horaires et livraison</a><a href="#reserver">Réserver</a></nav>
   <div class="tools" style="display:flex;gap:10px;align-items:center">
     <button class="tag exb" type="button" id="exBtn" aria-haspopup="dialog">Exemple</button>
@@ -321,14 +321,14 @@ footer a{color:var(--cream)}
 <section class="hero band" id="accueil"><div class="in">
   <div>
     <div class="status" id="status"><i></i><span>…</span></div>
-    <span class="eye">Cuisine malienne · Bamako</span>
-    <h1><em>I ni ce !</em> Bienvenue chez Mariam</h1>
-    <p>La cuisine malienne comme à la maison : riz au gras, tô sauce gombo, capitaine braisé et jus de bissap maison. Sur place à Hamdallaye ACI 2000, à emporter ou livré partout à Bamako.</p>
+    <span class="eye" data-t="eye">Cuisine malienne · Bamako</span>
+    <h1 data-t="h1"><em>I ni ce !</em> Bienvenue chez Mariam</h1>
+    <p data-t="hp">La cuisine malienne comme à la maison : riz au gras, tô sauce gombo, capitaine braisé et jus de bissap maison. Sur place à Hamdallaye ACI 2000, à emporter ou livré partout à Bamako.</p>
     <div class="facts"><span><b>30 à 50 min</b> de livraison</span><span>Livraison offerte <b class="nw">dès 15 000 FCFA</b></span><span>Paiement <b>Orange Money</b>, Moov Money ou espèces</span></div>
   </div>
   <div class="row"><a class="btn" href="#carte">Commander</a><a class="btn alt" href="#reserver">Réserver une table</a></div>
 </div></section>
-<svg class="table" id="table" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Une table dressée avec les plats de Chez Mariam sur une nappe en bogolan"></svg>
+<svg class="table" id="table" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Une table dressée avec les plats du restaurant"></svg>
 
 <section class="band sect" id="carte"><div class="in">
   <div class="mhead">
@@ -350,10 +350,10 @@ footer a{color:var(--cream)}
   <svg viewBox="0 0 400 360" role="img" aria-label="Une marmite sur trois pierres, au-dessus du feu" id="pot"></svg>
   <div>
     <span class="tag">Texte d’exemple</span>
-    <h2 style="margin-top:12px;font-size:clamp(28px,4vw,46px)">Les recettes de la grand-mère, <em>servies depuis 2012</em></h2>
-    <p>Mariam a appris à cuisiner à Ségou, auprès de sa grand-mère, en préparant le tô du soir pour toute la famille. En 2012, elle ouvre un petit maquis de quatre tables à Hamdallaye. Aujourd’hui, l’équipe sert le midi et le soir, livre dans tout Bamako et prépare les repas des baptêmes et des mariages du quartier.</p>
-    <p>Ici, tout est fait maison chaque matin : les sauces mijotent des heures, le bissap est infusé sur place et le capitaine arrive frais du fleuve.</p>
-    <p class="sig">Mariam Coulibaly, cheffe et fondatrice</p>
+    <h2 style="margin-top:12px;font-size:clamp(28px,4vw,46px)" data-t="sh2">Les recettes de la grand-mère, <em>servies depuis 2012</em></h2>
+    <p data-t="sp1">Mariam a appris à cuisiner à Ségou, auprès de sa grand-mère, en préparant le tô du soir pour toute la famille. En 2012, elle ouvre un petit maquis de quatre tables à Hamdallaye. Aujourd’hui, l’équipe sert le midi et le soir, livre dans tout Bamako et prépare les repas des baptêmes et des mariages du quartier.</p>
+    <p data-t="sp2">Ici, tout est fait maison chaque matin : les sauces mijotent des heures, le bissap est infusé sur place et le capitaine arrive frais du fleuve.</p>
+    <p class="sig" data-t="sig">Mariam Coulibaly, cheffe et fondatrice</p>
   </div>
 </div></section>
 
@@ -362,7 +362,7 @@ footer a{color:var(--cream)}
     <span class="eye">Traiteur</span><h2 style="font-size:clamp(28px,4vw,46px)">Pour vos baptêmes, <em>mariages</em> et réunions</h2>
     <p style="margin:14px 0 0;max-width:58ch">De 20 à 500 personnes, nous cuisinons, livrons et installons. Dites-nous la date et le nombre d’invités, nous vous envoyons un menu et un devis sur WhatsApp.</p>
     <ul>
-      <li>Riz au gras, poulet yassa, brochettes, capitaine et salades</li>
+      <li data-t="tli">Riz au gras, poulet yassa, brochettes, capitaine et salades</li>
       <li>Jus de bissap, gingembre et tamarin en bidons</li>
       <li>Service à table et vaisselle sur demande</li>
       <li>À partir de <b class="nw">2 500 FCFA par personne</b></li>
@@ -410,7 +410,7 @@ footer a{color:var(--cream)}
   <div>
     <span class="tag" style="background:var(--on-acc);color:var(--ochre)">Ceci est un exemple</span>
     <h2 style="margin-top:12px">Vous avez un restaurant ? Ce site peut être <em style="color:var(--on-acc)">le vôtre.</em></h2>
-    <p>Chez Mariam n’existe pas : c’est un exemple créé par WebCraftStudio. Nous faisons le même site avec votre nom, vos plats, vos photos et vos prix. Vos clients commandent sans appeler, et les commandes arrivent sur <b>votre</b> WhatsApp.</p>
+    <p><span data-t="name">Chez Mariam</span> n’existe pas : c’est un exemple créé par WebCraftStudio. Nous faisons le même site avec votre nom, vos plats, vos photos et vos prix. Vos clients commandent sans appeler, et les commandes arrivent sur <b>votre</b> WhatsApp.</p>
     <div class="prices">
       <div><span>Site vitrine : carte, horaires, plan, bouton WhatsApp</span><b>75 000 FCFA</b></div>
       <div><span>Site complet avec commande en ligne, comme cet exemple</span><b>300 000 FCFA</b></div>
@@ -432,8 +432,8 @@ footer a{color:var(--cream)}
 </div></section>
 </main>
 
-<footer><div class="in"><span>Chez Mariam est un restaurant imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraftStudio/">WebCraftStudio</a>, Bamako · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
-<a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire à Chez Mariam sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1 1c-.7.7-1.8.9-2.7.5-3.4-1.4-6-4-7.4-7.4-.4-.9-.2-2 .5-2.7z" fill="currentColor"/></svg><span>Une question ?</span></a>
+<footer><div class="in"><span><span data-t="name">Chez Mariam</span> est un restaurant imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraftStudio/">WebCraftStudio</a>, Bamako · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
+<a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire au restaurant sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1 1c-.7.7-1.8.9-2.7.5-3.4-1.4-6-4-7.4-7.4-.4-.9-.2-2 .5-2.7z" fill="currentColor"/></svg><span>Une question ?</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="bar" id="bar" type="button" hidden><span id="bar-t">Panier</span><span>Panier →</span></button>
 
@@ -462,13 +462,13 @@ footer a{color:var(--cream)}
   <button class="x" type="button" data-close aria-label="Fermer" style="background:var(--line);color:var(--ink)">×</button>
   <span class="tag">Exemple</span>
   <h2 id="ex-t">Ce site est un exemple</h2>
-  <p>Chez Mariam est un restaurant imaginaire. Tout fonctionne vraiment : ajoutez des plats, essayez la commande ou la réservation. Le message arrive chez WebCraftStudio, marqué « exemple ».</p>
+  <p><span data-t="name">Chez Mariam</span> est un restaurant imaginaire. Tout fonctionne vraiment : ajoutez des plats, essayez la commande ou la réservation. Le message arrive chez WebCraftStudio, marqué « exemple ».</p>
   <p>Sur votre site, les commandes arrivent directement sur votre WhatsApp, avec votre carte, vos photos et vos prix.</p>
   <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><button class="btn" type="button" data-close>Visiter l’exemple</button><button class="btn alt" type="button" data-theme-open>Changer le thème</button><a class="btn alt" href="#exemple" data-close>Le même pour mon restaurant</a></div>
 </div></div></dialog>
 
 <template id="cartTpl"><div class="cart" id="cart">
-  <h3>Votre commande</h3><p class="sub" id="c-sub">Chez Mariam · exemple</p>
+  <h3>Votre commande</h3><p class="sub"><span data-t="name">Chez Mariam</span> · exemple</p>
   <ul class="lines" id="lines"></ul>
   <p class="empty" id="empty">Votre panier est vide.<br>Touchez un plat de la carte pour l’ajouter.</p>
   <div class="ups" id="ups"><p>Avec ça ?</p><div id="ups-l"></div></div>
@@ -502,9 +502,23 @@ const OPTS={
   portion:{t:"Portion",c:[["Normale",0],["Grande",1000]],d:0},
   piment:{t:"Piment",c:[["Sans piment",0],["Doux",0],["Fort",0]],d:1},
   acc:{t:"Accompagnement",c:[["Alloco",0],["Attiéké",0],["Frites",0],["Riz blanc",0]],d:0},
-  taille:{t:"Taille",c:[["50 cl",0],["1 litre",500]],d:0}};
+  taille:{t:"Taille",c:[["50 cl",0],["1 litre",500]],d:0},
+  menu:{t:"Formule",c:[["Seul",0],["Menu frites + boisson",1500]],d:0},
+  sauce:{t:"Sauce",c:[["Maison",0],["Ketchup",0],["Mayonnaise",0],["Piment",0]],d:0},
+  taillep:{t:"Taille",c:[["Moyenne",0],["Grande",2000]],d:0}};
 /* La carte. b = couleur du plat, g = grains, c = morceaux, x = garniture, k = forme du dessin, o = options, t = étiquettes */
-const MENU=[
+/* Un restaurant d'exemple par thème : nom, textes et carte changent avec le thème */
+const SHOPS={
+bogolan:{q:"poisson",name:"Chez Mariam",brand:'Chez <span>Mariam</span>',eye:"Cuisine malienne · Bamako",
+  h1:"<em>I ni ce !</em> Bienvenue chez Mariam",
+  hp:"La cuisine malienne comme à la maison : riz au gras, tô sauce gombo, capitaine braisé et jus de bissap maison. Sur place à Hamdallaye ACI 2000, à emporter ou livré partout à Bamako.",
+  sh2:"Les recettes de la grand-mère, <em>servies depuis 2012</em>",
+  sp1:"Mariam a appris à cuisiner à Ségou, auprès de sa grand-mère, en préparant le tô du soir pour toute la famille. En 2012, elle ouvre un petit maquis de quatre tables à Hamdallaye. Aujourd’hui, l’équipe sert le midi et le soir, livre dans tout Bamako et prépare les repas des baptêmes et des mariages du quartier.",
+  sp2:"Ici, tout est fait maison chaque matin : les sauces mijotent des heures, le bissap est infusé sur place et le capitaine arrive frais du fleuve.",
+  sig:"Mariam Coulibaly, cheffe et fondatrice",tli:"Riz au gras, poulet yassa, brochettes, capitaine et salades",today:"Plat du jour",
+  pdj:["riz","to","tig","fonio","fak","cap","yassa"],ups:["bis","ging","degue","tomi","mangue","alloco"],
+  row:["bis","to","riz","cap","yassa","degue","ging","broch","tig","alloco","tomi"],steam:["riz","cap","to"],
+  menu:[
  {cat:"Plats",items:[
   {id:"riz",n:"Riz au gras au poulet",d:"Le zamè de Mariam : riz cuisiné à la tomate, poulet et légumes.",p:3000,b:"#d9822b",g:"#f2b35c",c:"#8a4a22",x:"#4f8a3a",o:["portion","piment"],t:["Populaire"]},
   {id:"to",n:"Tô sauce gombo",d:"Boule de tô de mil, sauce gombo et viande de bœuf.",p:2000,b:"#5b7a2a",g:"#7d9a3e",c:"#6b3418",x:"#efe6d2",k:"to",o:["portion","piment"]},
@@ -527,15 +541,124 @@ const MENU=[
   {id:"eau",n:"Eau minérale",d:"Bouteille fraîche.",p:500,b:"#cfe8f5",g:"#e8f4fa",k:"glass"}]},
  {cat:"Desserts",items:[
   {id:"degue",n:"Dégué",d:"Lait caillé sucré et grains de mil, servi très frais.",p:1000,b:"#f3ead8",g:"#d8c08a",c:"#d8c08a",x:"#f3ead8",t:["Fait maison"]},
-  {id:"mangue",n:"Salade de mangues",d:"Mangues de saison, citron vert et menthe.",p:1000,b:"#f2a22a",g:"#f8c24a",c:"#e08a1a",x:"#4f8a3a",k:"cubes",t:["Végétarien"]}]}];
-const ALL=MENU.flatMap(c=>c.items.map(i=>(i.cat=c.cat,i)));
-const byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
+  {id:"mangue",n:"Salade de mangues",d:"Mangues de saison, citron vert et menthe.",p:1000,b:"#f2a22a",g:"#f8c24a",c:"#e08a1a",x:"#4f8a3a",k:"cubes",t:["Végétarien"]}]}]},
+maquis:{q:"brochette",name:"Le Grin de Badala",brand:'Le Grin <span>de Badala</span>',eye:"Grillades au feu de bois · Badalabougou",
+  h1:"<em>Ça grille !</em> Bienvenue au Grin",
+  hp:"Brochettes, choukouya, poulet braisé et capitaine au feu de bois, avec alloco et frites d’igname. Ambiance en terrasse jusqu’à minuit, à emporter ou livré dans tout Bamako.",
+  sh2:"Un grin entre amis, <em>devenu le rendez-vous du quartier</em>",
+  sp1:"Tout a commencé en 2015 par un barbecue entre amis, chaque vendredi soir, au bord de la route de Badalabougou. Les voisins sont venus, puis les voisins des voisins. Aujourd’hui, le Grin, c’est trente tables, un grand feu de bois et la sauce piment la plus réclamée de la rive droite.",
+  sp2:"La viande est marinée la veille, grillée devant vous et servie avec nos sauces maison.",
+  sig:"Ousmane Diarra, maître du grill",tli:"Brochettes, choukouya, poulets braisés, capitaine et alloco",today:"Grillade du jour",
+  pdj:["chouk","poulet","broch","pintade","cap","bbeuf","chouk"],ups:["bis","soda","ging","alloco","igname","degue"],
+  row:["soda","broch","chouk","poulet","alloco","cap","bis","bbeuf","igname","pintade","ging"],steam:["chouk","poulet","cap"],
+  menu:[
+ {cat:"Grillades",items:[
+  {id:"broch",n:"Brochettes de mouton",d:"Quatre brochettes marinées, oignons et piment à part.",p:2500,b:"#8a4a22",g:"#a8622e",c:"#5a2c12",x:"#4f8a3a",k:"skewer",o:["acc","piment"],t:["Populaire"]},
+  {id:"bbeuf",n:"Brochettes de bœuf",d:"Bœuf tendre mariné au soumbala et à l’ail.",p:2000,b:"#6e3418",g:"#8c4622",c:"#4a200c",x:"#e8c75a",k:"skewer",o:["acc","piment"]},
+  {id:"chouk",n:"Choukouya d’agneau",d:"Agneau rôti au feu de bois, oignons et moutarde.",p:3500,b:"#9a5528",g:"#b86c34",c:"#5a2c12",x:"#f2e7c8",k:"cubes",o:["acc","piment"],t:["Populaire","À partager"]},
+  {id:"poulet",n:"Poulet braisé entier",d:"Poulet fermier mariné aux épices, braisé lentement.",p:7000,b:"#a85a24",g:"#c97a3a",c:"#5a2c12",x:"#4f8a3a",o:["acc","piment"],t:["À partager"]},
+  {id:"pintade",n:"Pintade braisée",d:"Demi-pintade, sauce oignon et citron.",p:5000,b:"#8a5a30",g:"#a87240",c:"#4a2a12",x:"#e8c75a",o:["acc","piment"]},
+  {id:"cap",n:"Capitaine braisé",d:"Poisson du fleuve entier, braisé au feu de bois.",p:7500,b:"#9a6a3a",g:"#7a4f28",c:"#3a2414",x:"#f2d23c",k:"fish",o:["acc","piment"]}]},
+ {cat:"Accompagnements",items:[
+  {id:"alloco",n:"Alloco",d:"Bananes plantains frites, bien dorées.",p:1000,b:"#e0a13a",g:"#f2c060",c:"#b8701e",x:"#e0a13a",t:["Végétarien"]},
+  {id:"igname",n:"Frites d’igname",d:"Igname coupée main, croustillante.",p:1000,b:"#c4361c",g:"#f0d28c",x:"#c4361c",k:"fries",t:["Végétarien"]},
+  {id:"att",n:"Attiéké",d:"Semoule de manioc, oignons et tomate.",p:1000,b:"#f3ecd0",g:"#e2d6a6",c:"#c4361c",x:"#4f8a3a",t:["Végétarien"]}]},
+ {cat:"Boissons",items:[
+  {id:"bis",n:"Jus de bissap",d:"Hibiscus et menthe, servi glacé.",p:500,b:"#8e1230",g:"#b52348",k:"glass",o:["taille"],t:["Fait maison"]},
+  {id:"ging",n:"Jus de gingembre",d:"Gingembre frais pressé, bien relevé.",p:500,b:"#e6c77a",g:"#f2dc9c",k:"glass",o:["taille"],t:["Fait maison"]},
+  {id:"soda",n:"Soda bien frais",d:"Cola, orange ou citron, 33 cl.",p:600,b:"#3a1a10",g:"#6a3020",k:"glass"}]},
+ {cat:"Desserts",items:[
+  {id:"degue",n:"Dégué",d:"Lait caillé sucré et grains de mil.",p:1000,b:"#f3ead8",g:"#d8c08a",c:"#d8c08a",x:"#f3ead8",t:["Fait maison"]}]}]},
+fleuve:{q:"capitaine",name:"La Terrasse du Fleuve",brand:'La Terrasse <span>du Fleuve</span>',eye:"Poissons du Niger · Badalabougou",
+  h1:"Le poisson du Niger, <em>au bord de l’eau</em>",
+  hp:"Capitaine braisé, carpe grillée, brochettes de poisson et attiéké, face au fleuve. Le poisson arrive chaque matin des pêcheurs : frais, simple et généreux.",
+  sh2:"Le poisson arrive <em>chaque matin des pirogues</em>",
+  sp1:"Adama a grandi au bord du fleuve, dans une famille de pêcheurs bozo. En 2016, il installe quelques tables sur la berge pour griller la pêche du jour. La terrasse a grandi, mais la règle n’a pas changé : on ne sert que le poisson du matin.",
+  sp2:"Le soir, on dîne face au pont des Martyrs avec la brise du fleuve, et le samedi au son de la kora.",
+  sig:"Adama Kanta, fondateur",tli:"Capitaine braisé, carpes, brochettes de poisson, attiéké et salades",today:"Pêche du jour",
+  pdj:["cap","carpe","bpois","thieb","cap","tilapia","carpe"],ups:["citron","bis","cock","ananas","att","alloco"],
+  row:["citron","carpe","thieb","cap","att","beign","bis","bpois","tilapia","ananas","cock"],steam:["cap","thieb","carpe"],
+  menu:[
+ {cat:"Poissons",items:[
+  {id:"cap",n:"Capitaine braisé",d:"Le roi du fleuve, entier, braisé au feu de bois.",p:7500,b:"#9a6a3a",g:"#7a4f28",c:"#3a2414",x:"#f2d23c",k:"fish",o:["acc","piment"],t:["Populaire","À partager"]},
+  {id:"carpe",n:"Carpe grillée",d:"Carpe entière marinée au citron et aux herbes.",p:5000,b:"#8a7448",g:"#6a5632",c:"#3a2a14",x:"#7cad45",k:"fish",o:["acc","piment"]},
+  {id:"tilapia",n:"Tilapia à la braise",d:"Tilapia du jour, oignons confits et piment vert.",p:4000,b:"#a08050",g:"#806238",c:"#4a3218",x:"#f2d23c",k:"fish",o:["acc","piment"]},
+  {id:"bpois",n:"Brochettes de capitaine",d:"Cubes de capitaine, poivrons et citron.",p:4500,b:"#e6c08a",g:"#c4361c",c:"#5a2c12",x:"#4f8a3a",k:"skewer",o:["acc","piment"]},
+  {id:"thieb",n:"Riz au poisson",d:"Le thiéboudiène du fleuve : riz rouge, poisson farci, légumes.",p:3500,b:"#c9592a",g:"#e07a40",c:"#7a3f1c",x:"#4f8a3a",o:["portion","piment"],t:["Populaire"]}]},
+ {cat:"Entrées",items:[
+  {id:"beign",n:"Beignets de poisson",d:"Petits beignets croustillants, sauce piment.",p:2000,b:"#d9a050",g:"#e8b868",c:"#b8701e",x:"#c4361c",k:"cubes"},
+  {id:"salf",n:"Salade de la terrasse",d:"Avocat, tomate, oignon rouge et citron vert.",p:2500,b:"#7cad45",g:"#9cc85e",c:"#2f6b2a",x:"#d2382a",t:["Végétarien"]}]},
+ {cat:"Accompagnements",items:[
+  {id:"att",n:"Attiéké",d:"Semoule de manioc, oignons et tomate.",p:1000,b:"#f3ecd0",g:"#e2d6a6",c:"#c4361c",x:"#4f8a3a",t:["Végétarien"]},
+  {id:"alloco",n:"Alloco",d:"Bananes plantains frites.",p:1000,b:"#e0a13a",g:"#f2c060",c:"#b8701e",x:"#e0a13a",t:["Végétarien"]},
+  {id:"frites",n:"Frites",d:"Pommes de terre fraîches, coupées main.",p:1000,b:"#1f5f8a",g:"#f2d27a",k:"fries",t:["Végétarien"]}]},
+ {cat:"Boissons",items:[
+  {id:"citron",n:"Citronnade maison",d:"Citron vert, menthe et sucre de canne.",p:1000,b:"#e8f0b0",g:"#c8e070",k:"glass",o:["taille"],t:["Fait maison"]},
+  {id:"bis",n:"Jus de bissap",d:"Hibiscus et menthe, infusé chaque matin.",p:500,b:"#8e1230",g:"#b52348",k:"glass",o:["taille"],t:["Fait maison"]},
+  {id:"cock",n:"Cocktail du Fleuve",d:"Mangue, gingembre et passion, sans alcool.",p:1500,b:"#f2a22a",g:"#f8d070",k:"glass",t:["Sans alcool"]}]},
+ {cat:"Desserts",items:[
+  {id:"ananas",n:"Ananas frais",d:"Ananas en cubes, citron vert et menthe.",p:1000,b:"#f2d04a",g:"#f8e070",c:"#e0b020",x:"#4f8a3a",k:"cubes",t:["Végétarien"]}]}]},
+prestige:{q:"fonio",name:"Maison Kanaga",brand:'Maison <span>Kanaga</span>',eye:"Cuisine malienne contemporaine · ACI 2000",
+  h1:"La cuisine malienne, <em>réinventée</em>",
+  hp:"Un menu de saison qui revisite les classiques maliens : fonio, capitaine, karité, bissap. Dîner sur réservation, service à table, traiteur pour vos réceptions.",
+  sh2:"Les produits du Mali, <em>avec le regard d’un chef</em>",
+  sp1:"Formé à Dakar puis à Paris, le chef Ibrahim revient à Bamako en 2019 avec une idée : servir les produits du Mali comme dans les grandes maisons. Fonio de Kayes, capitaine du Niger, miel du Wassoulou, mangues de Sikasso : chaque assiette raconte une région.",
+  sp2:"La carte change avec les saisons. Comptez deux heures pour le menu dégustation.",
+  sig:"Ibrahim Touré, chef",tli:"Menus servis à table, canapés, plats signature et desserts",today:"Suggestion du chef",
+  pdj:["capk","agneau","pint","capk","tartare","agneau","pint"],ups:["bisp","gingc","fondant","degc","mangr","eau"],
+  row:["bisp","velo","capk","agneau","fondant","tartare","gingc","pint","fonios","mangr","eau"],steam:["agneau","capk","velo"],
+  menu:[
+ {cat:"Entrées",items:[
+  {id:"velo",n:"Velouté de patate douce",d:"Éclats d’arachide grillée, huile de baobab.",p:4500,b:"#e8913a",g:"#f2b060",c:"#c4702a",x:"#f6efe0",k:"cake",t:["Végétarien"]},
+  {id:"tartare",n:"Tartare de capitaine",d:"Citron vert, gingembre et piment doux.",p:6000,b:"#f2d6c2",g:"#e8b8a0",c:"#7cad45",x:"#c4361c",k:"cubes",t:["Signature"]},
+  {id:"fonios",n:"Salade de fonio",d:"Fonio, mangue, menthe et vinaigrette au bissap.",p:4000,b:"#efe3b8",g:"#d8c890",c:"#f2a22a",x:"#4f8a3a",t:["Végétarien"]}]},
+ {cat:"Plats",items:[
+  {id:"capk",n:"Filet de capitaine au karité",d:"Beurre de karité, citronnelle et fonio crémeux.",p:12000,b:"#f2e6cf",g:"#d8c49a",c:"#b8946a",x:"#7cad45",k:"fish",t:["Signature"]},
+  {id:"agneau",n:"Agneau confit sept heures",d:"Jus au soumbala, mafé léger et légumes glacés.",p:14000,b:"#7a3a1c",g:"#a8622e",c:"#4a200c",x:"#e8913a",k:"half"},
+  {id:"pint",n:"Pintade rôtie, sauce yassa",d:"Suprême de pintade, oignons fondants au citron.",p:11000,b:"#f1e3b5",g:"#fbf3d6",c:"#9a5a26",x:"#e8c75a"}]},
+ {cat:"Desserts",items:[
+  {id:"fondant",n:"Fondant au chocolat",d:"Cœur coulant, glace au bissap.",p:5000,b:"#3a1a10",g:"#5a2a18",c:"#c2185b",x:"#7cad45",k:"cake",t:["Signature"]},
+  {id:"degc",n:"Crème de dégué",d:"Mil soufflé, lait caillé et miel du Wassoulou.",p:4000,b:"#f3ead8",g:"#d8c08a",c:"#e0a030",x:"#f3ead8",k:"cake"},
+  {id:"mangr",n:"Mangues rôties",d:"Mangues de Sikasso, glace vanille.",p:4500,b:"#f2a22a",g:"#f8c24a",c:"#e08a1a",x:"#f6efe0",k:"cubes",t:["Végétarien"]}]},
+ {cat:"Boissons",items:[
+  {id:"bisp",n:"Bissap pétillant",d:"Hibiscus, eau pétillante et zeste d’orange.",p:2500,b:"#8e1230",g:"#b52348",k:"glass",t:["Sans alcool"]},
+  {id:"gingc",n:"Gingembre et citron vert",d:"Pressé à la minute, servi frappé.",p:2500,b:"#e6c77a",g:"#f2dc9c",k:"glass",t:["Sans alcool"]},
+  {id:"eau",n:"Eau minérale",d:"Plate ou gazeuse, 75 cl.",p:1500,b:"#cfe8f5",g:"#e8f4fa",k:"glass"}]}]},
+express:{q:"burger",name:"Bamako Burger",brand:'Bamako <span>Burger</span>',eye:"Fast-food · Hamdallaye",
+  h1:"<em>Faim ?</em> Livré en 30 minutes",
+  hp:"Burgers, shawarmas, pizzas et dibi grillé, préparés à la minute. Commandez sur WhatsApp, payez par Orange Money, on livre partout à Bamako jusqu’à minuit.",
+  sh2:"Du fast-food, <em>mais fait avec soin</em>",
+  sp1:"Bamako Burger a ouvert en 2020 avec un camion et une idée : du fast-food, mais avec du bœuf frais du marché, du pain cuit le matin et nos propres sauces. Le camion est devenu un restaurant, et nos livreurs sillonnent la ville tous les soirs.",
+  sp2:"Tout est préparé à la commande : comptez 15 minutes sur place et 30 minutes en livraison.",
+  sig:"Moussa et Fanta Keïta, fondateurs",tli:"Burgers, shawarmas, pizzas et dibi pour vos fêtes et anniversaires",today:"Offre du jour",
+  pdj:["classic","double","shp","pizzap","chick","shv","marg"],ups:["soda","frites","shake","bis","patate","glace"],
+  row:["soda","classic","frites","pizzap","shp","double","shake","marg","patate","chick","bis"],steam:["pizzap","marg"],
+  menu:[
+ {cat:"Burgers",items:[
+  {id:"classic",n:"Burger classique",d:"Steak de bœuf frais, salade, tomate, oignons, sauce maison.",p:2500,b:"#d99a4a",g:"#f6ecd0",c:"#f2c230",x:"#5fa83a",k:"burger",o:["menu","sauce"],t:["Populaire"]},
+  {id:"double",n:"Double cheese",d:"Deux steaks, double fromage fondu, cornichons.",p:3500,b:"#c98a3a",g:"#f6ecd0",c:"#f2b020",x:"#5fa83a",k:"burger",o:["menu","sauce"],t:["Populaire"]},
+  {id:"chick",n:"Burger poulet croustillant",d:"Filet de poulet pané, salade et mayonnaise piquante.",p:3000,b:"#e0a85a",g:"#f6ecd0",c:"#e8a030",x:"#5fa83a",k:"burger",o:["menu","sauce"]}]},
+ {cat:"Shawarmas et dibi",items:[
+  {id:"shp",n:"Shawarma poulet",d:"Poulet mariné, crudités, frites et sauce à l’ail.",p:2000,b:"#ecd09a",g:"#c98a4a",c:"#8a4a22",x:"#5fa83a",k:"wrap",o:["sauce"],t:["Populaire"]},
+  {id:"shv",n:"Shawarma viande",d:"Bœuf grillé, oignons, tomate et sauce blanche.",p:2500,b:"#e8c88a",g:"#a8622e",c:"#6e3418",x:"#d2382a",k:"wrap",o:["sauce"]},
+  {id:"dibi",n:"Dibi de mouton",d:"Mouton grillé aux oignons et moutarde, 250 g.",p:3000,b:"#8a4a22",g:"#a8622e",c:"#5a2c12",x:"#f2e7c8",k:"cubes",o:["piment"]}]},
+ {cat:"Pizzas",items:[
+  {id:"marg",n:"Pizza margherita",d:"Sauce tomate, mozzarella et basilic.",p:4000,b:"#e2a85a",g:"#f4dc96",c:"#c2361f",x:"#3f8a3a",k:"pizza",o:["taillep"],t:["Végétarien"]},
+  {id:"pizzap",n:"Pizza poulet fromage",d:"Poulet grillé, poivrons, oignons et fromage.",p:5000,b:"#dca058",g:"#f4dc96",c:"#c2361f",x:"#a85a24",k:"pizza",o:["taillep"],t:["Populaire"]}]},
+ {cat:"À côté",items:[
+  {id:"frites",n:"Frites",d:"Portion de frites croustillantes.",p:1000,b:"#c4161b",g:"#f2c83a",k:"fries",t:["Végétarien"]},
+  {id:"patate",n:"Frites de patate douce",d:"Patate douce, sel et paprika.",p:1500,b:"#1d1d1d",g:"#f08a2a",k:"fries",t:["Végétarien"]}]},
+ {cat:"Boissons et desserts",items:[
+  {id:"soda",n:"Soda 33 cl",d:"Cola, orange ou citron, bien frais.",p:500,b:"#3a1a10",g:"#6a3020",k:"glass"},
+  {id:"bis",n:"Jus de bissap",d:"Hibiscus et menthe.",p:500,b:"#8e1230",g:"#b52348",k:"glass",t:["Fait maison"]},
+  {id:"shake",n:"Milk-shake",d:"Vanille, chocolat ou mangue.",p:1500,b:"#f2d6e0",g:"#fbeaf0",k:"glass"},
+  {id:"glace",n:"Glace deux boules",d:"Vanille, chocolat, mangue ou bissap.",p:1000,b:"#f6efe0",g:"#e8a0b0",c:"#7a4a2a",x:"#f2a22a",k:"cake"}]}]}};
+let SHOP,MENU,ALL,byId;
 const ZONES=[["Hamdallaye, ACI 2000",500],["Badalabougou, Lafiabougou, Djicoroni",1000],["Kalaban Coura, Faladié, Sotuba",1500],["Autre quartier",null]];
 const PAYS=["Orange Money","Moov Money","Espèces à la livraison"];
 const FREE=15000,MIN=2000;
 const DAYS=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 const HOURS=[[1020,1380],[690,1350],[690,1350],[690,1350],[690,1350],[690,1350],[690,1350]];
-const PDJ=["riz","to","tig","fonio","fak","cap","yassa"];
 const hm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+" h "+String(m%60).padStart(2,"0");
 const now=new Date(),dow=now.getDay(),mins=now.getHours()*60+now.getMinutes();
 const isOpen=mins>=HOURS[dow][0]&&mins<HOURS[dow][1];
@@ -556,6 +679,35 @@ function dish(it,cx,cy,R){
     for(let i=0;i<5;i++)g+=`<path d="M${cx-R*.4+i*R*.18} ${cy-R*.24}l${R*.08} ${R*.48}" stroke="${it.c}" stroke-width="${R*.05}" opacity=".6"/>`;
     g+=`<circle cx="${cx-R*.5}" cy="${cy-R*.06}" r="${R*.05}" fill="#fff"/></g>`;
     for(let i=0;i<3;i++)g+=`<circle cx="${cx-R*.35+i*R*.3}" cy="${cy+R*.52}" r="${R*.13}" fill="${it.x}" stroke="#fff" stroke-width="${R*.03}"/>`;
+    return g;
+  }
+  if(k==="burger"){
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R*.66}" fill="${it.x}"/><path d="M${cx+R*.2} ${cy+R*.52}l${R*.22} ${R*.12}l${R*.06} -${R*.26}z" fill="${it.c}"/>`;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R*.6}" fill="${it.b}"/><ellipse cx="${cx-R*.15}" cy="${cy-R*.2}" rx="${R*.3}" ry="${R*.16}" fill="#fff" opacity=".22"/>`;
+    for(let i=0;i<16;i++){const [x,y]=pt(R*.48*Math.sqrt(r()),r()*6.3);g+=`<ellipse cx="${x}" cy="${y}" rx="${R*.045}" ry="${R*.025}" fill="${it.g}" transform="rotate(${r()*180} ${x} ${y})"/>`}
+    return g;
+  }
+  if(k==="pizza"){
+    g=`<ellipse cx="${cx+R*.1}" cy="${cy+R*.14}" rx="${R}" ry="${R*.96}" fill="#000" opacity=".28"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#b07a46"/><circle cx="${cx}" cy="${cy}" r="${R*.9}" fill="${it.b}"/><circle cx="${cx}" cy="${cy}" r="${R*.76}" fill="${it.c}"/>`;
+    for(let i=0;i<14;i++){const [x,y]=pt(R*.6*Math.sqrt(r()),r()*6.3);g+=`<circle cx="${x}" cy="${y}" r="${R*(.1+r()*.08)}" fill="${it.g}"/>`}
+    for(let i=0;i<9;i++){const [x,y]=pt(R*.62*Math.sqrt(r()),r()*6.3);g+=`<circle cx="${x}" cy="${y}" r="${R*.06}" fill="${it.x}"/>`}
+    for(let i=0;i<4;i++){const a=i*Math.PI/4;g+=`<path d="M${cx-Math.cos(a)*R*.9} ${cy-Math.sin(a)*R*.9}L${cx+Math.cos(a)*R*.9} ${cy+Math.sin(a)*R*.9}" stroke="#000" stroke-opacity=".18" stroke-width="${R*.025}"/>`}
+    return g;
+  }
+  if(k==="fries"){
+    for(let i=0;i<11;i++){const x=cx-R*.42+i*R*.084,h=R*(.5+r()*.3);g+=`<rect x="${x}" y="${cy-h}" width="${R*.07}" height="${h+R*.1}" rx="${R*.02}" fill="${it.g}" transform="rotate(${(r()-.5)*24} ${x} ${cy})"/>`}
+    return g+`<path d="M${cx-R*.5} ${cy-R*.05}h${R}l-${R*.1} ${R*.62}h-${R*.8}z" fill="${it.b}"/><path d="M${cx-R*.5} ${cy-R*.05}h${R}" stroke="#fff" stroke-opacity=".5" stroke-width="${R*.04}"/>`;
+  }
+  if(k==="wrap"){
+    g+=`<g transform="rotate(-30 ${cx} ${cy})"><rect x="${cx-R*.62}" y="${cy-R*.24}" width="${R*1.24}" height="${R*.48}" rx="${R*.22}" fill="${it.b}"/>`;
+    for(let i=0;i<4;i++)g+=`<path d="M${cx-R*.4+i*R*.24} ${cy-R*.2}l${R*.1} ${R*.4}" stroke="${it.g}" stroke-width="${R*.06}" stroke-linecap="round" opacity=".8"/>`;
+    g+=`<ellipse cx="${cx+R*.6}" cy="${cy}" rx="${R*.08}" ry="${R*.2}" fill="${it.c}"/><circle cx="${cx+R*.62}" cy="${cy-R*.08}" r="${R*.05}" fill="${it.x}"/><circle cx="${cx+R*.6}" cy="${cy+R*.08}" r="${R*.05}" fill="${it.x}"/></g>`;
+    return g;
+  }
+  if(k==="cake"){
+    g+=`<circle cx="${cx-R*.08}" cy="${cy}" r="${R*.42}" fill="${it.b}"/><circle cx="${cx-R*.18}" cy="${cy-R*.1}" r="${R*.18}" fill="${it.g}" opacity=".7"/>`;
+    g+=`<circle cx="${cx+R*.42}" cy="${cy+R*.3}" r="${R*.18}" fill="${it.c}"/><circle cx="${cx+R*.38}" cy="${cy+R*.26}" r="${R*.06}" fill="#fff" opacity=".4"/>`;
+    for(let i=0;i<3;i++)g+=`<ellipse cx="${cx+R*.4+i*R*.07}" cy="${cy-R*.4+i*R*.04}" rx="${R*.06}" ry="${R*.03}" fill="${it.x}"/>`;
     return g;
   }
   if(k==="skewer"){
@@ -587,11 +739,11 @@ const icon=(it,s=84)=>`<svg viewBox="0 0 100 100" width="${s}" height="${s}" ari
 const steam=(x,y)=>`<g class="steam" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round">${[-18,0,18].map(d=>`<path d="M${x+d} ${y}q-9 -14 0 -28t0 -28"/>`).join("")}</g>`;
 
 /* ---------- La table du bandeau ---------- */
-{
+function drawTable(){
   let s=`<defs><pattern id="bg" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" style="fill:var(--earth2)"/><path d="M0 30h60M30 0v60" stroke="#e9d9c0" stroke-width="2" opacity=".35"/><path d="M8 8l14 14M38 8l14 14M8 38l14 14M38 38l14 14" stroke="#e9d9c0" stroke-width="3" opacity=".5"/><circle cx="30" cy="30" r="4" style="fill:var(--ochre)" opacity=".8"/></pattern></defs>`;
   s+=`<rect width="1200" height="300" fill="url(#bg)"/><rect width="1200" height="18" style="fill:var(--earth)"/><rect y="282" width="1200" height="18" style="fill:var(--earth)" opacity=".6"/>`;
-  const row=["bis","to","riz","cap","yassa","degue","ging","broch","tig","alloco","tomi"],st=[];
-  row.forEach((id,i)=>{const it=byId[id],gl=it.k==="glass",R=gl?50:(i%2?92:104),x=40+i*112+(i%2)*6,y=gl?(i%3?100:200):150;s+=dish(it,x,y,R);if(["riz","cap","to"].includes(id))st.push([x,y-R*.4])});
+  const st=[];
+  SHOP.row.forEach((id,i)=>{const it=byId[id],gl=it.k==="glass",R=gl?50:(i%2?92:104),x=40+i*112+(i%2)*6,y=gl?(i%3?100:200):150;s+=dish(it,x,y,R);if(SHOP.steam.includes(id))st.push([x,y-R*.4])});
   $("table").innerHTML=s+st.map(p=>steam(...p)).join("");
 }
 /* ---------- La marmite de l'histoire ---------- */
@@ -616,8 +768,9 @@ ${steam(160,150)}${steam(215,140)}`;
 
 /* ---------- État : panier et infos client, gardés dans ce navigateur ---------- */
 let lines=[],info={mode:"liv",zone:0,adr:"",nom:"",rem:"",pay:0};
-try{const sv=JSON.parse(localStorage.getItem("chezmariam2")||"{}");if(Array.isArray(sv.lines))lines=sv.lines.filter(l=>byId[l.id]&&l.q>0);if(sv.info)info=Object.assign(info,sv.info)}catch(e){}
-const save=()=>{try{localStorage.setItem("chezmariam2",JSON.stringify({lines,info}))}catch(e){}};
+let shopKey="bogolan";
+function loadLines(){lines=[];try{const sv=JSON.parse(localStorage.getItem("chezmariam2-"+shopKey)||"{}");if(Array.isArray(sv.lines))lines=sv.lines.filter(l=>byId[l.id]&&l.q>0);const inf=JSON.parse(localStorage.getItem("chezmariam2-info")||"null");if(inf)info=Object.assign(info,inf)}catch(e){}}
+const save=()=>{try{localStorage.setItem("chezmariam2-"+shopKey,JSON.stringify({lines}));localStorage.setItem("chezmariam2-info",JSON.stringify(info))}catch(e){}};
 const unit=l=>byId[l.id].p+(byId[l.id].o||[]).reduce((a,k,i)=>a+OPTS[k].c[l.ch[i]][1],0);
 const optTxt=l=>(byId[l.id].o||[]).map((k,i)=>OPTS[k].c[l.ch[i]][0]).concat(l.note?["« "+l.note+" »"]:[]).join(", ");
 function addLine(id,ch,q,note){
@@ -628,18 +781,20 @@ function addLine(id,ch,q,note){
 }
 
 /* ---------- La carte ---------- */
-{
-  const it=byId[PDJ[dow]];
-  $("today").innerHTML=`${icon(it,88)}<div><small>Plat du jour · ${DAYS[dow].toLowerCase()}</small><h3>${it.n}</h3><p>${it.d} <b class="price" style="color:var(--cream)">${fmt(it.p)}</b></p></div><button class="btn och" type="button" data-open="${it.id}">Ajouter</button>`;
+let tabs=[];
+function buildMenu(){
+  const it=byId[SHOP.pdj[dow]];
+  $("today").innerHTML=`${icon(it,88)}<div><small>${SHOP.today} · ${DAYS[dow].toLowerCase()}</small><h3>${it.n}</h3><p>${it.d} <b class="price" style="color:var(--cream)">${fmt(it.p)}</b></p></div><button class="btn och" type="button" data-open="${it.id}">Ajouter</button>`;
   $("tabs").innerHTML=MENU.map((c,i)=>`<button class="tab" type="button" data-go="c${i}" aria-current="${i===0}">${c.cat}</button>`).join("");
     $("cats").innerHTML=MENU.map((c,i)=>`<section class="cat" id="c${i}"><h3>${c.cat}</h3><div class="dishes">${c.items.map(it=>`<div class="dish" data-id="${it.id}" data-s="${norm(it.n+" "+it.d+" "+c.cat)}"><button class="open" type="button" data-open="${it.id}" aria-label="${it.n} : voir le plat et les options">${icon(it,92)}<span><h4>${it.n}</h4>${it.t?`<span class="bds">${it.t.map(t=>`<span class="bd ${t==="Populaire"?"pop":t==="Végétarien"?"veg":""}">${t}</span>`).join("")}</span>`:""}<p>${it.d}</p></span></button><div class="foot"><span class="price">${fmt(it.p)}</span><span class="ctl" data-ctl="${it.id}"></span></div></div>`).join("")}</div></section>`).join("");
+  tabs=[...document.querySelectorAll(".tab")];
+  spy.disconnect();document.querySelectorAll(".cat").forEach(s=>spy.observe(s));
+  $("q").value="";$("nores").hidden=true;$("tabs").hidden=false;
 }
 /* Onglets qui suivent le défilement */
-const tabs=[...document.querySelectorAll(".tab")];
 let lock=0;
 document.addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(!t)return;$(t.dataset.go).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});tabs.forEach(b=>b.setAttribute("aria-current",b===t));lock=Date.now()});
 const spy=new IntersectionObserver(es=>{if(Date.now()-lock<900)return;es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;tabs.forEach(b=>{const on=b.dataset.go===id;b.setAttribute("aria-current",on);if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})}})},{rootMargin:"-140px 0px -60% 0px"});
-document.querySelectorAll(".cat").forEach(s=>spy.observe(s));
 /* Recherche */
 $("q").addEventListener("input",()=>{
   const q=norm($("q").value.trim());let any=false;
@@ -680,9 +835,9 @@ function render(){
   const count=lines.reduce((a,l)=>a+l.q,0),sub=lines.reduce((a,l)=>a+l.q*unit(l),0),liv=info.mode==="liv",z=ZONES[info.zone]||ZONES[0];
   $("lines").innerHTML=lines.map((l,i)=>`<li><span class="nm">${byId[l.id].n}</span><span class="qc"><span class="price">${fmt(l.q*unit(l))}</span><span class="mini"><button type="button" data-dec="${i}" aria-label="Retirer">−</button><span>${l.q}</span><button type="button" data-inc2="${i}" aria-label="Ajouter">+</button></span></span><span class="op">${optTxt(l).replace(/</g,"&lt;")}</span></li>`).join("");
   $("empty").hidden=count>0;
-  const ids=new Set(lines.map(l=>l.id)),sug=["bis","ging","degue","tomi","mangue","alloco"].filter(id=>!ids.has(id)).slice(0,3);
+  const ids=new Set(lines.map(l=>l.id)),sug=SHOP.ups.filter(id=>!ids.has(id)).slice(0,3);
   $("ups").hidden=!count||!sug.length;
-  $("ups-l").innerHTML=sug.map(id=>`<button type="button" data-quick="${id}">${icon(byId[id],36)}+ ${byId[id].n.replace("Jus de ","")} <span class="price">${fmt(byId[id].p)}</span></button>`).join("");
+  $("ups-l").innerHTML=sug.map(id=>`<button type="button" data-quick="${id}">${icon(byId[id],36)}+ ${byId[id].n.replace(/^(Jus de |Jus d’)/,"")} <span class="price">${fmt(byId[id].p)}</span></button>`).join("");
   let fee=0,feeTxt="–";
   if(liv&&count){if(sub>=FREE)feeTxt="offerte";else if(z[1]==null)feeTxt="sur devis";else{fee=z[1];feeTxt=fmt(fee)}}
   $("r-liv").hidden=!liv;$("f-zone").hidden=!liv;$("f-adr").hidden=!liv;
@@ -696,7 +851,7 @@ function render(){
   $("eta-t").textContent=isOpen?(liv?"Livrée vers "+hm(mins+45)+" environ":"Prête à emporter vers "+hm(mins+20)):"Le restaurant est fermé : votre commande sera préparée dès l’ouverture, à "+hm(next)+".";
   $("eta").hidden=!count;
   const send=$("send"),ok=count&&!low;send.setAttribute("aria-disabled",ok?"false":"true");
-  let m=TAG+"Bonjour Chez Mariam, voici ma commande :\n\n"+lines.map(l=>"• "+l.q+" × "+byId[l.id].n+(optTxt(l)?" ("+optTxt(l)+")":"")+" – "+fmt(l.q*unit(l))).join("\n")+"\n\nSous-total : "+fmt(sub);
+  let m=TAG+"Bonjour "+SHOP.name+", voici ma commande :\n\n"+lines.map(l=>"• "+l.q+" × "+byId[l.id].n+(optTxt(l)?" ("+optTxt(l)+")":"")+" – "+fmt(l.q*unit(l))).join("\n")+"\n\nSous-total : "+fmt(sub);
   if(liv)m+="\nLivraison : "+feeTxt+"\nTotal : "+totTxt+"\n\nLivraison à : "+z[0]+(info.adr.trim()?"\nRepère : "+info.adr.trim():"");
   else m+="\nTotal : "+fmt(sub)+"\n\nÀ emporter";
   m+="\nPaiement : "+PAYS[info.pay];
@@ -738,19 +893,26 @@ function setTheme(k){
   if(k==="bogolan")delete document.documentElement.dataset.style;else document.documentElement.dataset.style=k;
   try{localStorage.setItem("chezmariam-theme",k)}catch(e){}
   try{const u=new URL(location.href);u.searchParams.set("theme",k);history.replaceState(null,"",u)}catch(e){}
-  drawThemes();
+  useShop(k);
+}
+function useShop(k){
+  shopKey=SHOPS[k]?k:"bogolan";SHOP=SHOPS[shopKey];MENU=SHOP.menu;
+  ALL=MENU.flatMap(c=>c.items.map(i=>(i.cat=c.cat,i)));byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=SHOP[e.dataset.t];if(v!=null)e.innerHTML=v});
+  document.title=SHOP.name+" – exemple";$("q").placeholder="Rechercher un plat, ex. "+SHOP.q;
+  drawTable();buildMenu();loadLines();["zone","adr","nom","rem"].forEach(k=>$(k).value=info[k]);render();links();drawThemes();
 }
 function drawThemes(){
   const c=curTheme();
   $("ths").innerHTML=THEMES.map(([k,n,d,f,col])=>`<button class="th" type="button" data-set-theme="${k}" aria-pressed="${k===c}"><span class="sw" style="background:${col[0]};color:${col[1]};font-family:${f};font-weight:600">Aa</span><span><b>${n}</b><small>${d}</small><span class="dots">${col.map(x=>`<i style="background:${x}"></i>`).join("")}</span></span></button>`).join("");
   $("pth").innerHTML=THEMES.map(([k,n])=>`<button type="button" data-set-theme="${k}" aria-pressed="${k===c}">${n}</button>`).join("");
 }
-drawThemes();
 document.addEventListener("click",e=>{const o=e.target.closest("[data-theme-open]"),st=e.target.closest("[data-set-theme]");
   if(o){const d=o.closest("dialog");if(d)d.close();dlgOpen($("thDlg"))}
   if(st)setTheme(st.dataset.setTheme)});
 
 /* ---------- Réservation et traiteur ---------- */
+let links=()=>{};
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const jour=v=>{const d=new Date(v+"T12:00");return isNaN(d)?v:d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})};
 {
@@ -760,16 +922,16 @@ const jour=v=>{const d=new Date(v+"T12:00");return isNaN(d)?v:d.toLocaleDateStri
   pr.innerHTML=Array.from({length:12},(_,i)=>`<option${i===1?" selected":""}>${i+1}</option>`).join("")+"<option>Plus de 12</option>";
   const slots=()=>{const d=new Date(dt.value+"T12:00"),w=isNaN(d)?dow:d.getDay(),[o,c]=HOURS[w],keep=hr.value,start=dt.value===iso(now)?Math.max(o,Math.ceil((mins+60)/30)*30):o;let h="";for(let m=start;m<=c-60;m+=30)h+=`<option>${hm(m)}</option>`;hr.innerHTML=h||"<option value=''>Plus de créneau ce jour</option>";if([...hr.options].some(x=>x.value===keep))hr.value=keep};
   const upd=()=>{const ok=!!hr.value;$("r-send").setAttribute("aria-disabled",ok?"false":"true");
-    $("r-send").href=ok?WA+encodeURIComponent(TAG+"Bonjour Chez Mariam, je souhaite réserver une table pour "+pr.value+" personne"+(pr.value==="1"?"":"s")+" le "+jour(dt.value)+" à "+hr.value+"."+($("r-nom").value.trim()?" Au nom de "+$("r-nom").value.trim()+".":"")):"#"};
+    $("r-send").href=ok?WA+encodeURIComponent(TAG+"Bonjour "+SHOP.name+", je souhaite réserver une table pour "+pr.value+" personne"+(pr.value==="1"?"":"s")+" le "+jour(dt.value)+" à "+hr.value+"."+($("r-nom").value.trim()?" Au nom de "+$("r-nom").value.trim()+".":"")):"#"};
   dt.addEventListener("input",()=>{slots();upd()});[hr,pr,$("r-nom")].forEach(x=>x.addEventListener("input",upd));
-  slots();upd();
+  slots();
   const td=$("t-date"),t2=new Date(now);t2.setDate(t2.getDate()+14);td.value=iso(t2);td.min=iso(now);
-  const tu=()=>$("t-send").href=WA+encodeURIComponent(TAG+"Bonjour Chez Mariam, je souhaite un devis traiteur.\n\n• Événement : "+$("t-type").value+"\n• Date : "+jour(td.value)+"\n• Invités : "+($("t-pers").value||"à préciser")+($("t-lieu").value.trim()?"\n• Lieu : "+$("t-lieu").value.trim():""));
-  ["t-type","t-date","t-pers","t-lieu"].forEach(k=>$(k).addEventListener("input",tu));tu();
-  $("waF").href=WA+encodeURIComponent(TAG+"Bonjour Chez Mariam, j’ai une question.");
-  $("pitchWa").href=WA+encodeURIComponent("Bonjour WebCraftStudio, j’ai vu l’exemple « Chez Mariam » et je veux un site comme celui-ci pour mon restaurant.");
+  const tu=()=>$("t-send").href=WA+encodeURIComponent(TAG+"Bonjour "+SHOP.name+", je souhaite un devis traiteur.\n\n• Événement : "+$("t-type").value+"\n• Date : "+jour(td.value)+"\n• Invités : "+($("t-pers").value||"à préciser")+($("t-lieu").value.trim()?"\n• Lieu : "+$("t-lieu").value.trim():""));
+  ["t-type","t-date","t-pers","t-lieu"].forEach(k=>$(k).addEventListener("input",tu));
+  links=()=>{upd();tu();$("waF").href=WA+encodeURIComponent(TAG+"Bonjour "+SHOP.name+", j’ai une question.");
+  $("pitchWa").href=WA+encodeURIComponent("Bonjour WebCraftStudio, j’ai vu l’exemple « "+SHOP.name+" » (thème "+THEMES.find(t=>t[0]===shopKey)[1]+") et je veux un site comme celui-ci pour mon restaurant.")};
 }
-render();
+useShop(curTheme());
 }
 </script>
 </body>

@@ -89,7 +89,7 @@ l'e-mail est mis à jour sur toutes les pages.
 
 ## Démo restaurant (`demo/restaurant/`)
 
-Site d'exemple « Chez Mariam » (restaurant imaginaire) à montrer aux prospects. Il n'est pas référencé par Google (`noindex`).
+Site d'exemple à montrer aux prospects. Chaque thème a son propre restaurant imaginaire (nom, textes, carte et dessins des plats) : Chez Mariam, Le Grin de Badala, La Terrasse du Fleuve, Maison Kanaga et Bamako Burger. Le panier est gardé séparément pour chacun. Il n'est pas référencé par Google (`noindex`).
 
 Cinq thèmes, choisis par l'adresse :
 
@@ -101,4 +101,4 @@ Cinq thèmes, choisis par l'adresse :
 | Prestige | restaurant chic, hôtel, traiteur haut de gamme | `demo/restaurant/?theme=prestige` |
 | Express | fast-food, dibiterie, burgers, pizzas | `demo/restaurant/?theme=express` |
 
-Pour livrer un vrai client : copier le dossier, mettre son thème par défaut (bloc `:root` en haut du CSS), retirer le bandeau « exemple », le sélecteur de thème et la partie « Vous avez un restaurant ? », puis remplacer le numéro WhatsApp (`WA`), le menu (`MENU`), les quartiers (`ZONES`) et les horaires (`HOURS`).
+Pour livrer un vrai client : copier le dossier, mettre son thème par défaut (bloc `:root` en haut du CSS), retirer le bandeau « exemple », le sélecteur de thème et la partie « Vous avez un restaurant ? », puis remplacer le numéro WhatsApp (`WA`), le restaurant (`SHOPS` : nom, textes, carte), les quartiers (`ZONES`) et les horaires (`HOURS`).
