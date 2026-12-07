@@ -86,3 +86,19 @@ Deux solutions simples (les offres changent souvent, vérifiez les conditions du
 
 Une fois l'adresse prête, changez `EMAIL = "contact@webcraftstudio.com"` dans `outils/construire_site.py` et reconstruisez :
 l'e-mail est mis à jour sur toutes les pages.
+
+## Démo restaurant (`demo/restaurant/`)
+
+Site d'exemple « Chez Mariam » (restaurant imaginaire) à montrer aux prospects. Il n'est pas référencé par Google (`noindex`).
+
+Cinq thèmes, choisis par l'adresse :
+
+| Thème | Pour qui | Lien |
+|---|---|---|
+| Bogolan | cuisine traditionnelle, maquis familial | `demo/restaurant/?theme=bogolan` |
+| Maquis | grillades, ambiance | `demo/restaurant/?theme=maquis` |
+| Fleuve | poisson, terrasse, lounge | `demo/restaurant/?theme=fleuve` |
+| Prestige | restaurant chic, hôtel, traiteur haut de gamme | `demo/restaurant/?theme=prestige` |
+| Express | fast-food, dibiterie, burgers, pizzas | `demo/restaurant/?theme=express` |
+
+Pour livrer un vrai client : copier le dossier, mettre son thème par défaut (bloc `:root` en haut du CSS), retirer le bandeau « exemple », le sélecteur de thème et la partie « Vous avez un restaurant ? », puis remplacer le numéro WhatsApp (`WA`), le menu (`MENU`), les quartiers (`ZONES`) et les horaires (`HOURS`).
