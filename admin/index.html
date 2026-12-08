@@ -81,7 +81,9 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 .todo{list-style:none;padding:0;margin:0}
 .todo li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
 .todo li:last-child{border:0}
-.todo i{font-style:normal;flex:0 0 auto}
+.todo label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;width:100%}
+.todo input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;accent-color:var(--accent)}
+.todo li.fait span{text-decoration:line-through;color:var(--muted)}
 .state{display:flex;align-items:center;gap:10px;font-weight:600}
 .dot{width:12px;height:12px;border-radius:50%;background:#aaa;flex:0 0 auto}
 .dot.ok{background:#2f8a43}.dot.run{background:#e0a100;animation:pulse 1s infinite alternate}.dot.ko{background:#c0392b}
@@ -166,7 +168,9 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       </div>
       <div class="card">
         <h3>Ce qui reste à faire</h3>
+        <p class="hint" style="margin:-4px 0 8px">Cochez une tâche quand elle est faite : elle disparaît de la liste.</p>
         <ul class="todo" id="todo"></ul>
+        <p style="margin:10px 0 0"><button class="lnk" type="button" id="todo-voir"></button></p>
       </div>
       <div class="card">
         <h3>Liens utiles</h3>
@@ -434,6 +438,7 @@ function start() {
     var r = {}; (rows || []).forEach(function (x) { r[x.cle] = x.valeur; MODIFIE[x.cle] = x.modifie_le; });
     if (!r.messages || !r.reglages || !r.faq) throw Object.assign(new Error("Ce compte n’a pas accès à l’administration."), {status: 403});
     D = {reglages: r.reglages, faq: r.faq, messages: r.messages}; ORIG = clone(D);
+    PRIVE = r.prive || {taches_faites: []}; if (!PRIVE.taches_faites) PRIVE.taches_faites = [];
     $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
     renderAll(); etat();
   }).catch(function (err) {
@@ -486,16 +491,49 @@ function renderAccueil() {
   ];
   if (r.codes.statistiques) L.splice(3, 0, ["https://" + r.codes.statistiques + ".goatcounter.com", "Statistiques", "Combien de visites"]);
   $("#links").innerHTML = L.map(function (l) { return '<a href="' + esc(l[0]) + '" target="_blank" rel="noopener">' + esc(l[1]) + "<small>" + esc(l[2]) + "</small></a>"; }).join("");
-  var T = [];
-  T.push(r.codes.google ? ["✅", "Google Search Console : code ajouté. Pensez à envoyer <code>sitemap.xml</code> dans Search Console."] :
-    ["⬜", "Ajouter le code Google Search Console (onglet <b>Réglages</b>) pour suivre votre place dans Google."]);
-  T.push(r.codes.statistiques ? ["✅", "Statistiques de visite activées."] :
-    ["⬜", "Activer les statistiques : créez un compte gratuit sur goatcounter.com, puis mettez le code dans <b>Réglages</b>."]);
-  T.push(/github\.io/.test(site) ? ["⬜", "Avoir votre propre adresse (ex. webcraftstudio.com) : achetez-la, puis demandez à Claude de la brancher."] :
-    ["✅", "Votre propre adresse : " + esc(site)]);
-  T.push(["⬜", "Créer votre fiche Google (Google Maps) avec le lien du site, et demander des avis à vos premiers clients."]);
-  $("#todo").innerHTML = T.map(function (t) { return "<li><i>" + t[0] + "</i><span>" + t[1] + "</span></li>"; }).join("");
+  renderTaches();
 }
+
+/* ============ Ce qui reste à faire ============
+   Les tâches cochées sont gardées dans Supabase (privé), pour les retrouver sur tous vos appareils. */
+var PRIVE = {taches_faites: []}, voirFaites = false;
+function taches() {
+  var r = D.reglages;
+  return [
+    ["google", "Ajouter le code Google Search Console (onglet <b>Réglages</b>) pour suivre votre place dans Google.", !!r.codes.google],
+    ["sitemap", "Dans Google Search Console, menu « Sitemaps » : envoyer <code>sitemap.xml</code>.", false],
+    ["stats", "Activer les statistiques : compte gratuit sur goatcounter.com, puis le code dans <b>Réglages</b>.", !!r.codes.statistiques],
+    ["fiche", "Créer votre fiche Google (Google Maps) avec le lien du site.", false],
+    ["avis", "Demander un avis Google à vos premiers clients.", false],
+    ["domaine", "Avoir votre propre adresse (ex. webcraftstudio.com) : l’acheter, puis demander à Claude de la brancher.", !/github\.io/.test(r.coordonnees.adresse_site)],
+    ["mdp", "Changer le mot de passe de l’admin (onglet <b>Réglages</b>).", false]
+  ];
+}
+function renderTaches() {
+  var faites = PRIVE.taches_faites, T = taches();
+  var estFaite = function (t) { return t[2] || faites.indexOf(t[0]) > -1; };
+  var aFaire = T.filter(function (t) { return !estFaite(t); }), fini = T.filter(estFaite);
+  if (!fini.length) voirFaites = false;
+  var liste = voirFaites ? T : aFaire;
+  $("#todo").innerHTML = liste.length ? liste.map(function (t) {
+    var f = estFaite(t);
+    return '<li' + (f ? ' class="fait"' : "") + '><label><input type="checkbox" data-tache="' + t[0] + '"' + (f ? " checked" : "") + (t[2] ? " disabled title=\"Fait automatiquement\"" : "") + "><span>" + t[1] + "</span></label></li>";
+  }).join("") : "<li>🎉 Tout est fait. Bravo !</li>";
+  var b = $("#todo-voir");
+  b.classList.toggle("hidden", !fini.length);
+  b.textContent = voirFaites ? "Cacher les tâches faites" : "Voir les tâches faites (" + fini.length + ")";
+}
+$("#todo-voir").addEventListener("click", function () { voirFaites = !voirFaites; renderTaches(); });
+$("#todo").addEventListener("change", function (e) {
+  var id = e.target.dataset.tache; if (!id) return;
+  var f = PRIVE.taches_faites.filter(function (x) { return x !== id; });
+  if (e.target.checked) f.push(id);
+  var avant = PRIVE.taches_faites; PRIVE.taches_faites = f;
+  setTimeout(renderTaches, e.target.checked ? 350 : 0);
+  ecrire("prive", PRIVE).then(function () { if (e.target.checked) toast("Tâche faite ✓"); }, function (err) {
+    PRIVE.taches_faites = avant; renderTaches(); alert("Pas enregistré : " + err.message + ". Vérifiez votre connexion.");
+  });
+});
 
 var suivi = null;
 /* Compare le dernier enregistrement avec le dernier passage du robot GitHub (toutes les 10 minutes). */
