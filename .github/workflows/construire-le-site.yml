@@ -1,11 +1,14 @@
-# Reconstruit le site tout seul à chaque modification envoyée sur la branche main
-# (par exemple un prix changé depuis la page admin), puis enregistre les pages produites.
-# GitHub Pages met ensuite le site en ligne.
+# Reconstruit le site tout seul :
+# - toutes les 10 minutes, pour mettre en ligne ce qui a été changé dans la page admin (réglages gardés dans Supabase) ;
+# - à chaque modification envoyée sur la branche main.
+# Les pages sont vérifiées puis enregistrées ; GitHub Pages met ensuite le site en ligne.
 name: Construire le site
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,6 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Récupérer les réglages de la page admin
+        run: python3 outils/recuperer_reglages.py
 
       - name: Construire les pages
         run: python3 outils/construire_site.py
@@ -36,6 +42,7 @@ jobs:
           fi
           git config user.name "WebCraftStudio (robot)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Site reconstruit automatiquement"
+          if git diff --cached --quiet -- donnees; then message="Site reconstruit automatiquement"; else message="Réglages de la page admin mis en ligne"; fi
+          git commit -m "$message"
           git pull --rebase origin main
           git push origin HEAD:main

@@ -7,7 +7,7 @@ Votre espace admin : https://ast7x.github.io/WebCraft-Studio/admin/
 
 | Je veux… | Où | Comment |
 |---|---|---|
-| Changer un prix, un délai | **Page admin**, onglet Prix | Modifier puis « Enregistrer ». Le site se met à jour seul en 1 à 3 minutes. |
+| Changer un prix, un délai | **Page admin**, onglet Prix | Modifier puis « Enregistrer ». Le site se met à jour seul en 10 à 15 minutes. |
 | Changer mon numéro WhatsApp, mon e-mail | **Page admin**, onglet Réglages | Pareil. |
 | Afficher une promotion en haut du site | **Page admin**, Réglages → Bandeau d’annonce | Pareil. |
 | Modifier les questions de l’accueil | **Page admin**, onglet Questions | Pareil. |
@@ -15,22 +15,23 @@ Votre espace admin : https://ast7x.github.io/WebCraft-Studio/admin/
 | Ajouter le code Google Search Console ou les statistiques | **Page admin**, onglet Réglages | Coller le code. |
 | Changer un texte, ajouter une page, une démo, un article | Demander à Claude | Ça touche aux fichiers de `source/`. |
 
-La page admin demande un **mot de passe**. La première fois, on y colle une clé d’accès GitHub et on choisit le mot de passe
-(les étapes sont sur la page). La clé est alors rangée **chiffrée** dans `admin/acces.json` : sans le mot de passe, elle ne sert à rien.
-Le mot de passe n’est écrit nulle part dans le projet.
+La page admin demande seulement un **mot de passe**. Il est vérifié par **Supabase** (projet « WebCraftStudio »),
+qui garde aussi les réglages : prix, coordonnées, questions et messages rapides. Les messages rapides sont privés ;
+les prix et les questions sont publics, puisqu’ils sont affichés sur le site.
 
 ## Comment ça marche
 
 ```
-donnees/  (vos réglages : prix, coordonnées…)  ─┐
-                                                ├─► outils/construire_site.py ─► les pages du site (index.html, tarifs.html, blog/…)
-source/   (le texte de chaque page)            ─┘
+Page admin ──► Supabase (réglages) ──► robot GitHub, toutes les 10 minutes :
+                                         1. outils/recuperer_reglages.py  copie les réglages dans donnees/
+                                         2. outils/construire_site.py     fabrique les pages à partir de donnees/ et source/
+                                         3. outils/verifier_site.py       contrôle le résultat
+                                         4. enregistre les pages ; GitHub Pages les met en ligne
 ```
 
-1. La page admin enregistre vos changements dans `donnees/`.
-2. Un robot GitHub (`.github/workflows/construire-le-site.yml`) relance alors `outils/construire_site.py`, qui fabrique toutes les pages.
-   Puis `outils/verifier_site.py` contrôle le résultat (liens cassés, prix non remplacés, réglages incomplets). S’il trouve un problème, rien n’est mis en ligne : le site garde sa version précédente.
-3. GitHub Pages met le site en ligne.
+Un changement fait dans l’admin apparaît donc sur le site en 10 à 15 minutes. Si le contrôle trouve un problème
+(lien cassé, prix non remplacé, réglage incomplet), rien n’est mis en ligne : le site garde sa version précédente.
+Le robot est décrit dans `.github/workflows/construire-le-site.yml` ; il tourne aussi à chaque modification de la branche `main`.
 
 Les fichiers `.html` à la racine et dans `blog/` sont **fabriqués par le robot** : ne pas les modifier à la main,
 ils seraient remplacés à la prochaine construction.
@@ -39,14 +40,14 @@ ils seraient remplacés à la prochaine construction.
 
 | Dossier / fichier | Ce qu’il contient |
 |---|---|
-| `donnees/reglages.json` | Coordonnées, prix des formules et des options, délais, bandeau d’annonce, codes Google et statistiques |
-| `donnees/faq.json` | Les questions fréquentes de l’accueil |
-| `donnees/messages.json` | Les messages rapides de prospection (affichés seulement dans la page admin) |
-| `admin/` | La page admin, et `acces.json` (la clé GitHub chiffrée par le mot de passe) |
+| `donnees/reglages.json` | Copie (faite par le robot depuis Supabase) des coordonnées, prix des formules et des options, délais, bandeau d’annonce, codes Google et statistiques |
+| `donnees/faq.json` | Copie des questions fréquentes de l’accueil |
+| `admin/` | La page admin |
 | `source/pages/*.html` | Le texte de chaque page (`accueil.html` devient `index.html`, `blog.html` devient `blog/index.html`) |
 | `source/blog/*.html` | Un fichier par article de blog |
 | `source/intro-accueil.html` | L’intro animée de la première visite |
 | `demo/restaurant/` | La démo de site de restaurant (5 styles) |
+| `outils/recuperer_reglages.py` | Copie les réglages de Supabase dans `donnees/` |
 | `outils/construire_site.py` | Le programme qui fabrique le site. Contient aussi le menu, l’en-tête et le pied de page communs |
 | `css/site.css`, `js/site.js`, `js/stats.js` | Apparence, simulateur et animations, statistiques de visite |
 | `fonts/`, `logo.svg`, `favicon.svg`, `og-image.jpg` | Polices, logos, image d’aperçu de partage |
