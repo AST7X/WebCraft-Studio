@@ -191,6 +191,10 @@ details p{color:var(--muted);margin:10px 0 0;max-width:62ch}
 .opt:has(input:checked){border-color:var(--accent);background:var(--soft)}
 .opt input{width:20px;height:20px;accent-color:var(--accent);flex:none}
 .opt b{display:block;font-weight:600}.opt small{color:var(--muted)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq details:first-of-type{border-top:1px solid var(--line);margin-top:18px}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.08rem;color:var(--ink)}
+.faq details p{color:var(--muted);margin:8px 0 0;max-width:70ch}
 .simw{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:18px}
 .sstep{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:24px;margin-bottom:16px}
 .sstep h3{display:flex;align-items:center;gap:12px}

@@ -26,7 +26,10 @@ from urllib.parse import quote
 # ---------------------------------------------------------------------------
 # RÉGLAGES DU SITE : à changer ici si l'adresse du site ou l'e-mail change.
 # ---------------------------------------------------------------------------
-ADRESSE_SITE = "https://ast7x.github.io/WebCraftStudio/"   # avec un « / » à la fin
+import datetime
+AUJOURDHUI = datetime.date.today().isoformat()
+GOOGLE_VERIFICATION = ""   # code donné par Google Search Console (balise HTML), à coller ici
+ADRESSE_SITE = "https://ast7x.github.io/WebCraft-Studio/"   # avec un « / » à la fin
 EMAIL = "WebCraftStudio112@gmail.com"
 TELEPHONE = "+22379303841"
 TELEPHONE_AFFICHE = "+223 79 30 38 41"
@@ -101,6 +104,7 @@ def pied(pre, msg_wa):
 
 def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra=""):
     og_titre = og_titre or titre
+    verif = f'<meta name="google-site-verification" content="{e(GOOGLE_VERIFICATION)}">\n' if GOOGLE_VERIFICATION else ""
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -110,7 +114,7 @@ def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra=""):
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#2f6b3a">
-<link rel="icon" type="image/svg+xml" href="{pre}favicon.svg">
+{verif}<link rel="icon" type="image/svg+xml" href="{pre}favicon.svg">
 <link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
 <meta property="og:type" content="{og_type}">
@@ -120,6 +124,8 @@ def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra=""):
 <meta property="og:title" content="{e(og_titre)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{ADRESSE_SITE}og-image.jpg">
+<meta property="og:image:secure_url" content="{ADRESSE_SITE}og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WebCraftStudio, création de sites web au Mali">
@@ -172,12 +178,26 @@ def construire():
         url = ADRESSE_SITE + chemin_url
         extra, debut = "", ""
         if menu == "accueil":
-            extra = jsonld({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "WebCraftStudio", "url": ADRESSE_SITE,
-                            "logo": ADRESSE_SITE + "apple-touch-icon.png", "image": ADRESSE_SITE + "og-image.jpg",
-                            "description": "Création de sites vitrines et de boutiques en ligne au Mali.", "areaServed": "ML",
-                            "telephone": TELEPHONE, "email": EMAIL, "priceRange": "75000-300000 XOF", "paymentAccepted": "Orange Money",
-                            "address": {"@type": "PostalAddress", "addressCountry": "ML"}}) + REDIRECTION_ANCIENNES_ADRESSES
+            faq = json.load(open(os.path.join(RACINE, "source", "faq-accueil.json"), encoding="utf-8"))
+            extra = jsonld([
+                {"@context": "https://schema.org", "@type": "WebSite", "name": "WebCraftStudio", "alternateName": ["Web Craft Studio", "WebCraft Studio"],
+                 "url": ADRESSE_SITE, "inLanguage": "fr"},
+                {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": ADRESSE_SITE + "#entreprise",
+                 "name": "WebCraftStudio", "alternateName": "Web Craft Studio", "url": ADRESSE_SITE,
+                 "logo": ADRESSE_SITE + "apple-touch-icon.png", "image": ADRESSE_SITE + "og-image.jpg",
+                 "description": "Agence de création et de vente de sites web au Mali : sites vitrines, boutiques en ligne, sites de restaurant, référencement Google.",
+                 "telephone": TELEPHONE, "email": EMAIL, "priceRange": "75 000 – 300 000 FCFA", "currenciesAccepted": "XOF",
+                 "paymentAccepted": "Orange Money", "areaServed": {"@type": "Country", "name": "Mali"},
+                 "address": {"@type": "PostalAddress", "addressLocality": "Bamako", "addressCountry": "ML"},
+                 "knowsAbout": ["Création de site web", "Site vitrine", "Boutique en ligne", "Référencement Google", "Site de restaurant"],
+                 "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Sites web", "itemListElement": [
+                     {"@type": "Offer", "name": n, "price": p, "priceCurrency": "XOF", "url": ADRESSE_SITE + "tarifs.html",
+                      "itemOffered": {"@type": "Service", "name": n}} for n, p in
+                     [("Site vitrine", 75000), ("Site business", 150000), ("Boutique en ligne", 300000)]]}},
+                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]) + REDIRECTION_ANCIENNES_ADRESSES
             debut = open(os.path.join(RACINE, "source", "intro-accueil.html"), encoding="utf-8").read()
+            corps = corps.replace("<!-- FAQ -->", "\n".join(f"      <details><summary>{e(q)}</summary><p>{e(r)}</p></details>" for q, r in faq))
         if "<!-- LISTE_ARTICLES -->" in corps:
             cartes = []
             for a in articles:
@@ -186,14 +206,14 @@ def construire():
       <a class="more" href="{a["slug"]}.html">Lire l’article →</a></article>''')
             corps = corps.replace("<!-- LISTE_ARTICLES -->", "\n".join(cartes).lstrip())
         actif = menu if any(menu == m[0] for m in MENU) else ""
-        page = (tete(pre, infos["titre"], infos["description"], url, extra=extra)
+        page = (tete(pre, infos["titre"], infos["description"], url, extra=extra, og_titre=infos.get("partage"))
                 + f'\n<body class="p-{cle}" data-page="{cle}">\n' + debut
                 + entete_menu(pre, actif) + "\n\n<main>\n" + corps.rstrip() + "\n</main>\n\n"
                 + pied(pre, "Bonjour WebCraftStudio, je souhaite un devis pour mon site web") + "\n" + scripts(pre))
         cible = os.path.join(RACINE, sortie)
         os.makedirs(os.path.dirname(cible), exist_ok=True)
         open(cible, "w", encoding="utf-8").write(page)
-        plan.append((url, None))
+        plan.append((url, AUJOURDHUI))
 
     # ---------- Articles ----------
     for a in articles:

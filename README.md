@@ -1,6 +1,6 @@
 # WebCraftStudio
 
-Site de WebCraftStudio : https://ast7x.github.io/WebCraftStudio/
+Site de WebCraftStudio : https://ast7x.github.io/WebCraft-Studio/
 
 ## Comment le site est organisé
 
@@ -106,3 +106,10 @@ Pour livrer un vrai client : copier le dossier, mettre son thème par défaut (b
 ## Simulateur de prix (`source/pages/tarifs.html`)
 
 Les prix du simulateur sont dans les attributs `data-p` des cases (en FCFA). Ceux des nouvelles options (réservation 25 000, séance photo 20 000, fiche Google Maps 15 000) sont des propositions : à ajuster dans `source/pages/tarifs.html`, puis relancer `python3 outils/construire_site.py`. Les options conseillées par activité sont dans `data-rec` (boutons « Votre activité »).
+
+## Référencement Google
+
+- Adresse du site : `ADRESSE_SITE` dans `outils/construire_site.py` (`https://ast7x.github.io/WebCraft-Studio/`). Elle sert pour Google, le plan du site et l'aperçu de partage : si elle change (nom de domaine), la modifier ici puis reconstruire.
+- Questions fréquentes de l'accueil : `source/faq-accueil.json`. Elles s'affichent sur la page et sont envoyées à Google sous forme de données structurées.
+- Google Search Console : ajouter le site (préfixe d'URL), choisir la vérification par « balise HTML », copier le code `content="…"` dans `GOOGLE_VERIFICATION`, reconstruire et publier, puis valider. Ensuite, dans « Sitemaps », envoyer `sitemap.xml`.
+- Aperçu de partage (WhatsApp, Facebook) : image `og-image.jpg` (1200 × 630). WhatsApp garde les anciens aperçus en mémoire quelque temps : pour vérifier, utiliser l'outil de débogage du partage de Facebook.
