@@ -7,7 +7,7 @@ Votre espace admin : https://ast7x.github.io/WebCraft-Studio/admin/
 
 | Je veux… | Où | Comment |
 |---|---|---|
-| Changer un prix, un délai | **Page admin**, onglet Prix | Modifier puis « Enregistrer ». Le site se met à jour seul en 10 à 15 minutes. |
+| Changer un prix, un délai | **Page admin**, onglet Prix | Modifier puis « Enregistrer ». Le site se met à jour seul en 2 à 3 minutes (mise en ligne rapide activée) ou 10 à 15 minutes. |
 | Changer mon numéro WhatsApp, mon e-mail | **Page admin**, onglet Réglages | Pareil. |
 | Afficher une promotion en haut du site | **Page admin**, Réglages → Bandeau d’annonce | Pareil. |
 | Modifier les questions de l’accueil | **Page admin**, onglet Questions | Pareil. |
@@ -29,7 +29,7 @@ Page admin ──► Supabase (réglages) ──► robot GitHub, toutes les 10 
                                          4. enregistre les pages ; GitHub Pages les met en ligne
 ```
 
-Un changement fait dans l’admin apparaît donc sur le site en 10 à 15 minutes. Si le contrôle trouve un problème
+Avec la **mise en ligne rapide** (admin, onglet Réglages : une clé GitHub « Actions : Read and write » rangée dans le coffre-fort de Supabase), Supabase prévient GitHub à chaque enregistrement et le changement est en ligne en 2 à 3 minutes. Sans elle, il apparaît en 10 à 15 minutes. Si le contrôle trouve un problème
 (lien cassé, prix non remplacé, réglage incomplet), rien n’est mis en ligne : le site garde sa version précédente.
 Le robot est décrit dans `.github/workflows/construire-le-site.yml` ; il tourne aussi à chaque modification de la branche `main`.
 

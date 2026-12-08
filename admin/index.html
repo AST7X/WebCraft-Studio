@@ -233,6 +233,25 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
         <label class="f">Code Google Search Console <span>Le code entre guillemets après content=, dans la balise donnée par Google.</span><input type="text" id="r-google" spellcheck="false"></label>
         <label class="f">Code GoatCounter (statistiques de visite) <span>Le nom choisi sur goatcounter.com, par exemple webcraftstudio. Laissez vide pour ne rien mesurer.</span><input type="text" id="r-stats" spellcheck="false"></label>
       </div>
+      <div class="card" id="rapide">
+        <h3>Mise en ligne rapide</h3>
+        <div class="state" style="margin-bottom:8px"><span class="dot" id="ml-dot"></span><span id="ml-txt">Vérification…</span></div>
+        <p class="hint" style="margin:0 0 12px" id="ml-hint"></p>
+        <details id="ml-aide">
+          <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Comment obtenir la clé (une seule fois, 3 minutes)</summary>
+          <ol style="padding-left:22px">
+            <li>Sur un navigateur, connectez-vous à GitHub avec le compte <b>AST7X</b>, puis ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+            <li><b>Token name</b> : <code>Mise en ligne rapide</code>. <b>Expiration</b> : la durée la plus longue proposée.</li>
+            <li><b>Repository access</b> : <b>Only select repositories</b>, puis <b>WebCraft-Studio</b>.</li>
+            <li><b>Permissions</b> : ajoutez <b>Actions</b> et réglez-la sur <b>Read and write</b>. Rien d’autre.</li>
+            <li>Cliquez sur <b>Generate token</b>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ci-dessous.</li>
+          </ol>
+          <p class="hint">Cette clé permet seulement de relancer la mise à jour du site. Elle est rangée dans le coffre-fort de Supabase et n’est plus jamais affichée.</p>
+        </details>
+        <label class="f" style="margin-top:12px">Clé GitHub<input type="password" id="ml-cle" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="ml-go">Enregistrer et tester</button><button class="btn red hidden" type="button" id="ml-del">Retirer la clé</button></div>
+        <div id="ml-res" class="hidden" style="margin-top:12px"></div>
+      </div>
       <div class="card">
         <h3>Mot de passe de l’espace admin</h3>
         <label class="f">Nouveau mot de passe <span>Au moins 10 caractères, avec des lettres et des chiffres.</span><input type="password" id="cp1" autocomplete="new-password"></label>
@@ -250,8 +269,8 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       <h1>Comment ça marche</h1>
       <div class="card">
         <h3 style="margin-top:0">Le principe en 3 phrases</h3>
-        <p>Vos réglages (prix, questions, messages) sont rangés dans <b>Supabase</b>. Quand vous appuyez sur <b>Enregistrer</b>, ils y sont enregistrés tout de suite. Toutes les 10 minutes, un robot GitHub regarde s’il y a du nouveau, reconstruit les pages du site, les vérifie et les met en ligne.</p>
-        <p class="muted">Un changement apparaît donc sur le site en 10 à 15 minutes. Rien ne change tant que vous n’avez pas appuyé sur Enregistrer, et si un réglage pose problème, le site garde sa version précédente.</p>
+        <p>Vos réglages (prix, questions, messages) sont rangés dans <b>Supabase</b>. Quand vous appuyez sur <b>Enregistrer</b>, ils y sont enregistrés tout de suite, et Supabase prévient GitHub. Un robot GitHub reconstruit alors les pages du site, les vérifie et les met en ligne. Il repasse aussi toutes les 10 minutes, au cas où.</p>
+        <p class="muted">Un changement apparaît donc sur le site en 2 à 3 minutes avec la mise en ligne rapide (Réglages), sinon en 10 à 15 minutes. Rien ne change tant que vous n’avez pas appuyé sur Enregistrer, et si un réglage pose problème, le site garde sa version précédente.</p>
       </div>
       <div class="card">
         <h3 style="margin-top:0">Je veux…</h3>
@@ -440,7 +459,7 @@ function start() {
     D = {reglages: r.reglages, faq: r.faq, messages: r.messages}; ORIG = clone(D);
     PRIVE = r.prive || {taches_faites: []}; if (!PRIVE.taches_faites) PRIVE.taches_faites = [];
     $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
-    renderAll(); etat();
+    renderAll(); etat(); verifierRapide();
   }).catch(function (err) {
     if (err.status === 401 || err.status === 403) {
       oublierSession(); showLogin(err.status === 403 ? err.message : "Votre session a expiré : entrez à nouveau votre mot de passe.");
@@ -506,6 +525,7 @@ function taches() {
     ["fiche", "Créer votre fiche Google (Google Maps) avec le lien du site.", false],
     ["avis", "Demander un avis Google à vos premiers clients.", false],
     ["domaine", "Avoir votre propre adresse (ex. webcraftstudio.com) : l’acheter, puis demander à Claude de la brancher.", !/github\.io/.test(r.coordonnees.adresse_site)],
+    ["rapide", "Activer la mise en ligne rapide (onglet <b>Réglages</b>) : vos changements en ligne en 2 à 3 minutes.", RAPIDE],
     ["mdp", "Changer le mot de passe de l’admin (onglet <b>Réglages</b>).", false]
   ];
 }
@@ -535,6 +555,58 @@ $("#todo").addEventListener("change", function (e) {
   });
 });
 
+/* ============ Mise en ligne rapide ============
+   Une clé GitHub (permission Actions seulement), rangée dans le coffre-fort de Supabase : à chaque enregistrement
+   des prix ou des questions, Supabase demande à GitHub de reconstruire le site tout de suite. */
+var RAPIDE = false;
+function rpc(nom, corps) { return sb("/rest/v1/rpc/" + nom, {method: "POST", body: JSON.stringify(corps || {})}); }
+function renderRapide() {
+  $("#ml-dot").className = "dot" + (RAPIDE ? " ok" : "");
+  $("#ml-txt").textContent = RAPIDE ? "Activée : vos changements sont en ligne en 2 à 3 minutes." : "Pas activée : vos changements sont en ligne en 10 à 15 minutes.";
+  $("#ml-hint").textContent = RAPIDE ? "Pour changer de clé (par exemple quand elle expire), collez la nouvelle ci-dessous." : "Pour l’activer, il faut une clé GitHub, à créer une seule fois.";
+  $("#ml-aide").open = !RAPIDE;
+  $("#ml-del").classList.toggle("hidden", !RAPIDE);
+  renderTaches();
+}
+function verifierRapide() { return rpc("mise_en_ligne_rapide").then(function (v) { RAPIDE = !!v; renderRapide(); }, function () {}); }
+function resultat(box, ok, html) { box.classList.remove("hidden"); box.className = ok ? "msg-ok" : "msg-err"; box.innerHTML = html; }
+$("#ml-go").addEventListener("click", function () {
+  var cle = $("#ml-cle").value.trim(), b = this, box = $("#ml-res");
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(cle)) return resultat(box, false, "Ce n’est pas une clé GitHub : elle doit commencer par <code>github_pat_</code>. Copiez-la en entier.");
+  b.disabled = true; b.textContent = "Test en cours…"; box.classList.add("hidden");
+  rpc("enregistrer_cle_github", {cle: cle}).then(function () { return rpc("tester_mise_en_ligne"); }).then(function (demande) {
+    var essais = 0;
+    return new Promise(function (ok, ko) {
+      (function attendre() {
+        rpc("resultat_test", {demande: demande}).then(function (code) {
+          if (code === null && ++essais < 12) return setTimeout(attendre, 1000);
+          ok(code);
+        }, ko);
+      })();
+    });
+  }).then(function (code) {
+    $("#ml-cle").value = "";
+    if (code === 204) {
+      RAPIDE = true; renderRapide();
+      resultat(box, true, "<b>Clé acceptée ✓</b> La mise en ligne rapide est activée. Une mise à jour du site vient d’être lancée pour tester.");
+      setTimeout(etat, 5000);
+    } else {
+      return rpc("enregistrer_cle_github", {cle: ""}).then(function () {
+        RAPIDE = false; renderRapide();
+        resultat(box, false, code === 401 ? "<b>Clé refusée par GitHub.</b> Elle est incorrecte ou a expiré : créez-en une nouvelle." :
+          code === 403 || code === 404 ? "<b>La clé n’a pas la bonne permission.</b> Vérifiez qu’elle donne accès à <b>WebCraft-Studio</b> avec <b>Actions : Read and write</b>." :
+          "<b>GitHub n’a pas répondu</b> (" + (code || "pas de réponse") + "). Réessayez dans quelques minutes.");
+      });
+    }
+  }).catch(function (err) { resultat(box, false, "Le test n’a pas marché : " + esc(err.message) + ". Vérifiez votre connexion."); })
+    .then(function () { b.disabled = false; b.textContent = "Enregistrer et tester"; });
+});
+$("#ml-del").addEventListener("click", function () {
+  if (!confirm("Retirer la clé ? Vos changements seront alors en ligne en 10 à 15 minutes.")) return;
+  rpc("enregistrer_cle_github", {cle: ""}).then(function () { RAPIDE = false; renderRapide(); $("#ml-res").classList.add("hidden"); toast("Clé retirée"); },
+    function (err) { alert("Pas réussi : " + err.message); });
+});
+
 var suivi = null;
 /* Compare le dernier enregistrement avec le dernier passage du robot GitHub (toutes les 10 minutes). */
 function etat() {
@@ -550,8 +622,8 @@ function etat() {
       var debut = new Date(run.run_started_at || run.created_at);
       if (dernier && debut < dernier) {
         dot.className = "dot run"; txt.textContent = "Vos changements sont enregistrés.";
-        hint.textContent = "Ils seront sur le site dans 10 à 15 minutes : le site vérifie les changements toutes les 10 minutes.";
-        suivi = setTimeout(etat, 60000);
+        hint.textContent = RAPIDE ? "La mise en ligne démarre : ils seront sur le site dans 2 à 3 minutes." : "Ils seront sur le site dans 10 à 15 minutes : le site vérifie les changements toutes les 10 minutes.";
+        suivi = setTimeout(etat, RAPIDE ? 15000 : 60000);
       } else if (run.status !== "completed") {
         dot.className = "dot run"; txt.textContent = "Mise à jour du site en cours…"; hint.textContent = "Encore 1 à 3 minutes.";
         suivi = setTimeout(etat, 20000);
@@ -564,7 +636,7 @@ function etat() {
       }
     }).catch(function () {
       dot.className = "dot"; txt.textContent = "État non disponible pour le moment.";
-      hint.textContent = "Vos changements enregistrés apparaissent sur le site en 10 à 15 minutes.";
+      hint.textContent = "Vos changements enregistrés apparaissent sur le site en " + (RAPIDE ? "2 à 3" : "10 à 15") + " minutes.";
     });
 }
 
@@ -754,7 +826,7 @@ $("#save").addEventListener("click", function () {
   var b = this, c = changes(); b.disabled = true; b.textContent = "Envoi…";
   c.reduce(function (pr, k) { return pr.then(function () { return ecrire(k, D[k]); }); }, Promise.resolve()).then(function () {
     ORIG = clone(D); refreshBar(); renderReglages();
-    toast(c.length === 1 && c[0] === "messages" ? "Messages enregistrés ✓" : "Enregistré ✓ Visible sur le site dans 10 à 15 minutes.");
+    toast(c.length === 1 && c[0] === "messages" ? "Messages enregistrés ✓" : "Enregistré ✓ Visible sur le site dans " + (RAPIDE ? "2 à 3" : "10 à 15") + " minutes.");
     renderAccueil(); etat();
   }).catch(function (err) {
     if (err.status === 401) { alert("Votre session a expiré. Entrez à nouveau votre mot de passe, puis refaites le changement."); oublierSession(); showLogin(); return; }
