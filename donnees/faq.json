@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Combien coûte un site web au Mali ?",
+    "reponse": "Chez WebCraftStudio, un site vitrine coûte {{prix_vitrine}} FCFA, un site business {{prix_business}} FCFA et une boutique en ligne {{prix_boutique}} FCFA. Le simulateur de prix de la page Tarifs vous donne une estimation tout de suite, et le devis est gratuit."
+  },
+  {
+    "question": "En combien de temps mon site est-il prêt ?",
+    "reponse": "Entre {{jours_min}} et {{jours_max}} jours selon la formule, à partir de la réception de l’acompte et de vos contenus (textes, photos, logo)."
+  },
+  {
+    "question": "Comment se passe le paiement ?",
+    "reponse": "Par Orange Money, sans carte bancaire. Un acompte de 50 % lance le travail, le reste est payé à la livraison du site."
+  },
+  {
+    "question": "Puis-je vendre en ligne et recevoir les commandes sur WhatsApp ?",
+    "reponse": "Oui. Avec la formule Boutique, vos clients remplissent un panier et la commande arrive sur votre WhatsApp, déjà rédigée. Vous pouvez tester notre exemple de site de restaurant pour voir comment ça marche."
+  },
+  {
+    "question": "Travaillez-vous en dehors de Bamako ?",
+    "reponse": "Oui. Tout se fait sur WhatsApp : nous créons des sites web pour des clients partout au Mali."
+  },
+  {
+    "question": "Le site m’appartient-il ?",
+    "reponse": "Oui, le site vous appartient après le paiement complet."
+  }
+]

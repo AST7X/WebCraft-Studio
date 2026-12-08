@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espace admin · WebCraftStudio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17271b">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-700.woff2) format("woff2")}
+:root{--bg:#f3eee3;--surface:#fbf8f1;--ink:#1f2a1c;--muted:#5f6753;--accent:#2f6b3a;--line:#d9ceb4;--soft:#e3ebd6;--dark:#17271b;--rust:#c2561f;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:var(--cond);font-weight:700;line-height:1.1;margin:0 0 10px;letter-spacing:.01em}
+h1{font-size:2rem}h2{font-size:1.6rem}h3{font-size:1.25rem}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:600;text-decoration:none;cursor:pointer;min-height:46px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{min-height:38px;padding:7px 12px;font-size:.92rem}
+.btn.red{background:transparent;color:#a3341a;border:1.5px solid #e2b9a8}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.93rem;margin:4px 0 0}
+label.f{display:block;font-weight:600;margin:0 0 14px}
+label.f>span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+input[type=text],input[type=number],input[type=password],input[type=email],input[type=tel],textarea{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:16px}
+textarea{min-height:110px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.money{position:relative}
+.money input{padding-right:62px}
+.money::after{content:"FCFA";position:absolute;right:12px;bottom:12px;color:var(--muted);font-size:.9rem}
+.days::after{content:"jours"}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.msg-ok{background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:12px 0}
+.msg-err{background:#fbe6dd;border-left:4px solid #a3341a;padding:10px 14px;border-radius:6px;margin:12px 0}
+
+/* ---------- Connexion ---------- */
+#login{max-width:520px;margin:0 auto;padding:40px 18px 60px}
+#login .logo{display:block;margin:0 auto 20px;width:190px}
+#login details{margin-top:18px}
+#login summary{cursor:pointer;font-weight:600;color:var(--accent)}
+#login ol{padding-left:22px}#login li{margin:8px 0}
+code{background:#ece5d4;padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-all}
+
+/* ---------- Mise en page de l'espace admin ---------- */
+#app{min-height:100vh}
+.top{position:sticky;top:0;z-index:5;background:var(--dark);color:#f3eee3;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px}
+.top b{font-family:var(--cond);font-size:1.3rem;letter-spacing:.02em;flex:1}
+.top a,.top button{color:#f3eee3;background:none;border:1px solid #4b5c46;border-radius:6px;padding:6px 10px;font-size:.9rem;text-decoration:none;cursor:pointer}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--surface);border-top:1.5px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 2px 9px;font-size:.74rem;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);cursor:pointer}
+nav.tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.on{color:var(--accent);font-weight:600}
+main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
+.savebar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--rust);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 -4px 14px rgba(0,0,0,.15)}
+.savebar span{flex:1;font-weight:600;line-height:1.25}
+.savebar .btn{background:#fff;color:var(--rust)}
+.savebar .btn.ghost{background:transparent;color:#fff;border-color:#f1b99c}
+@media(min-width:900px){
+  nav.tabs{top:0;bottom:0;right:auto;width:190px;flex-direction:column;border-top:0;border-right:1.5px solid var(--line);padding-top:70px}
+  nav.tabs button{flex:0;flex-direction:row;justify-content:flex-start;gap:10px;padding:12px 18px;font-size:1rem}
+  .top{padding-left:206px}
+  main{margin-left:190px;margin-right:auto;padding:26px 30px 120px;max-width:900px}
+  .savebar{left:190px;bottom:0}
+}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}h1{font-size:1.7rem}}
+
+/* ---------- Accueil ---------- */
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.links a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px;text-decoration:none;color:var(--ink);font-weight:600}
+.links a small{display:block;font-weight:400;color:var(--muted)}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.todo li:last-child{border:0}
+.todo i{font-style:normal;flex:0 0 auto}
+.state{display:flex;align-items:center;gap:10px;font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;background:#aaa;flex:0 0 auto}
+.dot.ok{background:#2f8a43}.dot.run{background:#e0a100;animation:pulse 1s infinite alternate}.dot.ko{background:#c0392b}
+@keyframes pulse{to{opacity:.35}}
+
+/* ---------- Prix ---------- */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.plans .card{margin:0}
+.plans .dep{font-size:.9rem;color:var(--muted)}
+.opt-row{display:grid;grid-template-columns:1fr 170px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.opt-row:last-child{border:0}
+.opt-row input{margin-top:0}
+@media(max-width:520px){.opt-row{grid-template-columns:1fr 140px}}
+
+/* ---------- Messages ---------- */
+.perso{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;position:sticky;top:56px;background:var(--bg);z-index:3}
+.chips a{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);font-size:.92rem}
+.group{scroll-margin-top:120px}
+.m{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.m .t{font-weight:600;margin-bottom:8px}
+.bubble{background:#dcf8c6;border-radius:10px 10px 10px 2px;padding:10px 12px;white-space:pre-wrap;word-wrap:break-word;font-size:.97rem}
+.bubble mark{background:#ffe08a;border-radius:3px;padding:0 2px}
+.m .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rules li{margin:6px 0}
+
+/* ---------- FAQ ---------- */
+.faq-i{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.faq-i .acts{display:flex;gap:8px;flex-wrap:wrap}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.words code{cursor:pointer}
+
+/* ---------- Aide ---------- */
+.help h3{margin-top:18px}
+.help table{width:100%;border-collapse:collapse;font-size:.95rem}
+.help td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.help td:first-child{font-weight:600;width:42%}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ===================== CONNEXION ===================== -->
+<section id="login" class="hidden">
+  <img class="logo" src="../logo.svg" alt="WebCraftStudio">
+  <div class="card">
+    <h1>Espace admin</h1>
+    <p class="muted" style="margin-top:0">Réservé au propriétaire du site. Pour entrer, collez votre clé d’accès GitHub.</p>
+    <form id="login-f">
+      <label class="f">Clé d’accès<input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></label>
+      <button class="btn" type="submit" style="width:100%">Entrer</button>
+    </form>
+    <div id="login-err" class="msg-err hidden"></div>
+    <p class="hint">La clé reste enregistrée sur cet appareil uniquement. Ne la donnez à personne : elle permet de modifier le site.</p>
+    <details>
+      <summary>Je n’ai pas encore de clé : comment l’obtenir ? (une seule fois)</summary>
+      <ol>
+        <li>Connectez-vous à GitHub avec le compte <b>AST7X</b>.</li>
+        <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li><b>Token name</b> : écrivez <code>Admin site</code>. <b>Expiration</b> : choisissez <b>1 an</b> (ou la durée la plus longue proposée).</li>
+        <li><b>Repository access</b> : choisissez <b>Only select repositories</b>, puis <b>WebCraft-Studio</b>.</li>
+        <li><b>Permissions → Repository permissions</b> : mettez <b>Contents</b> sur <b>Read and write</b> et <b>Actions</b> sur <b>Read-only</b>.</li>
+        <li>Cliquez sur <b>Generate token</b>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ici.</li>
+      </ol>
+      <p class="hint">Si vous perdez votre téléphone, supprimez la clé sur la même page GitHub : elle ne marchera plus. Il suffit d’en créer une nouvelle.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== ESPACE ADMIN ===================== -->
+<div id="app" class="hidden">
+  <div class="top"><b>Admin WebCraftStudio</b><a id="see-site" href="../" target="_blank" rel="noopener">Voir le site</a><button id="logout" type="button">Sortir</button></div>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="accueil" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</button>
+    <button data-tab="prix"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Prix</button>
+    <button data-tab="messages"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Messages</button>
+    <button data-tab="faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Questions</button>
+    <button data-tab="reglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Réglages</button>
+    <button data-tab="aide"><svg viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Aide</button>
+  </nav>
+
+  <main>
+    <div id="load-err" class="msg-err hidden"></div>
+
+    <!-- ACCUEIL -->
+    <section data-panel="accueil">
+      <h1 id="hello">Bonjour</h1>
+      <div class="card">
+        <h3>État du site</h3>
+        <div class="state"><span class="dot" id="st-dot"></span><span id="st-txt">Vérification…</span></div>
+        <p class="hint" id="st-hint"></p>
+      </div>
+      <div class="card">
+        <h3>Ce qui reste à faire</h3>
+        <ul class="todo" id="todo"></ul>
+      </div>
+      <div class="card">
+        <h3>Liens utiles</h3>
+        <div class="links" id="links"></div>
+      </div>
+    </section>
+
+    <!-- PRIX -->
+    <section data-panel="prix" class="hidden">
+      <h1>Prix et délais</h1>
+      <p class="muted">Changez un chiffre puis appuyez sur <b>Enregistrer</b>. Les pages Tarifs, le simulateur, la FAQ, l’article de blog sur les prix et les infos pour Google sont mis à jour tout seuls.</p>
+      <h2>Les 3 formules</h2>
+      <div class="plans" id="plans"></div>
+      <h2 style="margin-top:24px">Les options du simulateur</h2>
+      <div class="card" id="opts"></div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section data-panel="messages" class="hidden">
+      <h1>Messages rapides</h1>
+      <p class="muted">Pour démarcher sur WhatsApp. Remplissez les cases : les <mark style="background:#ffe08a">mots entre crochets</mark> sont remplacés tout seuls. Puis <b>Envoyer sur WhatsApp</b> ou <b>Copier</b>.</p>
+      <div class="card">
+        <div class="perso">
+          <label class="f">Prénom du client<input type="text" id="p-client" placeholder="ex. Awa"></label>
+          <label class="f">Nom du commerce<input type="text" id="p-nom" placeholder="ex. Chez Awa"></label>
+          <label class="f">Votre prénom<input type="text" id="p-moi" placeholder="ex. Abdoul"></label>
+          <label class="f">Numéro WhatsApp du client <span>facultatif, pour ouvrir directement sa conversation</span><input type="tel" id="p-tel" placeholder="ex. 76 12 34 56"></label>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="groups"></div>
+      <div class="card"><h3>Les règles qui marchent</h3><ul class="rules" id="rules"></ul></div>
+    </section>
+
+    <!-- FAQ -->
+    <section data-panel="faq" class="hidden">
+      <h1>Questions fréquentes</h1>
+      <p class="muted">Ce sont les questions affichées en bas de l’accueil (et lues par Google). Vous pouvez écrire un mot spécial pour qu’un prix se mette à jour tout seul, par exemple <code>{{prix_vitrine}}</code>. Touchez un mot pour le copier :</p>
+      <div class="words" id="words"></div>
+      <div id="faq-list" style="margin-top:16px"></div>
+      <button class="btn ghost" id="faq-add" type="button">+ Ajouter une question</button>
+    </section>
+
+    <!-- RÉGLAGES -->
+    <section data-panel="reglages" class="hidden">
+      <h1>Réglages</h1>
+      <div class="card">
+        <h3>Vos coordonnées</h3>
+        <label class="f">Numéro WhatsApp <span>Avec l’indicatif, par exemple +22379303841. Il est utilisé par tous les boutons WhatsApp du site.</span><input type="tel" id="r-tel"></label>
+        <label class="f">Adresse e-mail<input type="email" id="r-email"></label>
+      </div>
+      <div class="card">
+        <h3>Bandeau d’annonce</h3>
+        <p class="hint" style="margin:0 0 10px">Un bandeau orange en haut de toutes les pages, par exemple pour une promotion.</p>
+        <label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:10px"><input type="checkbox" id="r-ann-on" style="width:22px;height:22px"> Afficher le bandeau</label>
+        <label class="f">Texte du bandeau<input type="text" id="r-ann" maxlength="160" placeholder="ex. Ce mois-ci : le logo est offert pour toute commande de site"></label>
+      </div>
+      <div class="card">
+        <h3>Google et statistiques</h3>
+        <label class="f">Code Google Search Console <span>Le code entre guillemets après content=, dans la balise donnée par Google.</span><input type="text" id="r-google" spellcheck="false"></label>
+        <label class="f">Code GoatCounter (statistiques de visite) <span>Le nom choisi sur goatcounter.com, par exemple webcraftstudio. Laissez vide pour ne rien mesurer.</span><input type="text" id="r-stats" spellcheck="false"></label>
+      </div>
+      <div class="card">
+        <h3>Adresse du site</h3>
+        <label class="f">Adresse <span>À changer seulement le jour où vous avez votre propre nom de domaine, et après l’avoir réglé sur GitHub (voir l’Aide).</span><input type="text" id="r-site" spellcheck="false"></label>
+      </div>
+    </section>
+
+    <!-- AIDE -->
+    <section data-panel="aide" class="hidden help">
+      <h1>Comment ça marche</h1>
+      <div class="card">
+        <h3 style="margin-top:0">Le principe en 3 phrases</h3>
+        <p>Votre site est rangé sur GitHub, dans le projet <b>WebCraft-Studio</b>. Quand vous appuyez sur <b>Enregistrer</b> ici, la modification est envoyée à GitHub. Un robot reconstruit alors toutes les pages du site et les met en ligne, en 1 à 3 minutes.</p>
+        <p class="muted">Rien ne change sur le site tant que vous n’avez pas appuyé sur Enregistrer. Chaque enregistrement est gardé dans l’historique de GitHub : on peut toujours revenir en arrière.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Je veux…</h3>
+        <table>
+          <tr><td>Changer un prix ou un délai</td><td>Onglet <b>Prix</b>, puis Enregistrer.</td></tr>
+          <tr><td>Changer mon numéro WhatsApp ou mon e-mail</td><td>Onglet <b>Réglages</b>.</td></tr>
+          <tr><td>Annoncer une promotion</td><td>Onglet <b>Réglages</b> → Bandeau d’annonce.</td></tr>
+          <tr><td>Modifier les questions de l’accueil</td><td>Onglet <b>Questions</b>.</td></tr>
+          <tr><td>Démarcher un client sur WhatsApp</td><td>Onglet <b>Messages</b>. Vous pouvez aussi modifier ou ajouter vos propres messages.</td></tr>
+          <tr><td>Changer un texte d’une page, ajouter une démo, un article de blog, une page</td><td>Demandez à Claude : ces changements touchent la mise en page.</td></tr>
+          <tr><td>Voir si le site est à jour</td><td>Onglet <b>Accueil</b> → État du site.</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Les dossiers du projet sur GitHub</h3>
+        <table>
+          <tr><td>donnees/</td><td>Vos réglages : prix, coordonnées, questions, messages. C’est ce que cette page admin modifie.</td></tr>
+          <tr><td>source/</td><td>Le texte de chaque page (source/pages) et de chaque article (source/blog).</td></tr>
+          <tr><td>outils/</td><td>Le programme qui fabrique le site à partir de donnees/ et source/.</td></tr>
+          <tr><td>demo/</td><td>Les sites de démonstration (le restaurant).</td></tr>
+          <tr><td>admin/</td><td>Cette page.</td></tr>
+          <tr><td>css/, js/, fonts/</td><td>L’apparence, les animations et les polices.</td></tr>
+          <tr><td>Les fichiers .html à la racine et blog/</td><td>Les pages fabriquées par le robot. Ne pas les modifier à la main.</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Sécurité</h3>
+        <p>Seule une personne qui a votre clé GitHub peut enregistrer. La page admin, elle, est visible à son adresse, mais sans clé elle n’affiche rien et ne permet rien. Elle n’est pas proposée à Google.</p>
+        <p class="muted">Attention : le projet GitHub est public. Les prix, les questions et les messages rapides peuvent donc être lus par quelqu’un qui va sur GitHub. N’y écrivez jamais de mot de passe ni d’information privée sur un client.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Si quelque chose ne marche pas</h3>
+        <p><b>« État du site : erreur »</b> : le site en ligne reste l’ancienne version, rien n’est cassé. Vérifiez la dernière modification (un prix vide, un mot spécial mal écrit comme <code>{{prix_vitrin}}</code>), corrigez et enregistrez à nouveau.</p>
+        <p><b>« Clé refusée »</b> : la clé a expiré ou a été supprimée. Créez-en une nouvelle (voir l’écran de connexion).</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="savebar hidden" id="savebar"><span id="save-txt">Modifications non enregistrées</span><button class="btn ghost small" id="undo" type="button">Annuler</button><button class="btn small" id="save" type="button">Enregistrer</button></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ============ Réglages de la page admin ============ */
+var DEPOT = "AST7X/WebCraft-Studio";
+var BRANCHE = new URLSearchParams(location.search).get("branche") || "main";
+var API = "https://api.github.com/repos/" + DEPOT;
+var FICHIERS = {reglages: "donnees/reglages.json", faq: "donnees/faq.json", messages: "donnees/messages.json"};
+var FORMULES = {vitrine: "Vitrine", business: "Business", boutique: "Boutique"};
+var OPTIONS = {
+  reservation: "Réservation ou rendez-vous", photos: "Séance photo", maps: "Fiche Google Maps", logo: "Création de logo",
+  textes: "Rédaction des textes", referencement: "Référencement Google avancé", domaine: "Nom de domaine et hébergement (1 an)",
+  page: "Page en plus (prix par page)", maintenance: "Maintenance (prix par mois)"
+};
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); };
+var nb = function (n) { return Math.round(+n || 0).toLocaleString("fr-FR").replace(/\s/g, " "); };
+var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+var store = {
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+function toast(t) {
+  var d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d);
+  setTimeout(function () { d.remove(); }, 2600);
+}
+
+/* ============ GitHub ============ */
+var TOKEN = store.get("wcs-admin-cle");
+function gh(chemin, options) {
+  options = options || {};
+  options.headers = {"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
+  if (options.body) options.headers["Content-Type"] = "application/json";
+  return fetch(chemin.indexOf("http") === 0 ? chemin : API + chemin, options).then(function (r) {
+    return r.text().then(function (t) {
+      var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+      if (!r.ok) { var err = new Error((j && j.message) || ("Erreur " + r.status)); err.status = r.status; throw err; }
+      return j;
+    });
+  });
+}
+function b64decode(s) {
+  var bin = atob(s.replace(/\s/g, "")), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function b64encode(t) {
+  var bytes = new TextEncoder().encode(t), bin = "";
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function lire(nom) {
+  return gh("/contents/" + FICHIERS[nom] + "?ref=" + encodeURIComponent(BRANCHE)).then(function (j) {
+    SHA[nom] = j.sha; return JSON.parse(b64decode(j.content));
+  });
+}
+function ecrire(nom, donnees, message) {
+  return gh("/contents/" + FICHIERS[nom], {method: "PUT", body: JSON.stringify({
+    message: message, branch: BRANCHE, sha: SHA[nom], content: b64encode(JSON.stringify(donnees, null, 2) + "\n")
+  })}).then(function (j) { SHA[nom] = j.content.sha; });
+}
+
+/* ============ Données ============ */
+var SHA = {}, D = {}, ORIG = {};
+
+function changes() {
+  return Object.keys(D).filter(function (k) { return JSON.stringify(D[k]) !== JSON.stringify(ORIG[k]); });
+}
+function refreshBar() {
+  var c = changes();
+  $("#savebar").classList.toggle("hidden", !c.length);
+  var noms = {reglages: "prix ou réglages", faq: "questions", messages: "messages"};
+  $("#save-txt").textContent = "Pas encore enregistré : " + c.map(function (k) { return noms[k]; }).join(", ");
+}
+window.addEventListener("beforeunload", function (e) { if (changes().length) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ============ Connexion ============ */
+function showLogin(msg) {
+  $("#app").classList.add("hidden"); $("#login").classList.remove("hidden");
+  var er = $("#login-err"); er.classList.toggle("hidden", !msg); er.textContent = msg || "";
+}
+$("#login-f").addEventListener("submit", function (e) {
+  e.preventDefault();
+  TOKEN = $("#token").value.trim();
+  start(true);
+});
+$("#logout").addEventListener("click", function () {
+  if (changes().length && !confirm("Des modifications ne sont pas enregistrées. Sortir quand même ?")) return;
+  store.del("wcs-admin-cle"); TOKEN = null; ORIG = clone(D); $("#token").value = ""; showLogin();
+});
+
+function start(nouvelle) {
+  if (!TOKEN) return showLogin();
+  gh("").then(function (repo) {
+    if (!repo.permissions || !repo.permissions.push) throw Object.assign(new Error("perm"), {status: 403});
+    if (nouvelle) store.set("wcs-admin-cle", TOKEN);
+    $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
+    Promise.all([lire("reglages"), lire("faq"), lire("messages")]).then(function (r) {
+      D = {reglages: r[0], faq: r[1], messages: r[2]}; ORIG = clone(D);
+      renderAll(); etat();
+    }).catch(function (err) {
+      var le = $("#load-err"); le.classList.remove("hidden");
+      le.textContent = err.status === 404 ? "Les réglages ne sont pas encore en ligne (dossier donnees/ introuvable sur la branche " + BRANCHE + ")." :
+        "Impossible de charger les réglages : " + err.message + ". Vérifiez votre connexion internet puis rechargez la page.";
+    });
+  }).catch(function (err) {
+    if (err.status === 401 || err.status === 403 || err.status === 404) {
+      store.del("wcs-admin-cle");
+      showLogin(err.status === 401 ? "Clé refusée : elle est incorrecte, a expiré ou a été supprimée." :
+        "Cette clé ne permet pas de modifier le site. Vérifiez qu’elle donne accès au projet WebCraft-Studio avec « Contents : Read and write ».");
+    } else showLogin("Connexion impossible : " + err.message + ". Vérifiez votre connexion internet.");
+  });
+}
+
+/* ============ Onglets ============ */
+function tab(nom) {
+  $$("nav.tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === nom); });
+  $$("[data-panel]").forEach(function (p) { p.classList.toggle("hidden", p.dataset.panel !== nom); });
+  if (location.hash.slice(1) !== nom) history.replaceState(null, "", "#" + nom);
+  scrollTo(0, 0);
+}
+$$("nav.tabs button").forEach(function (b) { b.addEventListener("click", function () { tab(b.dataset.tab); }); });
+
+function renderAll() {
+  renderAccueil(); renderPrix(); renderMessages(); renderFaq(); renderReglages(); refreshBar();
+  var h = location.hash.slice(1); if ($('[data-panel="' + h + '"]')) tab(h);
+}
+
+/* ============ Valeurs utilisées dans les textes ({{prix_vitrine}}…) ============ */
+function valeurs() {
+  var r = D.reglages, v = {site: r.coordonnees.adresse_site, email: r.coordonnees.email}, j = [], p = [];
+  Object.keys(r.formules).forEach(function (k) {
+    var f = r.formules[k]; j.push(+f.jours); p.push(+f.prix);
+    v["prix_" + k] = nb(f.prix); v["acompte_" + k] = nb(f.prix / 2); v["jours_" + k] = String(f.jours);
+  });
+  Object.keys(r.options).forEach(function (k) { v["prix_" + k] = nb(r.options[k]); });
+  v.jours_min = String(Math.min.apply(null, j)); v.jours_max = String(Math.max.apply(null, j));
+  v.prix_min = nb(Math.min.apply(null, p)); v.prix_max = nb(Math.max.apply(null, p));
+  return v;
+}
+
+/* ============ ACCUEIL ============ */
+function renderAccueil() {
+  var r = D.reglages, site = r.coordonnees.adresse_site, h = new Date().getHours();
+  $("#hello").textContent = (h < 18 ? "Bonjour" : "Bonsoir") + " 👋";
+  $("#see-site").href = site;
+  var L = [
+    [site, "Voir le site", "Comme vos clients"],
+    [site + "tarifs.html", "Page Tarifs", "Prix et simulateur"],
+    [site + "demos.html", "Démos", "Le restaurant en 5 styles"],
+    ["https://search.google.com/search-console", "Google Search Console", "Votre site dans Google"],
+    ["https://business.google.com/", "Fiche Google", "Google Maps et avis"],
+    ["https://github.com/" + DEPOT, "Projet GitHub", "Les fichiers du site"],
+    ["https://github.com/" + DEPOT + "/commits/" + BRANCHE, "Historique", "Toutes les modifications"]
+  ];
+  if (r.codes.statistiques) L.splice(3, 0, ["https://" + r.codes.statistiques + ".goatcounter.com", "Statistiques", "Combien de visites"]);
+  $("#links").innerHTML = L.map(function (l) { return '<a href="' + esc(l[0]) + '" target="_blank" rel="noopener">' + esc(l[1]) + "<small>" + esc(l[2]) + "</small></a>"; }).join("");
+  var T = [];
+  T.push(r.codes.google ? ["✅", "Google Search Console : code ajouté. Pensez à envoyer <code>sitemap.xml</code> dans Search Console."] :
+    ["⬜", "Ajouter le code Google Search Console (onglet <b>Réglages</b>) pour suivre votre place dans Google."]);
+  T.push(r.codes.statistiques ? ["✅", "Statistiques de visite activées."] :
+    ["⬜", "Activer les statistiques : créez un compte gratuit sur goatcounter.com, puis mettez le code dans <b>Réglages</b>."]);
+  T.push(/github\.io/.test(site) ? ["⬜", "Avoir votre propre adresse (ex. webcraftstudio.com) : achetez-la, puis demandez à Claude de la brancher."] :
+    ["✅", "Votre propre adresse : " + esc(site)]);
+  T.push(["⬜", "Créer votre fiche Google (Google Maps) avec le lien du site, et demander des avis à vos premiers clients."]);
+  $("#todo").innerHTML = T.map(function (t) { return "<li><i>" + t[0] + "</i><span>" + t[1] + "</span></li>"; }).join("");
+}
+
+var suivi = null;
+function etat(apresEnregistrement) {
+  var dot = $("#st-dot"), txt = $("#st-txt"), hint = $("#st-hint");
+  clearTimeout(suivi);
+  gh("/actions/workflows/construire-le-site.yml/runs?per_page=1&branch=" + encodeURIComponent(BRANCHE)).then(function (j) {
+    var run = j.workflow_runs && j.workflow_runs[0];
+    if (!run) { dot.className = "dot"; txt.textContent = "Pas encore de mise à jour automatique."; hint.textContent = ""; return; }
+    var quand = new Date(run.updated_at).toLocaleString("fr-FR", {dateStyle: "medium", timeStyle: "short"});
+    if (run.status !== "completed") {
+      dot.className = "dot run"; txt.textContent = "Mise à jour du site en cours…"; hint.textContent = "Comptez 1 à 3 minutes.";
+      suivi = setTimeout(etat, 8000);
+    } else if (run.conclusion === "success") {
+      dot.className = "dot ok"; txt.textContent = "Le site est à jour."; hint.textContent = "Dernière mise à jour : " + quand + ". Si vous ne voyez pas le changement, rechargez la page du site après une minute.";
+    } else {
+      dot.className = "dot ko"; txt.textContent = "La dernière mise à jour a échoué.";
+      hint.innerHTML = "Le site en ligne garde l’ancienne version. " + quand + ". <a href=\"" + esc(run.html_url) + "\" target=\"_blank\" rel=\"noopener\">Voir le détail</a> ou consultez l’onglet Aide.";
+    }
+  }).catch(function (err) {
+    if (err.status === 404) { dot.className = "dot"; txt.textContent = "Mise à jour automatique pas encore installée."; hint.textContent = ""; return; }
+    dot.className = apresEnregistrement ? "dot run" : "dot";
+    txt.textContent = apresEnregistrement ? "Enregistré. Le site se met à jour en 1 à 3 minutes." : "État non disponible.";
+    hint.textContent = "Pour voir l’état ici, donnez à votre clé la permission « Actions : Read-only ».";
+  });
+}
+
+/* ============ PRIX ============ */
+function champPrix(valeur, chemin, jours) {
+  return '<div class="money' + (jours ? " days" : "") + '"><input type="number" inputmode="numeric" min="0" step="' + (jours ? 1 : 500) + '" value="' + esc(valeur) + '" data-path="' + chemin + '"></div>';
+}
+function renderPrix() {
+  var r = D.reglages;
+  $("#plans").innerHTML = Object.keys(FORMULES).map(function (k) {
+    var f = r.formules[k];
+    return '<div class="card"><h3>' + FORMULES[k] + '</h3><label class="f">Prix' + champPrix(f.prix, "formules." + k + ".prix") + '</label>' +
+      '<label class="f">Délai de livraison' + champPrix(f.jours, "formules." + k + ".jours", true) + '</label><div class="dep" data-dep="' + k + '"></div></div>';
+  }).join("");
+  $("#opts").innerHTML = Object.keys(OPTIONS).map(function (k) {
+    return '<label class="opt-row"><span>' + OPTIONS[k] + "</span>" + champPrix(r.options[k], "options." + k) + "</label>";
+  }).join("");
+  deps();
+}
+function deps() {
+  $$("[data-dep]").forEach(function (d) { d.textContent = "Acompte (50 %) : " + nb(D.reglages.formules[d.dataset.dep].prix / 2) + " FCFA"; });
+}
+document.addEventListener("input", function (e) {
+  var p = e.target.dataset && e.target.dataset.path;
+  if (!p) return;
+  var parts = p.split("."), o = D.reglages;
+  for (var i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+  o[parts[parts.length - 1]] = Math.max(0, Math.round(+e.target.value || 0));
+  deps(); refreshBar();
+});
+
+/* ============ MESSAGES ============ */
+var perso = {client: "#p-client", nom: "#p-nom", moi: "#p-moi", tel: "#p-tel"};
+Object.keys(perso).forEach(function (k) {
+  var el = $(perso[k]); el.value = store.get("wcs-admin-" + k) || "";
+  el.addEventListener("input", function () { store.set("wcs-admin-" + k, el.value); renderGroups(); });
+});
+function personnaliser(texte, html) {
+  var v = valeurs(), p = {client: $("#p-client").value.trim(), nom: $("#p-nom").value.trim(), moi: $("#p-moi").value.trim()};
+  var t = texte.replace(/\{([a-z_]+)\}/g, function (m, k) { return k in v ? v[k] : m; });
+  var out = html ? esc(t) : t;
+  var rep = function (re, val) {
+    out = out.replace(re, function (m) { return val ? (html ? "<mark>" + esc(val) + "</mark>" : val) : m; });
+  };
+  rep(/\[Votre prénom\]/g, p.moi);
+  rep(/\[Prénom\]/g, p.client);
+  rep(/\[Nom[^\]]*\]/g, p.nom);
+  if (html) out = out.replace(/\[[^\]<]+\]/g, function (m) { return "<mark>" + m + "</mark>"; });
+  return out;
+}
+function waLink(texte) {
+  var t = $("#p-tel").value.replace(/\D/g, "");
+  if (t.length === 8) t = "223" + t;
+  return "https://wa.me/" + t + "?text=" + encodeURIComponent(texte);
+}
+function renderMessages() {
+  var M = D.messages;
+  $("#rules").innerHTML = M.regles.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
+  renderGroups();
+}
+var edition = null; // "g-m" en cours de modification
+function renderGroups() {
+  var M = D.messages;
+  $("#chips").innerHTML = M.groupes.map(function (g, i) { return '<a href="#g' + i + '" data-go="' + i + '">' + esc(g.titre) + "</a>"; }).join("");
+  $("#groups").innerHTML = M.groupes.map(function (g, gi) {
+    return '<div class="group" id="g' + gi + '"><h2>' + esc(g.titre) + '</h2><p class="muted" style="margin-top:-4px">' + esc(g.description || "") + "</p>" +
+      g.messages.map(function (m, mi) {
+        var id = gi + "-" + mi;
+        if (edition === id) {
+          return '<div class="m"><label class="f">Titre<input type="text" data-ed="titre" value="' + esc(m.titre) + '"></label>' +
+            '<label class="f">Message <span>Mots remplacés tout seuls : [Prénom], [Nom du commerce], [Votre prénom], {site}, {prix_vitrine}…</span><textarea data-ed="texte" rows="9">' + esc(m.texte) + "</textarea></label>" +
+            '<div class="acts"><button class="btn small" data-act="ok" data-id="' + id + '">Valider</button><button class="btn ghost small" data-act="cancel">Annuler</button><button class="btn red small" data-act="del" data-id="' + id + '">Supprimer</button></div></div>';
+        }
+        return '<div class="m"><div class="t">' + esc(m.titre) + '</div><div class="bubble">' + personnaliser(m.texte, true) + "</div>" +
+          '<div class="acts"><a class="btn small" data-act="wa" data-id="' + id + '" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><button class="btn ghost small" data-act="copy" data-id="' + id + '">Copier</button><button class="btn ghost small" data-act="edit" data-id="' + id + '">Modifier</button></div></div>';
+      }).join("") + '<button class="btn ghost small" data-act="add" data-g="' + gi + '" style="margin-bottom:22px">+ Ajouter un message ici</button></div>';
+  }).join("");
+}
+$("#chips").addEventListener("click", function (e) {
+  var a = e.target.closest("[data-go]"); if (!a) return;
+  e.preventDefault(); $("#g" + a.dataset.go).scrollIntoView({behavior: "smooth"});
+});
+$("#groups").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-act]"); if (!b) return;
+  var act = b.dataset.act, id = (b.dataset.id || "").split("-"), M = D.messages;
+  var msg = id.length === 2 ? M.groupes[+id[0]].messages[+id[1]] : null;
+  if (act === "wa") { b.href = waLink(personnaliser(msg.texte)); return; }
+  e.preventDefault();
+  if (act === "copy") {
+    var t = personnaliser(msg.texte);
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Message copié ✓"); }, function () { window.prompt("Copiez le message :", t); });
+    return;
+  }
+  if (act === "edit") { edition = b.dataset.id; renderGroups(); return; }
+  if (act === "cancel") { edition = null; renderGroups(); return; }
+  if (act === "ok") {
+    var box = b.closest(".m");
+    msg.titre = $('[data-ed="titre"]', box).value.trim() || "Message";
+    msg.texte = $('[data-ed="texte"]', box).value.trim();
+    edition = null; renderGroups(); refreshBar(); return;
+  }
+  if (act === "del") {
+    if (!confirm("Supprimer ce message ?")) return;
+    M.groupes[+id[0]].messages.splice(+id[1], 1); edition = null; renderGroups(); refreshBar(); return;
+  }
+  if (act === "add") {
+    var g = M.groupes[+b.dataset.g]; g.messages.push({titre: "Nouveau message", texte: "Bonjour [Prénom], je suis [Votre prénom] de WebCraftStudio.\n\n"});
+    edition = b.dataset.g + "-" + (g.messages.length - 1); renderGroups(); refreshBar();
+  }
+});
+
+/* ============ FAQ ============ */
+function renderFaq() {
+  var v = valeurs();
+  $("#words").innerHTML = Object.keys(v).filter(function (k) { return k !== "site"; }).map(function (k) {
+    return '<code data-w="' + k + '" title="' + esc(v[k]) + '">{{' + k + "}}</code>";
+  }).join("");
+  $("#faq-list").innerHTML = D.faq.map(function (q, i) {
+    return '<div class="faq-i" data-i="' + i + '"><label class="f">Question<input type="text" data-q="question" value="' + esc(q.question) + '"></label>' +
+      '<label class="f">Réponse<textarea data-q="reponse" rows="4">' + esc(q.reponse) + "</textarea></label>" +
+      '<div class="acts"><button class="btn ghost small" data-f="up"' + (i ? "" : " disabled") + '>↑ Monter</button><button class="btn ghost small" data-f="down"' + (i < D.faq.length - 1 ? "" : " disabled") + '>↓ Descendre</button><button class="btn red small" data-f="del">Supprimer</button></div></div>';
+  }).join("");
+}
+$("#words").addEventListener("click", function (e) {
+  var c = e.target.closest("[data-w]"); if (!c) return;
+  var t = "{{" + c.dataset.w + "}}";
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast(t + " copié : collez-le dans une réponse"); }, function () { window.prompt("Copiez :", t); });
+});
+$("#faq-list").addEventListener("input", function (e) {
+  var f = e.target.dataset.q; if (!f) return;
+  D.faq[+e.target.closest(".faq-i").dataset.i][f] = e.target.value; refreshBar();
+});
+$("#faq-list").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-f]"); if (!b) return;
+  var i = +b.closest(".faq-i").dataset.i, F = D.faq;
+  if (b.dataset.f === "del") { if (!confirm("Supprimer cette question ?")) return; F.splice(i, 1); }
+  if (b.dataset.f === "up" && i > 0) F.splice(i - 1, 0, F.splice(i, 1)[0]);
+  if (b.dataset.f === "down" && i < F.length - 1) F.splice(i + 1, 0, F.splice(i, 1)[0]);
+  renderFaq(); refreshBar();
+});
+$("#faq-add").addEventListener("click", function () {
+  D.faq.push({question: "", reponse: ""}); renderFaq(); refreshBar();
+  var l = $$(".faq-i").pop(); l.scrollIntoView({behavior: "smooth"}); $("input", l).focus();
+});
+
+/* ============ RÉGLAGES ============ */
+var CHAMPS = {
+  "#r-tel": ["coordonnees", "telephone"], "#r-email": ["coordonnees", "email"], "#r-site": ["coordonnees", "adresse_site"],
+  "#r-google": ["codes", "google"], "#r-stats": ["codes", "statistiques"], "#r-ann": ["annonce", "texte"]
+};
+function renderReglages() {
+  var r = D.reglages;
+  Object.keys(CHAMPS).forEach(function (s) { var c = CHAMPS[s]; $(s).value = r[c[0]][c[1]] || ""; });
+  $("#r-ann-on").checked = !!r.annonce.active;
+}
+Object.keys(CHAMPS).forEach(function (s) {
+  $(s).addEventListener("input", function () { var c = CHAMPS[s]; D.reglages[c[0]][c[1]] = $(s).value.trim(); refreshBar(); });
+});
+$("#r-ann-on").addEventListener("change", function () { D.reglages.annonce.active = this.checked; refreshBar(); });
+
+/* ============ Vérification avant d'enregistrer ============ */
+function probleme() {
+  var r = D.reglages, c = r.coordonnees;
+  for (var k in FORMULES) if (!(+r.formules[k].prix > 0) || !(+r.formules[k].jours > 0)) return "Le prix et le délai de la formule " + FORMULES[k] + " doivent être plus grands que 0.";
+  var tel = c.telephone.replace(/[^\d+]/g, "");
+  if (!/^\+\d{8,15}$/.test(tel)) return "Le numéro WhatsApp doit commencer par + et l’indicatif, par exemple +22379303841.";
+  c.telephone = tel;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email)) return "L’adresse e-mail n’est pas valide.";
+  if (!/^https:\/\/[^\s/]+\.[^\s/]+\/.*$/.test(c.adresse_site.replace(/\/?$/, "/"))) return "L’adresse du site doit commencer par https://";
+  c.adresse_site = c.adresse_site.replace(/\/?$/, "/");
+  var g = r.codes.google.match(/content=["']([^"']+)/); if (g) r.codes.google = g[1];
+  r.codes.google = r.codes.google.replace(/^google-site-verification[=:]\s*/, "").trim();
+  r.codes.statistiques = r.codes.statistiques.replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "").toLowerCase().trim();
+  if (r.annonce.active && !r.annonce.texte) return "Écrivez le texte du bandeau, ou décochez « Afficher le bandeau ».";
+  var v = valeurs(), bad = null;
+  D.faq.forEach(function (q, i) {
+    if (!q.question.trim() || !q.reponse.trim()) bad = bad || "La question n° " + (i + 1) + " est vide : remplissez-la ou supprimez-la.";
+    (q.question + q.reponse).replace(/\{\{([^}]*)\}\}/g, function (m, w) { if (!(w in v) || w === "site") bad = bad || "Dans les questions, " + m + " n’existe pas. Touchez un des mots proposés pour le copier."; });
+  });
+  return bad;
+}
+
+/* ============ Enregistrer ============ */
+var MSG = {reglages: "Admin : prix et réglages mis à jour", faq: "Admin : questions fréquentes mises à jour", messages: "Admin : messages rapides mis à jour"};
+$("#save").addEventListener("click", function () {
+  if (edition) { toast("Validez d’abord le message en cours de modification."); return; }
+  var p = probleme(); if (p) { alert(p); return; }
+  var b = this, c = changes(); b.disabled = true; b.textContent = "Envoi…";
+  // L'un après l'autre, pour que chaque fichier parte de la dernière version.
+  c.reduce(function (pr, k) { return pr.then(function () { return ecrire(k, D[k], MSG[k]); }); }, Promise.resolve()).then(function () {
+    ORIG = clone(D); refreshBar(); renderReglages();
+    toast("Enregistré ✓ Le site se met à jour en 1 à 3 minutes.");
+    renderAccueil(); setTimeout(function () { etat(true); }, 4000);
+  }).catch(function (err) {
+    alert(err.status === 409 ? "Les réglages ont été modifiés ailleurs entre-temps. Rechargez la page, puis refaites votre changement." :
+      err.status === 401 ? "Votre clé a expiré. Sortez, puis entrez avec une nouvelle clé." : "L’enregistrement n’a pas marché : " + err.message + ". Vérifiez votre connexion et réessayez.");
+  }).then(function () { b.disabled = false; b.textContent = "Enregistrer"; });
+});
+$("#undo").addEventListener("click", function () {
+  if (!confirm("Annuler toutes les modifications non enregistrées ?")) return;
+  D = clone(ORIG); edition = null; renderAll();
+});
+
+start(false);
+})();
+</script>
+</body>
+</html>

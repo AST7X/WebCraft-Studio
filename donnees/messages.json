@@ -1,0 +1,117 @@
+{
+  "regles": [
+    "Un message court, personnalisé avec le nom du commerce. Jamais le même texte copié à 50 personnes d’un coup : WhatsApp peut bloquer votre numéro.",
+    "Écrivez d’abord aux commerces que vous connaissez ou qui ont un numéro WhatsApp affiché (Google Maps, Facebook, enseigne).",
+    "Envoyez entre 9 h et 11 h ou entre 15 h et 17 h, pas pendant le service du midi pour un restaurant.",
+    "Une seule relance, 3 jours plus tard. Si la personne dit non, remerciez et arrêtez.",
+    "Dites toujours que la démo est un exemple : c’est plus honnête, et c’est plus convaincant."
+  ],
+  "groupes": [
+    {
+      "titre": "Restaurant et maquis",
+      "description": "Le meilleur argument : la démo restaurant, dans le style qui ressemble au leur.",
+      "messages": [
+        {
+          "titre": "Premier message · restaurant traditionnel",
+          "texte": "Bonjour [Prénom], je suis [Votre prénom] de WebCraftStudio, nous créons des sites web au Mali.\n\nJ’ai vu [Nom du restaurant] sur [Google Maps / Facebook]. Vos clients pourraient voir votre carte et commander directement sur votre WhatsApp, sans appeler.\n\nVoici un exemple que nous avons fait (restaurant imaginaire), essayez-le comme un client :\n{site}demo/restaurant/?theme=bogolan\n\nÇa vous intéresse d’avoir le même pour [Nom du restaurant] ?"
+        },
+        {
+          "titre": "Premier message · grillades, maquis d’ambiance",
+          "texte": "Bonjour [Prénom], ici [Votre prénom] de WebCraftStudio.\n\nPour un maquis comme [Nom], un petit site où les clients voient vos grillades, vos prix et commandent sur WhatsApp, ça ramène des commandes le soir et le week-end.\n\nRegardez cet exemple (c’est un maquis imaginaire) :\n{site}demo/restaurant/?theme=maquis\n\nJe peux vous faire le même avec vos plats et vos photos. On en parle ?"
+        },
+        {
+          "titre": "Premier message · poisson, terrasse, lounge",
+          "texte": "Bonjour [Prénom], je suis [Votre prénom] de WebCraftStudio.\n\n[Nom] mérite un site à la hauteur de sa terrasse : la carte, les photos, la réservation de table et les commandes sur WhatsApp.\n\nVoici un exemple (restaurant imaginaire) :\n{site}demo/restaurant/?theme=fleuve\n\nEst-ce que je peux vous préparer une proposition gratuite ?"
+        },
+        {
+          "titre": "Premier message · restaurant chic, hôtel",
+          "texte": "Bonjour [Prénom], je suis [Votre prénom] de WebCraftStudio, nous créons des sites web au Mali.\n\nPour un établissement comme [Nom], un site élégant avec votre menu, la réservation et les demandes traiteur donne tout de suite confiance aux clients et aux entreprises.\n\nVoici un exemple (établissement imaginaire) :\n{site}demo/restaurant/?theme=prestige\n\nSeriez-vous disponible pour en parler cette semaine ?"
+        },
+        {
+          "titre": "Premier message · fast-food, burgers, dibiterie",
+          "texte": "Bonjour [Prénom], ici [Votre prénom] de WebCraftStudio.\n\nVos clients pourraient commander leurs burgers ou leur dibi en 1 minute sur un site, et la commande arrive sur votre WhatsApp, déjà écrite, avec l’adresse de livraison.\n\nTestez cet exemple (fast-food imaginaire) :\n{site}demo/restaurant/?theme=express\n\nOn fait le même pour [Nom] ?"
+        }
+      ]
+    },
+    {
+      "titre": "Boutique",
+      "description": "Mode, cosmétiques, téléphones, quincaillerie…",
+      "messages": [
+        {
+          "titre": "Premier message",
+          "texte": "Bonjour [Prénom], je suis [Votre prénom] de WebCraftStudio, nous créons des sites web au Mali.\n\nJ’ai vu les produits de [Nom de la boutique] sur [Facebook / Instagram / TikTok]. Avec un site, vos clients voient tout le catalogue avec les prix, remplissent un panier et la commande arrive sur votre WhatsApp. Paiement par Orange Money.\n\nVoici une boutique que nous avons réalisée : https://ast7x.github.io/AST-STORE/\n\nVous voulez que je vous montre ce que ça donnerait pour [Nom] ?"
+        },
+        {
+          "titre": "Si la personne vend déjà sur Facebook",
+          "texte": "Je comprends, Facebook marche bien pour vous. Le site ne remplace pas votre page : il la complète.\n\nSur Facebook, les clients posent toujours les mêmes questions (prix, tailles, livraison). Sur le site, tout est écrit, et ils commandent directement. Vous mettez le lien du site sur votre page et dans votre statut WhatsApp."
+        }
+      ]
+    },
+    {
+      "titre": "Salon et beauté",
+      "description": "Coiffure, tresses, onglerie, esthétique, barbier.",
+      "messages": [
+        {
+          "titre": "Premier message",
+          "texte": "Bonjour [Prénom], je suis [Votre prénom] de WebCraftStudio.\n\nPour [Nom du salon], un site avec vos prestations, vos prix et vos plus belles réalisations, et un bouton pour prendre rendez-vous sur WhatsApp : les clientes réservent même quand vous êtes occupée.\n\nVous pouvez voir nos exemples ici : {site}demos.html\n\nÇa vous dirait que je vous prépare une proposition gratuite ?"
+        }
+      ]
+    },
+    {
+      "titre": "Hôtel et résidence",
+      "description": "Hôtels, résidences meublées, auberges.",
+      "messages": [
+        {
+          "titre": "Premier message",
+          "texte": "Bonjour [Prénom], je suis [Votre prénom] de WebCraftStudio, nous créons des sites web au Mali.\n\nBeaucoup de voyageurs et d’ONG cherchent un hébergement sur Google avant de venir. Avec un site pour [Nom], ils voient vos chambres, vos prix et vous envoient une demande de réservation sur WhatsApp.\n\nNos exemples : {site}demos.html\n\nPuis-je vous envoyer une proposition ?"
+        }
+      ]
+    },
+    {
+      "titre": "Entreprise, ONG, école",
+      "description": "Cabinets, BTP, écoles, centres de formation, associations.",
+      "messages": [
+        {
+          "titre": "Premier message",
+          "texte": "Bonjour [Prénom], je suis [Votre prénom] de WebCraftStudio, nous créons des sites web au Mali.\n\nUn site professionnel pour [Nom] rassure vos partenaires et vos futurs clients : qui vous êtes, vos services, vos réalisations et un contact direct. C’est aussi ce que regardent les bailleurs et les entreprises avant de travailler avec vous.\n\nVous pouvez calculer le prix ici : {site}tarifs.html\n\nSeriez-vous disponible pour un court échange ?"
+        }
+      ]
+    },
+    {
+      "titre": "Fiche Google Maps",
+      "description": "Une porte d’entrée facile : beaucoup de commerces n’ont pas de fiche, ou une fiche vide.",
+      "messages": [
+        {
+          "titre": "Commerce sans fiche ou fiche incomplète",
+          "texte": "Bonjour [Prénom], je suis [Votre prénom] de WebCraftStudio.\n\nJ’ai cherché [Nom] sur Google Maps : [la fiche n’existe pas / il manque les horaires, les photos et le numéro]. Or c’est là que les gens cherchent « [restaurant / salon / boutique] près de moi ».\n\nJe peux créer ou compléter votre fiche, et la relier à un site si vous le souhaitez. Je ne vous demande jamais votre mot de passe : vous m’ajoutez simplement comme gestionnaire.\n\nÇa vous intéresse ?"
+        }
+      ]
+    },
+    {
+      "titre": "Relances et réponses",
+      "description": "Une relance maximum, et des réponses aux objections fréquentes.",
+      "messages": [
+        {
+          "titre": "Relance, 3 jours après",
+          "texte": "Bonjour [Prénom], je me permets de revenir vers vous au sujet du site pour [Nom]. Avez-vous pu regarder l’exemple ?\n\nSi ce n’est pas le bon moment, aucun souci, dites-le-moi simplement."
+        },
+        {
+          "titre": "« C’est trop cher »",
+          "texte": "Je comprends. Le site vitrine commence à {prix_vitrine} FCFA, et vous payez en deux fois par Orange Money : 50 % au début, 50 % à la livraison.\n\nVous pouvez composer votre site et voir le prix exact ici : {site}tarifs.html\n\nUne seule commande ou un seul nouveau client par semaine grâce au site, et il est vite remboursé."
+        },
+        {
+          "titre": "« Comment ça se passe ? »",
+          "texte": "Tout se fait sur WhatsApp, en 6 étapes : on discute, vous payez l’acompte, je vous montre la maquette, je construis, vous payez le solde et le site est en ligne. Entre 7 et 21 jours selon la formule.\n\nTout est expliqué ici : {site}comment-ca-marche.html"
+        },
+        {
+          "titre": "« Je vais réfléchir »",
+          "texte": "Bien sûr, prenez votre temps. Je vous laisse le lien de nos démos pour y repenser tranquillement : {site}demos.html\n\nJe reste disponible ici si vous avez une question."
+        },
+        {
+          "titre": "Remerciement après un non",
+          "texte": "Merci pour votre réponse, [Prénom], et bonne continuation à [Nom] ! Si un jour vous avez besoin d’un site ou d’une fiche Google Maps, vous avez mon numéro."
+        }
+      ]
+    }
+  ]
+}

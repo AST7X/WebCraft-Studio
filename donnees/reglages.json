@@ -1,0 +1,40 @@
+{
+  "coordonnees": {
+    "telephone": "+22379303841",
+    "email": "WebCraftStudio112@gmail.com",
+    "adresse_site": "https://ast7x.github.io/WebCraft-Studio/"
+  },
+  "formules": {
+    "vitrine": {
+      "prix": 75000,
+      "jours": 7
+    },
+    "business": {
+      "prix": 150000,
+      "jours": 14
+    },
+    "boutique": {
+      "prix": 300000,
+      "jours": 21
+    }
+  },
+  "options": {
+    "reservation": 25000,
+    "photos": 20000,
+    "maps": 15000,
+    "logo": 5000,
+    "textes": 5000,
+    "referencement": 40000,
+    "domaine": 25000,
+    "page": 10000,
+    "maintenance": 15000
+  },
+  "annonce": {
+    "active": false,
+    "texte": ""
+  },
+  "codes": {
+    "google": "",
+    "statistiques": ""
+  }
+}

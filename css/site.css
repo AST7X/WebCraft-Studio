@@ -432,3 +432,6 @@ footer .wrap>div:first-child{display:flex;flex-wrap:wrap;column-gap:0}
   #intro{animation-delay:.4s}
   #intro .mark,#intro .nm,#intro .tg,#intro .ld i{animation:none}
 }
+
+/* ---------- Bandeau d'annonce (réglé depuis la page admin) ---------- */
+.annonce{background:var(--rust);color:#fff;text-align:center;font-weight:600;padding:10px 16px;font-size:.98rem;line-height:1.4}

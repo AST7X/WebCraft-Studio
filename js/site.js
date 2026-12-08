@@ -1,6 +1,9 @@
 /* WebCraftStudio – script commun à toutes les pages. Chaque partie ne s'active que si la page contient l'élément concerné. */
 (function(){
-var WA="https://wa.me/22379303841?text=";
+/* Le numéro WhatsApp vient du bouton vert (réglé dans donnees/reglages.json). */
+var waBtn=document.querySelector("a.wa");
+var WA=waBtn?waBtn.href.split("?")[0]+"?text=":"https://wa.me/22379303841?text=";
+var TEL="+"+WA.replace(/\D/g,"");
 
 function openWA(u){
   var a=document.createElement("a");
@@ -23,7 +26,8 @@ if(sim){
     var t=+p.dataset.p,L=[[ "Formule "+p.dataset.n,+p.dataset.p]],j=+p.dataset.j;
     sim.querySelectorAll(".ex:checked").forEach(function(c){if(+c.dataset.p){t+=+c.dataset.p;L.push([c.dataset.n,+c.dataset.p])}else L.push([c.dataset.n,0]);if(c.value==="resa")j+=3;if(c.value==="photos")j+=2});
     var pg=Math.max(0,parseInt(document.getElementById("s-pg").value)||0);
-    if(pg){t+=pg*10000;L.push([pg+" page"+(pg>1?"s":"")+" en plus",pg*10000]);j+=pg}
+    var pp=+document.getElementById("s-pg").dataset.p||0;
+    if(pg){t+=pg*pp;L.push([pg+" page"+(pg>1?"s":"")+" en plus",pg*pp]);j+=pg}
     var m=document.getElementById("s-mt").checked;
     document.getElementById("s-tot").textContent=f(t)+" FCFA";document.getElementById("s-mini-t").textContent=f(t)+" FCFA";
     document.getElementById("s-list").innerHTML=L.map(function(x){return "<li><span>"+x[0]+"</span><b>"+(x[1]?f(x[1])+" FCFA":"incluse")+"</b></li>"}).join("");
@@ -37,7 +41,7 @@ if(sim){
   };
   sim.addEventListener("change",function(e){
     var x=e.target;
-    if(x.name==="act"){var rec=x.dataset.rec.split(",");sim.querySelectorAll(".ex").forEach(function(c){c.checked=rec.indexOf(c.value)>-1});$s('input[name="pk"][data-p="'+x.dataset.base+'"]').checked=true;auto=false}
+    if(x.name==="act"){var rec=x.dataset.rec.split(",");sim.querySelectorAll(".ex").forEach(function(c){c.checked=rec.indexOf(c.value)>-1});$s('input[name="pk"][data-k="'+x.dataset.base+'"]').checked=true;auto=false}
     if(x.name==="pk"){auto=false;if(x.dataset.n!=="Boutique")$s('.ex[value="cmd"]').checked=false}
     if(x.value==="cmd"&&x.checked&&!$s('input[name="pk"][data-n="Boutique"]').checked){$s('input[name="pk"][data-n="Boutique"]').checked=true;auto=true}
     calc();
@@ -45,7 +49,7 @@ if(sim){
   document.getElementById("s-pg").addEventListener("input",calc);
   document.getElementById("s-go").addEventListener("click",function(){
     var r=calc();
-    var msg="Bonjour WebCraftStudio,\n\nJ’ai utilisé le simulateur de prix"+(r.act?" pour mon activité : "+r.act.dataset.n:"")+".\n\n"+r.L.map(function(x){return "• "+x[0]+(x[1]?" : "+f(x[1])+" FCFA":" (incluse)")}).join("\n")+(r.m?"\n• Maintenance : 15 000 FCFA par mois":"")+"\n\nTotal estimé : "+f(r.t)+" FCFA\nAcompte (50 %) : "+f(Math.round(r.t/2))+" FCFA\nDélai estimé : environ "+r.j+" jours\n\nPouvez-vous me confirmer le devis ?";
+    var msg="Bonjour WebCraftStudio,\n\nJ’ai utilisé le simulateur de prix"+(r.act?" pour mon activité : "+r.act.dataset.n:"")+".\n\n"+r.L.map(function(x){return "• "+x[0]+(x[1]?" : "+f(x[1])+" FCFA":" (incluse)")}).join("\n")+(r.m?"\n• Maintenance : "+f(+document.getElementById("s-mt").dataset.p)+" FCFA par mois":"")+"\n\nTotal estimé : "+f(r.t)+" FCFA\nAcompte (50 %) : "+f(Math.round(r.t/2))+" FCFA\nDélai estimé : environ "+r.j+" jours\n\nPouvez-vous me confirmer le devis ?";
     if(window.wcsEvent)wcsEvent("simulateur-envoi");
     openWA(WA+encodeURIComponent(msg));
   });
@@ -62,7 +66,7 @@ if(sim){
 /* ---------- Copier le numéro (contact) ---------- */
 var cp=document.getElementById("cp");
 if(cp)cp.addEventListener("click",function(){
-  var n="+22379303841",b=this;
+  var n=TEL,b=this;
   try{navigator.clipboard.writeText(n).then(function(){b.textContent="Copié ✓"},function(){window.prompt("Copiez ce numéro :",n)})}catch(x){window.prompt("Copiez ce numéro :",n)}
 });
 
@@ -77,7 +81,7 @@ if(rq)rq.addEventListener("submit",function(e){
    "\n\nDescription du projet :\n"+v("f-msg");
   var p=document.getElementById("rs");
   if(!p){p=document.createElement("div");p.id="rs";p.className="rs";rq.appendChild(p)}
-  p.innerHTML='<b>Votre message est prêt ✓</b><textarea readonly rows="8"></textarea><div class="row"><a class="btn" id="rs-a" target="_blank" rel="noopener">Ouvrir WhatsApp</a><button type="button" class="btn ghost" id="rs-c">Copier le message</button></div><small>Si WhatsApp ne s’ouvre pas, copiez le message et envoyez-le au +223 79 30 38 41.</small>';
+  p.innerHTML='<b>Votre message est prêt ✓</b><textarea readonly rows="8"></textarea><div class="row"><a class="btn" id="rs-a" target="_blank" rel="noopener">Ouvrir WhatsApp</a><button type="button" class="btn ghost" id="rs-c">Copier le message</button></div><small>Si WhatsApp ne s’ouvre pas, copiez le message et envoyez-le au '+TEL+'.</small>';
   var ta=p.querySelector("textarea");ta.value=t;
   var a=p.querySelector("#rs-a");a.href=WA+encodeURIComponent(t);
   p.querySelector("#rs-c").onclick=function(){

@@ -1,12 +1,12 @@
 <!--
 titre: Devis gratuit pour votre site web au Mali | WebCraftStudio
-description: Demandez un devis gratuit pour votre site web au Mali : écrivez à WebCraftStudio sur WhatsApp au +223 79 30 38 41. Réponse rapide, prix en FCFA, paiement Orange Money.
+description: Demandez un devis gratuit pour votre site web au Mali : écrivez à WebCraftStudio sur WhatsApp au {{telephone_affiche}}. Réponse rapide, prix en FCFA, paiement Orange Money.
 menu: contact
 -->
   <div class="wrap page-h"><div class="obj" aria-hidden="true" data-t="chat" data-l="x"></div><h1>Prenons la route ensemble.</h1><p>Écrivez-nous comme vous parleriez à un ami : quelques mots suffisent. Une vraie personne vous répond, sans jargon.</p></div>
   <div class="wrap"><div class="contact-box">
-    <div class="card"><h3>WhatsApp</h3><div class="big">+223 79 30 38 41</div>
-      <p style="margin:-6px 0 16px"><a href="tel:+22379303841" style="color:var(--accent);font-weight:600">Appeler</a> · <button type="button" id="cp" class="lnk">Copier le numéro</button></p><a class="btn" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20souhaite%20un%20devis%20pour%20mon%20site%20web" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+    <div class="card"><h3>WhatsApp</h3><div class="big">{{telephone_affiche}}</div>
+      <p style="margin:-6px 0 16px"><a href="tel:{{telephone}}" style="color:var(--accent);font-weight:600">Appeler</a> · <button type="button" id="cp" class="lnk">Copier le numéro</button></p><a class="btn" href="{{whatsapp: Bonjour WebCraftStudio, je souhaite un devis pour mon site web}}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
       <p style="margin-top:18px">Ou par e-mail :<br><a href="mailto:{{email}}" style="color:var(--accent);font-weight:600">{{email}}</a></p></div>
     <div class="card"><h3>Paiement</h3><p>Le paiement se fait par Orange Money. Après validation du devis, nous vous communiquons les détails sur WhatsApp.</p></div>
   </div>
@@ -15,7 +15,7 @@ menu: contact
     <p>Remplissez ce formulaire : votre message complet s’ouvrira dans WhatsApp, prêt à être envoyé.</p>
     <form id="rq" class="fm">
       <label>Votre nom<input id="f-nom" required autocomplete="name"></label>
-      <label>Offre souhaitée<select id="f-offre"><option>Vitrine (75 000 FCFA)</option><option>Business (150 000 FCFA)</option><option>Boutique (300 000 FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
+      <label>Offre souhaitée<select id="f-offre"><option>Vitrine ({{prix_vitrine}} FCFA)</option><option>Business ({{prix_business}} FCFA)</option><option>Boutique ({{prix_boutique}} FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
       <label>Votre activité<input id="f-act" placeholder="Ex : restaurant, boutique de vêtements…" required></label>
       <label>Avez-vous déjà un nom de domaine ?<select id="f-dom"><option>Non</option><option>Oui</option><option>Je ne sais pas</option></select></label>
       <label>Délai souhaité<select id="f-del"><option>Le plus vite possible</option><option>Sous 2 semaines</option><option>Sous 1 mois</option><option>Pas pressé</option></select></label>
