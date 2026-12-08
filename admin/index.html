@@ -128,42 +128,15 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 <section id="login" class="hidden">
   <img class="logo" src="../logo.svg" alt="WebCraftStudio">
   <div class="card">
-    <!-- Entrer avec le mot de passe -->
-    <div id="v-pass" class="hidden">
-      <h1>Espace admin</h1>
-      <p class="muted" style="margin-top:0">Réservé au propriétaire du site.</p>
-      <form id="pass-f">
-        <label class="f">Mot de passe<input type="password" id="pass" autocomplete="current-password" required></label>
-        <label style="display:flex;gap:10px;align-items:center;margin:-4px 0 14px"><input type="checkbox" id="rester" checked style="width:20px;height:20px"> Rester connecté sur cet appareil</label>
-        <button class="btn" type="submit" style="width:100%" id="pass-go">Entrer</button>
-      </form>
-      <p style="margin:16px 0 0"><button class="lnk" type="button" id="to-setup">Mot de passe oublié ou clé GitHub expirée ?</button></p>
-    </div>
-    <!-- Première fois : clé GitHub + choix du mot de passe -->
-    <div id="v-setup" class="hidden">
-      <h1 id="setup-h">Créer votre mot de passe</h1>
-      <p class="muted" style="margin-top:0">À faire une seule fois. Ensuite, le mot de passe suffit pour entrer, sur n’importe quel téléphone ou ordinateur.</p>
-      <form id="setup-f">
-        <label class="f">Clé d’accès GitHub <span>Comment l’obtenir : voir juste en dessous.</span><input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></label>
-        <label class="f">Nouveau mot de passe <span>Au moins 10 caractères, avec des lettres et des chiffres.</span><input type="password" id="np1" autocomplete="new-password" required></label>
-        <label class="f">Le même mot de passe, encore une fois<input type="password" id="np2" autocomplete="new-password" required></label>
-        <button class="btn" type="submit" style="width:100%" id="setup-go">Enregistrer et entrer</button>
-      </form>
-      <details>
-        <summary>Comment obtenir la clé d’accès GitHub ?</summary>
-        <ol>
-          <li>Connectez-vous à GitHub avec le compte <b>AST7X</b>.</li>
-          <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
-          <li><b>Token name</b> : écrivez <code>Admin site</code>. <b>Expiration</b> : choisissez <b>1 an</b> (ou la durée la plus longue proposée).</li>
-          <li><b>Repository access</b> : choisissez <b>Only select repositories</b>, puis <b>WebCraft-Studio</b>.</li>
-          <li><b>Permissions → Repository permissions</b> : mettez <b>Contents</b> sur <b>Read and write</b> et <b>Actions</b> sur <b>Read-only</b>.</li>
-          <li>Cliquez sur <b>Generate token</b>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ici.</li>
-        </ol>
-        <p class="hint">La clé est enregistrée chiffrée avec votre mot de passe : sans le mot de passe, personne ne peut s’en servir. Si elle expire ou si vous oubliez le mot de passe, créez une nouvelle clé et revenez ici.</p>
-      </details>
-      <p style="margin:16px 0 0" id="back-wrap"><button class="lnk" type="button" id="to-pass">J’ai déjà un mot de passe</button></p>
-    </div>
+    <h1>Espace admin</h1>
+    <p class="muted" style="margin-top:0">Réservé au propriétaire du site.</p>
+    <form id="pass-f">
+      <label class="f">Mot de passe<input type="password" id="pass" autocomplete="current-password" required></label>
+      <label style="display:flex;gap:10px;align-items:center;margin:-4px 0 14px"><input type="checkbox" id="rester" checked style="width:20px;height:20px"> Rester connecté sur cet appareil</label>
+      <button class="btn" type="submit" style="width:100%" id="pass-go">Entrer</button>
+    </form>
     <div id="login-err" class="msg-err hidden"></div>
+    <p class="hint">Mot de passe oublié ? Demandez à Claude de vous en mettre un nouveau.</p>
   </div>
 </section>
 
@@ -273,8 +246,8 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       <h1>Comment ça marche</h1>
       <div class="card">
         <h3 style="margin-top:0">Le principe en 3 phrases</h3>
-        <p>Votre site est rangé sur GitHub, dans le projet <b>WebCraft-Studio</b>. Quand vous appuyez sur <b>Enregistrer</b> ici, la modification est envoyée à GitHub. Un robot reconstruit alors toutes les pages du site et les met en ligne, en 1 à 3 minutes.</p>
-        <p class="muted">Rien ne change sur le site tant que vous n’avez pas appuyé sur Enregistrer. Chaque enregistrement est gardé dans l’historique de GitHub : on peut toujours revenir en arrière.</p>
+        <p>Vos réglages (prix, questions, messages) sont rangés dans <b>Supabase</b>. Quand vous appuyez sur <b>Enregistrer</b>, ils y sont enregistrés tout de suite. Toutes les 10 minutes, un robot GitHub regarde s’il y a du nouveau, reconstruit les pages du site, les vérifie et les met en ligne.</p>
+        <p class="muted">Un changement apparaît donc sur le site en 10 à 15 minutes. Rien ne change tant que vous n’avez pas appuyé sur Enregistrer, et si un réglage pose problème, le site garde sa version précédente.</p>
       </div>
       <div class="card">
         <h3 style="margin-top:0">Je veux…</h3>
@@ -291,7 +264,7 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       <div class="card">
         <h3 style="margin-top:0">Les dossiers du projet sur GitHub</h3>
         <table>
-          <tr><td>donnees/</td><td>Vos réglages : prix, coordonnées, questions, messages. C’est ce que cette page admin modifie.</td></tr>
+          <tr><td>donnees/</td><td>Une copie des prix, coordonnées et questions, faite par le robot à partir de Supabase. Ne pas la modifier à la main.</td></tr>
           <tr><td>source/</td><td>Le texte de chaque page (source/pages) et de chaque article (source/blog).</td></tr>
           <tr><td>outils/</td><td>Le programme qui fabrique le site à partir de donnees/ et source/.</td></tr>
           <tr><td>demo/</td><td>Les sites de démonstration (le restaurant).</td></tr>
@@ -302,13 +275,13 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       </div>
       <div class="card">
         <h3 style="margin-top:0">Sécurité</h3>
-        <p>Il faut votre mot de passe pour entrer. Il n’est enregistré nulle part : il sert à déverrouiller votre clé GitHub, rangée chiffrée dans le projet. Sans le mot de passe, la page n’affiche rien et ne permet rien. Elle n’est pas proposée à Google.</p><p>Choisissez un mot de passe que vous n’utilisez nulle part ailleurs, et ne le donnez à personne. Si vous pensez que quelqu’un le connaît, changez-le ici (Réglages) ou supprimez la clé sur GitHub.</p>
+        <p>Il faut votre mot de passe pour entrer. Il est vérifié par Supabase, le service qui garde vos réglages, et il bloque les essais répétés. Sans le mot de passe, la page n’affiche rien et ne permet rien. Elle n’est pas proposée à Google.</p><p>Les messages rapides sont privés : vous seul pouvez les lire. Les prix et les questions sont publics, puisqu’ils sont affichés sur le site.</p><p>Choisissez un mot de passe que vous n’utilisez nulle part ailleurs, et ne le donnez à personne. Pour le changer : onglet Réglages.</p>
         <p class="muted">Attention : le projet GitHub est public. Les prix, les questions et les messages rapides peuvent donc être lus par quelqu’un qui va sur GitHub. N’y écrivez jamais de mot de passe ni d’information privée sur un client.</p>
       </div>
       <div class="card">
         <h3 style="margin-top:0">Si quelque chose ne marche pas</h3>
         <p><b>« État du site : erreur »</b> : le site en ligne reste l’ancienne version, rien n’est cassé. Vérifiez la dernière modification (un prix vide, un mot spécial mal écrit comme <code>{{prix_vitrin}}</code>), corrigez et enregistrez à nouveau.</p>
-        <p><b>« La clé GitHub ne marche plus »</b> : elle a expiré (après 1 an) ou a été supprimée. Créez-en une nouvelle et choisissez à nouveau votre mot de passe, depuis l’écran de connexion.</p><p><b>Mot de passe oublié</b> : sur l’écran de connexion, touchez « Mot de passe oublié ou clé GitHub expirée ? ». Il faut alors une nouvelle clé GitHub.</p>
+        <p><b>Mot de passe oublié</b> : demandez à Claude de vous en mettre un nouveau.</p><p><b>« Impossible de charger les réglages »</b> : Supabase met en pause les projets gratuits inutilisés pendant une semaine. Le robot du site le consulte toutes les 10 minutes pour éviter ça ; si ça arrive quand même, ouvrez supabase.com, projet WebCraftStudio, et cliquez sur « Restore ».</p>
       </div>
     </section>
   </main>
@@ -320,10 +293,12 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 (function(){
 "use strict";
 /* ============ Réglages de la page admin ============ */
-var DEPOT = "AST7X/WebCraft-Studio";
-var BRANCHE = new URLSearchParams(location.search).get("branche") || "main";
-var API = "https://api.github.com/repos/" + DEPOT;
-var FICHIERS = {reglages: "donnees/reglages.json", faq: "donnees/faq.json", messages: "donnees/messages.json"};
+/* Les réglages sont rangés dans Supabase (projet « WebCraftStudio »). Cette clé est publique par nature :
+   ce sont les règles de la base qui décident qui peut lire et modifier. Seul le compte ci-dessous peut modifier. */
+var SB_URL = "https://pkorsgxkgltncxknkbal.supabase.co";
+var SB_CLE = "sb_publishable__IZbCy0JsZ0toPQT8j_n5w_0GhSmQnP";
+var COMPTE = "webcraftstudio112@gmail.com";
+var DEPOT = "AST7X/WebCraft-Studio", BRANCHE = "main";
 var FORMULES = {vitrine: "Vitrine", business: "Business", boutique: "Boutique"};
 var OPTIONS = {
   reservation: "Réservation ou rendez-vous", photos: "Séance photo", maps: "Fiche Google Maps", logo: "Création de logo",
@@ -347,43 +322,62 @@ function toast(t) {
   setTimeout(function () { d.remove(); }, 2600);
 }
 
-/* ============ GitHub ============ */
-var TOKEN = null;
-function gh(chemin, options) {
+/* ============ Connexion (Supabase) ============ */
+var SESSION = null; // {access_token, refresh_token, expires_at, rester}
+function lireSession() {
+  try { return JSON.parse(localStorage.getItem("wcs-admin-session") || sessionStorage.getItem("wcs-admin-session") || "null"); } catch (e) { return null; }
+}
+function garderSession(j, rester) {
+  SESSION = {access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, rester: rester};
+  try {
+    localStorage.removeItem("wcs-admin-session"); sessionStorage.removeItem("wcs-admin-session");
+    (rester ? localStorage : sessionStorage).setItem("wcs-admin-session", JSON.stringify(SESSION));
+  } catch (e) {}
+}
+function oublierSession() {
+  SESSION = null;
+  try { localStorage.removeItem("wcs-admin-session"); sessionStorage.removeItem("wcs-admin-session"); } catch (e) {}
+}
+function auth(type, corps) {
+  return fetch(SB_URL + "/auth/v1/token?grant_type=" + type, {method: "POST", headers: {"apikey": SB_CLE, "Content-Type": "application/json"}, body: JSON.stringify(corps)})
+    .then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.error_description || j.msg || ("Erreur " + r.status)); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+}
+/* La connexion dure une heure : elle est renouvelée toute seule. */
+function fraiche() {
+  if (!SESSION) return Promise.reject(Object.assign(new Error("Déconnecté"), {status: 401}));
+  if (SESSION.expires_at - Date.now() > 60000) return Promise.resolve();
+  return auth("refresh_token", {refresh_token: SESSION.refresh_token}).then(function (j) { garderSession(j, SESSION.rester); },
+    function () { throw Object.assign(new Error("Session expirée"), {status: 401}); });
+}
+function sb(chemin, options) {
   options = options || {};
-  options.headers = {"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
-  if (options.body) options.headers["Content-Type"] = "application/json";
-  return fetch(chemin.indexOf("http") === 0 ? chemin : API + chemin, options).then(function (r) {
+  return fraiche().then(function () {
+    options.headers = Object.assign({"apikey": SB_CLE, "Authorization": "Bearer " + SESSION.access_token},
+      options.body ? {"Content-Type": "application/json"} : {}, options.headers || {});
+    return fetch(SB_URL + chemin, options);
+  }).then(function (r) {
     return r.text().then(function (t) {
       var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
-      if (!r.ok) { var err = new Error((j && j.message) || ("Erreur " + r.status)); err.status = r.status; throw err; }
+      if (!r.ok) { var err = new Error((j && (j.message || j.msg)) || ("Erreur " + r.status)); err.status = r.status; throw err; }
       return j;
     });
   });
 }
-function b64decode(s) {
-  var bin = atob(s.replace(/\s/g, "")), bytes = new Uint8Array(bin.length);
-  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
-function b64encode(t) {
-  var bytes = new TextEncoder().encode(t), bin = "";
-  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin);
-}
-function lire(nom) {
-  return gh("/contents/" + FICHIERS[nom] + "?ref=" + encodeURIComponent(BRANCHE)).then(function (j) {
-    SHA[nom] = j.sha; return JSON.parse(b64decode(j.content));
-  });
-}
-function ecrire(nom, donnees, message) {
-  return gh("/contents/" + FICHIERS[nom], {method: "PUT", body: JSON.stringify({
-    message: message, branch: BRANCHE, sha: SHA[nom], content: b64encode(JSON.stringify(donnees, null, 2) + "\n")
-  })}).then(function (j) { SHA[nom] = j.content.sha; });
+function ecrire(nom, valeur) {
+  return sb("/rest/v1/contenu?cle=eq." + nom, {method: "PATCH", headers: {"Prefer": "return=representation"}, body: JSON.stringify({valeur: valeur})})
+    .then(function (j) {
+      if (!j || j.length !== 1) throw Object.assign(new Error("Modification refusée"), {status: 403});
+      MODIFIE[nom] = j[0].modifie_le;
+    });
 }
 
 /* ============ Données ============ */
-var SHA = {}, D = {}, ORIG = {};
+var D = {}, ORIG = {}, MODIFIE = {};
 
 function changes() {
   return Object.keys(D).filter(function (k) { return JSON.stringify(D[k]) !== JSON.stringify(ORIG[k]); });
@@ -396,110 +390,26 @@ function refreshBar() {
 }
 window.addEventListener("beforeunload", function (e) { if (changes().length) { e.preventDefault(); e.returnValue = ""; } });
 
-/* ============ Connexion par mot de passe ============
-   La clé GitHub est chiffrée avec le mot de passe (PBKDF2 + AES-GCM) et rangée dans admin/acces.json.
-   Ce fichier est public, mais il ne sert à rien sans le mot de passe. Le mot de passe, lui, n'est enregistré nulle part. */
-var ACCES = null, ACCES_SHA = null, ITERATIONS = 600000;
-var b64 = function (u8) { var t = ""; for (var i = 0; i < u8.length; i++) t += String.fromCharCode(u8[i]); return btoa(t); };
-var unb64 = function (t) { var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
-function cleDe(motdepasse, sel, iterations) {
-  return crypto.subtle.importKey("raw", new TextEncoder().encode(motdepasse), "PBKDF2", false, ["deriveKey"]).then(function (base) {
-    return crypto.subtle.deriveKey({name: "PBKDF2", salt: sel, iterations: iterations, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["encrypt", "decrypt"]);
-  });
-}
-function chiffrer(texte, motdepasse) {
-  var sel = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-  return cleDe(motdepasse, sel, ITERATIONS).then(function (k) {
-    return crypto.subtle.encrypt({name: "AES-GCM", iv: iv}, k, new TextEncoder().encode(texte));
-  }).then(function (c) {
-    return {version: 1, iterations: ITERATIONS, sel: b64(sel), iv: b64(iv), donnees: b64(new Uint8Array(c))};
-  });
-}
-function dechiffrer(a, motdepasse) {
-  return cleDe(motdepasse, unb64(a.sel), a.iterations).then(function (k) {
-    return crypto.subtle.decrypt({name: "AES-GCM", iv: unb64(a.iv)}, k, unb64(a.donnees));
-  }).then(function (t) { return new TextDecoder().decode(t); });
+function erreur(msg) { var er = $("#login-err"); er.classList.toggle("hidden", !msg); er.textContent = msg || ""; }
+function showLogin(msg) {
+  $("#app").classList.add("hidden"); $("#login").classList.remove("hidden"); erreur(msg);
+  setTimeout(function () { $("#pass").focus(); }, 50);
 }
 function motDePasseFaible(m) {
   if (m.length < 10) return "Le mot de passe doit faire au moins 10 caractères.";
   if (!/[a-zA-Z]/.test(m) || !/\d/.test(m)) return "Le mot de passe doit contenir des lettres et des chiffres.";
   return null;
 }
-/* Lit admin/acces.json : d'abord par GitHub (toujours à jour), sinon sur le site. */
-function chargerAcces() {
-  return fetch(API + "/contents/admin/acces.json?ref=" + encodeURIComponent(BRANCHE), {headers: {"Accept": "application/vnd.github+json"}, cache: "no-store"})
-    .then(function (r) {
-      if (r.status === 404) return null;
-      if (!r.ok) throw new Error("api");
-      return r.json().then(function (j) { ACCES_SHA = j.sha; return JSON.parse(b64decode(j.content)); });
-    })
-    .catch(function () {
-      return fetch("acces.json", {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; });
-    });
-}
-function enregistrerAcces(a) {
-  var put = function () {
-    return gh("/contents/admin/acces.json", {method: "PUT", body: JSON.stringify(Object.assign({
-      message: "Admin : mot de passe de l’espace admin mis à jour", branch: BRANCHE,
-      content: b64encode(JSON.stringify(a, null, 2) + "\n")}, ACCES_SHA ? {sha: ACCES_SHA} : {}))});
-  };
-  // Récupère la version actuelle du fichier (nécessaire pour le remplacer).
-  return gh("/contents/admin/acces.json?ref=" + encodeURIComponent(BRANCHE)).then(function (j) { ACCES_SHA = j.sha; }, function () {})
-    .then(put).then(function (j) { ACCES_SHA = j.content.sha; ACCES = a; });
-}
-
-function garderCle(rester) {
-  store.del("wcs-admin-cle"); try { sessionStorage.removeItem("wcs-admin-cle"); } catch (e) {}
-  if (rester) store.set("wcs-admin-cle", TOKEN); else try { sessionStorage.setItem("wcs-admin-cle", TOKEN); } catch (e) {}
-}
-function cleGardee() {
-  var t = store.get("wcs-admin-cle"); if (t) return t;
-  try { return sessionStorage.getItem("wcs-admin-cle"); } catch (e) { return null; }
-}
-function oublierCle() { TOKEN = null; store.del("wcs-admin-cle"); try { sessionStorage.removeItem("wcs-admin-cle"); } catch (e) {} }
-
-function erreur(msg) { var er = $("#login-err"); er.classList.toggle("hidden", !msg); er.textContent = msg || ""; }
-function vue(nom, msg) {
-  $("#app").classList.add("hidden"); $("#login").classList.remove("hidden");
-  $("#v-pass").classList.toggle("hidden", nom !== "pass"); $("#v-setup").classList.toggle("hidden", nom !== "setup");
-  $("#setup-h").textContent = ACCES ? "Nouvelle clé ou nouveau mot de passe" : "Créer votre mot de passe";
-  $("#back-wrap").classList.toggle("hidden", !ACCES);
-  erreur(msg);
-  var f = nom === "pass" ? $("#pass") : $("#token"); setTimeout(function () { f.focus(); }, 50);
-}
-function showLogin(msg) { vue(ACCES ? "pass" : "setup", msg); }
-$("#to-setup").addEventListener("click", function () { vue("setup"); });
-$("#to-pass").addEventListener("click", function () { vue("pass"); });
 
 $("#pass-f").addEventListener("submit", function (e) {
   e.preventDefault();
   var b = $("#pass-go"); b.disabled = true; b.textContent = "Vérification…"; erreur();
-  dechiffrer(ACCES, $("#pass").value).then(function (t) {
-    TOKEN = t; garderCle($("#rester").checked); $("#pass").value = ""; start();
-  }, function () {
-    erreur("Mot de passe incorrect.");
+  auth("password", {email: COMPTE, password: $("#pass").value}).then(function (j) {
+    garderSession(j, $("#rester").checked); $("#pass").value = ""; start();
+  }, function (err) {
+    erreur(err.status === 400 ? "Mot de passe incorrect." : err.status === 429 ? "Trop d’essais. Attendez quelques minutes avant de réessayer." :
+      "Connexion impossible. Vérifiez votre connexion internet.");
   }).then(function () { b.disabled = false; b.textContent = "Entrer"; });
-});
-
-$("#setup-f").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var cle = $("#token").value.trim(), m1 = $("#np1").value, m2 = $("#np2").value;
-  var pb = motDePasseFaible(m1) || (m1 !== m2 ? "Les deux mots de passe ne sont pas identiques." : null);
-  if (pb) return erreur(pb);
-  var b = $("#setup-go"); b.disabled = true; b.textContent = "Enregistrement…"; erreur();
-  TOKEN = cle;
-  gh("").then(function (repo) {
-    if (!repo.permissions || !repo.permissions.push) throw Object.assign(new Error("perm"), {status: 403});
-    return chiffrer(cle, m1);
-  }).then(enregistrerAcces).then(function () {
-    garderCle(true); $("#token").value = $("#np1").value = $("#np2").value = "";
-    toast("Mot de passe enregistré ✓"); start();
-  }).catch(function (err) {
-    TOKEN = null;
-    erreur(err.status === 401 ? "Clé GitHub refusée : elle est incorrecte, a expiré ou a été supprimée." :
-      err.status === 403 || err.status === 404 ? "Cette clé ne permet pas de modifier le site. Vérifiez qu’elle donne accès au projet WebCraft-Studio avec « Contents : Read and write »." :
-      "Enregistrement impossible : " + err.message + ". Vérifiez votre connexion internet.");
-  }).then(function () { b.disabled = false; b.textContent = "Enregistrer et entrer"; });
 });
 
 $("#cp-go").addEventListener("click", function () {
@@ -507,34 +417,29 @@ $("#cp-go").addEventListener("click", function () {
   var pb = motDePasseFaible(m1) || (m1 !== m2 ? "Les deux mots de passe ne sont pas identiques." : null);
   if (pb) return alert(pb);
   var b = this; b.disabled = true;
-  chiffrer(TOKEN, m1).then(enregistrerAcces).then(function () {
+  sb("/auth/v1/user", {method: "PUT", body: JSON.stringify({password: m1})}).then(function () {
     $("#cp1").value = $("#cp2").value = ""; toast("Nouveau mot de passe enregistré ✓");
   }, function (err) { alert("Le changement n’a pas marché : " + err.message); }).then(function () { b.disabled = false; });
 });
 
 $("#logout").addEventListener("click", function () {
   if (changes().length && !confirm("Des modifications ne sont pas enregistrées. Sortir quand même ?")) return;
-  oublierCle(); ORIG = clone(D); showLogin();
+  if (SESSION) fetch(SB_URL + "/auth/v1/logout", {method: "POST", headers: {"apikey": SB_CLE, "Authorization": "Bearer " + SESSION.access_token}}).catch(function () {});
+  oublierSession(); ORIG = clone(D); showLogin();
 });
 
 function start() {
-  if (!TOKEN) return showLogin();
-  gh("").then(function (repo) {
-    if (!repo.permissions || !repo.permissions.push) throw Object.assign(new Error("perm"), {status: 403});
+  if (!SESSION) return showLogin();
+  sb("/rest/v1/contenu?select=cle,valeur,modifie_le").then(function (rows) {
+    var r = {}; (rows || []).forEach(function (x) { r[x.cle] = x.valeur; MODIFIE[x.cle] = x.modifie_le; });
+    if (!r.messages || !r.reglages || !r.faq) throw Object.assign(new Error("Ce compte n’a pas accès à l’administration."), {status: 403});
+    D = {reglages: r.reglages, faq: r.faq, messages: r.messages}; ORIG = clone(D);
     $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
-    Promise.all([lire("reglages"), lire("faq"), lire("messages")]).then(function (r) {
-      D = {reglages: r[0], faq: r[1], messages: r[2]}; ORIG = clone(D);
-      renderAll(); etat();
-    }).catch(function (err) {
-      var le = $("#load-err"); le.classList.remove("hidden");
-      le.textContent = err.status === 404 ? "Les réglages ne sont pas encore en ligne (dossier donnees/ introuvable sur la branche " + BRANCHE + ")." :
-        "Impossible de charger les réglages : " + err.message + ". Vérifiez votre connexion internet puis rechargez la page.";
-    });
+    renderAll(); etat();
   }).catch(function (err) {
-    if (err.status === 401 || err.status === 403 || err.status === 404) {
-      oublierCle();
-      vue("setup", "La clé GitHub liée à votre mot de passe ne marche plus (elle a sans doute expiré). Créez-en une nouvelle et choisissez votre mot de passe ci-dessous.");
-    } else showLogin("Connexion impossible : " + err.message + ". Vérifiez votre connexion internet.");
+    if (err.status === 401 || err.status === 403) {
+      oublierSession(); showLogin(err.status === 403 ? err.message : "Votre session a expiré : entrez à nouveau votre mot de passe.");
+    } else showLogin("Impossible de charger les réglages : " + err.message + ". Vérifiez votre connexion internet.");
   });
 }
 
@@ -593,28 +498,36 @@ function renderAccueil() {
 }
 
 var suivi = null;
-function etat(apresEnregistrement) {
+/* Compare le dernier enregistrement avec le dernier passage du robot GitHub (toutes les 10 minutes). */
+function etat() {
   var dot = $("#st-dot"), txt = $("#st-txt"), hint = $("#st-hint");
   clearTimeout(suivi);
-  gh("/actions/workflows/construire-le-site.yml/runs?per_page=1&branch=" + encodeURIComponent(BRANCHE)).then(function (j) {
-    var run = j.workflow_runs && j.workflow_runs[0];
-    if (!run) { dot.className = "dot"; txt.textContent = "Pas encore de mise à jour automatique."; hint.textContent = ""; return; }
-    var quand = new Date(run.updated_at).toLocaleString("fr-FR", {dateStyle: "medium", timeStyle: "short"});
-    if (run.status !== "completed") {
-      dot.className = "dot run"; txt.textContent = "Mise à jour du site en cours…"; hint.textContent = "Comptez 1 à 3 minutes.";
-      suivi = setTimeout(etat, 8000);
-    } else if (run.conclusion === "success") {
-      dot.className = "dot ok"; txt.textContent = "Le site est à jour."; hint.textContent = "Dernière mise à jour : " + quand + ". Si vous ne voyez pas le changement, rechargez la page du site après une minute.";
-    } else {
-      dot.className = "dot ko"; txt.textContent = "La dernière mise à jour a échoué.";
-      hint.innerHTML = "Le site en ligne garde l’ancienne version. " + quand + ". <a href=\"" + esc(run.html_url) + "\" target=\"_blank\" rel=\"noopener\">Voir le détail</a> ou consultez l’onglet Aide.";
-    }
-  }).catch(function (err) {
-    if (err.status === 404) { dot.className = "dot"; txt.textContent = "Mise à jour automatique pas encore installée."; hint.textContent = ""; return; }
-    dot.className = apresEnregistrement ? "dot run" : "dot";
-    txt.textContent = apresEnregistrement ? "Enregistré. Le site se met à jour en 1 à 3 minutes." : "État non disponible.";
-    hint.textContent = "Pour voir l’état ici, donnez à votre clé la permission « Actions : Read-only ».";
-  });
+  var dernier = [MODIFIE.reglages, MODIFIE.faq].filter(Boolean).map(function (d) { return new Date(d); }).sort(function (a, b) { return b - a; })[0];
+  var heure = function (d) { return d.toLocaleString("fr-FR", {dateStyle: "medium", timeStyle: "short"}); };
+  fetch("https://api.github.com/repos/" + DEPOT + "/actions/workflows/construire-le-site.yml/runs?per_page=1&branch=" + BRANCHE, {headers: {"Accept": "application/vnd.github+json"}})
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) {
+      var run = j.workflow_runs && j.workflow_runs[0];
+      if (!run) { dot.className = "dot"; txt.textContent = "Pas encore de mise à jour automatique."; hint.textContent = ""; return; }
+      var debut = new Date(run.run_started_at || run.created_at);
+      if (dernier && debut < dernier) {
+        dot.className = "dot run"; txt.textContent = "Vos changements sont enregistrés.";
+        hint.textContent = "Ils seront sur le site dans 10 à 15 minutes : le site vérifie les changements toutes les 10 minutes.";
+        suivi = setTimeout(etat, 60000);
+      } else if (run.status !== "completed") {
+        dot.className = "dot run"; txt.textContent = "Mise à jour du site en cours…"; hint.textContent = "Encore 1 à 3 minutes.";
+        suivi = setTimeout(etat, 20000);
+      } else if (run.conclusion === "success") {
+        dot.className = "dot ok"; txt.textContent = "Le site est à jour.";
+        hint.textContent = "Dernière vérification : " + heure(new Date(run.updated_at)) + ". Si vous ne voyez pas un changement, rechargez la page du site.";
+      } else {
+        dot.className = "dot ko"; txt.textContent = "La dernière mise à jour a échoué.";
+        hint.innerHTML = "Le site en ligne garde l’ancienne version. Vérifiez votre dernière modification (un prix vide, un mot spécial mal écrit), ou consultez l’onglet Aide. <a href=\"" + esc(run.html_url) + "\" target=\"_blank\" rel=\"noopener\">Détail technique</a>";
+      }
+    }).catch(function () {
+      dot.className = "dot"; txt.textContent = "État non disponible pour le moment.";
+      hint.textContent = "Vos changements enregistrés apparaissent sur le site en 10 à 15 minutes.";
+    });
 }
 
 /* ============ PRIX ============ */
@@ -797,19 +710,17 @@ function probleme() {
 }
 
 /* ============ Enregistrer ============ */
-var MSG = {reglages: "Admin : prix et réglages mis à jour", faq: "Admin : questions fréquentes mises à jour", messages: "Admin : messages rapides mis à jour"};
 $("#save").addEventListener("click", function () {
   if (edition) { toast("Validez d’abord le message en cours de modification."); return; }
   var p = probleme(); if (p) { alert(p); return; }
   var b = this, c = changes(); b.disabled = true; b.textContent = "Envoi…";
-  // L'un après l'autre, pour que chaque fichier parte de la dernière version.
-  c.reduce(function (pr, k) { return pr.then(function () { return ecrire(k, D[k], MSG[k]); }); }, Promise.resolve()).then(function () {
+  c.reduce(function (pr, k) { return pr.then(function () { return ecrire(k, D[k]); }); }, Promise.resolve()).then(function () {
     ORIG = clone(D); refreshBar(); renderReglages();
-    toast("Enregistré ✓ Le site se met à jour en 1 à 3 minutes.");
-    renderAccueil(); setTimeout(function () { etat(true); }, 4000);
+    toast(c.length === 1 && c[0] === "messages" ? "Messages enregistrés ✓" : "Enregistré ✓ Visible sur le site dans 10 à 15 minutes.");
+    renderAccueil(); etat();
   }).catch(function (err) {
-    alert(err.status === 409 ? "Les réglages ont été modifiés ailleurs entre-temps. Rechargez la page, puis refaites votre changement." :
-      err.status === 401 ? "Votre clé a expiré. Sortez, puis entrez avec une nouvelle clé." : "L’enregistrement n’a pas marché : " + err.message + ". Vérifiez votre connexion et réessayez.");
+    if (err.status === 401) { alert("Votre session a expiré. Entrez à nouveau votre mot de passe, puis refaites le changement."); oublierSession(); showLogin(); return; }
+    alert("L’enregistrement n’a pas marché : " + err.message + ". Vérifiez votre connexion et réessayez.");
   }).then(function () { b.disabled = false; b.textContent = "Enregistrer"; });
 });
 $("#undo").addEventListener("click", function () {
@@ -817,8 +728,8 @@ $("#undo").addEventListener("click", function () {
   D = clone(ORIG); edition = null; renderAll();
 });
 
-TOKEN = cleGardee();
-chargerAcces().then(function (a) { ACCES = a; start(); }, function () { start(); });
+SESSION = lireSession();
+start();
 })();
 </script>
 </body>

@@ -28,9 +28,6 @@ for k in ("reservation", "photos", "maps", "logo", "textes", "referencement", "d
 for q in json.load(open(os.path.join(RACINE, "donnees", "faq.json"), encoding="utf-8")):
     if not q.get("question", "").strip() or not q.get("reponse", "").strip():
         problemes.append("donnees/faq.json : une question ou une réponse est vide")
-m = json.load(open(os.path.join(RACINE, "donnees", "messages.json"), encoding="utf-8"))
-if not isinstance(m.get("groupes"), list):
-    problemes.append("donnees/messages.json : liste « groupes » manquante")
 
 # ---------- pages ----------
 pages = []
