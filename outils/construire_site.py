@@ -284,7 +284,7 @@ def construire():
         ld += f'<meta property="article:published_time" content="{a["date"]}">\n'
         autres = "\n".join(f'    <a href="{o["slug"]}.html">{e(o["titre"])} →</a>' for o in [x for x in articles if x is not a][:4])
         msg = f"Bonjour WebCraftStudio, j’ai lu votre article « {t} » et je souhaite un devis pour mon site web"
-        page = (tete("../", t + " | Blog WebCraftStudio", a["description"], url, og_type="article", og_titre=t, extra=ld)
+        page = (tete("../", t + " | WebCraftStudio", a["description"], url, og_type="article", og_titre=t, extra=ld)
                 + f'\n<body class="p-article" data-page="blog/{a["slug"]}">\n' + entete_menu("../", "blog") + annonce() + f"""
 
 <main>

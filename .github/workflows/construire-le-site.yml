@@ -24,6 +24,9 @@ jobs:
       - name: Construire les pages
         run: python3 outils/construire_site.py
 
+      - name: Vérifier les pages (liens, prix remplacés, réglages complets)
+        run: python3 outils/verifier_site.py
+
       - name: Enregistrer les pages mises à jour
         run: |
           git add -A

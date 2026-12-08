@@ -28,6 +28,7 @@ source/   (le texte de chaque page)            ─┘
 
 1. La page admin enregistre vos changements dans `donnees/`.
 2. Un robot GitHub (`.github/workflows/construire-le-site.yml`) relance alors `outils/construire_site.py`, qui fabrique toutes les pages.
+   Puis `outils/verifier_site.py` contrôle le résultat (liens cassés, prix non remplacés, réglages incomplets). S’il trouve un problème, rien n’est mis en ligne : le site garde sa version précédente.
 3. GitHub Pages met le site en ligne.
 
 Les fichiers `.html` à la racine et dans `blog/` sont **fabriqués par le robot** : ne pas les modifier à la main,
@@ -65,7 +66,7 @@ Dans les messages rapides, les mots sont `{site}` et `{prix_vitrine}` (une seule
 
 ## Pour les développeurs
 
-Reconstruire le site sur son ordinateur : `python3 outils/construire_site.py`.
+Reconstruire le site sur son ordinateur : `python3 outils/construire_site.py`, puis le contrôler : `python3 outils/verifier_site.py`.
 
 Ajouter un article de blog : copier un fichier de `source/blog/` sous un nouveau nom (qui devient l’adresse),
 changer le bloc d’informations en haut (titre, description, catégorie, durée de lecture, date, résumé) et le texte, puis reconstruire.
