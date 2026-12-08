@@ -94,7 +94,7 @@ def entete_menu(pre, actif):
 
 def pied(pre, msg_wa):
     liens = "".join(f'<a href="{pre}{c or "./"}">{"Réalisations" if k == "realisations" else l}</a>' for k, c, l, _ in MENU if k != "contact")
-    liens += f'<a href="{pre}conditions.html">Conditions</a><a href="{pre}contact.html">Contact</a>'
+    liens += f'<a href="{pre}comment-ca-marche.html">Comment ça marche</a><a href="{pre}conditions.html">Conditions</a><a href="{pre}contact.html">Contact</a>'
     return f"""<footer><div class="wrap">
   <div>{liens}</div>
   <div>Taillé pour la route · fait avec soin au Mali · © 2026 WebCraftStudio · WhatsApp {TELEPHONE_AFFICHE} · {EMAIL}</div>
