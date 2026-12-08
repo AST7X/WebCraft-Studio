@@ -16,26 +16,69 @@ Chaque fichier source commence par un bloc d'informations :
     -->
 
 Les articles ont en plus : categorie, lecture (minutes), date (AAAA-MM-JJ) et resume.
-Dans les fichiers source, {{email}} est remplacé par l'adresse e-mail ci-dessous.
+Dans les fichiers source, les {{mots}} entre doubles accolades sont remplacés par les réglages de
+donnees/reglages.json : {{prix_vitrine}}, {{jours_boutique}}, {{email}}, {{whatsapp: message}}… (liste dans le README).
 
 En-tête, menu, pied de page et bouton WhatsApp sont communs : ils se modifient ici, une seule fois.
 """
-import html, json, os, re
+import datetime, html, json, os, re
 from urllib.parse import quote
 
-# ---------------------------------------------------------------------------
-# RÉGLAGES DU SITE : à changer ici si l'adresse du site ou l'e-mail change.
-# ---------------------------------------------------------------------------
-import datetime
-AUJOURDHUI = datetime.date.today().isoformat()
-GOOGLE_VERIFICATION = ""   # code donné par Google Search Console (balise HTML), à coller ici
-ADRESSE_SITE = "https://ast7x.github.io/WebCraft-Studio/"   # avec un « / » à la fin
-EMAIL = "WebCraftStudio112@gmail.com"
-TELEPHONE = "+22379303841"
-TELEPHONE_AFFICHE = "+223 79 30 38 41"
-# ---------------------------------------------------------------------------
-
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+AUJOURDHUI = datetime.date.today().isoformat()
+
+# ---------------------------------------------------------------------------
+# RÉGLAGES : tout se trouve dans donnees/reglages.json (modifiable depuis la page admin).
+# ---------------------------------------------------------------------------
+REGLAGES = json.load(open(os.path.join(RACINE, "donnees", "reglages.json"), encoding="utf-8"))
+_c = REGLAGES["coordonnees"]
+ADRESSE_SITE = _c["adresse_site"].rstrip("/") + "/"
+EMAIL = _c["email"]
+TELEPHONE = "+" + re.sub(r"\D", "", _c["telephone"])
+GOOGLE_VERIFICATION = REGLAGES["codes"].get("google", "").strip()
+
+
+def nombre(n):
+    """75000 -> « 75 000 »"""
+    return f"{int(n):,}".replace(",", " ")
+
+
+def telephone_lisible(t):
+    """+22379303841 -> « +223 79 30 38 41 »"""
+    c = t.lstrip("+")
+    if c.startswith("223") and len(c) == 11:
+        return "+223 " + " ".join(c[i:i + 2] for i in range(3, 11, 2))
+    return t
+
+
+TELEPHONE_AFFICHE = telephone_lisible(TELEPHONE)
+
+# Les {{mots}} qu'on peut écrire dans les fichiers de source/ et donnees/faq.json.
+VALEURS = {
+    "email": EMAIL, "site": ADRESSE_SITE, "telephone": TELEPHONE, "telephone_affiche": TELEPHONE_AFFICHE,
+    "telephone_wa": TELEPHONE.lstrip("+"), "telephone_local": TELEPHONE_AFFICHE.replace("+223 ", ""),
+}
+for _k, _f in REGLAGES["formules"].items():
+    VALEURS.update({f"prix_{_k}": nombre(_f["prix"]), f"p_{_k}": str(int(_f["prix"])),
+                    f"acompte_{_k}": nombre(round(_f["prix"] / 2)), f"jours_{_k}": str(int(_f["jours"]))})
+_jours = [int(f["jours"]) for f in REGLAGES["formules"].values()]
+VALEURS.update({"jours_min": str(min(_jours)), "jours_max": str(max(_jours)),
+                "prix_min": nombre(min(f["prix"] for f in REGLAGES["formules"].values())),
+                "prix_max": nombre(max(f["prix"] for f in REGLAGES["formules"].values()))})
+for _k, _v in REGLAGES["options"].items():
+    VALEURS.update({f"prix_{_k}": nombre(_v), f"p_{_k}": str(int(_v))})
+
+
+def remplir(texte, source="?"):
+    """Remplace {{prix_vitrine}}, {{email}}… et {{whatsapp: message}} (lien WhatsApp avec ce message)."""
+    def simple(m):
+        if m.group(1) not in VALEURS:
+            raise SystemExit(f"{source} : {{{{{m.group(1)}}}}} inconnu. Mots possibles : {', '.join(sorted(VALEURS))}")
+        return VALEURS[m.group(1)]
+    texte = re.sub(r"\{\{([a-z_]+)\}\}", simple, texte)
+    return re.sub(r"\{\{whatsapp:\s*(.*?)\}\}", lambda m: WA + quote(html.unescape(m.group(1)), safe=""), texte, flags=re.S)
+
+
 WA = "https://wa.me/" + TELEPHONE.lstrip("+") + "?text="
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 e = html.escape
@@ -55,7 +98,7 @@ FICHIERS = {"accueil": "index.html", "blog": "blog/index.html"}  # les autres : 
 
 
 def lire_source(chemin):
-    texte = open(chemin, encoding="utf-8").read()
+    texte = remplir(open(chemin, encoding="utf-8").read(), os.path.relpath(chemin, RACINE))
     m = re.match(r"<!--\n(.*?)\n-->\n", texte, re.S)
     if not m:
         raise SystemExit(f"{chemin} : bloc d'informations <!-- ... --> manquant au début du fichier")
@@ -64,7 +107,7 @@ def lire_source(chemin):
         if ":" in ligne:
             cle, val = ligne.split(":", 1)
             infos[cle.strip()] = val.strip()
-    corps = texte[m.end():].replace("{{email}}", EMAIL)
+    corps = texte[m.end():]
     return infos, corps
 
 
@@ -92,9 +135,16 @@ def entete_menu(pre, actif):
 </div></header>"""
 
 
+def annonce():
+    a = REGLAGES.get("annonce", {})
+    if not a.get("active") or not a.get("texte", "").strip():
+        return ""
+    return f'<div class="annonce" role="note">{e(a["texte"].strip())}</div>\n'
+
+
 def pied(pre, msg_wa):
     liens = "".join(f'<a href="{pre}{c or "./"}">{"Réalisations" if k == "realisations" else l}</a>' for k, c, l, _ in MENU if k != "contact")
-    liens += f'<a href="{pre}conditions.html">Conditions</a><a href="{pre}contact.html">Contact</a>'
+    liens += f'<a href="{pre}comment-ca-marche.html">Comment ça marche</a><a href="{pre}conditions.html">Conditions</a><a href="{pre}contact.html">Contact</a>'
     return f"""<footer><div class="wrap">
   <div>{liens}</div>
   <div>Taillé pour la route · fait avec soin au Mali · © 2026 WebCraftStudio · WhatsApp {TELEPHONE_AFFICHE} · {EMAIL}</div>
@@ -178,7 +228,8 @@ def construire():
         url = ADRESSE_SITE + chemin_url
         extra, debut = "", ""
         if menu == "accueil":
-            faq = json.load(open(os.path.join(RACINE, "source", "faq-accueil.json"), encoding="utf-8"))
+            faq = [(remplir(x["question"], "faq.json"), remplir(x["reponse"], "faq.json"))
+                   for x in json.load(open(os.path.join(RACINE, "donnees", "faq.json"), encoding="utf-8"))]
             extra = jsonld([
                 {"@context": "https://schema.org", "@type": "WebSite", "name": "WebCraftStudio", "alternateName": ["Web Craft Studio", "WebCraft Studio"],
                  "url": ADRESSE_SITE, "inLanguage": "fr"},
@@ -186,14 +237,15 @@ def construire():
                  "name": "WebCraftStudio", "alternateName": "Web Craft Studio", "url": ADRESSE_SITE,
                  "logo": ADRESSE_SITE + "apple-touch-icon.png", "image": ADRESSE_SITE + "og-image.jpg",
                  "description": "Agence de création et de vente de sites web au Mali : sites vitrines, boutiques en ligne, sites de restaurant, référencement Google.",
-                 "telephone": TELEPHONE, "email": EMAIL, "priceRange": "75 000 – 300 000 FCFA", "currenciesAccepted": "XOF",
+                 "telephone": TELEPHONE, "email": EMAIL, "priceRange": f"{VALEURS['prix_min']} – {VALEURS['prix_max']} FCFA", "currenciesAccepted": "XOF",
                  "paymentAccepted": "Orange Money", "areaServed": {"@type": "Country", "name": "Mali"},
                  "address": {"@type": "PostalAddress", "addressLocality": "Bamako", "addressCountry": "ML"},
                  "knowsAbout": ["Création de site web", "Site vitrine", "Boutique en ligne", "Référencement Google", "Site de restaurant"],
                  "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Sites web", "itemListElement": [
                      {"@type": "Offer", "name": n, "price": p, "priceCurrency": "XOF", "url": ADRESSE_SITE + "tarifs.html",
                       "itemOffered": {"@type": "Service", "name": n}} for n, p in
-                     [("Site vitrine", 75000), ("Site business", 150000), ("Boutique en ligne", 300000)]]}},
+                     [("Site vitrine", int(VALEURS["p_vitrine"])), ("Site business", int(VALEURS["p_business"])),
+                      ("Boutique en ligne", int(VALEURS["p_boutique"]))]]}},
                 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]) + REDIRECTION_ANCIENNES_ADRESSES
             debut = open(os.path.join(RACINE, "source", "intro-accueil.html"), encoding="utf-8").read()
@@ -208,7 +260,7 @@ def construire():
         actif = menu if any(menu == m[0] for m in MENU) else ""
         page = (tete(pre, infos["titre"], infos["description"], url, extra=extra, og_titre=infos.get("partage"))
                 + f'\n<body class="p-{cle}" data-page="{cle}">\n' + debut
-                + entete_menu(pre, actif) + "\n\n<main>\n" + corps.rstrip() + "\n</main>\n\n"
+                + entete_menu(pre, actif) + "\n" + annonce() + "\n<main>\n" + corps.rstrip() + "\n</main>\n\n"
                 + pied(pre, "Bonjour WebCraftStudio, je souhaite un devis pour mon site web") + "\n" + scripts(pre))
         cible = os.path.join(RACINE, sortie)
         os.makedirs(os.path.dirname(cible), exist_ok=True)
@@ -232,8 +284,8 @@ def construire():
         ld += f'<meta property="article:published_time" content="{a["date"]}">\n'
         autres = "\n".join(f'    <a href="{o["slug"]}.html">{e(o["titre"])} →</a>' for o in [x for x in articles if x is not a][:4])
         msg = f"Bonjour WebCraftStudio, j’ai lu votre article « {t} » et je souhaite un devis pour mon site web"
-        page = (tete("../", t + " | Blog WebCraftStudio", a["description"], url, og_type="article", og_titre=t, extra=ld)
-                + f'\n<body class="p-article" data-page="blog/{a["slug"]}">\n' + entete_menu("../", "blog") + f"""
+        page = (tete("../", t + " | WebCraftStudio", a["description"], url, og_type="article", og_titre=t, extra=ld)
+                + f'\n<body class="p-article" data-page="blog/{a["slug"]}">\n' + entete_menu("../", "blog") + annonce() + f"""
 
 <main>
 <article class="art">
@@ -262,6 +314,10 @@ def construire():
         lignes.append(f"  <url><loc>{url}</loc>" + (f"<lastmod>{date}</lastmod>" if date else "") + "</url>")
     open(os.path.join(RACINE, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(lignes) + "\n</urlset>\n")
+    stats = os.path.join(RACINE, "js", "stats.js")
+    code = re.sub(r"[^a-z0-9-]", "", REGLAGES["codes"].get("statistiques", "").lower())
+    texte = open(stats, encoding="utf-8").read()
+    open(stats, "w", encoding="utf-8").write(re.sub(r'var WCS_GOATCOUNTER = ".*?";', f'var WCS_GOATCOUNTER = "{code}";', texte))
     open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {ADRESSE_SITE}sitemap.xml\n")
     print(f"Site construit : {len(plan) - len(articles)} pages, {len(articles)} articles.")
 

@@ -1,45 +1,81 @@
 # WebCraftStudio
 
-Site de WebCraftStudio : https://ast7x.github.io/WebCraft-Studio/
+Le site : https://ast7x.github.io/WebCraft-Studio/
+Votre espace admin : https://ast7x.github.io/WebCraft-Studio/admin/
 
-## Comment le site est organisé
+## En bref : qui fait quoi
 
-Le contenu se modifie dans `source/`, puis on reconstruit le site avec une commande.
-En-tête, menu, pied de page et bouton WhatsApp sont communs à toutes les pages : ils se changent une seule fois,
-dans `outils/construire_site.py`.
+| Je veux… | Où | Comment |
+|---|---|---|
+| Changer un prix, un délai | **Page admin**, onglet Prix | Modifier puis « Enregistrer ». Le site se met à jour seul en 1 à 3 minutes. |
+| Changer mon numéro WhatsApp, mon e-mail | **Page admin**, onglet Réglages | Pareil. |
+| Afficher une promotion en haut du site | **Page admin**, Réglages → Bandeau d’annonce | Pareil. |
+| Modifier les questions de l’accueil | **Page admin**, onglet Questions | Pareil. |
+| Démarcher sur WhatsApp | **Page admin**, onglet Messages | Copier ou envoyer, modifier, ajouter des messages. |
+| Ajouter le code Google Search Console ou les statistiques | **Page admin**, onglet Réglages | Coller le code. |
+| Changer un texte, ajouter une page, une démo, un article | Demander à Claude | Ça touche aux fichiers de `source/`. |
 
-| Dossier / fichier | Rôle |
+La page admin demande une **clé d’accès GitHub** (les étapes pour la créer sont sur la page de connexion).
+Sans cette clé, personne ne peut rien modifier.
+
+## Comment ça marche
+
+```
+donnees/  (vos réglages : prix, coordonnées…)  ─┐
+                                                ├─► outils/construire_site.py ─► les pages du site (index.html, tarifs.html, blog/…)
+source/   (le texte de chaque page)            ─┘
+```
+
+1. La page admin enregistre vos changements dans `donnees/`.
+2. Un robot GitHub (`.github/workflows/construire-le-site.yml`) relance alors `outils/construire_site.py`, qui fabrique toutes les pages.
+   Puis `outils/verifier_site.py` contrôle le résultat (liens cassés, prix non remplacés, réglages incomplets). S’il trouve un problème, rien n’est mis en ligne : le site garde sa version précédente.
+3. GitHub Pages met le site en ligne.
+
+Les fichiers `.html` à la racine et dans `blog/` sont **fabriqués par le robot** : ne pas les modifier à la main,
+ils seraient remplacés à la prochaine construction.
+
+## Les dossiers
+
+| Dossier / fichier | Ce qu’il contient |
 |---|---|
-| `source/pages/*.html` | Le contenu de chaque page (`accueil.html` devient `index.html`, `blog.html` devient `blog/index.html`, les autres gardent leur nom) |
+| `donnees/reglages.json` | Coordonnées, prix des formules et des options, délais, bandeau d’annonce, codes Google et statistiques |
+| `donnees/faq.json` | Les questions fréquentes de l’accueil |
+| `donnees/messages.json` | Les messages rapides de prospection (affichés seulement dans la page admin) |
+| `admin/` | La page admin |
+| `source/pages/*.html` | Le texte de chaque page (`accueil.html` devient `index.html`, `blog.html` devient `blog/index.html`) |
 | `source/blog/*.html` | Un fichier par article de blog |
-| `source/intro-accueil.html` | L'intro animée affichée à la première visite de l'accueil |
-| `outils/construire_site.py` | Construit toutes les pages, le `sitemap.xml` et le `robots.txt`. Contient aussi les **réglages** : adresse du site, e-mail, téléphone |
-| `css/site.css` | La feuille de style unique |
-| `js/site.js` | Le script commun (simulateur de prix, formulaire, animations) |
-| `js/stats.js` | Statistiques de visite (GoatCounter) |
-| `fonts/`, `logo.svg`, `favicon.svg` | Polices (licence `fonts/OFL.txt`) et logos |
+| `source/intro-accueil.html` | L’intro animée de la première visite |
+| `demo/restaurant/` | La démo de site de restaurant (5 styles) |
+| `outils/construire_site.py` | Le programme qui fabrique le site. Contient aussi le menu, l’en-tête et le pied de page communs |
+| `css/site.css`, `js/site.js`, `js/stats.js` | Apparence, simulateur et animations, statistiques de visite |
+| `fonts/`, `logo.svg`, `favicon.svg`, `og-image.jpg` | Polices, logos, image d’aperçu de partage |
 
-Les fichiers `.html` à la racine et dans `blog/` sont **produits par le script** : ne les modifiez pas à la main,
-vos changements seraient effacés à la prochaine construction.
+## Les mots spéciaux `{{…}}`
 
-### Reconstruire le site après une modification
+Dans `source/` et dans les questions fréquentes, on écrit `{{prix_vitrine}}` plutôt que « 75 000 » :
+le chiffre est pris dans `donnees/reglages.json` à chaque construction. Changer un prix dans l’admin change donc tous les endroits où il apparaît.
 
-```
-python3 outils/construire_site.py
-```
+- Formules (`vitrine`, `business`, `boutique`) : `{{prix_vitrine}}` (« 75 000 »), `{{p_vitrine}}` (« 75000 », pour le simulateur), `{{acompte_vitrine}}`, `{{jours_vitrine}}`.
+- Options (`reservation`, `photos`, `maps`, `logo`, `textes`, `referencement`, `domaine`, `page`, `maintenance`) : `{{prix_logo}}`, `{{p_logo}}`…
+- Autres : `{{jours_min}}`, `{{jours_max}}`, `{{prix_min}}`, `{{prix_max}}`, `{{email}}`, `{{telephone}}`, `{{telephone_affiche}}`, `{{telephone_local}}`, `{{site}}`.
+- Lien WhatsApp avec un message : `{{whatsapp: Bonjour, je veux un site}}`.
 
-### Ajouter un article de blog
+Un mot mal écrit arrête la construction avec un message qui donne la liste des mots possibles : le site en ligne garde alors sa version précédente.
 
-1. Copiez un fichier de `source/blog/`, par exemple `prix-site-web-mali.html`, sous un nouveau nom
-   (ce nom devient l'adresse de l'article : `blog/mon-article.html`).
-2. Changez le bloc d'informations en haut (titre, description, catégorie, durée de lecture, date, résumé) et le texte.
-3. Lancez `python3 outils/construire_site.py`. L'article apparaît dans la liste du blog et dans le sitemap.
+Dans les messages rapides, les mots sont `{site}` et `{prix_vitrine}` (une seule accolade), et `[Prénom]`, `[Nom du commerce]`, `[Votre prénom]` se remplissent avec les cases de la page admin.
+
+## Pour les développeurs
+
+Reconstruire le site sur son ordinateur : `python3 outils/construire_site.py`, puis le contrôler : `python3 outils/verifier_site.py`.
+
+Ajouter un article de blog : copier un fichier de `source/blog/` sous un nouveau nom (qui devient l’adresse),
+changer le bloc d’informations en haut (titre, description, catégorie, durée de lecture, date, résumé) et le texte, puis reconstruire.
 
 ## Activer les statistiques de visite
 
 1. Créez un compte gratuit sur https://www.goatcounter.com/signup et choisissez un code (par exemple `webcraftstudio`).
-2. Dans `js/stats.js`, écrivez ce code : `var WCS_GOATCOUNTER = "webcraftstudio";`
-3. Publiez. Les visites s'affichent sur `https://webcraftstudio.goatcounter.com`.
+2. Dans la page admin, onglet Réglages, collez ce code dans « Code GoatCounter » et enregistrez.
+3. Les visites s'affichent sur `https://webcraftstudio.goatcounter.com`.
 
 Sont mesurés : les pages vues et les clics vers WhatsApp, le téléphone et l'e-mail, sous forme d'événements
 comme `whatsapp/tarifs` (la partie après `/` indique la page d'où vient le clic). GoatCounter n'utilise pas de cookie.
@@ -70,7 +106,7 @@ enregistrez, attendez la vérification (de quelques minutes à 24 h), puis coche
 GitHub ajoute alors un fichier `CNAME` au dépôt : gardez-le.
 
 ### 4. Mettre à jour le site
-Dans `outils/construire_site.py`, changez `ADRESSE_SITE = "https://webcraftstudio.com/"`, puis reconstruisez.
+Dans la page admin, onglet Réglages, changez l’adresse du site en `https://webcraftstudio.com/` et enregistrez.
 Toutes les adresses (canonical, aperçus de partage, sitemap, robots.txt) sont mises à jour d'un coup.
 Pensez ensuite à déclarer le nouveau site dans Google Search Console et à y envoyer le `sitemap.xml`.
 
@@ -105,11 +141,11 @@ Pour livrer un vrai client : copier le dossier, mettre son thème par défaut (b
 
 ## Simulateur de prix (`source/pages/tarifs.html`)
 
-Les prix du simulateur sont dans les attributs `data-p` des cases (en FCFA). Ceux des nouvelles options (réservation 25 000, séance photo 20 000, fiche Google Maps 15 000) sont des propositions : à ajuster dans `source/pages/tarifs.html`, puis relancer `python3 outils/construire_site.py`. Les options conseillées par activité sont dans `data-rec` (boutons « Votre activité »).
+Les prix se changent dans la page admin (onglet Prix). Les options conseillées pour chaque activité sont dans `data-rec`, et la formule proposée dans `data-base` (boutons « Votre activité » de `source/pages/tarifs.html`).
 
 ## Référencement Google
 
-- Adresse du site : `ADRESSE_SITE` dans `outils/construire_site.py` (`https://ast7x.github.io/WebCraft-Studio/`). Elle sert pour Google, le plan du site et l'aperçu de partage : si elle change (nom de domaine), la modifier ici puis reconstruire.
-- Questions fréquentes de l'accueil : `source/faq-accueil.json`. Elles s'affichent sur la page et sont envoyées à Google sous forme de données structurées.
-- Google Search Console : ajouter le site (préfixe d'URL), choisir la vérification par « balise HTML », copier le code `content="…"` dans `GOOGLE_VERIFICATION`, reconstruire et publier, puis valider. Ensuite, dans « Sitemaps », envoyer `sitemap.xml`.
+- Adresse du site : page admin, Réglages (`donnees/reglages.json`). Elle sert pour Google, le plan du site et l'aperçu de partage.
+- Questions fréquentes de l'accueil : page admin, Questions (`donnees/faq.json`). Elles s'affichent sur la page et sont envoyées à Google sous forme de données structurées.
+- Google Search Console : ajouter le site (préfixe d'URL), choisir la vérification par « balise HTML », coller le code `content="…"` dans la page admin (Réglages, « Code Google Search Console »), enregistrer, attendre 3 minutes, puis valider dans Search Console. Ensuite, dans « Sitemaps », envoyer `sitemap.xml`.
 - Aperçu de partage (WhatsApp, Facebook) : image `og-image.jpg` (1200 × 630). WhatsApp garde les anciens aperçus en mémoire quelque temps : pour vérifier, utiliser l'outil de débogage du partage de Facebook.

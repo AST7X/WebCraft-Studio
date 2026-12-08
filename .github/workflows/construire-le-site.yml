@@ -1,0 +1,41 @@
+# Reconstruit le site tout seul à chaque modification envoyée sur la branche main
+# (par exemple un prix changé depuis la page admin), puis enregistre les pages produites.
+# GitHub Pages met ensuite le site en ligne.
+name: Construire le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: construire-le-site
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construire les pages
+        run: python3 outils/construire_site.py
+
+      - name: Vérifier les pages (liens, prix remplacés, réglages complets)
+        run: python3 outils/verifier_site.py
+
+      - name: Enregistrer les pages mises à jour
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Les pages étaient déjà à jour."
+            exit 0
+          fi
+          git config user.name "WebCraftStudio (robot)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Site reconstruit automatiquement"
+          git pull --rebase origin main
+          git push origin HEAD:main
