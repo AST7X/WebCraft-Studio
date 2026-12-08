@@ -15,8 +15,9 @@ Votre espace admin : https://ast7x.github.io/WebCraft-Studio/admin/
 | Ajouter le code Google Search Console ou les statistiques | **Page admin**, onglet Réglages | Coller le code. |
 | Changer un texte, ajouter une page, une démo, un article | Demander à Claude | Ça touche aux fichiers de `source/`. |
 
-La page admin demande une **clé d’accès GitHub** (les étapes pour la créer sont sur la page de connexion).
-Sans cette clé, personne ne peut rien modifier.
+La page admin demande un **mot de passe**. La première fois, on y colle une clé d’accès GitHub et on choisit le mot de passe
+(les étapes sont sur la page). La clé est alors rangée **chiffrée** dans `admin/acces.json` : sans le mot de passe, elle ne sert à rien.
+Le mot de passe n’est écrit nulle part dans le projet.
 
 ## Comment ça marche
 
@@ -41,7 +42,7 @@ ils seraient remplacés à la prochaine construction.
 | `donnees/reglages.json` | Coordonnées, prix des formules et des options, délais, bandeau d’annonce, codes Google et statistiques |
 | `donnees/faq.json` | Les questions fréquentes de l’accueil |
 | `donnees/messages.json` | Les messages rapides de prospection (affichés seulement dans la page admin) |
-| `admin/` | La page admin |
+| `admin/` | La page admin, et `acces.json` (la clé GitHub chiffrée par le mot de passe) |
 | `source/pages/*.html` | Le texte de chaque page (`accueil.html` devient `index.html`, `blog.html` devient `blog/index.html`) |
 | `source/blog/*.html` | Un fichier par article de blog |
 | `source/intro-accueil.html` | L’intro animée de la première visite |

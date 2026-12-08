@@ -48,6 +48,7 @@ input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;bo
 #login details{margin-top:18px}
 #login summary{cursor:pointer;font-weight:600;color:var(--accent)}
 #login ol{padding-left:22px}#login li{margin:8px 0}
+.lnk{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:600}
 code{background:#ece5d4;padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-all}
 
 /* ---------- Mise en page de l'espace admin ---------- */
@@ -127,26 +128,42 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 <section id="login" class="hidden">
   <img class="logo" src="../logo.svg" alt="WebCraftStudio">
   <div class="card">
-    <h1>Espace admin</h1>
-    <p class="muted" style="margin-top:0">Réservé au propriétaire du site. Pour entrer, collez votre clé d’accès GitHub.</p>
-    <form id="login-f">
-      <label class="f">Clé d’accès<input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></label>
-      <button class="btn" type="submit" style="width:100%">Entrer</button>
-    </form>
+    <!-- Entrer avec le mot de passe -->
+    <div id="v-pass" class="hidden">
+      <h1>Espace admin</h1>
+      <p class="muted" style="margin-top:0">Réservé au propriétaire du site.</p>
+      <form id="pass-f">
+        <label class="f">Mot de passe<input type="password" id="pass" autocomplete="current-password" required></label>
+        <label style="display:flex;gap:10px;align-items:center;margin:-4px 0 14px"><input type="checkbox" id="rester" checked style="width:20px;height:20px"> Rester connecté sur cet appareil</label>
+        <button class="btn" type="submit" style="width:100%" id="pass-go">Entrer</button>
+      </form>
+      <p style="margin:16px 0 0"><button class="lnk" type="button" id="to-setup">Mot de passe oublié ou clé GitHub expirée ?</button></p>
+    </div>
+    <!-- Première fois : clé GitHub + choix du mot de passe -->
+    <div id="v-setup" class="hidden">
+      <h1 id="setup-h">Créer votre mot de passe</h1>
+      <p class="muted" style="margin-top:0">À faire une seule fois. Ensuite, le mot de passe suffit pour entrer, sur n’importe quel téléphone ou ordinateur.</p>
+      <form id="setup-f">
+        <label class="f">Clé d’accès GitHub <span>Comment l’obtenir : voir juste en dessous.</span><input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></label>
+        <label class="f">Nouveau mot de passe <span>Au moins 10 caractères, avec des lettres et des chiffres.</span><input type="password" id="np1" autocomplete="new-password" required></label>
+        <label class="f">Le même mot de passe, encore une fois<input type="password" id="np2" autocomplete="new-password" required></label>
+        <button class="btn" type="submit" style="width:100%" id="setup-go">Enregistrer et entrer</button>
+      </form>
+      <details>
+        <summary>Comment obtenir la clé d’accès GitHub ?</summary>
+        <ol>
+          <li>Connectez-vous à GitHub avec le compte <b>AST7X</b>.</li>
+          <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+          <li><b>Token name</b> : écrivez <code>Admin site</code>. <b>Expiration</b> : choisissez <b>1 an</b> (ou la durée la plus longue proposée).</li>
+          <li><b>Repository access</b> : choisissez <b>Only select repositories</b>, puis <b>WebCraft-Studio</b>.</li>
+          <li><b>Permissions → Repository permissions</b> : mettez <b>Contents</b> sur <b>Read and write</b> et <b>Actions</b> sur <b>Read-only</b>.</li>
+          <li>Cliquez sur <b>Generate token</b>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ici.</li>
+        </ol>
+        <p class="hint">La clé est enregistrée chiffrée avec votre mot de passe : sans le mot de passe, personne ne peut s’en servir. Si elle expire ou si vous oubliez le mot de passe, créez une nouvelle clé et revenez ici.</p>
+      </details>
+      <p style="margin:16px 0 0" id="back-wrap"><button class="lnk" type="button" id="to-pass">J’ai déjà un mot de passe</button></p>
+    </div>
     <div id="login-err" class="msg-err hidden"></div>
-    <p class="hint">La clé reste enregistrée sur cet appareil uniquement. Ne la donnez à personne : elle permet de modifier le site.</p>
-    <details>
-      <summary>Je n’ai pas encore de clé : comment l’obtenir ? (une seule fois)</summary>
-      <ol>
-        <li>Connectez-vous à GitHub avec le compte <b>AST7X</b>.</li>
-        <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
-        <li><b>Token name</b> : écrivez <code>Admin site</code>. <b>Expiration</b> : choisissez <b>1 an</b> (ou la durée la plus longue proposée).</li>
-        <li><b>Repository access</b> : choisissez <b>Only select repositories</b>, puis <b>WebCraft-Studio</b>.</li>
-        <li><b>Permissions → Repository permissions</b> : mettez <b>Contents</b> sur <b>Read and write</b> et <b>Actions</b> sur <b>Read-only</b>.</li>
-        <li>Cliquez sur <b>Generate token</b>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ici.</li>
-      </ol>
-      <p class="hint">Si vous perdez votre téléphone, supprimez la clé sur la même page GitHub : elle ne marchera plus. Il suffit d’en créer une nouvelle.</p>
-    </details>
   </div>
 </section>
 
@@ -240,6 +257,12 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
         <label class="f">Code GoatCounter (statistiques de visite) <span>Le nom choisi sur goatcounter.com, par exemple webcraftstudio. Laissez vide pour ne rien mesurer.</span><input type="text" id="r-stats" spellcheck="false"></label>
       </div>
       <div class="card">
+        <h3>Mot de passe de l’espace admin</h3>
+        <label class="f">Nouveau mot de passe <span>Au moins 10 caractères, avec des lettres et des chiffres.</span><input type="password" id="cp1" autocomplete="new-password"></label>
+        <label class="f">Le même, encore une fois<input type="password" id="cp2" autocomplete="new-password"></label>
+        <button class="btn ghost" type="button" id="cp-go">Changer le mot de passe</button>
+      </div>
+      <div class="card">
         <h3>Adresse du site</h3>
         <label class="f">Adresse <span>À changer seulement le jour où vous avez votre propre nom de domaine, et après l’avoir réglé sur GitHub (voir l’Aide).</span><input type="text" id="r-site" spellcheck="false"></label>
       </div>
@@ -279,13 +302,13 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       </div>
       <div class="card">
         <h3 style="margin-top:0">Sécurité</h3>
-        <p>Seule une personne qui a votre clé GitHub peut enregistrer. La page admin, elle, est visible à son adresse, mais sans clé elle n’affiche rien et ne permet rien. Elle n’est pas proposée à Google.</p>
+        <p>Il faut votre mot de passe pour entrer. Il n’est enregistré nulle part : il sert à déverrouiller votre clé GitHub, rangée chiffrée dans le projet. Sans le mot de passe, la page n’affiche rien et ne permet rien. Elle n’est pas proposée à Google.</p><p>Choisissez un mot de passe que vous n’utilisez nulle part ailleurs, et ne le donnez à personne. Si vous pensez que quelqu’un le connaît, changez-le ici (Réglages) ou supprimez la clé sur GitHub.</p>
         <p class="muted">Attention : le projet GitHub est public. Les prix, les questions et les messages rapides peuvent donc être lus par quelqu’un qui va sur GitHub. N’y écrivez jamais de mot de passe ni d’information privée sur un client.</p>
       </div>
       <div class="card">
         <h3 style="margin-top:0">Si quelque chose ne marche pas</h3>
         <p><b>« État du site : erreur »</b> : le site en ligne reste l’ancienne version, rien n’est cassé. Vérifiez la dernière modification (un prix vide, un mot spécial mal écrit comme <code>{{prix_vitrin}}</code>), corrigez et enregistrez à nouveau.</p>
-        <p><b>« Clé refusée »</b> : la clé a expiré ou a été supprimée. Créez-en une nouvelle (voir l’écran de connexion).</p>
+        <p><b>« La clé GitHub ne marche plus »</b> : elle a expiré (après 1 an) ou a été supprimée. Créez-en une nouvelle et choisissez à nouveau votre mot de passe, depuis l’écran de connexion.</p><p><b>Mot de passe oublié</b> : sur l’écran de connexion, touchez « Mot de passe oublié ou clé GitHub expirée ? ». Il faut alors une nouvelle clé GitHub.</p>
       </div>
     </section>
   </main>
@@ -325,7 +348,7 @@ function toast(t) {
 }
 
 /* ============ GitHub ============ */
-var TOKEN = store.get("wcs-admin-cle");
+var TOKEN = null;
 function gh(chemin, options) {
   options = options || {};
   options.headers = {"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
@@ -373,26 +396,131 @@ function refreshBar() {
 }
 window.addEventListener("beforeunload", function (e) { if (changes().length) { e.preventDefault(); e.returnValue = ""; } });
 
-/* ============ Connexion ============ */
-function showLogin(msg) {
-  $("#app").classList.add("hidden"); $("#login").classList.remove("hidden");
-  var er = $("#login-err"); er.classList.toggle("hidden", !msg); er.textContent = msg || "";
+/* ============ Connexion par mot de passe ============
+   La clé GitHub est chiffrée avec le mot de passe (PBKDF2 + AES-GCM) et rangée dans admin/acces.json.
+   Ce fichier est public, mais il ne sert à rien sans le mot de passe. Le mot de passe, lui, n'est enregistré nulle part. */
+var ACCES = null, ACCES_SHA = null, ITERATIONS = 600000;
+var b64 = function (u8) { var t = ""; for (var i = 0; i < u8.length; i++) t += String.fromCharCode(u8[i]); return btoa(t); };
+var unb64 = function (t) { var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+function cleDe(motdepasse, sel, iterations) {
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(motdepasse), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+    return crypto.subtle.deriveKey({name: "PBKDF2", salt: sel, iterations: iterations, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["encrypt", "decrypt"]);
+  });
 }
-$("#login-f").addEventListener("submit", function (e) {
+function chiffrer(texte, motdepasse) {
+  var sel = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  return cleDe(motdepasse, sel, ITERATIONS).then(function (k) {
+    return crypto.subtle.encrypt({name: "AES-GCM", iv: iv}, k, new TextEncoder().encode(texte));
+  }).then(function (c) {
+    return {version: 1, iterations: ITERATIONS, sel: b64(sel), iv: b64(iv), donnees: b64(new Uint8Array(c))};
+  });
+}
+function dechiffrer(a, motdepasse) {
+  return cleDe(motdepasse, unb64(a.sel), a.iterations).then(function (k) {
+    return crypto.subtle.decrypt({name: "AES-GCM", iv: unb64(a.iv)}, k, unb64(a.donnees));
+  }).then(function (t) { return new TextDecoder().decode(t); });
+}
+function motDePasseFaible(m) {
+  if (m.length < 10) return "Le mot de passe doit faire au moins 10 caractères.";
+  if (!/[a-zA-Z]/.test(m) || !/\d/.test(m)) return "Le mot de passe doit contenir des lettres et des chiffres.";
+  return null;
+}
+/* Lit admin/acces.json : d'abord par GitHub (toujours à jour), sinon sur le site. */
+function chargerAcces() {
+  return fetch(API + "/contents/admin/acces.json?ref=" + encodeURIComponent(BRANCHE), {headers: {"Accept": "application/vnd.github+json"}, cache: "no-store"})
+    .then(function (r) {
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error("api");
+      return r.json().then(function (j) { ACCES_SHA = j.sha; return JSON.parse(b64decode(j.content)); });
+    })
+    .catch(function () {
+      return fetch("acces.json", {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; });
+    });
+}
+function enregistrerAcces(a) {
+  var put = function () {
+    return gh("/contents/admin/acces.json", {method: "PUT", body: JSON.stringify(Object.assign({
+      message: "Admin : mot de passe de l’espace admin mis à jour", branch: BRANCHE,
+      content: b64encode(JSON.stringify(a, null, 2) + "\n")}, ACCES_SHA ? {sha: ACCES_SHA} : {}))});
+  };
+  // Récupère la version actuelle du fichier (nécessaire pour le remplacer).
+  return gh("/contents/admin/acces.json?ref=" + encodeURIComponent(BRANCHE)).then(function (j) { ACCES_SHA = j.sha; }, function () {})
+    .then(put).then(function (j) { ACCES_SHA = j.content.sha; ACCES = a; });
+}
+
+function garderCle(rester) {
+  store.del("wcs-admin-cle"); try { sessionStorage.removeItem("wcs-admin-cle"); } catch (e) {}
+  if (rester) store.set("wcs-admin-cle", TOKEN); else try { sessionStorage.setItem("wcs-admin-cle", TOKEN); } catch (e) {}
+}
+function cleGardee() {
+  var t = store.get("wcs-admin-cle"); if (t) return t;
+  try { return sessionStorage.getItem("wcs-admin-cle"); } catch (e) { return null; }
+}
+function oublierCle() { TOKEN = null; store.del("wcs-admin-cle"); try { sessionStorage.removeItem("wcs-admin-cle"); } catch (e) {} }
+
+function erreur(msg) { var er = $("#login-err"); er.classList.toggle("hidden", !msg); er.textContent = msg || ""; }
+function vue(nom, msg) {
+  $("#app").classList.add("hidden"); $("#login").classList.remove("hidden");
+  $("#v-pass").classList.toggle("hidden", nom !== "pass"); $("#v-setup").classList.toggle("hidden", nom !== "setup");
+  $("#setup-h").textContent = ACCES ? "Nouvelle clé ou nouveau mot de passe" : "Créer votre mot de passe";
+  $("#back-wrap").classList.toggle("hidden", !ACCES);
+  erreur(msg);
+  var f = nom === "pass" ? $("#pass") : $("#token"); setTimeout(function () { f.focus(); }, 50);
+}
+function showLogin(msg) { vue(ACCES ? "pass" : "setup", msg); }
+$("#to-setup").addEventListener("click", function () { vue("setup"); });
+$("#to-pass").addEventListener("click", function () { vue("pass"); });
+
+$("#pass-f").addEventListener("submit", function (e) {
   e.preventDefault();
-  TOKEN = $("#token").value.trim();
-  start(true);
-});
-$("#logout").addEventListener("click", function () {
-  if (changes().length && !confirm("Des modifications ne sont pas enregistrées. Sortir quand même ?")) return;
-  store.del("wcs-admin-cle"); TOKEN = null; ORIG = clone(D); $("#token").value = ""; showLogin();
+  var b = $("#pass-go"); b.disabled = true; b.textContent = "Vérification…"; erreur();
+  dechiffrer(ACCES, $("#pass").value).then(function (t) {
+    TOKEN = t; garderCle($("#rester").checked); $("#pass").value = ""; start();
+  }, function () {
+    erreur("Mot de passe incorrect.");
+  }).then(function () { b.disabled = false; b.textContent = "Entrer"; });
 });
 
-function start(nouvelle) {
+$("#setup-f").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var cle = $("#token").value.trim(), m1 = $("#np1").value, m2 = $("#np2").value;
+  var pb = motDePasseFaible(m1) || (m1 !== m2 ? "Les deux mots de passe ne sont pas identiques." : null);
+  if (pb) return erreur(pb);
+  var b = $("#setup-go"); b.disabled = true; b.textContent = "Enregistrement…"; erreur();
+  TOKEN = cle;
+  gh("").then(function (repo) {
+    if (!repo.permissions || !repo.permissions.push) throw Object.assign(new Error("perm"), {status: 403});
+    return chiffrer(cle, m1);
+  }).then(enregistrerAcces).then(function () {
+    garderCle(true); $("#token").value = $("#np1").value = $("#np2").value = "";
+    toast("Mot de passe enregistré ✓"); start();
+  }).catch(function (err) {
+    TOKEN = null;
+    erreur(err.status === 401 ? "Clé GitHub refusée : elle est incorrecte, a expiré ou a été supprimée." :
+      err.status === 403 || err.status === 404 ? "Cette clé ne permet pas de modifier le site. Vérifiez qu’elle donne accès au projet WebCraft-Studio avec « Contents : Read and write »." :
+      "Enregistrement impossible : " + err.message + ". Vérifiez votre connexion internet.");
+  }).then(function () { b.disabled = false; b.textContent = "Enregistrer et entrer"; });
+});
+
+$("#cp-go").addEventListener("click", function () {
+  var m1 = $("#cp1").value, m2 = $("#cp2").value;
+  var pb = motDePasseFaible(m1) || (m1 !== m2 ? "Les deux mots de passe ne sont pas identiques." : null);
+  if (pb) return alert(pb);
+  var b = this; b.disabled = true;
+  chiffrer(TOKEN, m1).then(enregistrerAcces).then(function () {
+    $("#cp1").value = $("#cp2").value = ""; toast("Nouveau mot de passe enregistré ✓");
+  }, function (err) { alert("Le changement n’a pas marché : " + err.message); }).then(function () { b.disabled = false; });
+});
+
+$("#logout").addEventListener("click", function () {
+  if (changes().length && !confirm("Des modifications ne sont pas enregistrées. Sortir quand même ?")) return;
+  oublierCle(); ORIG = clone(D); showLogin();
+});
+
+function start() {
   if (!TOKEN) return showLogin();
   gh("").then(function (repo) {
     if (!repo.permissions || !repo.permissions.push) throw Object.assign(new Error("perm"), {status: 403});
-    if (nouvelle) store.set("wcs-admin-cle", TOKEN);
     $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
     Promise.all([lire("reglages"), lire("faq"), lire("messages")]).then(function (r) {
       D = {reglages: r[0], faq: r[1], messages: r[2]}; ORIG = clone(D);
@@ -404,9 +532,8 @@ function start(nouvelle) {
     });
   }).catch(function (err) {
     if (err.status === 401 || err.status === 403 || err.status === 404) {
-      store.del("wcs-admin-cle");
-      showLogin(err.status === 401 ? "Clé refusée : elle est incorrecte, a expiré ou a été supprimée." :
-        "Cette clé ne permet pas de modifier le site. Vérifiez qu’elle donne accès au projet WebCraft-Studio avec « Contents : Read and write ».");
+      oublierCle();
+      vue("setup", "La clé GitHub liée à votre mot de passe ne marche plus (elle a sans doute expiré). Créez-en une nouvelle et choisissez votre mot de passe ci-dessous.");
     } else showLogin("Connexion impossible : " + err.message + ". Vérifiez votre connexion internet.");
   });
 }
@@ -690,7 +817,8 @@ $("#undo").addEventListener("click", function () {
   D = clone(ORIG); edition = null; renderAll();
 });
 
-start(false);
+TOKEN = cleGardee();
+chargerAcces().then(function (a) { ACCES = a; start(); }, function () { start(); });
 })();
 </script>
 </body>
