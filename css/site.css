@@ -146,6 +146,14 @@ details p{color:var(--muted);margin:10px 0 0;max-width:62ch}
 .rsw i,.themes i{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 2px rgba(255,255,255,.6)}
 .exb{display:inline-block;margin-bottom:10px;background:#d4ab5a;color:#22140d;border-radius:4px;padding:3px 10px;font:700 .8rem/1.4 var(--cond);letter-spacing:.08em;text-transform:uppercase}
 .case .pic.shot{padding:30px 20px}
+.case.demo .row{margin-top:14px}
+.case.demo .sty-l{margin:18px 0 8px;font-size:.92rem}
+.plus{margin-top:4px;border-top:1.5px solid var(--line)}
+.plus summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;cursor:pointer;font-weight:700;list-style:none}
+.plus summary::-webkit-details-marker{display:none}
+.plus summary::after{content:"+";font-size:1.4rem;line-height:1;transition:transform .25s}
+.plus[open] summary::after{transform:rotate(45deg)}
+.plus p{margin-top:0}
 .phone{display:block;width:min(240px,62vw);border-radius:34px;padding:8px;background:#0b0b0b;box-shadow:0 30px 60px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.18);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .phone img{display:block;width:100%;height:auto;border-radius:27px}
 @media (hover:hover){.case:hover .phone{transform:translateY(-6px) rotate(-1.5deg)}}
@@ -472,3 +480,5 @@ html .rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bez
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* Démos sur téléphone : titre et bouton « Essayer » d'abord, l'aperçu ensuite */
+@media (max-width:860px){.case.demo{display:flex;flex-direction:column}.case.demo .txt{order:-1;padding:24px 20px 8px}.case.demo .pic{min-height:0;padding:22px}.case.demo .phone{width:min(200px,56vw)}.case.demo .row .btn{width:100%}}

@@ -257,6 +257,7 @@ body.swap main{animation:swap .45s ease}
 .sect h2 em{color:var(--hi-t,var(--hi))}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
+.exq{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 
 /* Recherche */
 .srch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:22px;padding:14px;border-radius:calc(var(--r) + 6px);background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(0,0,0,.35)}
@@ -335,7 +336,7 @@ body.swap main{animation:swap .45s ease}
 </script>
 </head>
 <body>
-<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Résidence Les Hirondelles</span> est un hébergement imaginaire<span class="lg"> : nom, chambres, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button></div></div>
+<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Résidence Les Hirondelles</span> est un hébergement imaginaire<span class="lg"> : nom, chambres, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">← Quitter l’exemple</a></div></div>
 
 <header class="top" id="top"><div class="in">
   <a class="brand" href="#accueil" data-t="brand"></a>
@@ -451,7 +452,7 @@ body.swap main{animation:swap .45s ease}
   <span class="tag">Exemple</span><h2 id="ex-t">Ce site est un exemple</h2>
   <p><span data-t="name">Résidence Les Hirondelles</span> est un hébergement imaginaire. Tout fonctionne vraiment : choisissez vos dates et une chambre, essayez la réservation. Le message arrive chez WebCraftStudio, marqué « exemple ».</p>
   <p>Sur votre site, les demandes arrivent directement sur votre WhatsApp, avec vos chambres et vos prix.</p>
-  <div class="row"><button class="btn" type="button" data-close>Visiter l’exemple</button><button class="btn alt" type="button" data-theme-open>Changer de style</button><a class="btn alt" href="#exemple" data-close>Le même pour mon hôtel</a></div>
+  <div class="row"><button class="btn" type="button" data-close>Visiter l’exemple</button><button class="btn alt" type="button" data-theme-open>Changer de style</button><a class="btn alt" href="#exemple" data-close>Le même pour mon hôtel</a><a class="btn alt" href="../../demos.html">Quitter l’exemple</a></div>
 </div></div></dialog>
 
 <template id="cartTpl"><div class="pan" id="cart">
@@ -484,6 +485,11 @@ function bump(){const b=$("cartBtn");if(!b)return;b.classList.remove("bump");voi
 /* Fenêtres */
 document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c){const d=c.closest("dialog");if(d)d.close()}
   if(e.target.tagName==="DIALOG")e.target.close()});
+/* Liens vers une partie de la page : on défile sans ajouter d'étape à l'historique,
+   pour que le bouton Retour du téléphone quitte bien l'exemple. */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href");if(h.length<2)return;
+  const t=document.getElementById(h.slice(1));if(!t)return;e.preventDefault();const d=a.closest("dialog");if(d&&d.open)d.close();
+  t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 const ouvre=id=>{const d=$(id);if(!d.open)d.showModal()};
 /* Apparitions au défilement */
 const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");vu.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rv","on"),900+70*(+e.target.style.getPropertyValue("--i")||0))}}),{rootMargin:"0px 0px -8% 0px"});
@@ -519,7 +525,7 @@ function themes(cfg){
   document.addEventListener("click",e=>{const b=e.target.closest("#sty button,#ths button,#pth button");if(b){choisis(b.dataset.k,1);if(b.closest("#ths"))$("thDlg").close();toast("Style : "+cfg.themes.find(t=>t.k===b.dataset.k).n)}
     if(e.target.closest("[data-theme-open]")){const d=e.target.closest("dialog");if(d)d.close();ouvre("thDlg")}});
   $("exBtn").onclick=()=>ouvre("exDlg");
-  let k=new URLSearchParams(location.search).get("theme");if(!T.includes(k))try{k=localStorage.getItem(cfg.cle)}catch(e){}
+  let k=new URLSearchParams(location.search).get("theme");if(!T.includes(k)&&!cfg.defaut)try{k=localStorage.getItem(cfg.cle)}catch(e){}
   choisis(k);
   return()=>cur}
 
