@@ -435,3 +435,49 @@ footer .wrap>div:first-child{display:flex;flex-wrap:wrap;column-gap:0}
 
 /* ---------- Bandeau d'annonce (réglé depuis la page admin) ---------- */
 .annonce{background:var(--rust);color:#fff;text-align:center;font-weight:600;padding:10px 16px;font-size:.98rem;line-height:1.4}
+
+/* ---------- Animations au défilement et au survol ----------
+   Les éléments encore sous l'écran au chargement apparaissent en glissant quand on arrive dessus
+   (js/site.js leur ajoute .rv puis .in). Ceux déjà visibles ne bougent pas : rien ne clignote. */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+.rv.zoom{transform:scale(.94)}
+.rv.zoom.in{transform:none}
+.rv.left{transform:translateX(-30px)}
+.rv.left.in{transform:none}
+/* Le trait sous les titres se dessine. */
+section.s h2,.faq h2{position:relative}
+section.s h2.rv::after{content:"";position:absolute;left:0;bottom:-8px;height:3px;width:56px;border-radius:2px;background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform .8s .35s cubic-bezier(.2,.7,.2,1)}
+section.s h2.rv.in::after{transform:scaleX(1)}
+.cta h2.rv::after{left:50%;margin-left:-28px;background:#e9a36f}
+/* Étapes numérotées : le chiffre arrive avec un petit rebond. */
+.steps li.rv::before{transition:transform .6s calc(var(--i,0)*90ms + .2s) cubic-bezier(.3,1.6,.5,1);transform:scale(.3)}
+.steps li.rv.in::before{transform:none}
+
+/* Survol (ordinateur) : les cartes se soulèvent, les boutons brillent. */
+@media (hover:hover){
+  .card,.case,.flow li,.links a{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+  .card:hover,.case:hover,.flow li:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(23,39,27,.45);border-color:#c6b68f}
+  .card.pop:hover{transform:translateY(-6px) scale(1.01)}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background-color .2s}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .btn:hover::after{left:130%}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #1f4a28}
+  .btn.ghost:hover{box-shadow:0 6px 0 var(--line)}
+  .btn:active{transform:translateY(2px)}
+  .top nav a{transition:color .2s}
+}
+/* En-tête : une ombre douce apparaît quand on descend dans la page. */
+.top{transition:box-shadow .3s,background-color .3s}
+.top.scrolled{box-shadow:0 8px 24px -16px rgba(23,39,27,.45);background:rgba(243,238,227,.98)}
+/* Articles du blog : barre de lecture en haut de l'écran. */
+.lecture{position:fixed;left:0;top:0;height:3px;width:100%;z-index:40;background:var(--rust);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+/* Pendant l'apparition, garder ces transitions même sur les cartes (le script retire .rv ensuite). */
+html .rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+
+/* Si la personne a demandé « moins d'animations » sur son appareil : on coupe tout. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}

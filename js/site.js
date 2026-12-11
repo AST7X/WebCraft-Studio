@@ -142,6 +142,48 @@ document.querySelectorAll(".obj").forEach(function(o){
   o.innerHTML='<div class="w3">'+h+sp()+'</div>';
 });
 
+/* ---------- Animations au défilement ---------- */
+/* Les blocs encore sous l'écran apparaissent en glissant quand on arrive dessus, les uns après les autres.
+   Rien ne bouge si la personne a demandé « moins d'animations » sur son appareil. */
+var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!calme&&"IntersectionObserver" in window){
+  var compte=function(el){ // les prix comptent jusqu'à leur valeur
+    var t=el.firstChild;if(!t||t.nodeType!==3)return;
+    var fin=parseInt(t.nodeValue.replace(/\D/g,""),10);if(!fin)return;
+    var reste=t.nodeValue.replace(/[\d\s  ]+/,""),d=900,t0=null;
+    var pas=function(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),v=Math.round(fin*(1-Math.pow(1-k,3)));
+      t.nodeValue=v.toLocaleString("fr-FR").replace(/\s/g," ")+" "+reste.trim()+(reste.trim()?" ":"");if(k<1)requestAnimationFrame(pas);else t.nodeValue=fin.toLocaleString("fr-FR").replace(/\s/g," ")+" "};
+    requestAnimationFrame(pas);
+  };
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;var el=e.target;obs.unobserve(el);el.classList.add("in");
+    el.querySelectorAll(".price").forEach(compte);
+    setTimeout(function(){el.classList.remove("rv","in","zoom","left");el.style.removeProperty("--i")},1400+(+el.style.getPropertyValue("--i")||0)*90);
+  })},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  var bas=window.innerHeight;
+  [["main section.s h2,.faq>h2,.more-posts h2",""],
+   [".grid>*,.steps li,.flow li,.faq details,.opts>label,.acts>label,.post,.case,.more-posts a,.pay2>*,.duo>*",""],
+   [".cta","zoom"],[".page-h .obj","zoom"]].forEach(function(g){
+    document.querySelectorAll(g[0]).forEach(function(el){
+      if(el.closest(".rv")||el.getBoundingClientRect().top<bas)return; // déjà visible au chargement : on n'y touche pas
+      var freres=Array.prototype.filter.call(el.parentNode.children,function(x){return x.matches(g[0])});
+      el.style.setProperty("--i",Math.min(freres.indexOf(el),5));
+      el.classList.add("rv");if(g[1])el.classList.add(g[1]);obs.observe(el);
+    });
+  });
+}
+
+/* ---------- En-tête : ombre quand on descend ; articles : barre de lecture ---------- */
+var top_=document.querySelector(".top"),art=document.querySelector(".p-article .art"),barre=null,prevu=false;
+if(art&&!calme){barre=document.createElement("div");barre.className="lecture";barre.setAttribute("aria-hidden","true");document.body.appendChild(barre)}
+var defile=function(){
+  prevu=false;
+  if(top_)top_.classList.toggle("scrolled",window.scrollY>8);
+  if(barre){var r=art.getBoundingClientRect(),h=r.height-window.innerHeight;barre.style.transform="scaleX("+Math.max(0,Math.min(1,h>0?-r.top/h:1))+")"}
+};
+window.addEventListener("scroll",function(){if(!prevu){prevu=true;requestAnimationFrame(defile)}},{passive:true});
+defile();
+
 /* ---------- Économie de batterie ---------- */
 /* Les animations hors de l'écran sont mises en pause. */
 if("IntersectionObserver" in window){
