@@ -35,7 +35,7 @@ for dossier in ("", "blog"):
     for nom in os.listdir(os.path.join(RACINE, dossier)):
         if nom.endswith(".html"):
             pages.append(os.path.join(dossier, nom))
-pages += ["demo/restaurant/index.html", "admin/index.html"]
+pages += ["demo/restaurant/index.html", "demo/boutique/index.html", "demo/salon/index.html", "demo/hotel/index.html", "admin/index.html"]
 
 for page in pages:
     texte = open(os.path.join(RACINE, page), encoding="utf-8").read()

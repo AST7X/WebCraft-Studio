@@ -322,5 +322,26 @@ def construire():
     print(f"Site construit : {len(plan) - len(articles)} pages, {len(articles)} articles.")
 
 
+def prix_des_demos():
+    """Met à jour les prix écrits dans les démos (<b data-prix="vitrine">, "business+reservation"…)."""
+    tous = {k: f["prix"] for k, f in REGLAGES["formules"].items()}
+    tous.update(REGLAGES["options"])
+    dossier = os.path.join(RACINE, "demo")
+    for nom in sorted(os.listdir(dossier)):
+        chemin = os.path.join(dossier, nom, "index.html")
+        if not os.path.isfile(chemin):
+            continue
+        with open(chemin, encoding="utf-8") as f:
+            texte = f.read()
+        def prix(m):
+            total = sum(tous.get(k.strip(), 0) for k in m.group(2).split("+"))
+            return f'{m.group(1)}{nombre(total)} FCFA</b>'
+        nouveau = re.sub(r'(<b data-prix="([a-z+]+)">)[^<]*</b>', prix, texte)
+        if nouveau != texte:
+            with open(chemin, "w", encoding="utf-8") as f:
+                f.write(nouveau)
+
+
 if __name__ == "__main__":
     construire()
+    prix_des_demos()

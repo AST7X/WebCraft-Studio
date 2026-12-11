@@ -47,6 +47,7 @@ ils seraient remplacés à la prochaine construction.
 | `source/blog/*.html` | Un fichier par article de blog |
 | `source/intro-accueil.html` | L’intro animée de la première visite |
 | `demo/restaurant/` | La démo de site de restaurant (5 styles) |
+| `demo/boutique/`, `demo/salon/`, `demo/hotel/` | Les démos boutique, salon et hôtel (3 styles chacune) |
 | `outils/recuperer_reglages.py` | Copie les réglages de Supabase dans `donnees/` |
 | `outils/construire_site.py` | Le programme qui fabrique le site. Contient aussi le menu, l’en-tête et le pied de page communs |
 | `css/site.css`, `js/site.js`, `js/stats.js` | Apparence, simulateur et animations, statistiques de visite |
@@ -140,6 +141,20 @@ Cinq thèmes, choisis par l'adresse :
 | Express | fast-food, dibiterie, burgers, pizzas | `demo/restaurant/?theme=express` |
 
 Pour livrer un vrai client : copier le dossier, mettre son thème par défaut (bloc `:root` en haut du CSS), retirer le bandeau « exemple », le sélecteur de thème et la partie « Vous avez un restaurant ? », puis remplacer le numéro WhatsApp (`WA`), le restaurant (`SHOPS` : nom, textes, carte), les quartiers (`ZONES`) et les horaires (`HOURS`).
+
+## Démos boutique, salon et hôtel
+
+Même principe que le restaurant : un établissement imaginaire par style, tout fonctionne, les messages partent sur WhatsApp marqués « exemple ». Pas référencées par Google (`noindex`).
+
+| Démo | Styles (`?theme=…`) | Ce qu'on teste |
+|---|---|---|
+| `demo/boutique/` | `wax` (mode), `beaute` (cosmétiques), `tech` (téléphones) | catalogue, tailles et couleurs, panier, livraison par quartier |
+| `demo/salon/` | `tresses` (coiffure), `barbier`, `ongles` (ongles et spa) | prestations, choix de la personne, du jour et de l'heure |
+| `demo/hotel/` | `residence` (meublé), `affaires` (hôtel), `lodge` (écolodge) | dates, prix total, remises long séjour, options |
+
+Les prix « Ce site peut être le vôtre » (`<b data-prix="…">`) sont mis à jour tout seuls à chaque construction du site, d'après la page admin. L'image `apercu.jpg` de chaque dossier sert sur la page Démos.
+
+Pour livrer un vrai client : copier le dossier, garder un seul style, retirer le bandeau « exemple », le sélecteur de style et la partie « Ce site peut être le vôtre », puis remplacer le numéro WhatsApp (`WA`), supprimer `TAG`, et mettre ses textes et ses prix dans `SITES`.
 
 ## Simulateur de prix (`source/pages/tarifs.html`)
 
