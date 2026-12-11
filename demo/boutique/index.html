@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Maison Kadia – exemple</title>
+<title>Kanté Mobile – exemple</title>
 <meta name="description" content="Exemple de boutique en ligne créé par WebCraftStudio : catalogue, tailles et couleurs, panier, commande sur WhatsApp et paiement Orange Money. Boutique imaginaire.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WebCraftStudio">
@@ -257,6 +257,7 @@ body.swap main{animation:swap .45s ease}
 .sect h2 em{color:var(--hi-t,var(--hi))}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
+.exq{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 
 /* Catalogue */
 .chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px;align-items:end}
@@ -320,14 +321,14 @@ body.swap main{animation:swap .45s ease}
 @media (max-width:420px){.prods{grid-template-columns:1fr 1fr;gap:10px}.prod .pn{font-size:16px}.prod .pd{display:none}.prod .tx{padding:10px 10px 2px}.prod .ft{padding:6px 10px 10px}.sws{padding:0 10px}.add{width:36px;height:36px;font-size:19px}.prod .price{font-size:14px}.prod .ft{gap:4px}}
 </style>
 <script>
-{const T=["wax","beaute","tech"];let t=new URLSearchParams(location.search).get("theme");try{if(!T.includes(t))t=localStorage.getItem("wcs-boutique-theme")}catch(e){}if(T.includes(t))document.documentElement.dataset.style=t}
+{const T=["tech","wax","beaute"];let t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.style=T.includes(t)?t:"tech"}
 </script>
 </head>
 <body>
-<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Maison Kadia</span> est une boutique imaginaire<span class="lg"> : nom, produits, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button></div></div>
+<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Kanté Mobile</span> est une boutique imaginaire<span class="lg"> : nom, produits, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">← Quitter l’exemple</a></div></div>
 
 <header class="top" id="top"><div class="in">
-  <a class="brand" href="#accueil" data-t="brand">Maison <span>Kadia</span></a>
+  <a class="brand" href="#accueil" data-t="brand">Kanté <span>Mobile</span></a>
   <nav aria-label="Menu"><a href="#catalogue">Catalogue</a><a href="#commander">Comment commander</a><a href="#infos">Livraison et horaires</a><a href="#exemple">Le même site ?</a></nav>
   <div class="tools">
     <button class="tag exb" type="button" id="exBtn" aria-haspopup="dialog">Exemple</button>
@@ -340,8 +341,8 @@ body.swap main{animation:swap .45s ease}
 <section class="hero band" id="accueil"><div class="in">
   <div>
     <div class="status" id="status"><i></i><span>…</span></div>
-    <span class="eye" data-t="eye">Mode africaine · Bamako</span>
-    <h1 data-t="h1">Le wax qui vous <em>ressemble</em></h1>
+    <span class="eye" data-t="eye">Téléphones et accessoires · Bamako</span>
+    <h1 data-t="h1">Le bon téléphone, <em>au bon prix</em></h1>
     <p data-t="hp">…</p>
     <div class="facts" data-t="facts"></div>
   </div>
@@ -399,7 +400,7 @@ body.swap main{animation:swap .45s ease}
   <div>
     <span class="tag" style="background:var(--on-hi);color:var(--hi)">Ceci est un exemple</span>
     <h2 style="margin-top:12px">Vous vendez des produits ? Ce site peut être <em>le vôtre.</em></h2>
-    <p><span data-t="name">Maison Kadia</span> n’existe pas : c’est un exemple créé par WebCraftStudio. Nous faisons le même site avec votre nom, vos produits, vos photos et vos prix. Vos clients commandent sans vous appeler, et les commandes arrivent sur <b>votre</b> WhatsApp.</p>
+    <p><span data-t="name">Kanté Mobile</span> n’existe pas : c’est un exemple créé par WebCraftStudio. Nous faisons le même site avec votre nom, vos produits, vos photos et vos prix. Vos clients commandent sans vous appeler, et les commandes arrivent sur <b>votre</b> WhatsApp.</p>
     <div class="prices">
       <div><span>Site vitrine : vos produits, vos horaires, bouton WhatsApp</span><b data-prix="vitrine">75 000 FCFA</b></div>
       <div><span>Boutique complète avec panier et commande, comme cet exemple</span><b data-prix="boutique">300 000 FCFA</b></div>
@@ -421,7 +422,7 @@ body.swap main{animation:swap .45s ease}
 </div></section>
 </main>
 
-<footer><div class="in"><span><span data-t="name">Maison Kadia</span> est une boutique imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako · <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a> · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
+<footer><div class="in"><span><span data-t="name">Kanté Mobile</span> est une boutique imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako · <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a> · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
 <button class="thf" type="button" data-theme-open aria-label="Changer le style du site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg><span>Styles</span></button>
 <a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire à la boutique sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1.2 1.2c-.9.9-2.4 1.1-3.6.5a14.6 14.6 0 0 1-6.9-6.9c-.6-1.2-.4-2.7.5-3.6z" fill="currentColor"/></svg><span>WhatsApp</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -442,13 +443,13 @@ body.swap main{animation:swap .45s ease}
 <dialog id="exDlg" class="exd" aria-labelledby="ex-t"><div class="dl"><div class="body">
   <button class="x" type="button" data-close aria-label="Fermer">×</button>
   <span class="tag">Exemple</span><h2 id="ex-t">Ce site est un exemple</h2>
-  <p><span data-t="name">Maison Kadia</span> est une boutique imaginaire. Tout fonctionne vraiment : ajoutez des produits, essayez la commande. Le message arrive chez WebCraftStudio, marqué « exemple ».</p>
+  <p><span data-t="name">Kanté Mobile</span> est une boutique imaginaire. Tout fonctionne vraiment : ajoutez des produits, essayez la commande. Le message arrive chez WebCraftStudio, marqué « exemple ».</p>
   <p>Sur votre site, les commandes arrivent directement sur votre WhatsApp, avec vos produits, vos photos et vos prix.</p>
-  <div class="row"><button class="btn" type="button" data-close>Visiter l’exemple</button><button class="btn alt" type="button" data-theme-open>Changer de style</button><a class="btn alt" href="#exemple" data-close>Le même pour ma boutique</a></div>
+  <div class="row"><button class="btn" type="button" data-close>Visiter l’exemple</button><button class="btn alt" type="button" data-theme-open>Changer de style</button><a class="btn alt" href="#exemple" data-close>Le même pour ma boutique</a><a class="btn alt" href="../../demos.html">Quitter l’exemple</a></div>
 </div></div></dialog>
 
 <template id="cartTpl"><div class="pan" id="cart">
-  <h3>Votre panier</h3><p class="sub"><span data-t="name">Maison Kadia</span> · exemple</p>
+  <h3>Votre panier</h3><p class="sub"><span data-t="name">Kanté Mobile</span> · exemple</p>
   <ul class="lines" id="lines"></ul>
   <p class="empty" id="empty">Votre panier est vide.<br>Touchez un produit pour l’ajouter.</p>
   <div class="free" id="free"></div>
@@ -483,6 +484,11 @@ function bump(){const b=$("cartBtn");if(!b)return;b.classList.remove("bump");voi
 /* Fenêtres */
 document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c){const d=c.closest("dialog");if(d)d.close()}
   if(e.target.tagName==="DIALOG")e.target.close()});
+/* Liens vers une partie de la page : on défile sans ajouter d'étape à l'historique,
+   pour que le bouton Retour du téléphone quitte bien l'exemple. */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href");if(h.length<2)return;
+  const t=document.getElementById(h.slice(1));if(!t)return;e.preventDefault();const d=a.closest("dialog");if(d&&d.open)d.close();
+  t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 const ouvre=id=>{const d=$(id);if(!d.open)d.showModal()};
 /* Apparitions au défilement */
 const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");vu.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rv","on"),900+70*(+e.target.style.getPropertyValue("--i")||0))}}),{rootMargin:"0px 0px -8% 0px"});
@@ -518,7 +524,7 @@ function themes(cfg){
   document.addEventListener("click",e=>{const b=e.target.closest("#sty button,#ths button,#pth button");if(b){choisis(b.dataset.k,1);if(b.closest("#ths"))$("thDlg").close();toast("Style : "+cfg.themes.find(t=>t.k===b.dataset.k).n)}
     if(e.target.closest("[data-theme-open]")){const d=e.target.closest("dialog");if(d)d.close();ouvre("thDlg")}});
   $("exBtn").onclick=()=>ouvre("exDlg");
-  let k=new URLSearchParams(location.search).get("theme");if(!T.includes(k))try{k=localStorage.getItem(cfg.cle)}catch(e){}
+  let k=new URLSearchParams(location.search).get("theme");if(!T.includes(k)&&!cfg.defaut)try{k=localStorage.getItem(cfg.cle)}catch(e){}
   choisis(k);
   return()=>cur}
 
@@ -712,10 +718,10 @@ function vitrine(){const it=tous();let g='<rect width="1200" height="300" fill="
 
 /* ===== Mise en place ===== */
 const ICO={wax:"🧵",beaute:"🌿",tech:"📱"};
-themes({cle:"wcs-boutique-theme",
-  themes:[{k:"wax",n:"Mode et wax",d:"Robes, chemises, tissus et accessoires.",ico:ICO.wax,c:["#1d2d6b","#f2b134","#d9442b","#fffaf3"]},
-          {k:"beaute",n:"Beauté naturelle",d:"Karité, savons, huiles, maquillage et encens.",ico:ICO.beaute,c:["#3b2420","#eebba5","#8e3b46","#fdf9f6"]},
-          {k:"tech",n:"Téléphones",d:"Smartphones, écouteurs, chargeurs et montres.",ico:ICO.tech,c:["#0d1321","#3ee08f","#2563eb","#f5f7fb"]}],
+themes({cle:"wcs-boutique-theme",defaut:1,
+  themes:[{k:"tech",n:"Téléphones",d:"Smartphones, écouteurs, chargeurs et montres.",ico:ICO.tech,c:["#0d1321","#3ee08f","#2563eb","#f5f7fb"]},
+          {k:"wax",n:"Mode et wax",d:"Robes, chemises, tissus et accessoires.",ico:ICO.wax,c:["#1d2d6b","#f2b134","#d9442b","#fffaf3"]},
+          {k:"beaute",n:"Beauté naturelle",d:"Karité, savons, huiles, maquillage et encens.",ico:ICO.beaute,c:["#3b2420","#eebba5","#8e3b46","#fdf9f6"]}],
   sites:SITES,
   rendu(s){S=s;cat=0;q="";$("q").value="";CART=[];
     const e=etat(S.H);$("status").className="status"+(e.o?" open":"");$("status").lastElementChild.textContent=e.t;horaires(S.H,"hours");
