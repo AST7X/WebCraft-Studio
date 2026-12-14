@@ -23,9 +23,9 @@
 /* BOUTIQUE D'EXEMPLE : un catalogue qu'on parcourt comme sur une appli, et une commande qui part sur WhatsApp.
    THÈMES : un par type de boutique (mode wax, beauté, téléphones). Le thème vient de ?theme=… dans l'adresse, sinon du dernier choisi.
    Pour un client : garder un seul thème, supprimer le sélecteur, mettre ses produits, ses photos et son numéro. */
-:root{color-scheme:light;--wa:#1f8a4c;--bf:Figtree,system-ui,sans-serif;
+:root{color-scheme:light;--wa:#1a7a43;--bf:Figtree,system-ui,sans-serif;
   --bg:#fffaf3;--ink:#1c1a33;--muted:#5d5873;--card:#f8efe1;--line:#ecdfcc;
-  --dark:#1d1b4b;--dark2:#2e2c6a;--hi:#f2b134;--on-hi:#1d1b4b;--hi-t:#b97a06;--acc:#d9442b;--on-acc:#fff;--cream:#fdf6ea;--soft:#cfcbe8;
+  --dark:#1d1b4b;--dark2:#2e2c6a;--hi:#f2b134;--on-hi:#1d1b4b;--hi-t:#b97a06;--acc:#c63f25;--on-acc:#fff;--cream:#fdf6ea;--soft:#cfcbe8;
   --hf:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--hw1:800;--em:normal;--r:20px}
 :root[data-style=beaute]{--bg:#fdf9f6;--ink:#2c1c19;--muted:#6f5852;--card:#f6ece6;--line:#eadbd2;
   --dark:#3b2420;--dark2:#563a33;--hi:#eebba5;--on-hi:#3b2420;--hi-t:#a5543c;--acc:#8e3b46;--on-acc:#fff;--cream:#fbf3ee;--soft:#e3cfc6;
@@ -258,6 +258,7 @@ body.swap main{animation:swap .45s ease}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
 .exq{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sect .eye{color:color-mix(in srgb,var(--hi-t,var(--hi)) 72%,var(--ink))}
 
 /* Catalogue */
 .chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px;align-items:end}
@@ -647,6 +648,10 @@ tech:{name:"Kanté Mobile",brand:"Kanté <span>Mobile</span>",eye:"Téléphones 
 
 /* ===== Catalogue, fiche produit, panier ===== */
 let S,cat=0,q="",CART=[],zone=0,pay="Orange Money",cur=null,cq=1;
+/* Le panier est gardé sur le téléphone (un par boutique), même si on recharge la page */
+const cleP=()=>"wcs-boutique-panier-"+S.name;
+const garde=()=>{try{localStorage.setItem(cleP(),JSON.stringify(CART))}catch(e){}};
+const reprend=()=>{try{const v=JSON.parse(localStorage.getItem(cleP())||"[]");return Array.isArray(v)?v.filter(l=>find(l.id)&&l.q>0):[]}catch(e){return[]}};
 const tous=()=>S.cats.flatMap(c=>c.items);
 const find=id=>tous().find(p=>p.id===id);
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
@@ -677,7 +682,7 @@ $("pd-m").onclick=()=>{if(cq>1){cq--;majFiche()}};$("pd-pl").onclick=()=>{if(cq<
 $("pd-add").onclick=()=>{const r=choixDe(),op=[...(r.c&&cur.cl.length>1?[r.c[0]]:[]),...r.o.filter(c=>c[0]!=="Taille unique").map(c=>c[0])].join(" · "),key=cur.id+"|"+op;
   const l=CART.find(x=>x.key===key);if(l)l.q+=cq;else CART.push({key,id:cur.id,n:cur.n,op,c:r.c,u:prixFiche(),q:cq});
   $("prodDlg").close();panier();bump();toast(cur.n+" ajouté au panier")};
-function panier(){const n=CART.reduce((s,l)=>s+l.q,0),sub=CART.reduce((s,l)=>s+l.u*l.q,0),z=ZONES[zone],liv=zone===0||sub>=S.free?0:z[1];
+function panier(){garde();const n=CART.reduce((s,l)=>s+l.q,0),sub=CART.reduce((s,l)=>s+l.u*l.q,0),z=ZONES[zone],liv=zone===0||sub>=S.free?0:z[1];
   $("cartN").textContent=n;
   if(!$("cart"))return;
   $("lines").innerHTML=CART.map((l,i)=>`<li>${dessin(find(l.id)||{k:"sac",a:"#ccc",b:"#999"},l.c)}<div><span class="nm">${esc(l.n)}</span><span class="op">${esc(l.op)}</span></div><div class="qc"><span class="price">${fmt(l.u*l.q)}</span><span class="mini"><button type="button" data-m="${i}" aria-label="Moins">−</button><span>${l.q}</span><button type="button" data-p="${i}" aria-label="Plus">+</button></span></div></li>`).join("");
@@ -723,7 +728,7 @@ themes({cle:"wcs-boutique-theme",defaut:1,
           {k:"wax",n:"Mode et wax",d:"Robes, chemises, tissus et accessoires.",ico:ICO.wax,c:["#1d2d6b","#f2b134","#d9442b","#fffaf3"]},
           {k:"beaute",n:"Beauté naturelle",d:"Karité, savons, huiles, maquillage et encens.",ico:ICO.beaute,c:["#3b2420","#eebba5","#8e3b46","#fdf9f6"]}],
   sites:SITES,
-  rendu(s){S=s;cat=0;q="";$("q").value="";CART=[];
+  rendu(s){S=s;cat=0;q="";$("q").value="";CART=reprend();
     const e=etat(S.H);$("status").className="status"+(e.o?" open":"");$("status").lastElementChild.textContent=e.t;horaires(S.H,"hours");
     $("zonesL").innerHTML=ZONES.slice(1).map(z=>`<li><span>${z[0]}</span><span>${fmt(z[1])}</span></li>`).join("");
     $("revs").innerHTML=S.rev.map(r=>`<figure class="rev"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><p>« ${esc(r[0])} »</p><cite>${esc(r[1])}</cite></figure>`).join("");

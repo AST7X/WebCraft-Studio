@@ -23,7 +23,7 @@
 /* SALON D'EXEMPLE : la carte des prestations, et un rendez-vous pris en trois touches qui part sur WhatsApp.
    THÈMES : un par type de salon (coiffure et tresses, barbier, ongles et spa). Le thème vient de ?theme=… dans l'adresse, sinon du dernier choisi.
    Pour un client : garder un seul thème, supprimer le sélecteur, mettre ses prestations, ses photos et son numéro. */
-:root{color-scheme:light;--wa:#1f8a4c;--bf:Figtree,system-ui,sans-serif;
+:root{color-scheme:light;--wa:#1a7a43;--bf:Figtree,system-ui,sans-serif;
   --bg:#fff9f5;--ink:#2a1324;--muted:#6e5566;--card:#f7ece6;--line:#ecdcd4;
   --dark:#3a1530;--dark2:#552443;--hi:#f4a259;--on-hi:#3a1530;--hi-t:#b25a14;--acc:#c0395b;--on-acc:#fff;--cream:#fff4ec;--soft:#e7c9d6;
   --hf:Fraunces,Georgia,serif;--hw:600;--hw1:500;--em:italic;--r:22px}
@@ -259,6 +259,7 @@ body.swap main{animation:swap .45s ease}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
 .exq{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sect .eye{color:color-mix(in srgb,var(--hi-t,var(--hi)) 72%,var(--ink))}
 
 /* Prestations */
 .shop{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start;margin-top:24px}
