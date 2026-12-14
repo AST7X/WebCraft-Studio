@@ -28,7 +28,7 @@
    LAYOUT ordinateur : titre puis table pleine largeur, carte à gauche et panier collant à droite ; téléphone : tout empilé, panier en tiroir depuis une barre en bas */
 /* THÈMES : un par type de restaurant. Le thème vient de ?theme=… dans l'adresse, sinon du dernier choisi, sinon Bogolan.
    Pour un client, garder un seul bloc et supprimer le sélecteur. */
-:root{color-scheme:light dark;--wa:#1f8a4c;--bf:Figtree,system-ui,sans-serif;
+:root{color-scheme:light dark;--wa:#1a7a43;--bf:Figtree,system-ui,sans-serif;
   --bg:light-dark(#fffcf7,#17100b);--ink:light-dark(#22150e,#f6ece1);--muted:light-dark(#6b5446,#c9b5a5);--card:light-dark(#f8f1e7,#211610);--line:light-dark(#e8ddcf,#36271c);--chili:light-dark(#8e2c1a,#e8957a);--on-chili:light-dark(#fff,#1a110c);
   --earth:#22140d;--earth2:#33221a;--ochre:#d4ab5a;--on-acc:#22140d;--cream:#f6ece1;--soft:#e6d5c3;--hf:Fraunces,Georgia,serif;--hw:500;--hw1:400;--em:italic}
 :root[data-style=maquis]{--bg:light-dark(#fbfaf5,#0b1d17);--ink:light-dark(#10241d,#eef3ee);--muted:light-dark(#4d6359,#a9bfb4);--card:light-dark(#f1f4ec,#11291f);--line:light-dark(#dfe6da,#21392f);--chili:light-dark(#c9481a,#ff9b6a);--on-chili:light-dark(#fff,#0b1d17);
@@ -90,6 +90,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ex b{font-weight:700}
 .ex a{font-weight:700;white-space:nowrap}
 .exq{text-decoration:underline;text-underline-offset:3px}
+/* Sur fond clair, l’ocre est assombri pour rester lisible */
+.sect .eye,.story .eye,.sect h2 em,.story h2 em{color:color-mix(in srgb,var(--ochre) 45%,var(--ink))}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--ochre);color:var(--on-acc);font-size:13px;font-weight:700;white-space:nowrap}
 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--on-acc)}
 /* En-tête */

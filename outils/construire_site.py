@@ -256,7 +256,7 @@ def construire():
                 cartes.append(f'''    <article class="card post"><small>{e(a["categorie"])} · {a["lecture"]} min</small><h3><a href="{a["slug"]}.html">{e(a["titre"])}</a></h3>
       <p>{e(a["resume"])}</p>
       <a class="more" href="{a["slug"]}.html">Lire l’article →</a></article>''')
-            corps = corps.replace("<!-- LISTE_ARTICLES -->", "\n".join(cartes).lstrip())
+            corps = corps.replace("<!-- LISTE_ARTICLES -->", '<h2 class="vh">Tous les articles</h2>\n' + "\n".join(cartes).lstrip())
         actif = menu if any(menu == m[0] for m in MENU) else ""
         page = (tete(pre, infos["titre"], infos["description"], url, extra=extra, og_titre=infos.get("partage"))
                 + f'\n<body class="p-{cle}" data-page="{cle}">\n' + debut

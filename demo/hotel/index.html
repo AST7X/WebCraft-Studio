@@ -23,15 +23,15 @@
 /* HÔTEL D'EXEMPLE : on choisit ses dates, on compare les chambres avec le prix total, et la demande part sur WhatsApp.
    THÈMES : un par type d'hébergement (résidence meublée, hôtel d'affaires, écolodge). Le thème vient de ?theme=… dans l'adresse, sinon du dernier choisi.
    Pour un client : garder un seul thème, supprimer le sélecteur, mettre ses chambres, ses photos, ses prix et son numéro. */
-:root{color-scheme:light;--wa:#1f8a4c;--bf:Figtree,system-ui,sans-serif;
+:root{color-scheme:light;--wa:#1a7a43;--bf:Figtree,system-ui,sans-serif;
   --bg:#fbf9f5;--ink:#15263a;--muted:#55657a;--card:#f1ede4;--line:#e3ddd0;
-  --dark:#18324a;--dark2:#24476a;--hi:#f0c987;--on-hi:#18324a;--hi-t:#a0691a;--acc:#c8603a;--on-acc:#fff;--cream:#f8f3ea;--soft:#bccbd9;
+  --dark:#18324a;--dark2:#24476a;--hi:#f0c987;--on-hi:#18324a;--hi-t:#a0691a;--acc:#b5532f;--on-acc:#fff;--cream:#f8f3ea;--soft:#bccbd9;
   --hf:Fraunces,Georgia,serif;--hw:600;--hw1:500;--em:italic;--r:22px}
 :root[data-style=affaires]{--bg:#f7f7f8;--ink:#111827;--muted:#4b5563;--card:#ecedf0;--line:#dcdee3;
   --dark:#111827;--dark2:#1f2937;--hi:#c9a96e;--on-hi:#111827;--hi-t:#8a6a2e;--acc:#0f766e;--on-acc:#fff;--cream:#f3f4f6;--soft:#a7b0bf;
   --hf:Manrope,system-ui,sans-serif;--hw:800;--hw1:800;--em:normal;--r:12px;--r-btn:10px}
 :root[data-style=lodge]{--bg:#fbf6ee;--ink:#2e2216;--muted:#6b5a47;--card:#f2e8d8;--line:#e4d6c0;
-  --dark:#3b2a1a;--dark2:#58402a;--hi:#e9b44c;--on-hi:#3b2a1a;--hi-t:#9a6a10;--acc:#5f7f2a;--on-acc:#fff;--cream:#fbf3e4;--soft:#d9c6a8;
+  --dark:#3b2a1a;--dark2:#58402a;--hi:#e9b44c;--on-hi:#3b2a1a;--hi-t:#9a6a10;--acc:#577526;--on-acc:#fff;--cream:#fbf3e4;--soft:#d9c6a8;
   --hf:"Cormorant Garamond",Georgia,serif;--hw:600;--hw1:500;--em:italic;--r:26px}
 [hidden]{display:none!important}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -258,6 +258,7 @@ body.swap main{animation:swap .45s ease}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
 .exq{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sect .eye{color:color-mix(in srgb,var(--hi-t,var(--hi)) 72%,var(--ink))}
 
 /* Recherche */
 .srch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:22px;padding:14px;border-radius:calc(var(--r) + 6px);background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(0,0,0,.35)}

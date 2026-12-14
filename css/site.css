@@ -370,7 +370,7 @@ footer .wrap>div:first-child{display:flex;flex-wrap:wrap;column-gap:0}
 .ph .it{margin:8px;height:46px;border-radius:8px;background:linear-gradient(135deg,var(--soft),#fff);border:1px solid var(--line);position:relative}
 .ph .it::after{content:"";position:absolute;right:6px;bottom:6px;width:22px;height:8px;border-radius:4px;background:var(--accent)}
 .fb{position:absolute;padding:6px 12px;border-radius:999px;font-size:.7rem;font-weight:800;box-shadow:0 12px 24px -10px rgba(16,26,51,.5);animation:bob 4s ease-in-out infinite;transform:translateZ(80px)}
-.fb.o{background:#ff7900;color:#fff;right:6%;top:22%}
+.fb.o{background:#ff7900;color:#111;right:6%;top:22%}
 .fb.g{background:#25d366;color:#08210f;left:4%;top:64%;animation-delay:-2s}
 /* Tarifs : pièces */
 .coin{position:absolute;left:calc(50% - 45px + var(--x));top:var(--y);width:90px;height:90px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;font-size:.72rem;line-height:1.2;color:#5a3a00;background:radial-gradient(circle at 30% 30%,#ffe9a6,#f5b400 55%,#a56d00);border:4px solid #ffd45c;box-shadow:inset 0 0 12px rgba(0,0,0,.25),0 0 30px rgba(255,190,0,.55);animation:cs 3.2s ease-in-out infinite alternate,bob 3s ease-in-out infinite}
@@ -482,3 +482,6 @@ html .rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bez
 }
 /* Démos sur téléphone : titre et bouton « Essayer » d'abord, l'aperçu ensuite */
 @media (max-width:860px){.case.demo{display:flex;flex-direction:column}.case.demo .txt{order:-1;padding:24px 20px 8px}.case.demo .pic{min-height:0;padding:22px}.case.demo .phone{width:min(200px,56vw)}.case.demo .row .btn{width:100%}}
+
+/* Titre lu par les lecteurs d’écran et Google, invisible à l’écran */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
