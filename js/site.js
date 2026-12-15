@@ -60,6 +60,7 @@ if(sim){
     io.observe(sim.querySelector(".sim-main"));io.observe(sim.querySelector(".sim-sum"));
   }
   mini.addEventListener("click",function(){sim.querySelector(".sim-sum").scrollIntoView({behavior:"smooth",block:"start"})});
+  window.wcsSimCalc=calc;
   calc();
 }
 
@@ -148,7 +149,7 @@ document.querySelectorAll(".obj").forEach(function(o){
 var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!calme&&"IntersectionObserver" in window){
   var compte=function(el){ // les prix comptent jusqu'à leur valeur
-    var t=el.firstChild;if(!t||t.nodeType!==3)return;
+    var t=el.firstChild;if(t&&t.nodeType===1&&t.hasAttribute("data-v"))t=t.firstChild;if(!t||t.nodeType!==3)return;
     var fin=parseInt(t.nodeValue.replace(/\D/g,""),10);if(!fin)return;
     var reste=t.nodeValue.replace(/[\d\s  ]+/,""),d=900,t0=null;
     var pas=function(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),v=Math.round(fin*(1-Math.pow(1-k,3)));
@@ -195,5 +196,69 @@ var intro=document.getElementById("intro");
 if(intro){
   if(document.documentElement.classList.contains("no-intro"))intro.remove();
   else intro.addEventListener("animationend",function(e){if(e.animationName==="gone")intro.remove()});
+}
+/* ---------- Prix, annonce et questions en direct ---------- */
+/* Les pages sont fabriquées avec les réglages du moment. Pour qu'un changement fait dans l'espace admin
+   se voie tout de suite, le site relit les réglages dans Supabase (lecture publique seulement) et
+   remplace les prix, délais, le bandeau d'annonce et les questions fréquentes. Si Supabase ne répond
+   pas, la page garde simplement ce qui est déjà écrit. */
+var SB_URL="https://pkorsgxkgltncxknkbal.supabase.co",SB_CLE="sb_publishable__IZbCy0JsZ0toPQT8j_n5w_0GhSmQnP";
+var nb=function(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")};
+var valeurs=function(R){
+  var V={},F=R.formules||{},O=R.options||{},k,J=[],P=[];
+  var c=R.coordonnees||{},tel="+"+String(c.telephone||"").replace(/\D/g,""),ta=tel;
+  var cc=tel.slice(1);if(cc.indexOf("223")===0&&cc.length===11)ta="+223 "+cc.slice(3).match(/../g).join(" ");
+  V.email=c.email||"";V.site=String(c.adresse_site||"").replace(/\/*$/,"/");V.telephone=tel;V.telephone_affiche=ta;V.telephone_wa=cc;V.telephone_local=ta.replace("+223 ","");
+  for(k in F){V["prix_"+k]=nb(F[k].prix);V["p_"+k]=String(Math.round(F[k].prix));V["acompte_"+k]=nb(Math.round(F[k].prix/2));V["jours_"+k]=String(Math.round(F[k].jours));J.push(+F[k].jours);P.push(+F[k].prix)}
+  if(J.length){V.jours_min=String(Math.min.apply(0,J));V.jours_max=String(Math.max.apply(0,J));V.prix_min=nb(Math.min.apply(0,P));V.prix_max=nb(Math.max.apply(0,P))}
+  for(k in O){V["prix_"+k]=nb(O[k]);V["p_"+k]=String(Math.round(O[k]))}
+  return V;
+};
+var remplis=function(t,V){
+  return String(t).replace(/\{\{([a-z_]+)\}\}/g,function(m,k){return k in V?V[k]:m})
+    .replace(/\{\{whatsapp:\s*([\s\S]*?)\}\}/g,function(m,x){return "https://wa.me/"+V.telephone_wa+"?text="+encodeURIComponent(x)});
+};
+var applique=function(D){
+  var R=D.reglages;if(!R||!R.formules)return;
+  var V=valeurs(R),change=false;
+  document.querySelectorAll("[data-v]").forEach(function(el){var v=V[el.getAttribute("data-v")];if(v!=null&&el.textContent!==v){el.textContent=v;change=true}});
+  document.querySelectorAll("[data-vp]").forEach(function(el){var v=V[el.getAttribute("data-vp")];if(v!=null&&el.getAttribute("data-p")!==v){el.setAttribute("data-p",v);change=true}});
+  document.querySelectorAll("[data-vj]").forEach(function(el){var v=V[el.getAttribute("data-vj")];if(v!=null&&el.getAttribute("data-j")!==v){el.setAttribute("data-j",v);change=true}});
+  document.querySelectorAll("[data-vl]").forEach(function(el){
+    var L=el.getAttribute("data-vl").replace(/\[([a-z_]+)\]/g,function(m,k){return k in V?V[k]:m}).split("|");
+    el.setAttribute("data-l",L.join("|"));el.querySelectorAll(".coin").forEach(function(c,i){if(L[i]!=null)c.textContent=L[i]});
+  });
+  if(change&&window.wcsSimCalc)window.wcsSimCalc();
+  /* Bandeau d'annonce */
+  var a=R.annonce||{},txt=String(a.texte||"").trim(),ban=document.querySelector(".annonce"),main=document.querySelector("main");
+  if(a.active&&txt){
+    if(!ban&&main){ban=document.createElement("div");ban.className="annonce";ban.setAttribute("role","note");main.parentNode.insertBefore(ban,main)}
+    if(ban)ban.textContent=txt;
+  }else if(ban)ban.remove();
+  /* Questions fréquentes (accueil) */
+  var fl=document.getElementById("faq-l");
+  if(fl&&Array.isArray(D.faq)){
+    var esc=function(x){return String(x).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
+    var h=D.faq.filter(function(x){return x&&x.question}).map(function(x){return "<details><summary>"+esc(remplis(x.question,V))+"</summary><p>"+esc(remplis(x.reponse||"",V))+"</p></details>"}).join("");
+    if(fl.getAttribute("data-h")!==h){
+      var ouvert=[].map.call(fl.querySelectorAll("details"),function(d){return d.open});
+      if(fl.innerHTML.replace(/\s+</g,"<").trim()!==h)fl.innerHTML=h;
+      fl.querySelectorAll("details").forEach(function(d,i){if(ouvert[i])d.open=true});
+      fl.setAttribute("data-h",h);
+    }
+  }
+};
+var CACHE="wcs-reglages";
+try{var dej=sessionStorage.getItem(CACHE);if(dej)applique(JSON.parse(dej))}catch(x){}
+if(window.fetch&&document.querySelector("[data-v],[data-vp],#faq-l,main")){
+  fetch(SB_URL+"/rest/v1/contenu?select=cle,valeur&cle=in.(reglages,faq)",{headers:{apikey:SB_CLE,Authorization:"Bearer "+SB_CLE}})
+    .then(function(r){if(!r.ok)throw r;return r.json()})
+    .then(function(rows){
+      var D={};rows.forEach(function(r){D[r.cle]=r.valeur});
+      try{sessionStorage.setItem(CACHE,JSON.stringify(D))}catch(x){}
+      applique(D);
+      setTimeout(function(){applique(D)},1500); // après l'animation des prix qui comptent
+    })
+    .catch(function(){});
 }
 })();
