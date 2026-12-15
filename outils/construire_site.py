@@ -69,12 +69,38 @@ for _k, _v in REGLAGES["options"].items():
     VALEURS.update({f"prix_{_k}": nombre(_v), f"p_{_k}": str(int(_v))})
 
 
-def remplir(texte, source="?"):
+# Les prix et délais se mettent aussi à jour en direct dans le navigateur (js/site.js lit Supabase) :
+# dans le texte des pages, ils sont entourés d'un <span data-v="prix_vitrine">, et les cases du simulateur
+# reçoivent data-vp / data-vj. Le reste (titres, liens, commentaires) reste du texte simple.
+EN_DIRECT = re.compile(r"(?:prix|p|acompte|jours)_[a-z]+$")
+_BLOCS = re.compile(r"(<!--.*?-->|<(script|style|title|textarea)\b.*?</\2>|<[^>]*>)", re.S | re.I)
+
+
+def _marquer(texte):
+    morceaux, fin = [], 0
+    for m in _BLOCS.finditer(texte):
+        morceaux.append(re.sub(r"\{\{([a-z_]+)\}\}", lambda x: f'<span data-v="{x.group(1)}">{{{{{x.group(1)}}}}}</span>'
+                               if EN_DIRECT.match(x.group(1)) else x.group(0), texte[fin:m.start()]))
+        bloc = m.group(0)
+        if not bloc.startswith("<!--"):
+            bloc = re.sub(r'data-(p|j)="\{\{([a-z_]+)\}\}"', r'data-\1="{{\2}}" data-v\1="\2"', bloc)
+            bloc = re.sub(r'data-l="([^"]*\{\{[^"]*)"', r'data-l="\1" data-vl="\1"', bloc)
+        morceaux.append(bloc)
+        fin = m.end()
+    morceaux.append(re.sub(r"\{\{([a-z_]+)\}\}", lambda x: f'<span data-v="{x.group(1)}">{{{{{x.group(1)}}}}}</span>'
+                           if EN_DIRECT.match(x.group(1)) else x.group(0), texte[fin:]))
+    return "".join(morceaux)
+
+
+def remplir(texte, source="?", marquer=False):
     """Remplace {{prix_vitrine}}, {{email}}… et {{whatsapp: message}} (lien WhatsApp avec ce message)."""
     def simple(m):
         if m.group(1) not in VALEURS:
             raise SystemExit(f"{source} : {{{{{m.group(1)}}}}} inconnu. Mots possibles : {', '.join(sorted(VALEURS))}")
         return VALEURS[m.group(1)]
+    if marquer:
+        texte = _marquer(texte)
+        texte = re.sub(r'data-vl="([^"]*)"', lambda m: 'data-vl="' + m.group(1).replace("{{", "[").replace("}}", "]") + '"', texte)
     texte = re.sub(r"\{\{([a-z_]+)\}\}", simple, texte)
     return re.sub(r"\{\{whatsapp:\s*(.*?)\}\}", lambda m: WA + quote(html.unescape(m.group(1)), safe=""), texte, flags=re.S)
 
@@ -98,7 +124,7 @@ FICHIERS = {"accueil": "index.html", "blog": "blog/index.html"}  # les autres : 
 
 
 def lire_source(chemin):
-    texte = remplir(open(chemin, encoding="utf-8").read(), os.path.relpath(chemin, RACINE))
+    texte = remplir(open(chemin, encoding="utf-8").read(), os.path.relpath(chemin, RACINE), marquer=True)
     m = re.match(r"<!--\n(.*?)\n-->\n", texte, re.S)
     if not m:
         raise SystemExit(f"{chemin} : bloc d'informations <!-- ... --> manquant au début du fichier")
@@ -249,7 +275,7 @@ def construire():
                 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]) + REDIRECTION_ANCIENNES_ADRESSES
             debut = open(os.path.join(RACINE, "source", "intro-accueil.html"), encoding="utf-8").read()
-            corps = corps.replace("<!-- FAQ -->", "\n".join(f"      <details><summary>{e(q)}</summary><p>{e(r)}</p></details>" for q, r in faq))
+            corps = corps.replace("<!-- FAQ -->", '<div id="faq-l">\n' + "\n".join(f"      <details><summary>{e(q)}</summary><p>{e(r)}</p></details>" for q, r in faq) + "\n</div>")
         if "<!-- LISTE_ARTICLES -->" in corps:
             cartes = []
             for a in articles:

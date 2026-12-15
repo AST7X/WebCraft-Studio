@@ -89,6 +89,25 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 .dot.ok{background:#2f8a43}.dot.run{background:#e0a100;animation:pulse 1s infinite alternate}.dot.ko{background:#c0392b}
 @keyframes pulse{to{opacity:.35}}
 
+/* ---------- Prospects ---------- */
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 14px}
+.cnt button{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer}
+.cnt button b{display:block;font-family:var(--cond);font-size:1.7rem;line-height:1}
+.cnt button.on{border-color:var(--accent);background:var(--soft)}
+.cnt button.rel b{color:var(--rust)}
+.pr{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.pr.rel{border-color:var(--rust);box-shadow:inset 4px 0 0 var(--rust)}
+.pr .h{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.pr .h b{font-size:1.08rem}
+.pr .meta{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+.pr .note{background:var(--bg);border-radius:8px;padding:8px 10px;margin:10px 0 0;font-size:.95rem;white-space:pre-wrap}
+.pr .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.pr select,.pf select{padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:15px;max-width:100%}
+.pf select{width:100%;margin-top:6px;font-size:16px}
+.st{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--soft);white-space:nowrap}
+.st.nouveau{background:#e8e3d6}.st.envoye{background:#dbe8f5}.st.relancer{background:#fbe1d3;color:#8a3412}.st.interesse{background:#fff0bf}.st.client{background:#cfe9d3;color:#1d5a2a}.st.non{background:#eee;color:#777}
+.alerte{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;background:#fbe6dd;border-left:4px solid var(--rust);border-radius:8px;padding:12px 14px;margin:0 0 16px;font-weight:600}
+
 /* ---------- Prix ---------- */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .plans .card{margin:0}
@@ -148,6 +167,7 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 
   <nav class="tabs" aria-label="Sections">
     <button data-tab="accueil" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</button>
+    <button data-tab="prospects"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Prospects</button>
     <button data-tab="prix"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Prix</button>
     <button data-tab="messages"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Messages</button>
     <button data-tab="faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Questions</button>
@@ -161,6 +181,7 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
     <!-- ACCUEIL -->
     <section data-panel="accueil">
       <h1 id="hello">Bonjour</h1>
+      <div class="alerte hidden" id="acc-rel"><span id="acc-rel-t"></span><button class="btn small" type="button" data-goto="prospects">Voir</button></div>
       <div class="card">
         <h3>État du site</h3>
         <div class="state"><span class="dot" id="st-dot"></span><span id="st-txt">Vérification…</span></div>
@@ -176,6 +197,29 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
         <h3>Liens utiles</h3>
         <div class="links" id="links"></div>
       </div>
+    </section>
+
+    <!-- PROSPECTS -->
+    <section data-panel="prospects" class="hidden">
+      <h1>Mes prospects</h1>
+      <p class="muted">Les commerces que vous démarchez. <b>Écrire</b> ouvre WhatsApp avec le bon message déjà rempli. Trois jours après un message sans réponse, le prospect passe en <b>À relancer</b>. Tout est enregistré tout de suite, en privé.</p>
+      <div class="cnt" id="pr-cnt"></div>
+      <details class="card" id="pr-add">
+        <summary class="btn" style="width:100%">+ Ajouter un prospect</summary>
+        <form id="pr-f" class="pf" style="margin-top:14px">
+          <div class="grid2">
+            <label class="f">Nom du commerce<input type="text" id="pf-nom" required placeholder="ex. Maquis Le Baobab"></label>
+            <label class="f">Prénom du gérant <span>facultatif</span><input type="text" id="pf-prenom" placeholder="ex. Awa"></label>
+            <label class="f">Numéro WhatsApp<input type="tel" id="pf-tel" placeholder="ex. 76 12 34 56"></label>
+            <label class="f">Activité<select id="pf-act"></select></label>
+          </div>
+          <label class="f">Note <span>facultatif : où vous l’avez trouvé, ce qu’il veut…</span><textarea id="pf-note" rows="3" style="min-height:70px"></textarea></label>
+          <button class="btn" type="submit">Ajouter</button>
+        </form>
+      </details>
+      <label class="f" style="max-width:340px">Votre prénom, signé dans les messages<input type="text" id="pf-moi" placeholder="ex. Abdoul"></label>
+      <label class="f" style="max-width:340px">Chercher<input type="text" id="pr-q" placeholder="Nom, prénom, numéro…"></label>
+      <div id="pr-list"></div>
     </section>
 
     <!-- PRIX -->
@@ -233,24 +277,9 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
         <label class="f">Code Google Search Console <span>Le code entre guillemets après content=, dans la balise donnée par Google.</span><input type="text" id="r-google" spellcheck="false"></label>
         <label class="f">Code GoatCounter (statistiques de visite) <span>Le nom choisi sur goatcounter.com, par exemple webcraftstudio. Laissez vide pour ne rien mesurer.</span><input type="text" id="r-stats" spellcheck="false"></label>
       </div>
-      <div class="card" id="rapide">
-        <h3>Mise en ligne rapide</h3>
-        <div class="state" style="margin-bottom:8px"><span class="dot" id="ml-dot"></span><span id="ml-txt">Vérification…</span></div>
-        <p class="hint" style="margin:0 0 12px" id="ml-hint"></p>
-        <details id="ml-aide">
-          <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Comment obtenir la clé (une seule fois, 3 minutes)</summary>
-          <ol style="padding-left:22px">
-            <li>Sur un navigateur, connectez-vous à GitHub avec le compte <b>AST7X</b>, puis ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
-            <li><b>Token name</b> : <code>Mise en ligne rapide</code>. <b>Expiration</b> : la durée la plus longue proposée.</li>
-            <li><b>Repository access</b> : <b>Only select repositories</b>, puis <b>WebCraft-Studio</b>.</li>
-            <li><b>Permissions</b> : ajoutez <b>Actions</b> et réglez-la sur <b>Read and write</b>. Rien d’autre.</li>
-            <li>Cliquez sur <b>Generate token</b>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ci-dessous.</li>
-          </ol>
-          <p class="hint">Cette clé permet seulement de relancer la mise à jour du site. Elle est rangée dans le coffre-fort de Supabase et n’est plus jamais affichée.</p>
-        </details>
-        <label class="f" style="margin-top:12px">Clé GitHub<input type="password" id="ml-cle" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
-        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="ml-go">Enregistrer et tester</button><button class="btn red hidden" type="button" id="ml-del">Retirer la clé</button></div>
-        <div id="ml-res" class="hidden" style="margin-top:12px"></div>
+      <div class="card">
+        <h3>Quand mes changements sont-ils visibles ?</h3>
+        <p class="hint" style="margin:0">Les <b>prix, délais, le bandeau d’annonce et les questions</b> changent sur le site <b>tout de suite</b> après Enregistrer (rechargez la page du site). Le numéro, l’e-mail, les codes Google et l’adresse du site demandent une reconstruction : <b>10 à 15 minutes</b>.</p>
       </div>
       <div class="card">
         <h3>Mot de passe de l’espace admin</h3>
@@ -269,8 +298,8 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       <h1>Comment ça marche</h1>
       <div class="card">
         <h3 style="margin-top:0">Le principe en 3 phrases</h3>
-        <p>Vos réglages (prix, questions, messages) sont rangés dans <b>Supabase</b>. Quand vous appuyez sur <b>Enregistrer</b>, ils y sont enregistrés tout de suite, et Supabase prévient GitHub. Un robot GitHub reconstruit alors les pages du site, les vérifie et les met en ligne. Il repasse aussi toutes les 10 minutes, au cas où.</p>
-        <p class="muted">Un changement apparaît donc sur le site en 2 à 3 minutes avec la mise en ligne rapide (Réglages), sinon en 10 à 15 minutes. Rien ne change tant que vous n’avez pas appuyé sur Enregistrer, et si un réglage pose problème, le site garde sa version précédente.</p>
+        <p>Vos réglages (prix, questions, messages) sont rangés dans <b>Supabase</b>. Quand vous appuyez sur <b>Enregistrer</b>, ils y sont enregistrés tout de suite, et les pages du site les relisent à chaque visite. Un robot GitHub reconstruit alors les pages du site, les vérifie et les met en ligne. Il repasse aussi toutes les 10 minutes, au cas où.</p>
+        <p class="muted">Les prix, délais, le bandeau et les questions changent donc sur le site tout de suite. Le reste (coordonnées, codes Google, ce que lit Google) suit en 10 à 15 minutes, au passage du robot. Rien ne change tant que vous n’avez pas appuyé sur Enregistrer, et si un réglage pose problème, le site garde sa version précédente.</p>
       </div>
       <div class="card">
         <h3 style="margin-top:0">Je veux…</h3>
@@ -279,6 +308,7 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
           <tr><td>Changer mon numéro WhatsApp ou mon e-mail</td><td>Onglet <b>Réglages</b>.</td></tr>
           <tr><td>Annoncer une promotion</td><td>Onglet <b>Réglages</b> → Bandeau d’annonce.</td></tr>
           <tr><td>Modifier les questions de l’accueil</td><td>Onglet <b>Questions</b>.</td></tr>
+          <tr><td>Suivre les commerces que je démarche</td><td>Onglet <b>Prospects</b> : ajoutez-les, puis <b>Écrire</b>. Les relances à faire s’affichent sur l’Accueil.</td></tr>
           <tr><td>Démarcher un client sur WhatsApp</td><td>Onglet <b>Messages</b>. Vous pouvez aussi modifier ou ajouter vos propres messages.</td></tr>
           <tr><td>Changer un texte d’une page, ajouter une démo, un article de blog, une page</td><td>Demandez à Claude : ces changements touchent la mise en page.</td></tr>
           <tr><td>Voir si le site est à jour</td><td>Onglet <b>Accueil</b> → État du site.</td></tr>
@@ -299,7 +329,7 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       <div class="card">
         <h3 style="margin-top:0">Sécurité</h3>
         <p>Il faut votre mot de passe pour entrer. Il est vérifié par Supabase, le service qui garde vos réglages, et il bloque les essais répétés. Sans le mot de passe, la page n’affiche rien et ne permet rien. Elle n’est pas proposée à Google.</p><p>Les messages rapides sont privés : vous seul pouvez les lire. Les prix et les questions sont publics, puisqu’ils sont affichés sur le site.</p><p>Choisissez un mot de passe que vous n’utilisez nulle part ailleurs, et ne le donnez à personne. Pour le changer : onglet Réglages.</p>
-        <p class="muted">Attention : le projet GitHub est public. Les prix, les questions et les messages rapides peuvent donc être lus par quelqu’un qui va sur GitHub. N’y écrivez jamais de mot de passe ni d’information privée sur un client.</p>
+        <p class="muted">Attention : le projet GitHub est public. Les prix et les questions peuvent donc être lus par quelqu’un qui va sur GitHub (les messages rapides et vos prospects, eux, restent privés dans Supabase). N’y écrivez jamais de mot de passe ni d’information privée sur un client.</p>
       </div>
       <div class="card">
         <h3 style="margin-top:0">Si quelque chose ne marche pas</h3>
@@ -459,7 +489,9 @@ function start() {
     D = {reglages: r.reglages, faq: r.faq, messages: r.messages}; ORIG = clone(D);
     PRIVE = r.prive || {taches_faites: []}; if (!PRIVE.taches_faites) PRIVE.taches_faites = [];
     $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
-    renderAll(); etat(); verifierRapide();
+    if (!Array.isArray(PRIVE.prospects)) PRIVE.prospects = [];
+    $("#pf-moi").value = PRIVE.moi || ""; if (!$("#p-moi").value) $("#p-moi").value = PRIVE.moi || "";
+    renderAll(); etat();
   }).catch(function (err) {
     if (err.status === 401 || err.status === 403) {
       oublierSession(); showLogin(err.status === 403 ? err.message : "Votre session a expiré : entrez à nouveau votre mot de passe.");
@@ -477,7 +509,7 @@ function tab(nom) {
 $$("nav.tabs button").forEach(function (b) { b.addEventListener("click", function () { tab(b.dataset.tab); }); });
 
 function renderAll() {
-  renderAccueil(); renderPrix(); renderMessages(); renderFaq(); renderReglages(); refreshBar();
+  renderAccueil(); renderProspects(); renderPrix(); renderMessages(); renderFaq(); renderReglages(); refreshBar();
   var h = location.hash.slice(1); if ($('[data-panel="' + h + '"]')) tab(h);
 }
 
@@ -519,13 +551,12 @@ var PRIVE = {taches_faites: []}, voirFaites = false;
 function taches() {
   var r = D.reglages;
   return [
-    ["google", "Ajouter le code Google Search Console (onglet <b>Réglages</b>) pour suivre votre place dans Google.", !!r.codes.google],
-    ["sitemap", "Dans Google Search Console, menu « Sitemaps » : envoyer <code>sitemap.xml</code>.", false],
+    ["google", 'Google Search Console : sur <a href="https://search.google.com/search-console" target="_blank" rel="noopener">search.google.com/search-console</a>, choisissez « Préfixe de l’URL », collez l’adresse du site, puis « Balise HTML » : copiez la balise et collez-la dans <b>Réglages</b> → Code Google. Enregistrez, attendez 15 minutes, puis cliquez « Valider » chez Google.', !!r.codes.google],
+    ["sitemap", 'Dans Google Search Console, menu « Sitemaps » : écrivez <code>sitemap.xml</code> puis « Envoyer ». Google trouvera ainsi toutes vos pages.', false],
     ["stats", "Activer les statistiques : compte gratuit sur goatcounter.com, puis le code dans <b>Réglages</b>.", !!r.codes.statistiques],
-    ["fiche", "Créer votre fiche Google (Google Maps) avec le lien du site.", false],
+    ["fiche", 'Fiche Google Maps : sur <a href="https://business.google.com/create" target="_blank" rel="noopener">business.google.com/create</a>, nom « WebCraftStudio », catégorie « Concepteur de sites Web », zone desservie Bamako (sans adresse si vous travaillez de chez vous), votre numéro et le lien du site. Google envoie ensuite un code de validation.', false],
     ["avis", "Demander un avis Google à vos premiers clients.", false],
     ["domaine", "Avoir votre propre adresse (ex. webcraftstudio.com) : l’acheter, puis demander à Claude de la brancher.", !/github\.io/.test(r.coordonnees.adresse_site)],
-    ["rapide", "Activer la mise en ligne rapide (onglet <b>Réglages</b>) : vos changements en ligne en 2 à 3 minutes.", RAPIDE],
     ["mdp", "Changer le mot de passe de l’admin (onglet <b>Réglages</b>).", false]
   ];
 }
@@ -555,58 +586,6 @@ $("#todo").addEventListener("change", function (e) {
   });
 });
 
-/* ============ Mise en ligne rapide ============
-   Une clé GitHub (permission Actions seulement), rangée dans le coffre-fort de Supabase : à chaque enregistrement
-   des prix ou des questions, Supabase demande à GitHub de reconstruire le site tout de suite. */
-var RAPIDE = false;
-function rpc(nom, corps) { return sb("/rest/v1/rpc/" + nom, {method: "POST", body: JSON.stringify(corps || {})}); }
-function renderRapide() {
-  $("#ml-dot").className = "dot" + (RAPIDE ? " ok" : "");
-  $("#ml-txt").textContent = RAPIDE ? "Activée : vos changements sont en ligne en 2 à 3 minutes." : "Pas activée : vos changements sont en ligne en 10 à 15 minutes.";
-  $("#ml-hint").textContent = RAPIDE ? "Pour changer de clé (par exemple quand elle expire), collez la nouvelle ci-dessous." : "Pour l’activer, il faut une clé GitHub, à créer une seule fois.";
-  $("#ml-aide").open = !RAPIDE;
-  $("#ml-del").classList.toggle("hidden", !RAPIDE);
-  renderTaches();
-}
-function verifierRapide() { return rpc("mise_en_ligne_rapide").then(function (v) { RAPIDE = !!v; renderRapide(); }, function () {}); }
-function resultat(box, ok, html) { box.classList.remove("hidden"); box.className = ok ? "msg-ok" : "msg-err"; box.innerHTML = html; }
-$("#ml-go").addEventListener("click", function () {
-  var cle = $("#ml-cle").value.trim(), b = this, box = $("#ml-res");
-  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(cle)) return resultat(box, false, "Ce n’est pas une clé GitHub : elle doit commencer par <code>github_pat_</code>. Copiez-la en entier.");
-  b.disabled = true; b.textContent = "Test en cours…"; box.classList.add("hidden");
-  rpc("enregistrer_cle_github", {cle: cle}).then(function () { return rpc("tester_mise_en_ligne"); }).then(function (demande) {
-    var essais = 0;
-    return new Promise(function (ok, ko) {
-      (function attendre() {
-        rpc("resultat_test", {demande: demande}).then(function (code) {
-          if (code === null && ++essais < 12) return setTimeout(attendre, 1000);
-          ok(code);
-        }, ko);
-      })();
-    });
-  }).then(function (code) {
-    $("#ml-cle").value = "";
-    if (code === 204) {
-      RAPIDE = true; renderRapide();
-      resultat(box, true, "<b>Clé acceptée ✓</b> La mise en ligne rapide est activée. Une mise à jour du site vient d’être lancée pour tester.");
-      setTimeout(etat, 5000);
-    } else {
-      return rpc("enregistrer_cle_github", {cle: ""}).then(function () {
-        RAPIDE = false; renderRapide();
-        resultat(box, false, code === 401 ? "<b>Clé refusée par GitHub.</b> Elle est incorrecte ou a expiré : créez-en une nouvelle." :
-          code === 403 || code === 404 ? "<b>La clé n’a pas la bonne permission.</b> Vérifiez qu’elle donne accès à <b>WebCraft-Studio</b> avec <b>Actions : Read and write</b>." :
-          "<b>GitHub n’a pas répondu</b> (" + (code || "pas de réponse") + "). Réessayez dans quelques minutes.");
-      });
-    }
-  }).catch(function (err) { resultat(box, false, "Le test n’a pas marché : " + esc(err.message) + ". Vérifiez votre connexion."); })
-    .then(function () { b.disabled = false; b.textContent = "Enregistrer et tester"; });
-});
-$("#ml-del").addEventListener("click", function () {
-  if (!confirm("Retirer la clé ? Vos changements seront alors en ligne en 10 à 15 minutes.")) return;
-  rpc("enregistrer_cle_github", {cle: ""}).then(function () { RAPIDE = false; renderRapide(); $("#ml-res").classList.add("hidden"); toast("Clé retirée"); },
-    function (err) { alert("Pas réussi : " + err.message); });
-});
-
 var suivi = null;
 /* Compare le dernier enregistrement avec le dernier passage du robot GitHub (toutes les 10 minutes). */
 function etat() {
@@ -622,8 +601,8 @@ function etat() {
       var debut = new Date(run.run_started_at || run.created_at);
       if (dernier && debut < dernier) {
         dot.className = "dot run"; txt.textContent = "Vos changements sont enregistrés.";
-        hint.textContent = RAPIDE ? "La mise en ligne démarre : ils seront sur le site dans 2 à 3 minutes." : "Ils seront sur le site dans 10 à 15 minutes : le site vérifie les changements toutes les 10 minutes.";
-        suivi = setTimeout(etat, RAPIDE ? 15000 : 60000);
+        hint.textContent = "Prix, délais, bandeau et questions sont déjà visibles sur le site. Le reste (Google, moteurs de recherche, coordonnées) suit dans 10 à 15 minutes.";
+        suivi = setTimeout(etat, 60000);
       } else if (run.status !== "completed") {
         dot.className = "dot run"; txt.textContent = "Mise à jour du site en cours…"; hint.textContent = "Encore 1 à 3 minutes.";
         suivi = setTimeout(etat, 20000);
@@ -636,9 +615,109 @@ function etat() {
       }
     }).catch(function () {
       dot.className = "dot"; txt.textContent = "État non disponible pour le moment.";
-      hint.textContent = "Vos changements enregistrés apparaissent sur le site en " + (RAPIDE ? "2 à 3" : "10 à 15") + " minutes.";
+      hint.textContent = "Prix, délais, bandeau et questions sont visibles tout de suite ; le reste en 10 à 15 minutes.";
     });
 }
+
+/* ============ PROSPECTS ============
+   Rangés dans la ligne privée de Supabase (PRIVE.prospects) : jamais copiés sur GitHub ni sur le site.
+   statut : nouveau, envoye, interesse, client, non. « À relancer » = envoyé il y a 3 jours ou plus sans suite. */
+var ACTIVITES = [["restaurant", "Restaurant, maquis", /restaurant/i], ["boutique", "Boutique", /boutique/i], ["salon", "Salon, beauté", /salon/i],
+  ["hotel", "Hôtel, résidence", /h[ôo]tel/i], ["entreprise", "Entreprise, ONG, école", /entreprise/i], ["maps", "Juste une fiche Google Maps", /maps/i], ["autre", "Autre", /entreprise/i]];
+var STATUTS = {nouveau: "À contacter", envoye: "Message envoyé", relancer: "À relancer", interesse: "Intéressé", client: "Client ✓", non: "Pas intéressé"};
+var JOUR = 864e5, filtrePr = "tous";
+function statutVu(p) { return p.statut === "envoye" && Date.now() - new Date(p.dernier || p.cree).getTime() >= 3 * JOUR ? "relancer" : p.statut; }
+function groupeDe(act) {
+  var a = ACTIVITES.filter(function (x) { return x[0] === act; })[0] || ACTIVITES[6];
+  return D.messages.groupes.filter(function (g) { return a[2].test(g.titre); })[0] || D.messages.groupes[0];
+}
+function groupeRelance() { return D.messages.groupes.filter(function (g) { return /relance/i.test(g.titre); })[0]; }
+function quand(d) {
+  if (!d) return "";
+  var j = Math.floor((Date.now() - new Date(d).getTime()) / JOUR);
+  return j <= 0 ? "aujourd’hui" : j === 1 ? "hier" : "il y a " + j + " jours";
+}
+function aRelancer() { return PRIVE.prospects.filter(function (p) { return statutVu(p) === "relancer"; }).length; }
+function sauverPrive(msg, avant) {
+  return ecrire("prive", PRIVE).then(function () { if (msg) toast(msg); }, function (err) {
+    if (avant) { PRIVE.prospects = avant; renderProspects(); }
+    if (err.status === 401) { alert("Votre session a expiré. Entrez à nouveau votre mot de passe."); oublierSession(); showLogin(); return; }
+    alert("Pas enregistré : " + err.message + ". Vérifiez votre connexion.");
+  });
+}
+function renderProspects() {
+  if (!D.messages) return;
+  $("#pf-act").innerHTML = ACTIVITES.map(function (a) { return '<option value="' + a[0] + '">' + esc(a[1]) + "</option>"; }).join("");
+  var L = PRIVE.prospects, n = {tous: L.length};
+  L.forEach(function (p) { var s = statutVu(p); n[s] = (n[s] || 0) + 1; });
+  $("#pr-cnt").innerHTML = [["tous", "Tous"], ["nouveau", "À contacter"], ["relancer", "À relancer"], ["envoye", "En attente"], ["interesse", "Intéressés"], ["client", "Clients"]]
+    .map(function (c) { return '<button type="button" data-f="' + c[0] + '" class="' + (filtrePr === c[0] ? "on " : "") + (c[0] === "relancer" && n.relancer ? "rel" : "") + '"><b>' + (n[c[0]] || 0) + "</b>" + c[1] + "</button>"; }).join("");
+  var q = $("#pr-q").value.trim().toLowerCase();
+  var ordre = {relancer: 0, nouveau: 1, interesse: 2, envoye: 3, client: 4, non: 5};
+  var vus = L.filter(function (p) {
+    return (filtrePr === "tous" || statutVu(p) === filtrePr) && (!q || (p.nom + " " + (p.prenom || "") + " " + (p.tel || "") + " " + (p.note || "")).toLowerCase().indexOf(q) > -1);
+  }).sort(function (a, b) { return ordre[statutVu(a)] - ordre[statutVu(b)] || new Date(b.cree) - new Date(a.cree); });
+  $("#pr-list").innerHTML = vus.length ? vus.map(function (p) {
+    var s = statutVu(p), g = groupeDe(p.act), rg = groupeRelance();
+    var opts = '<optgroup label="' + esc(g.titre) + '">' + g.messages.map(function (m, i) { return '<option value="a' + i + '">' + esc(m.titre) + "</option>"; }).join("") + "</optgroup>" +
+      (rg ? '<optgroup label="' + esc(rg.titre) + '">' + rg.messages.map(function (m, i) { return '<option value="r' + i + '"' + ((s === "relancer" || s === "envoye") && i === 0 ? " selected" : "") + ">" + esc(m.titre) + "</option>"; }).join("") + "</optgroup>" : "");
+    var act = (ACTIVITES.filter(function (a) { return a[0] === p.act; })[0] || ACTIVITES[6])[1];
+    var suivi = p.dernier ? "Dernier message " + quand(p.dernier) + (p.relances ? " · " + p.relances + " relance" + (p.relances > 1 ? "s" : "") : "") : "Ajouté " + quand(p.cree);
+    return '<div class="pr' + (s === "relancer" ? " rel" : "") + '" data-id="' + esc(p.id) + '"><div class="h"><div><b>' + esc(p.nom) + "</b>" + (p.prenom ? " · " + esc(p.prenom) : "") +
+      '<p class="meta">' + esc(act) + (p.tel ? " · " + esc(p.tel) : "") + "<br>" + esc(suivi) + '</p></div><span class="st ' + s + '">' + STATUTS[s] + "</span></div>" +
+      (p.note ? '<div class="note">' + esc(p.note) + "</div>" : "") +
+      '<div class="acts"><select data-msg aria-label="Message à envoyer">' + opts + "</select>" +
+      '<a class="btn small" data-pa="ecrire" href="#" target="_blank" rel="noopener">' + (s === "nouveau" ? "Écrire" : "Relancer") + "</a>" +
+      '<select data-statut aria-label="Statut">' + Object.keys(STATUTS).filter(function (k) { return k !== "relancer"; }).map(function (k) { return '<option value="' + k + '"' + (p.statut === k ? " selected" : "") + ">" + STATUTS[k] + "</option>"; }).join("") + "</select>" +
+      '<button class="btn ghost small" data-pa="note" type="button">Note</button><button class="btn red small" data-pa="del" type="button">Supprimer</button></div></div>';
+  }).join("") : '<p class="muted">' + (L.length ? "Aucun prospect dans cette liste." : "Pas encore de prospect. Ajoutez le premier commerce que vous voulez démarcher.") + "</p>";
+  var r = aRelancer();
+  $("#acc-rel").classList.toggle("hidden", !r);
+  $("#acc-rel-t").textContent = r === 1 ? "1 prospect à relancer aujourd’hui" : r + " prospects à relancer aujourd’hui";
+}
+$("#pr-cnt").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) { filtrePr = b.dataset.f; renderProspects(); } });
+$("#pr-q").addEventListener("input", renderProspects);
+$("#pf-moi").addEventListener("change", function () { PRIVE.moi = this.value.trim(); if (!$("#p-moi").value) $("#p-moi").value = PRIVE.moi; sauverPrive("Prénom enregistré ✓"); });
+$("#acc-rel").addEventListener("click", function (e) { if (e.target.closest("[data-goto]")) { filtrePr = "relancer"; renderProspects(); tab("prospects"); } });
+$("#pr-f").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var tel = $("#pf-tel").value.replace(/[^\d+ ]/g, "").trim(), num = tel.replace(/\D/g, "");
+  if (tel && num.length !== 8 && !(num.length >= 10 && num.length <= 15)) { alert("Le numéro WhatsApp n’est pas valide : 8 chiffres au Mali (ex. 76 12 34 56), ou avec l’indicatif."); return; }
+  var avant = PRIVE.prospects.slice();
+  PRIVE.prospects.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nom: $("#pf-nom").value.trim(), prenom: $("#pf-prenom").value.trim(),
+    tel: tel, act: $("#pf-act").value, note: $("#pf-note").value.trim(), statut: "nouveau", cree: new Date().toISOString(), relances: 0});
+  this.reset(); $("#pr-add").open = false; filtrePr = "tous"; renderProspects();
+  sauverPrive("Prospect ajouté ✓", avant);
+});
+$("#pr-list").addEventListener("change", function (e) {
+  var c = e.target.closest(".pr"); if (!c || !e.target.matches("[data-statut]")) return;
+  var p = PRIVE.prospects.filter(function (x) { return x.id === c.dataset.id; })[0], avant = clone(PRIVE.prospects);
+  p.statut = e.target.value; if (p.statut === "envoye") p.dernier = new Date().toISOString();
+  renderProspects(); sauverPrive("Statut : " + STATUTS[p.statut], avant);
+});
+$("#pr-list").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-pa]"), c = e.target.closest(".pr"); if (!b || !c) return;
+  var p = PRIVE.prospects.filter(function (x) { return x.id === c.dataset.id; })[0], avant = clone(PRIVE.prospects);
+  if (b.dataset.pa === "ecrire") {
+    var v = c.querySelector("[data-msg]").value, g = v[0] === "r" ? groupeRelance() : groupeDe(p.act), m = g.messages[+v.slice(1)];
+    var texte = personnaliser(m.texte, false, {client: p.prenom || "", nom: p.nom, moi: $("#pf-moi").value.trim() || PRIVE.moi || ""});
+    if (!p.tel) { e.preventDefault(); (navigator.clipboard ? navigator.clipboard.writeText(texte) : Promise.reject()).then(function () { toast("Pas de numéro : message copié ✓"); }, function () { window.prompt("Copiez le message :", texte); }); }
+    else b.href = waLink(texte, p.tel);
+    if (p.statut === "nouveau") p.statut = "envoye"; else if (p.statut === "envoye") p.relances = (p.relances || 0) + 1;
+    p.dernier = new Date().toISOString();
+    setTimeout(renderProspects, 300); sauverPrive("", avant);
+    return;
+  }
+  e.preventDefault();
+  if (b.dataset.pa === "note") {
+    var n = window.prompt("Note pour " + p.nom + " :", p.note || ""); if (n === null) return;
+    p.note = n.trim(); renderProspects(); sauverPrive("Note enregistrée ✓", avant);
+  }
+  if (b.dataset.pa === "del") {
+    if (!confirm("Supprimer " + p.nom + " de vos prospects ?")) return;
+    PRIVE.prospects = PRIVE.prospects.filter(function (x) { return x !== p; }); renderProspects(); sauverPrive("Prospect supprimé", avant);
+  }
+});
 
 /* ============ PRIX ============ */
 function champPrix(valeur, chemin, jours) {
@@ -674,8 +753,9 @@ Object.keys(perso).forEach(function (k) {
   var el = $(perso[k]); el.value = store.get("wcs-admin-" + k) || "";
   el.addEventListener("input", function () { store.set("wcs-admin-" + k, el.value); renderGroups(); });
 });
-function personnaliser(texte, html) {
-  var v = valeurs(), p = {client: $("#p-client").value.trim(), nom: $("#p-nom").value.trim(), moi: $("#p-moi").value.trim()};
+function personnaliser(texte, html, p) {
+  var v = valeurs();
+  p = p || {client: $("#p-client").value.trim(), nom: $("#p-nom").value.trim(), moi: $("#p-moi").value.trim() || PRIVE.moi || ""};
   var t = texte.replace(/\{([a-z_]+)\}/g, function (m, k) { return k in v ? v[k] : m; });
   var out = html ? esc(t) : t;
   var rep = function (re, val) {
@@ -687,8 +767,8 @@ function personnaliser(texte, html) {
   if (html) out = out.replace(/\[[^\]<]+\]/g, function (m) { return "<mark>" + m + "</mark>"; });
   return out;
 }
-function waLink(texte) {
-  var t = $("#p-tel").value.replace(/\D/g, "");
+function waLink(texte, tel) {
+  var t = (tel != null ? tel : $("#p-tel").value).replace(/\D/g, "");
   if (t.length === 8) t = "223" + t;
   return "https://wa.me/" + t + "?text=" + encodeURIComponent(texte);
 }
@@ -826,7 +906,7 @@ $("#save").addEventListener("click", function () {
   var b = this, c = changes(); b.disabled = true; b.textContent = "Envoi…";
   c.reduce(function (pr, k) { return pr.then(function () { return ecrire(k, D[k]); }); }, Promise.resolve()).then(function () {
     ORIG = clone(D); refreshBar(); renderReglages();
-    toast(c.length === 1 && c[0] === "messages" ? "Messages enregistrés ✓" : "Enregistré ✓ Visible sur le site dans " + (RAPIDE ? "2 à 3" : "10 à 15") + " minutes.");
+    toast(c.length === 1 && c[0] === "messages" ? "Messages enregistrés ✓" : "Enregistré ✓ Déjà visible sur le site (rechargez la page).");
     renderAccueil(); etat();
   }).catch(function (err) {
     if (err.status === 401) { alert("Votre session a expiré. Entrez à nouveau votre mot de passe, puis refaites le changement."); oublierSession(); showLogin(); return; }

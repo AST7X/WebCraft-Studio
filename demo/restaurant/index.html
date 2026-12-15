@@ -526,6 +526,11 @@ footer a{color:var(--cream)}
 <script>
 {
 const WA="https://wa.me/22379303841?text=";
+/* Prix « Le même pour mon restaurant » : relus en direct depuis les réglages de l'espace admin WebCraftStudio. Pour un client : supprimer ce bloc. */
+{const b=[...document.querySelectorAll("b[data-prix]")];if(b.length&&window.fetch){const C="sb_publishable__IZbCy0JsZ0toPQT8j_n5w_0GhSmQnP";
+  fetch("https://pkorsgxkgltncxknkbal.supabase.co/rest/v1/contenu?select=valeur&cle=eq.reglages",{headers:{apikey:C,Authorization:"Bearer "+C}})
+    .then(r=>r.ok?r.json():[]).then(L=>{const R=L[0]&&L[0].valeur;if(!R||!R.formules)return;const P={...R.options};for(const k in R.formules)P[k]=R.formules[k].prix;
+      b.forEach(e=>{const t=e.dataset.prix.split("+").reduce((s,k)=>s+(+P[k]||0),0);if(t)e.textContent=String(t).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"})}).catch(()=>{})}}
 /* Liens vers une partie de la page : on défile sans ajouter d'étape à l'historique,
    pour que le bouton Retour du téléphone quitte bien l'exemple. */
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href");if(h.length<2)return;
