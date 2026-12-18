@@ -158,12 +158,12 @@ if(!calme&&"IntersectionObserver" in window){
   };
   var obs=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;var el=e.target;obs.unobserve(el);el.classList.add("in");
-    el.querySelectorAll(".price").forEach(compte);
+    el.querySelectorAll(".price,.cnt").forEach(compte);
     setTimeout(function(){el.classList.remove("rv","in","zoom","left");el.style.removeProperty("--i")},1400+(+el.style.getPropertyValue("--i")||0)*90);
   })},{rootMargin:"0px 0px -8% 0px",threshold:.08});
   var bas=window.innerHeight;
   [["main section.s h2,.faq>h2,.more-posts h2",""],
-   [".grid>*,.steps li,.flow li,.faq details,.opts>label,.acts>label,.post,.case,.more-posts a,.pay2>*,.duo>*",""],
+   [".grid>*,.steps li,.flow li,.faq details,.opts>label,.acts>label,.post,.case,.more-posts a,.pay2>*,.duo>*,.stats li,.shelf>*,.ft-g>*",""],
    [".cta","zoom"],[".page-h .obj","zoom"]].forEach(function(g){
     document.querySelectorAll(g[0]).forEach(function(el){
       if(el.closest(".rv")||el.getBoundingClientRect().top<bas)return; // déjà visible au chargement : on n'y touche pas
@@ -172,6 +172,14 @@ if(!calme&&"IntersectionObserver" in window){
       el.classList.add("rv");if(g[1])el.classList.add(g[1]);obs.observe(el);
     });
   });
+}
+
+/* ---------- Cartes : un reflet suit la souris ---------- */
+if(window.matchMedia&&matchMedia("(hover:hover)").matches){
+  document.addEventListener("pointermove",function(e){
+    var c=e.target.closest&&e.target.closest(".card,.dcard");if(!c)return;
+    var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");
+  },{passive:true});
 }
 
 /* ---------- En-tête : ombre quand on descend ; articles : barre de lecture ---------- */

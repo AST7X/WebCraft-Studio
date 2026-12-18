@@ -283,6 +283,20 @@ body.swap main{animation:swap .45s ease}
 }
 
 /* Catalogue */
+.fav{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);cursor:pointer;box-shadow:0 4px 12px -6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.fav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;transition:fill .2s,stroke .2s}
+.fav[aria-pressed=true] svg{fill:#e0344f;stroke:#e0344f}
+.fav:active{transform:scale(.85)}
+.fav.pop svg{animation:coeur .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes coeur{40%{transform:scale(1.45)}}
+.prod{position:relative}
+.tools2{display:flex;gap:10px;align-items:center}
+.tools2 .search{flex:1}
+.tri{min-height:48px;padding:0 34px 0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center/16px no-repeat;-webkit-appearance:none;appearance:none;font-size:15px;font-weight:600;cursor:pointer;max-width:46%}
+.cats button.fv{border-color:#e0344f;color:#e0344f}
+.cats button.fv[aria-pressed=true]{background:#e0344f;color:#fff;border-color:#e0344f}
+.vole{position:fixed;z-index:90;pointer-events:none;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:0 16px 30px -10px rgba(0,0,0,.45)}
+.vole svg{width:100%;height:100%}
 .chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px;align-items:end}
 .search{position:relative}
 .search input{width:100%;min-height:48px;padding:10px 16px 10px 44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
@@ -377,7 +391,7 @@ body.swap main{animation:swap .45s ease}
 <section class="band sect" id="catalogue"><div class="in">
   <div class="chead">
     <div><span class="eye">Catalogue</span><h2 data-t="ch2">Nos <em>nouveautés</em></h2><p class="lead" data-t="clead"></p></div>
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher un produit"></label>
+    <div class="tools2"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher un produit"></label><select class="tri" id="tri" aria-label="Trier les produits"><option value="">Pertinence</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="promo">Promos d’abord</option></select></div>
   </div>
   <div class="cats" id="cats" role="group" aria-label="Catégories"></div>
   <div class="shop">
@@ -683,6 +697,10 @@ tech:{name:"Kanté Mobile",brand:"Kanté <span>Mobile</span>",eye:"Téléphones 
     {id:"w1",n:"Montre Fit 2",d:"Pas, sommeil, cœur et notifications WhatsApp.",p:22000,p0:27000,k:"montre",o:[UNIQUE],cl:[["Noir",0,"#1d2433","#2c3448"],["Rose",0,"#e3a6b4","#b9788a"]],t:["Promo"]}]}]}};
 
 /* ===== Catalogue, fiche produit, panier ===== */
+let tri="",FAV=[];
+const cleF=()=>"wcs-boutique-fav-"+S.name;
+const favs=()=>{try{const v=JSON.parse(localStorage.getItem(cleF())||"[]");return Array.isArray(v)?v.filter(id=>find(id)):[]}catch(e){return[]}};
+const COEUR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20z" stroke-linejoin="round"/></svg>';
 let S,cat=0,q="",CART=[],zone=0,pay="Orange Money",cur=null,cq=1;
 /* Le panier est gardé sur le téléphone (un par boutique), même si on recharge la page */
 const cleP=()=>"wcs-boutique-panier-"+S.name;
@@ -691,19 +709,33 @@ const reprend=()=>{try{const v=JSON.parse(localStorage.getItem(cleP())||"[]");re
 const tous=()=>S.cats.flatMap(c=>c.items);
 const find=id=>tous().find(p=>p.id===id);
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-function cartes(){const it=cat===0?tous():S.cats[cat-1].items,w=norm(q.trim());
+function cartes(){const it=cat==="f"?tous().filter(p=>FAV.includes(p.id)):cat===0?tous():S.cats[cat-1].items,w=norm(q.trim());
   const l=it.filter(p=>!w||norm(p.n+" "+p.d+" "+p.cl.map(c=>c[0]).join(" ")).includes(w));
+  if(tri==="pa")l.sort((a,b)=>a.p-b.p);else if(tri==="pd")l.sort((a,b)=>b.p-a.p);else if(tri==="promo")l.sort((a,b)=>(b.p0?1:0)-(a.p0?1:0));
   $("prods").innerHTML=l.map(p=>`<article class="prod${CART.some(x=>x.id===p.id)?" in-cart":""}" data-id="${p.id}">
+    <button class="fav" type="button" aria-pressed="${FAV.includes(p.id)}" aria-label="${FAV.includes(p.id)?"Retirer des":"Ajouter aux"} favoris : ${esc(p.n)}">${COEUR}</button>
     <button class="open" type="button" aria-label="${esc(p.n)} : voir"><span class="ph">${dessin(p,p.cl[0])}<span class="bds">${(p.t||[]).map(t=>`<span class="bd ${t==="Promo"||t==="Nouveau"?"new":"pop"}">${t}</span>`).join("")}</span></span>
     <span class="tx"><strong class="pn">${esc(p.n)}</strong><span class="pd">${esc(p.d)}</span></span></button>
     ${p.cl.length>1?`<div class="sws" aria-label="${p.cl.length} couleurs">${p.cl.map(c=>`<i style="background:${c[2]}" title="${esc(c[0])}"></i>`).join("")}</div>`:""}
     <div class="ft"><span><span class="price">${fmt(p.p)}</span>${p.p0?`<span class="old">${fmt(p.p0)}</span>`:""}${p.low?`<br><span class="low">Plus que ${p.low}</span>`:""}</span><button class="add" type="button" aria-label="Ajouter ${esc(p.n)}">+</button></div></article>`).join("");
-  $("nores").hidden=l.length>0;
+  $("nores").hidden=l.length>0;$("nores").textContent=cat==="f"&&!FAV.length?"Pas encore de favori : touchez le cœur d’un produit pour le garder ici.":"Aucun produit ne correspond. Essayez un autre mot.";
   revele("#prods .prod")}
-function onglets(){$("cats").innerHTML=[["Tout",tous().length],...S.cats.map(c=>[c.n,c.items.length])].map(([n,k],i)=>`<button type="button" data-c="${i}" aria-pressed="${i===cat}">${esc(n)}<small>${k}</small></button>`).join("")}
-$("cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=+b.dataset.c;onglets();cartes()};
+function onglets(){$("cats").innerHTML=[["Tout",tous().length],...S.cats.map(c=>[c.n,c.items.length])].map(([n,k],i)=>`<button type="button" data-c="${i}" aria-pressed="${i===cat}">${esc(n)}<small>${k}</small></button>`).join("")+
+  (FAV.length||cat==="f"?`<button type="button" class="fv" data-c="f" aria-pressed="${cat==="f"}">♥ Favoris<small>${FAV.length}</small></button>`:"")}
+$("cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c==="f"?"f":+b.dataset.c;onglets();cartes()};
+$("tri").onchange=e=>{tri=e.target.value;cartes()};
 $("q").oninput=e=>{q=e.target.value;if(q&&cat){cat=0;onglets()}cartes()};
-$("prods").onclick=e=>{const a=e.target.closest(".prod");if(a)fiche(a.dataset.id)};
+$("prods").onclick=e=>{const f=e.target.closest(".fav");
+  if(f){const id=f.closest(".prod").dataset.id,on=!FAV.includes(id);FAV=on?[...FAV,id]:FAV.filter(x=>x!==id);try{localStorage.setItem(cleF(),JSON.stringify(FAV))}catch(x){}
+    f.setAttribute("aria-pressed",on);f.classList.remove("pop");void f.offsetWidth;if(on)f.classList.add("pop");toast(on?"Ajouté aux favoris ♥":"Retiré des favoris");onglets();if(cat==="f")cartes();return}
+  const a=e.target.closest(".prod");if(a)fiche(a.dataset.id)};
+/* Le produit « vole » jusqu'au panier */
+function vole(src){if(calme||!src||!src.animate)return;const r=src.getBoundingClientRect();if(!r.width)return;
+  const cible=[$("home"),$("cartBtn"),$("bar")].find(x=>{if(!x||x.hidden)return false;const b=x.getBoundingClientRect();return b.width&&b.bottom>0&&b.top<innerHeight});if(!cible)return;
+  const t=cible.getBoundingClientRect(),d=document.createElement("div"),s=Math.min(r.width,160);d.className="vole";d.innerHTML=src.innerHTML;
+  Object.assign(d.style,{left:r.left+r.width/2-s/2+"px",top:r.top+r.height/2-s/2+"px",width:s+"px",height:s+"px"});document.body.appendChild(d);
+  const dx=t.left+Math.min(t.width,120)/2-(r.left+r.width/2),dy=t.top+Math.min(t.height,60)/2-(r.top+r.height/2);
+  d.animate([{transform:"none",opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-80}px) scale(.55)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.12)`,opacity:.3}],{duration:750,easing:"cubic-bezier(.5,0,.4,1)"}).onfinish=()=>d.remove()}
 function choixDe(){const r={o:[],c:null};$$("#pd-o fieldset").forEach(f=>{const i=f.querySelector("input:checked");if(!i)return;if(f.dataset.cl)r.c=cur.cl[+i.value];else r.o.push(cur.o[+f.dataset.i].c[+i.value])});return r}
 function prixFiche(){const r=choixDe();return cur.p+r.o.reduce((s,c)=>s+c[1],0)}
 function majFiche(){const r=choixDe();$("pd-pic").innerHTML=dessin(cur,r.c);$("pd-p").textContent=fmt(prixFiche());$("pd-q").textContent=cq;$("pd-add").textContent="Ajouter · "+fmt(prixFiche()*cq)}
@@ -717,7 +749,9 @@ $("pd-o").onchange=majFiche;
 $("pd-m").onclick=()=>{if(cq>1){cq--;majFiche()}};$("pd-pl").onclick=()=>{if(cq<20){cq++;majFiche()}};
 $("pd-add").onclick=()=>{const r=choixDe(),op=[...(r.c&&cur.cl.length>1?[r.c[0]]:[]),...r.o.filter(c=>c[0]!=="Taille unique").map(c=>c[0])].join(" · "),key=cur.id+"|"+op;
   const l=CART.find(x=>x.key===key);if(l)l.q+=cq;else CART.push({key,id:cur.id,n:cur.n,op,c:r.c,u:prixFiche(),q:cq});
-  $("prodDlg").close();panier();bump();toast(cur.n+" ajouté au panier")};
+  const pic=$("pd-pic"),r0=pic.getBoundingClientRect(),clone=pic.cloneNode(true);$("prodDlg").close();
+  clone.style.cssText=`position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;opacity:0;pointer-events:none`;document.body.appendChild(clone);vole(clone);clone.remove();
+  panier();setTimeout(bump,600);toast(cur.n+" ajouté au panier")};
 function panier(){garde();const n=CART.reduce((s,l)=>s+l.q,0),sub=CART.reduce((s,l)=>s+l.u*l.q,0),z=ZONES[zone],liv=zone===0||sub>=S.free?0:z[1];
   $("cartN").textContent=n;
   if(!$("cart"))return;
@@ -764,7 +798,7 @@ themes({cle:"wcs-boutique-theme",defaut:1,
           {k:"wax",n:"Mode et wax",d:"Robes, chemises, tissus et accessoires.",ico:ICO.wax,c:["#1d2d6b","#f2b134","#d9442b","#fffaf3"]},
           {k:"beaute",n:"Beauté naturelle",d:"Karité, savons, huiles, maquillage et encens.",ico:ICO.beaute,c:["#3b2420","#eebba5","#8e3b46","#fdf9f6"]}],
   sites:SITES,
-  rendu(s){S=s;cat=0;q="";$("q").value="";CART=reprend();
+  rendu(s){S=s;cat=0;q="";$("q").value="";CART=reprend();FAV=favs();
     const e=etat(S.H);$("status").className="status"+(e.o?" open":"");$("status").lastElementChild.textContent=e.t;horaires(S.H,"hours");
     $("zonesL").innerHTML=ZONES.slice(1).map(z=>`<li><span>${z[0]}</span><span>${fmt(z[1])}</span></li>`).join("");
     $("revs").innerHTML=S.rev.map(r=>`<figure class="rev"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><p>« ${esc(r[0])} »</p><cite>${esc(r[1])}</cite></figure>`).join("");

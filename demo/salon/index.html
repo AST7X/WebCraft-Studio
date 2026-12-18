@@ -283,6 +283,39 @@ body.swap main{animation:swap .45s ease}
   .pan{box-shadow:0 0 0 1px var(--dark2)}
 }
 
+/* Carte cadeau et fidélité */
+.gift-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.gift{position:relative;aspect-ratio:1.6;border-radius:24px;padding:clamp(18px,3vw,28px);color:var(--cream);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(circle at 85% -10%,color-mix(in srgb,var(--hi) 60%,transparent),transparent 55%),radial-gradient(circle at -10% 110%,color-mix(in srgb,var(--acc) 55%,transparent),transparent 50%),linear-gradient(135deg,var(--dark),var(--dark2));
+  box-shadow:0 34px 60px -30px rgba(0,0,0,.65);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.gift::after{content:"";position:absolute;inset:-50%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);animation:reflet 4.5s ease-in-out infinite}
+@keyframes reflet{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.gift .gb{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(20px,2.6vw,26px);line-height:1.1}
+.gift .gb span{color:var(--hi);font-style:var(--em)}
+.gift .gk{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.gift .gm{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(34px,5.4vw,54px);line-height:1;color:var(--hi)}
+.gift .gp{font-size:14px;color:var(--soft);margin-top:6px;min-height:1.4em}
+.gift .gp b{color:var(--cream)}
+.gift .chip{position:absolute;right:clamp(18px,3vw,28px);top:clamp(18px,3vw,28px);width:44px;height:34px;border-radius:7px;background:linear-gradient(135deg,var(--hi),color-mix(in srgb,var(--hi) 55%,#000));opacity:.9}
+.gift .gm.bump{animation:gmb .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gmb{40%{transform:scale(1.12)}}
+.amts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.amts button{min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.amts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.amts button:active{transform:scale(.95)}
+.gift-f .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.gift-f .btn{margin-top:16px}
+.fid{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;align-items:center;padding:clamp(18px,3vw,26px);border-radius:var(--r);border:1.5px dashed color-mix(in srgb,var(--acc) 55%,var(--line));background:var(--bg)}
+.fid h3{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(22px,2.6vw,28px);line-height:1.1}
+.fid p{margin:6px 0 0;color:var(--muted)}
+.stps{display:flex;gap:10px;flex-wrap:wrap}
+.stp{width:46px;height:46px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--muted)}
+.stp.on{border:0;background:var(--acc);color:var(--on-acc);animation:tampon .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*.18s + .2s)}
+.stp.cad{border-color:var(--acc);color:var(--acc-t,var(--acc));font-size:12px}
+@keyframes tampon{from{transform:scale(1.8) rotate(-25deg);opacity:0}}
+@media (max-width:760px){.gift-w,.fid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.gift::after,.stp.on{animation:none}}
+
 /* Prestations */
 .shop{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start;margin-top:24px}
 .cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:64px;z-index:6;background:var(--bg);padding:12px 0}
@@ -349,13 +382,13 @@ body.swap main{animation:swap .45s ease}
 
 <header class="top" id="top"><div class="in">
   <a class="brand" href="#accueil" data-t="brand">Chez Awa <span>Coiffure</span></a>
-  <nav aria-label="Menu"><a href="#prestations">Prestations et prix</a><a href="#equipe">L’équipe</a><a href="#galerie">Réalisations</a><a href="#infos">Horaires</a></nav>
+  <nav aria-label="Menu"><a href="#prestations">Prestations et prix</a><a href="#equipe">L’équipe</a><a href="#galerie">Réalisations</a><a href="#cadeau">Carte cadeau</a><a href="#infos">Horaires</a></nav>
   <div class="tools">
     <button class="tag exb" type="button" id="exBtn" aria-haspopup="dialog">Exemple</button>
     <button class="cartb" type="button" id="cartBtn" aria-label="Mon rendez-vous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lbl">Rendez-vous</span><b id="cartN">0</b></button>
   </div>
 </div>
-<nav class="mnav" aria-label="Menu"><a href="#prestations">Prestations</a><a href="#equipe">Équipe</a><a href="#galerie">Réalisations</a><a href="#infos">Horaires</a><a href="#exemple">Le même site ?</a></nav></header>
+<nav class="mnav" aria-label="Menu"><a href="#prestations">Prestations</a><a href="#equipe">Équipe</a><a href="#galerie">Réalisations</a><a href="#cadeau">Cadeau</a><a href="#infos">Horaires</a><a href="#exemple">Le même site ?</a></nav></header>
 
 <main>
 <section class="hero band" id="accueil"><div class="in">
@@ -393,6 +426,24 @@ body.swap main{animation:swap .45s ease}
   <h2 data-t="gh2"></h2>
   <p class="lead">Sur votre site, ce sont vos vraies photos, que vous ajoutez vous-même.</p>
   <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band sect" id="cadeau"><div class="in">
+  <span class="eye">Faire plaisir</span>
+  <h2>La carte <em>cadeau</em></h2>
+  <p class="lead">Un anniversaire, une fête, un merci ? Offrez une prestation : la personne choisit son rendez-vous quand elle veut.</p>
+  <div class="gift-w">
+    <div class="gift" id="gift" aria-hidden="true"><i class="chip"></i><div><div class="gb" data-t="brand"></div><div class="gk">Carte cadeau</div></div><div><div class="gm" id="gm"></div><div class="gp" id="gp"></div></div></div>
+    <form class="gift-f" id="giftF" novalidate>
+      <span class="f" style="margin:0">Montant</span>
+      <div class="amts" id="amts" role="group" aria-label="Montant de la carte"></div>
+      <div class="row2"><label class="f">Pour<input id="gPour" autocomplete="off" placeholder="Prénom"></label><label class="f">De la part de<input id="gDe" autocomplete="given-name" placeholder="Votre prénom"></label></div>
+      <label class="f">Petit mot (facultatif)<input id="gMot" maxlength="80" placeholder="Joyeux anniversaire !"></label>
+      <a class="btn wab" id="gSend" href="#" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1.2 1.2c-.9.9-2.4 1.1-3.6.5a14.6 14.6 0 0 1-6.9-6.9c-.6-1.2-.4-2.7.5-3.6z" fill="currentColor"/></svg>Offrir sur WhatsApp</a>
+      <p class="note" style="color:var(--muted)">Paiement par Orange Money. La carte est envoyée sur WhatsApp, valable 6 mois.</p>
+    </form>
+  </div>
+  <div class="fid"><div class="stps" id="stps" aria-hidden="true"></div><div><h3>Carte de fidélité</h3><p id="fidT"></p></div></div>
 </div></section>
 
 <section class="band sect" id="avis" style="background:var(--card)"><div class="in">
@@ -685,8 +736,23 @@ function scene(){let g='<rect width="1200" height="300" fill="var(--dark)"/><pat
 const THEMES=[{k:"tresses",n:"Coiffure et tresses",d:"Tresses, nattes, tissages, soins des cheveux.",ico:"💇🏾‍♀️",c:["#3a1530","#f4a259","#c0395b","#fff9f5"]},
   {k:"barbier",n:"Barbier",d:"Coupes, dégradés, barbe et soins pour hommes.",ico:"💈",c:["#141414","#d4a24c","#b3261e","#f6f4f0"]},
   {k:"ongles",n:"Ongles et spa",d:"Manucure, pose gel, pédicure et massages.",ico:"💅🏾",c:["#24403a","#f2c4ce","#2f6b5f","#fbfaf7"]}];
+/* Carte cadeau : l'aperçu suit le formulaire, la demande part sur WhatsApp */
+const MONTANTS=[5000,10000,20000,30000];let gm=10000;
+function cadeau(){$("amts").innerHTML=MONTANTS.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===gm}">${fmt(m)}</button>`).join("");
+  const pour=$("gPour").value.trim(),de=$("gDe").value.trim(),mot=$("gMot").value.trim();
+  $("gm").textContent=fmt(gm);$("gp").innerHTML=pour?`Pour <b>${esc(pour)}</b>${de?" · de la part de <b>"+esc(de)+"</b>":""}`:"Pour la personne de votre choix";
+  $("gSend").href=wa(`Bonjour ${S.name}, je voudrais offrir une carte cadeau de ${fmt(gm)}.\nPour : ${pour||"?"}\nDe la part de : ${de||"?"}${mot?"\nPetit mot : "+mot:""}\nPaiement : Orange Money`)}
+$("amts").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;gm=+b.dataset.m;cadeau();const g=$("gm");g.classList.remove("bump");void g.offsetWidth;g.classList.add("bump")};
+$("giftF").oninput=cadeau;$("giftF").onsubmit=e=>e.preventDefault();
+if(matchMedia("(hover:hover)").matches&&!calme){const g=$("gift");g.parentElement.addEventListener("pointermove",e=>{const r=g.getBoundingClientRect();g.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*8+"deg");g.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*6+"deg")});g.parentElement.addEventListener("pointerleave",()=>{g.style.setProperty("--ry","0deg");g.style.setProperty("--rx","0deg")})}
+/* Carte de fidélité : les tampons apparaissent quand on arrive dessus */
+function fidelite(){const n=K==="barbier"?"la 6e coupe offerte":K==="ongles"?"la 6e pose à moitié prix":"le 6e soin offert";
+  $("fidT").textContent=`Cinq visites, et ${n}. Vos tampons sont gardés avec votre numéro WhatsApp : pas de carton à perdre.`;
+  $("stps").innerHTML=[0,1,2,3,4].map(i=>`<span class="stp${i<3?" on":""}" style="--i:${i}">${i<3?"✓":i+1}</span>`).join("")+`<span class="stp cad">🎁</span>`;
+  if(!calme&&"IntersectionObserver" in window){const st=$("stps");st.querySelectorAll(".stp.on").forEach(x=>x.style.animationPlayState="paused");
+    const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){st.querySelectorAll(".stp.on").forEach(x=>x.style.animationPlayState="running");io.disconnect()}},{threshold:.6});io.observe(st)}}
 themes({cle:"wcs-salon-theme",themes:THEMES,sites:SITES,
-  rendu(s,k){S=s;K=k;SEL=[];pro=0;jour=null;heure=null;
+  rendu(s,k){S=s;K=k;SEL=[];pro=0;jour=null;heure=null;cadeau();fidelite();
     const e=etat(S.H);$("status").className="status"+(e.o?" open":"");$("status").lastElementChild.textContent=e.t;horaires(S.H,"hours");
     $("team").innerHTML=S.pros.map(p=>`<div class="mem">${tete(p[2],p[3],p[4],p[5],p[6])}<b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("");
     $("gal").innerHTML=S.gal.map((g,i)=>`<figure>${dessinGal(g,i)}<figcaption>${esc(g[g.length-1])}</figcaption></figure>`).join("");
