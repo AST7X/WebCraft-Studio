@@ -123,6 +123,20 @@ MENU = [
 FICHIERS = {"accueil": "index.html", "blog": "blog/index.html"}  # les autres : source/pages/<nom>.html -> <nom>.html
 
 
+def mots_animes(texte):
+    """<h1 class="split">… : chaque mot dans son propre <span>, pour qu'il arrive l'un après l'autre (css/site.css)."""
+    def h1(m):
+        n = [0]
+        def mot(t):
+            def un(w):
+                n[0] += 1
+                return f'<span class="w"><span style="--i:{n[0] - 1}">{w}</span></span>'
+            return re.sub(r"[^\s]+", lambda x: un(x.group(0)), t)
+        corps = re.sub(r"(<[^>]+>)|([^<]+)", lambda x: x.group(1) or mot(x.group(2)), m.group(2))
+        return m.group(1) + corps + "</h1>"
+    return re.sub(r'(<h1 class="split">)(.*?)</h1>', h1, texte, flags=re.S)
+
+
 def lire_source(chemin):
     texte = remplir(open(chemin, encoding="utf-8").read(), os.path.relpath(chemin, RACINE), marquer=True)
     m = re.match(r"<!--\n(.*?)\n-->\n", texte, re.S)
@@ -133,7 +147,7 @@ def lire_source(chemin):
         if ":" in ligne:
             cle, val = ligne.split(":", 1)
             infos[cle.strip()] = val.strip()
-    corps = texte[m.end():]
+    corps = mots_animes(texte[m.end():])
     return infos, corps
 
 
@@ -169,13 +183,23 @@ def annonce():
 
 
 def pied(pre, msg_wa):
-    liens = "".join(f'<a href="{pre}{c or "./"}">{"Réalisations" if k == "realisations" else l}</a>' for k, c, l, _ in MENU if k != "contact")
-    liens += f'<a href="{pre}comment-ca-marche.html">Comment ça marche</a><a href="{pre}conditions.html">Conditions</a><a href="{pre}contact.html">Contact</a>'
-    return f"""<footer><div class="wrap">
-  <div>{liens}</div>
-  <div>Taillé pour la route · fait avec soin au Mali · © 2026 WebCraftStudio · WhatsApp {TELEPHONE_AFFICHE} · {EMAIL}</div>
+    site = "".join(f'<a href="{pre}{c or "./"}">{"Réalisations" if k == "realisations" else l}</a>' for k, c, l, _ in MENU if k not in ("contact", "demos"))
+    site += f'<a href="{pre}comment-ca-marche.html">Comment ça marche</a><a href="{pre}conditions.html">Conditions</a>'
+    demos = "".join(f'<a href="{pre}demo/{d}/">{n}</a>' for d, n in
+                    [("restaurant", "Restaurant"), ("boutique", "Boutique"), ("salon", "Salon de coiffure"), ("hotel", "Hôtel et résidence")])
+    wa = f"{WA}{quote(msg_wa, safe='')}"
+    return f"""<footer class="ft"><div class="wrap">
+  <div class="ft-g">
+    <div class="ft-b"><a class="logo" href="{pre or "./"}" aria-label="WebCraftStudio – accueil"><img src="{pre}logo.svg" alt="" width="190" height="36" loading="lazy"></a>
+      <p>Des sites web rapides et solides pour les commerces et entreprises du Mali. Devis gratuit, paiement Orange Money.</p>
+      <a class="btn" href="{wa}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+    <nav class="ft-c" aria-label="Pages du site"><b>Le site</b>{site}</nav>
+    <nav class="ft-c" aria-label="Démos"><b>Démos à essayer</b>{demos}<a href="{pre}demos.html">Toutes les démos</a></nav>
+    <div class="ft-c"><b>Contact</b><a href="{pre}contact.html">Nous écrire</a><a href="tel:{TELEPHONE}">{TELEPHONE_AFFICHE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><span>Bamako, Mali</span></div>
+  </div>
+  <div class="ft-bot"><span>© 2026 WebCraftStudio · fait avec soin au Mali</span><span>Taillé pour la route</span></div>
 </div></footer>
-<a class="wa" aria-label="Écrire sur WhatsApp" href="{WA}{quote(msg_wa, safe="")}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>"""
+<a class="wa" aria-label="Écrire sur WhatsApp" href="{wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>"""
 
 
 def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra=""):

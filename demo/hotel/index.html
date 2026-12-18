@@ -282,6 +282,38 @@ body.swap main{animation:swap .45s ease}
   .pan{box-shadow:0 0 0 1px var(--dark2)}
 }
 
+/* Calendrier des disponibilités */
+.calw{margin-top:12px;border:1px solid var(--line);border-radius:calc(var(--r) + 6px);background:var(--bg);overflow:hidden}
+.calw summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:700;list-style:none}
+.calw summary::-webkit-details-marker{display:none}
+.calw summary svg{width:20px;height:20px;color:var(--acc-t,var(--acc))}
+.calw summary::after{content:"";width:8px;height:8px;margin-left:auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .25s}
+.calw[open] summary::after{transform:rotate(-135deg)}
+.cal{padding:0 16px 16px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cal-h p{margin:0;font-size:14px;color:var(--muted)}
+.cal-h p b{color:var(--ink)}
+.cal-nv{display:flex;gap:6px}
+.cal-nv button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:18px;line-height:1}
+.cal-nv button:disabled{opacity:.35;cursor:default}
+.cal-ms{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cal-m h4{text-align:center;text-transform:capitalize;margin:0 0 8px;font-family:var(--bf);font-size:15px}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px}
+.cal-g .wd{font-size:11px;text-align:center;color:var(--muted);font-weight:700;padding:4px 0}
+.cal-g button{position:relative;aspect-ratio:1/.92;border:0;background:none;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink);border-radius:10px;transition:background .15s,color .15s}
+.cal-g button:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.cal-g button.few::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#e08a1e}
+.cal-g button.full{color:var(--muted);text-decoration:line-through;background:repeating-linear-gradient(-45deg,transparent 0 4px,color-mix(in srgb,var(--muted) 14%,transparent) 4px 6px)}
+.cal-g button:disabled{opacity:.28;cursor:default}
+.cal-g button.rg{background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:0}
+.cal-g button.s0,.cal-g button.s1,.cal-g button.s0:hover,.cal-g button.s1:hover{background:var(--acc);color:var(--on-acc);border-radius:10px;text-decoration:none}
+.cal-g button.s0.pk{animation:pk 1.2s ease-in-out infinite}
+@keyframes pk{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 30%,transparent)}}
+.cal-g button.td{box-shadow:inset 0 0 0 1.5px var(--line)}
+.cal-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.cal-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+@media (max-width:700px){.cal-ms{grid-template-columns:minmax(0,1fr)}.cal-m+.cal-m{display:none}}
+
 /* Recherche */
 .srch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:22px;padding:14px;border-radius:calc(var(--r) + 6px);background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(0,0,0,.35)}
 .srch .f{margin:0}
@@ -395,6 +427,7 @@ body.swap main{animation:swap .45s ease}
     <div class="f gw"><span>Personnes</span><div class="gst"><button type="button" id="g-" aria-label="Une personne de moins">−</button><b id="gN">2</b><button type="button" id="g+" aria-label="Une personne de plus">+</button></div></div>
     <a class="btn" href="#rooms">Voir les prix</a>
   </form>
+  <details class="calw" id="calw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Voir les disponibilités sur le calendrier</summary><div class="cal" id="cal"></div></details>
   <p class="nights" id="nights"></p>
   <div class="shop">
     <div class="rooms" id="rooms"></div>
@@ -658,11 +691,32 @@ $("d1").value=iso(jour(1));$("d2").value=iso(jour(3));$("d1").min=iso(jour(0));
 const nuits=()=>Math.max(0,Math.round((lit($("d2").value)-lit($("d1").value))/864e5));
 const remise=n=>{for(const[a,r]of S.remise)if(n>=a)return r;return 0};
 const sejour=r=>{const n=nuits(),q=Math.ceil(gN/r.cap),base=r.p*n*q,rm=Math.round(base*remise(n)/100);return{n,q,base,rm,tot:base-rm}};
+/* Calendrier : touchez l'arrivée puis le départ. Les nuits complètes sont barrées. */
+let calM=0,pick=null;
+const occ=d=>(d.getDate()*7+d.getMonth()*13+(K||"").length*5)%17;
+const plein=d=>{const h=occ(d);return h===3||h===11};
+const presque=d=>{const h=occ(d);return h===5||h===8||h===14};
+function cal(){if(!$("cal"))return;const t0=jour(0),a=lit($("d1").value),b=lit($("d2").value),WD=["L","M","M","J","V","S","D"];
+  const mois=[0,1].map(i=>new Date(t0.getFullYear(),t0.getMonth()+calM+i,1,12));
+  const jourC=d=>{const x=iso(d),past=d<t0&&x!==iso(t0),f=plein(d),c=[];
+    if(f)c.push("full");else if(presque(d))c.push("few");if(x===iso(t0))c.push("td");
+    if(pick){if(x===iso(pick))c.push("s0","pk")}else{if(x===iso(a))c.push("s0");else if(x===iso(b))c.push("s1");else if(d>a&&d<b)c.push("rg")}
+    return`<button type="button" data-d="${x}" class="${c.join(" ")}"${past?" disabled":""} aria-label="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}${f?", complet":presque(d)?", presque complet":""}">${d.getDate()}</button>`};
+  const grille=m=>{const n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),off=(m.getDay()+6)%7;let h=WD.map(w=>`<span class="wd">${w}</span>`).join("")+"<span></span>".repeat(off);
+    for(let i=1;i<=n;i++)h+=jourC(new Date(m.getFullYear(),m.getMonth(),i,12));return h};
+  $("cal").innerHTML=`<div class="cal-h"><p>${pick?"Touchez maintenant la date de <b>départ</b>":"Touchez votre date d’<b>arrivée</b>"}</p><div class="cal-nv"><button type="button" data-nv="-1" aria-label="Mois précédent"${calM<=0?" disabled":""}>‹</button><button type="button" data-nv="1" aria-label="Mois suivant"${calM>=4?" disabled":""}>›</button></div></div>
+    <div class="cal-ms">${mois.map(m=>`<div class="cal-m"><h4>${m.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</h4><div class="cal-g">${grille(m)}</div></div>`).join("")}</div>
+    <div class="cal-lg"><span><i style="background:var(--acc)"></i>Votre séjour</span><span><i style="background:#e08a1e;border-radius:50%"></i>Presque complet</span><span><i style="background:repeating-linear-gradient(-45deg,transparent 0 3px,var(--muted) 3px 4px)"></i>Complet</span></div>`}
+$("cal").onclick=e=>{const nv=e.target.closest("[data-nv]");if(nv){calM=Math.max(0,Math.min(4,calM+ +nv.dataset.nv));cal();return}
+  const bt=e.target.closest("[data-d]");if(!bt||bt.disabled)return;const d=lit(bt.dataset.d);
+  if(!pick||d<=pick){if(plein(d)){toast("Complet cette nuit-là : choisissez un autre jour d’arrivée");return}pick=d;cal();return}
+  for(const x=new Date(pick);x<d;x.setDate(x.getDate()+1))if(plein(x)){toast("Complet le "+x.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" : choisissez d’autres dates");return}
+  $("d1").value=iso(pick);$("d2").value=iso(d);pick=null;dates();const n=nuits();toast(n+" nuit"+(n>1?"s":"")+" sélectionnée"+(n>1?"s":""))};
 function dates(){if(!$("d1").value)$("d1").value=iso(jour(1));
   if(!$("d2").value||nuits()<1){const d=lit($("d1").value);d.setDate(d.getDate()+1);$("d2").value=iso(d)}
   $("d2").min=(()=>{const d=lit($("d1").value);d.setDate(d.getDate()+1);return iso(d)})();
   const n=nuits(),r=remise(n);$("nights").innerHTML=`<b>${n} nuit${n>1?"s":""}</b> · du ${jolie(lit($("d1").value))} au ${jolie(lit($("d2").value))} · ${gN} personne${gN>1?"s":""}`+(r?` · <b style="color:var(--acc-t,var(--acc))">−${r} % long séjour</b>`:"")+(S.remise.length&&!r?` · −${S.remise[S.remise.length-1][1]} % dès ${S.remise[S.remise.length-1][0]} nuits`:"");
-  $("gN").textContent=gN;chambres();resa()}
+  $("gN").textContent=gN;chambres();resa();cal()}
 $("d1").onchange=$("d2").onchange=dates;
 $("g-").onclick=()=>{if(gN>1){gN--;dates()}};$("g+").onclick=()=>{if(gN<10){gN++;dates()}};
 function chambres(){{const r=S.rooms.find(x=>x.id===room);if(r&&sejour(r).q>r.dispo)room=null}$("rooms").innerHTML=S.rooms.map(r=>{const v=sejour(r),full=!r.dispo||v.q>r.dispo;return`<article class="room${room===r.id?" sel":""}${full?" full":""}" data-id="${r.id}">
@@ -726,7 +780,7 @@ const THEMES=[{k:"residence",n:"Résidence meublée",d:"Studios et appartements,
   {k:"affaires",n:"Hôtel d’affaires",d:"Chambres, salle de réunion, navette aéroport.",ico:"💼",c:["#111827","#c9a96e","#0f766e","#f7f7f8"]},
   {k:"lodge",n:"Écolodge",d:"Cases au bord du fleuve, excursions, nature.",ico:"🌅",c:["#3b2a1a","#e9b44c","#5f7f2a","#fbf6ee"]}];
 themes({cle:"wcs-hotel-theme",themes:THEMES,sites:SITES,
-  rendu(s,k){S=s;K=k;room=null;X=[];if($("xtr"))$("xtr").dataset.k="";
+  rendu(s,k){S=s;K=k;room=null;X=[];pick=null;if($("xtr"))$("xtr").dataset.k="";
     $("svs").innerHTML=S.sv.map(v=>`<div class="sv">${ico(v[0])}<b>${esc(v[1])}</b><span>${esc(v[2])}</span></div>`).join("");
     $("revs").innerHTML=S.rev.map(r=>`<figure class="rev"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><p>« ${esc(r[0])} »</p><cite>${esc(r[1])}</cite></figure>`).join("");
     $("faqL").innerHTML=S.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
