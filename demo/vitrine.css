@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
+/* Vitrine : grande image d’ambiance en haut de chaque démo, emblème centré, titres élégants.
+   Les images sont dessinées en code (vitrine.js), aux couleurs du style choisi. */
+.vit{--vh:var(--hi,var(--ochre,var(--chili,#e0a050)));--vf:"Cormorant Garamond","Playfair Display",Georgia,serif}
+.vit .top{transition:background-color .35s,border-color .35s,box-shadow .35s}
+.vit.vit-haut .top{background:transparent;border-color:transparent;box-shadow:none}
+.vit.vit-haut .top .mnav{background:transparent;border-color:transparent}
+.vit .hero{position:relative;isolation:isolate;overflow:hidden;background:#0d0b0a;color:#fff;
+  margin-top:calc(-1 * var(--toph,64px));padding-top:calc(var(--toph,64px) + clamp(22px,4vh,48px));padding-bottom:clamp(40px,7vh,80px);
+  min-height:min(94svh,900px);display:flex;align-items:center}
+.vit .hero>.in{position:relative;z-index:2;width:100%;max-width:900px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.vit .hero>.in>div:first-child{display:flex;flex-direction:column;align-items:center;width:100%}
+.vit .hero .art,.vit .hero .skyline{display:none}
+.vit-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.vit-bg svg{position:absolute;inset:-4% 0 0;width:100%;height:104%;display:block;transform-origin:50% 40%;animation:vitz 26s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+.vit-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,6,6,.62) 0%,rgba(8,6,6,.28) 26%,rgba(8,6,6,.34) 55%,rgba(8,6,6,.82) 100%),
+             radial-gradient(ellipse 60% 55% at 50% 48%,rgba(8,6,6,.42),transparent 75%)}
+@keyframes vitz{from{transform:scale(1.09)}to{transform:scale(1)}}
+.vit-bg .tw{animation:vittw 3.2s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes vittw{from{opacity:.35}to{opacity:1}}
+.vit-bg .sh{animation:vitsh 5s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes vitsh{from{transform:translateX(-14px);opacity:.25}to{transform:translateX(14px);opacity:.7}}
+.vit-bg .fum{animation:vitfu 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes vitfu{0%{transform:translateY(10px) scaleX(.9);opacity:0}30%{opacity:.5}100%{transform:translateY(-60px) scaleX(1.25);opacity:0}}
+/* Emblème */
+.vit-em{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:14px;animation:vitup .9s .1s cubic-bezier(.2,.7,.2,1) both}
+.vit-ring{position:relative;display:grid;place-items:center;width:82px;height:82px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);color:#fff;
+  background:radial-gradient(circle,rgba(0,0,0,.25),rgba(0,0,0,.05));backdrop-filter:blur(3px)}
+.vit-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.vit-ring svg{width:34px;height:34px}
+.vit-nm{font:600 clamp(15px,1.7vw,19px)/1.2 var(--vf);letter-spacing:.26em;text-transform:uppercase;padding-left:.26em;color:#fff;max-width:92vw}
+@keyframes vitup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* Texte */
+.vit .hero .status{background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.vit .hero .eye{color:#fff;opacity:.92;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.vit .hero .eye::before,.vit .hero .eye::after{content:"";display:inline-block;width:30px;height:1px;background:currentColor;margin:0;opacity:.7}
+.vit .hero h1{font-family:var(--vf);font-weight:600;font-size:clamp(44px,6.3vw,86px);line-height:.98;letter-spacing:-.012em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35);max-width:16ch;margin-inline:auto}
+.vit .hero h1 em{font-family:var(--vf);font-style:italic;font-weight:600;color:var(--vh);filter:brightness(1.25) saturate(1.05)}
+.vit .hero p{color:rgba(255,255,255,.88);margin-inline:auto;font-size:clamp(16px,1.5vw,18px);text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.vit .hero .facts{justify-content:center;color:rgba(255,255,255,.86)}
+.vit .hero .facts b{color:#fff}
+.vit .hero .row{justify-content:center}
+.vit .hero .btn.alt{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7);color:#fff;backdrop-filter:blur(4px)}
+.vit .hero .cd{justify-content:center}
+.vit .hero .qs{margin-inline:auto}
+.vit-fl{position:absolute;left:50%;bottom:18px;z-index:2;width:26px;height:42px;margin-left:-13px;border:1.5px solid rgba(255,255,255,.6);border-radius:14px}
+.vit-fl::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:vitfl 1.8s ease-in-out infinite}
+@keyframes vitfl{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media (max-width:760px){
+  .vit .hero{min-height:min(100svh,820px);padding-top:calc(var(--toph,64px) + 26px)}
+  .vit-ring{width:66px;height:66px}.vit-ring svg{width:28px;height:28px}.vit-nm{font-size:14px}
+  .vit-em{margin-bottom:12px;gap:10px}
+  .vit .hero h1{font-size:clamp(42px,12vw,60px)}
+  .vit-fl{display:none}
+}
+@media (max-height:620px){.vit-fl{display:none}}
+@media (prefers-reduced-motion:reduce){.vit-bg svg,.vit-bg .tw,.vit-bg .sh,.vit-bg .fum,.vit-em,.vit-fl::after{animation:none!important}}
