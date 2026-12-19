@@ -2,8 +2,9 @@
 // - GET            : donne la clé publique à utiliser pour s'abonner (créée au premier appel).
 // - POST demande   : appelé par la base quand un visiteur envoie le formulaire de contact.
 // - POST rappels   : appelé chaque matin à 8 h (retards de livraison, maintenances, demandes, relances).
+// - POST demo      : appelé par la base quand un prospect ouvre la démo à son nom.
 // - POST test      : appelé depuis l'espace admin (bouton « Envoyer une notification test »).
-// Les deux premiers sont protégés par un jeton connu seulement de la base ; « test » demande la connexion admin.
+// Les trois premiers sont protégés par un jeton connu seulement de la base ; « test » demande la connexion admin.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -76,10 +77,17 @@ Deno.serve(async (req) => {
     if (req.method === "GET") return json({ cle: (await cles()).pub });
     if (req.method !== "POST") return json({ erreur: "méthode" }, 405);
     const corps = await req.json().catch(() => ({}));
-    if (corps.type === "demande" || corps.type === "rappels") {
+    if (corps.type === "demande" || corps.type === "rappels" || corps.type === "demo") {
       const jeton = await lire("jeton");
       if (!jeton || req.headers.get("x-wcs-jeton") !== jeton) return json({ erreur: "refusé" }, 403);
       if (corps.type === "rappels") return json(await rappels());
+      if (corps.type === "demo") {
+        const { data } = await db.from("contenu").select("valeur").eq("cle", "prive").maybeSingle();
+        const p = (data?.valeur?.prospects || []).find((x: { id: string }) => x.id === corps.p);
+        if (!p) return json({ rien: true });
+        const metier = String(corps.page || "").replace(/^\/demo\/|\/$/g, "");
+        return json(await envoyer("👀 " + String(p.nom).slice(0, 60) + " regarde sa démo", "C’est le bon moment pour lui écrire" + (metier ? " (démo " + metier + ")" : "") + ".", "./#prospects", "demo-" + p.id));
+      }
       const quoi = [corps.offre, corps.activite].filter((x: string) => x && x !== "-").join(" · ");
       return json(await envoyer("Nouvelle demande de site 🎉", String(corps.nom || "Un visiteur").slice(0, 80) + (quoi ? " — " + quoi.slice(0, 120) : ""), "./#demandes", "demande-" + Date.now()));
     }

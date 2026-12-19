@@ -633,3 +633,29 @@ details[open]::details-content{block-size:auto}
 .av .ini{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:800}
 .av figcaption b{display:block}
 .av figcaption small{color:var(--muted)}
+
+/* ===== Démos : carrousel à glisser (page Démos) ===== */
+.carou{position:relative}
+.c-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 2px 12px;margin:0 -2px;position:sticky;top:60px;z-index:5;background:var(--bg)}
+.c-tabs::-webkit-scrollbar{display:none}
+.c-tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.c-tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.c-hint{display:none;margin:0 0 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.c-hint::before,.c-hint::after{display:inline-block;content:"←";margin:0 8px;animation:c-nudge 1.6s ease-in-out infinite}
+.c-hint::after{content:"→"}
+@keyframes c-nudge{50%{transform:translateX(-5px)}}
+.c-hint::after{animation-direction:reverse}
+.c-wrap{position:relative}
+.c-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;border-radius:10px;outline-offset:4px}
+.c-track::-webkit-scrollbar{display:none}
+.c-track>.case{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0}
+.c-track>.case:hover{transform:none;box-shadow:none}
+.c-arr{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:30px;line-height:1;cursor:pointer;box-shadow:0 12px 26px -14px rgba(0,0,0,.45);transition:opacity .25s,transform .25s}
+.c-arr:hover{transform:scale(1.08)}
+.c-arr[disabled]{opacity:0;pointer-events:none}
+.c-prev{left:-26px}.c-next{right:-26px}
+.c-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.c-dots i{width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
+.c-dots i.on{width:26px;background:var(--ink)}
+@media (max-width:860px){.c-arr{display:none}.c-hint{display:block}.c-track{gap:12px}}
+@media (prefers-reduced-motion:reduce){.c-track{scroll-behavior:auto}.c-hint::before,.c-hint::after{animation:none}}
