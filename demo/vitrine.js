@@ -156,7 +156,11 @@ var ICO={restaurant:'<path d="M5 12h14a7 7 0 0 1-14 0z"/><path d="M3 12h18M9 8c0
 
 function style(){return document.documentElement.dataset.style||""}
 var bg,em,dernier;
-function dessine(){if(!SC[D]||!bg)return;var k=style();if(k===dernier)return;dernier=k;bg.innerHTML=SC[D](k)}
+/* Vraies photos (générées pour WebCraftStudio) : elles remplacent le dessin quand elles existent. */
+var PHOTO={restaurant:"50% 60%",boutique:"50% 50%",salon:"72% 50%"};
+function dessine(){if(!SC[D]||!bg)return;var k=style();if(k===dernier)return;dernier=k;
+  if(PHOTO[D]){if(!bg.firstChild){document.documentElement.classList.add("vit-photo");bg.innerHTML='<img src="photo.jpg" alt="" decoding="async" fetchpriority="high" style="object-position:'+PHOTO[D]+'">'}return}
+  bg.innerHTML=SC[D](k)}
 function nom(){var b=document.querySelector(".top .brand");if(b&&em)em.querySelector(".vit-nm").textContent=(b.textContent||"").replace(/\s+/g," ").trim()}
 function hauteur(){var t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}
 function init(){var h=document.querySelector(".hero");if(!h||!SC[D]){document.documentElement.classList.remove("vit","vit-haut");return}
