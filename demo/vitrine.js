@@ -157,11 +157,17 @@ var ICO={restaurant:'<path d="M5 12h14a7 7 0 0 1-14 0z"/><path d="M3 12h18M9 8c0
 function style(){return document.documentElement.dataset.style||""}
 var bg,em,dernier;
 /* Vraies photos (générées pour WebCraftStudio) : elles remplacent le dessin quand elles existent. */
-var PHOTO={restaurant:{pos:"50% 60%"},boutique:{pos:"50% 50%"},
+var PHOTO={restaurant:{pos:"50% 45%",cr:"Photo : Bakayoko Malal, CC BY-SA 4.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Menue_des_restaurants_au_S%C3%A9n%C3%A9gal_08.jpg"},
+  boutique:{th:{tech:{src:"photo-tech.jpg",pos:"50% 50%",cr:"Photo : Karim Diarra, CC BY-SA 4.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:R%C3%A9parateur-d%C3%A9panneur_de_t%C3%A9l%C3%A9phones_mobiles_2.jpg"}},pos:"50% 50%",cr:"Photo : Jorge Franganillo, CC BY 2.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Erdo%C4%9Fan_D%C3%BC%C4%9Fme_(11588643494).jpg"},
+  hotel:{pos:"50% 55%",cr:"Photo : Lebou221, CC BY-SA 4.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:H%C3%B4tel_du_Parc_Exotique_du_S%C3%A9n%C3%A9gal.jpg"},
+  ecole:{pos:"50% 60%",cr:"Photo : Seeeeck, CC BY-SA 4.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Ismthies.jpg"},
+  pharmacie:{pos:"50% 50%",cr:"Photo : Bigfall91, CC BY-SA 4.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Inside_drugstore.jpg"},
+  immobilier:{pos:"40% 55%",cr:"Photo : Ji-Elle, domaine public, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Ziguinchor-Hotel1.JPG"},
   salon:{pos:"50% 40%",cr:"Photo : Lifelame44, CC BY-SA 4.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Festival_Dialaw_Coiffure_Africaine_Tresse_01.png"}};
 function dessine(){if(!SC[D]||!bg)return;var k=style();if(k===dernier)return;dernier=k;
-  if(PHOTO[D]){if(!bg.firstChild){document.documentElement.classList.add("vit-photo");var P=PHOTO[D];bg.innerHTML='<img src="photo.jpg" alt="" decoding="async" fetchpriority="high" style="object-position:'+P.pos+'">';
-    if(P.cr){var a=document.createElement("a");a.className="vit-cr";a.href=P.lien;a.target="_blank";a.rel="noopener";a.textContent=P.cr;bg.parentNode.appendChild(a)}}return}
+  if(PHOTO[D]){var P=PHOTO[D];P=(P.th&&P.th[k])||P;var src=P.src||"photo.jpg";document.documentElement.classList.add("vit-photo");
+    var im=bg.querySelector("img");if(!im||im.getAttribute("src")!==src){bg.innerHTML='<img src="'+src+'" alt="" decoding="async" fetchpriority="high" style="object-position:'+P.pos+'">'}
+    var a=bg.parentNode.querySelector(".vit-cr");if(P.cr){if(!a){a=document.createElement("a");a.className="vit-cr";a.target="_blank";a.rel="noopener";bg.parentNode.appendChild(a)}a.href=P.lien;a.textContent=P.cr}return}
   bg.innerHTML=SC[D](k)}
 function nom(){var b=document.querySelector(".top .brand");if(b&&em)em.querySelector(".vit-nm").textContent=(b.textContent||"").replace(/\s+/g," ").trim()}
 function hauteur(){var t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}
