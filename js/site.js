@@ -11,7 +11,31 @@ function openWA(u){
   document.body.appendChild(a);a.click();a.remove();
 }
 
-/* ---------- Statistiques : page vue ---------- */
+/* ---------- Statistiques maison (Supabase, sans cookie) ---------- */
+/* On note seulement : la page vue, d'où vient le visiteur (nom du site), téléphone ou ordinateur,
+   et quelques gestes (clic WhatsApp, démo ouverte, demande envoyée). Rien qui identifie la personne.
+   Les visites de l'appareil sur lequel vous ouvrez l'espace admin ne sont pas comptées. */
+var SB_URL="https://pkorsgxkgltncxknkbal.supabase.co",SB_CLE="sb_publishable__IZbCy0JsZ0toPQT8j_n5w_0GhSmQnP";
+var sbPost=function(table,corps){
+  if(!window.fetch)return;
+  try{fetch(SB_URL+"/rest/v1/"+table,{method:"POST",keepalive:true,headers:{apikey:SB_CLE,Authorization:"Bearer "+SB_CLE,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(corps)}).catch(function(){})}catch(x){}
+};
+var chemin=function(p){
+  p=String(p||"/").replace(/^\/WebCraft-Studio(?=\/|$)/i,"").replace(/index\.html$/,"")||"/";
+  return p.slice(0,120);
+};
+var moi=false;try{moi=localStorage.getItem("wcs-admin")==="1"}catch(x){}
+var appareil=window.matchMedia&&window.matchMedia("(max-width:760px),(pointer:coarse)").matches?"mobile":"ordinateur";
+var source="";try{var rf=document.referrer?new URL(document.referrer).hostname:"";if(rf&&rf!==location.hostname)source=rf.replace(/^www\./,"").slice(0,80)}catch(x){}
+var compter=function(evt,page){if(moi||/^(localhost|127\.)/.test(location.hostname)&&!window.wcsTest)return;sbPost("visites",{page:chemin(page||location.pathname),evt:evt,source:evt==="vue"?source:"",appareil:appareil})};
+window.wcsCompter=compter;
+compter("vue");
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;
+  var h=a.getAttribute("href")||"";
+  if(h.indexOf("wa.me/")>-1)compter("whatsapp");
+  else if(/(^|\/)demo\/[a-z]+\/?/.test(h))compter("demo",new URL(a.href,location.href).pathname);
+},true);
 window.wcsWhere=document.body.getAttribute("data-page")||"site";
 if(window.wcsPage)wcsPage(location.pathname);
 
@@ -51,6 +75,7 @@ if(sim){
     var r=calc();
     var msg="Bonjour WebCraftStudio,\n\nJ’ai utilisé le simulateur de prix"+(r.act?" pour mon activité : "+r.act.dataset.n:"")+".\n\n"+r.L.map(function(x){return "• "+x[0]+(x[1]?" : "+f(x[1])+" FCFA":" (incluse)")}).join("\n")+(r.m?"\n• Maintenance : "+f(+document.getElementById("s-mt").dataset.p)+" FCFA par mois":"")+"\n\nTotal estimé : "+f(r.t)+" FCFA\nAcompte (50 %) : "+f(Math.round(r.t/2))+" FCFA\nDélai estimé : environ "+r.j+" jours\n\nPouvez-vous me confirmer le devis ?";
     if(window.wcsEvent)wcsEvent("simulateur-envoi");
+    compter("simulateur");
     openWA(WA+encodeURIComponent(msg));
   });
   /* Téléphone : petit total qui suit pendant qu'on coche */
@@ -75,9 +100,16 @@ if(cp)cp.addEventListener("click",function(){
 var rq=document.getElementById("rq");
 if(rq)rq.addEventListener("submit",function(e){
   e.preventDefault();
-  var v=function(i){return document.getElementById(i).value.trim()||"-"};
+  var v=function(i){var el=document.getElementById(i);return el&&el.value.trim()||"-"};
+  var w=function(i,n){var el=document.getElementById(i);return el?el.value.trim().slice(0,n):""};
+  /* Copie de la demande dans l'espace admin (onglet Demandes), en plus de WhatsApp. */
+  if(!rq.getAttribute("data-envoye")){
+    rq.setAttribute("data-envoye","1");
+    sbPost("demandes",{nom:w("f-nom",80)||"Sans nom",telephone:w("f-tel",30),offre:w("f-offre",80),activite:w("f-act",120),domaine:w("f-dom",120),delai:w("f-del",60),fonctions:w("f-fon",300),message:w("f-msg",2000)});
+    compter("devis");
+  }
   var t="Bonjour WebCraftStudio,\n\nVoici ma demande de site web :\n"+
-   "• Nom : "+v("f-nom")+"\n• Offre : "+v("f-offre")+"\n• Activité : "+v("f-act")+
+   "• Nom : "+v("f-nom")+(w("f-tel",30)?"\n• WhatsApp : "+w("f-tel",30):"")+"\n• Offre : "+v("f-offre")+"\n• Activité : "+v("f-act")+
    "\n• Nom de domaine : "+v("f-dom")+"\n• Délai : "+v("f-del")+"\n• Fonctionnalités : "+v("f-fon")+
    "\n\nDescription du projet :\n"+v("f-msg");
   var p=document.getElementById("rs");
@@ -210,7 +242,6 @@ if(intro){
    se voie tout de suite, le site relit les réglages dans Supabase (lecture publique seulement) et
    remplace les prix, délais, le bandeau d'annonce et les questions fréquentes. Si Supabase ne répond
    pas, la page garde simplement ce qui est déjà écrit. */
-var SB_URL="https://pkorsgxkgltncxknkbal.supabase.co",SB_CLE="sb_publishable__IZbCy0JsZ0toPQT8j_n5w_0GhSmQnP";
 var nb=function(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")};
 var valeurs=function(R){
   var V={},F=R.formules||{},O=R.options||{},k,J=[],P=[];
@@ -227,6 +258,19 @@ var remplis=function(t,V){
     .replace(/\{\{whatsapp:\s*([\s\S]*?)\}\}/g,function(m,x){return "https://wa.me/"+V.telephone_wa+"?text="+encodeURIComponent(x)});
 };
 var applique=function(D){
+/* Avis clients (accueil) : la section reste cachée tant qu'aucun avis n'est publié dans l'admin. */
+  var avisL=document.getElementById("avis-l");
+  if(avisL&&Array.isArray(D.avis)){
+    var es=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+    var pub=D.avis.filter(function(x){return x&&x.publie&&String(x.texte||"").trim()&&String(x.nom||"").trim()});
+    var ha=pub.map(function(x){
+      var n=Math.max(0,Math.min(5,Math.round(+x.note||0)));
+      return '<figure class="card av">'+(n?'<div class="etoiles" aria-label="'+n+' sur 5">'+"★★★★★".slice(0,n)+'<span>'+"★★★★★".slice(n)+'</span></div>':"")+
+        '<blockquote>« '+es(x.texte)+' »</blockquote><figcaption><span class="ini">'+es(String(x.nom).trim().charAt(0).toUpperCase())+'</span><span><b>'+es(x.nom)+'</b>'+(x.commerce?'<small>'+es(x.commerce)+'</small>':"")+'</span></figcaption></figure>';
+    }).join("");
+    if(avisL.getAttribute("data-h")!==ha){avisL.innerHTML=ha;avisL.setAttribute("data-h",ha)}
+    document.getElementById("avis").hidden=!pub.length;
+  }
   var R=D.reglages;if(!R||!R.formules)return;
   var V=valeurs(R),change=false;
   document.querySelectorAll("[data-v]").forEach(function(el){var v=V[el.getAttribute("data-v")];if(v!=null&&el.textContent!==v){el.textContent=v;change=true}});
@@ -259,7 +303,7 @@ var applique=function(D){
 var CACHE="wcs-reglages";
 try{var dej=sessionStorage.getItem(CACHE);if(dej)applique(JSON.parse(dej))}catch(x){}
 if(window.fetch&&document.querySelector("[data-v],[data-vp],#faq-l,main")){
-  fetch(SB_URL+"/rest/v1/contenu?select=cle,valeur&cle=in.(reglages,faq)",{headers:{apikey:SB_CLE,Authorization:"Bearer "+SB_CLE}})
+  fetch(SB_URL+"/rest/v1/contenu?select=cle,valeur&cle=in.(reglages,faq,avis)",{headers:{apikey:SB_CLE,Authorization:"Bearer "+SB_CLE}})
     .then(function(r){if(!r.ok)throw r;return r.json()})
     .then(function(rows){
       var D={};rows.forEach(function(r){D[r.cle]=r.valeur});

@@ -100,7 +100,7 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 .pr .h{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .pr .h b{font-size:1.08rem}
 .pr .meta{color:var(--muted);font-size:.9rem;margin:2px 0 0}
-.pr .note{background:var(--bg);border-radius:8px;padding:8px 10px;margin:10px 0 0;font-size:.95rem;white-space:pre-wrap}
+.pr .note,.dm .note{background:var(--bg);border-radius:8px;padding:8px 10px;margin:10px 0 0;font-size:.95rem;white-space:pre-wrap}
 .pr .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .pr select,.pf select{padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:15px;max-width:100%}
 .pf select{width:100%;margin-top:6px;font-size:16px}
@@ -141,6 +141,67 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 .help td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
 .help td:first-child{font-weight:600;width:42%}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+
+/* ---------- Barre d'onglets : défile sur téléphone ---------- */
+@media(max-width:899px){
+  nav.tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{flex:0 0 66px}
+}
+nav.tabs button{position:relative}
+nav.tabs .pas{position:absolute;top:4px;right:calc(50% - 20px);background:var(--rust);color:#fff;border-radius:999px;font-size:.68rem;min-width:17px;height:17px;line-height:17px;padding:0 4px;font-weight:700}
+@media(min-width:900px){nav.tabs{overflow-y:auto}nav.tabs button{padding:9px 18px}nav.tabs .pas{position:static;margin-left:auto}}
+.alerte.info{background:#e6eef8;border-left-color:#3d6fa8}
+.alerte.ok{background:var(--soft);border-left-color:var(--accent)}
+
+/* ---------- Demandes ---------- */
+.dm{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.dm.neuve{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.dm .h{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.dm dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 0;font-size:.95rem}
+.dm dt{color:var(--muted)}.dm dd{margin:0}
+.dm .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* ---------- Clients ---------- */
+.etapes{display:flex;gap:4px;margin:12px 0 4px}
+.etapes button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:7px 4px;font-size:.8rem;cursor:pointer;line-height:1.2;color:var(--muted)}
+.etapes button.fait{background:#cfe9d3;border-color:#9cc9a5;color:#1d5a2a;font-weight:600}
+.etapes button small{display:block;font-weight:400}
+.cl .maint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:.93rem}
+.cl .maint.du{background:#fbe1d3;color:#8a3412;font-weight:600}
+
+/* ---------- Devis ---------- */
+.dv-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin:6px 0 14px}
+.dv-opts label{display:flex;gap:8px;align-items:center;font-size:.95rem}
+.dv-opts input{width:20px;height:20px;accent-color:var(--accent)}
+.dv-tot{background:var(--dark);color:#f3eee3;border-radius:12px;padding:14px 16px;margin:6px 0 14px}
+.dv-tot b{font-family:var(--cond);font-size:1.8rem}
+.dv-tot table{width:100%;border-collapse:collapse;font-size:.93rem;margin-bottom:8px}
+.dv-tot td{padding:3px 0;border-bottom:1px solid #33463a}.dv-tot td:last-child{text-align:right;white-space:nowrap}
+select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:16px}
+.hist{list-style:none;padding:0;margin:0}.hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+
+/* ---------- Statistiques ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+.tile{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-family:var(--cond);font-size:2rem;line-height:1}
+.tile span{color:var(--muted);font-size:.9rem}
+.periode{display:flex;gap:6px;margin:0 0 14px}
+.periode button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+.periode button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chart{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1.5px solid var(--line);padding-top:6px}
+.chart i{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart i:hover{background:var(--rust)}
+.chart-x{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:4px}
+.barres{list-style:none;padding:0;margin:0}
+.barres li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;font-size:.95rem}
+.barres li i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.barres li i::before{content:"";display:block;height:100%;width:var(--w);background:var(--accent);border-radius:3px}
+
+/* ---------- Avis ---------- */
+.av-i{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.av-i.pub{border-color:var(--accent)}
+.av-i .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
@@ -167,7 +228,12 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 
   <nav class="tabs" aria-label="Sections">
     <button data-tab="accueil" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</button>
+    <button data-tab="demandes"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Demandes<span class="pas hidden" id="nb-dm"></span></button>
     <button data-tab="prospects"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Prospects</button>
+    <button data-tab="clients"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3M4 12h16"/></svg>Clients<span class="pas hidden" id="nb-cl"></span></button>
+    <button data-tab="devis"><svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/></svg>Devis</button>
+    <button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
+    <button data-tab="avis"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Avis</button>
     <button data-tab="prix"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Prix</button>
     <button data-tab="messages"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Messages</button>
     <button data-tab="faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Questions</button>
@@ -181,7 +247,14 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
     <!-- ACCUEIL -->
     <section data-panel="accueil">
       <h1 id="hello">Bonjour</h1>
+      <div class="alerte info hidden" id="acc-dm"><span id="acc-dm-t"></span><button class="btn small" type="button" data-goto="demandes">Voir</button></div>
+      <div class="alerte hidden" id="acc-cl"><span id="acc-cl-t"></span><button class="btn small" type="button" data-goto="clients">Voir</button></div>
       <div class="alerte hidden" id="acc-rel"><span id="acc-rel-t"></span><button class="btn small" type="button" data-goto="prospects">Voir</button></div>
+      <div class="card hidden" id="acc-st">
+        <h3>Ces 7 derniers jours</h3>
+        <div class="tiles" id="acc-st-t" style="margin:0"></div>
+        <p style="margin:10px 0 0"><button class="lnk" type="button" id="acc-st-go">Toutes les statistiques</button></p>
+      </div>
       <div class="card">
         <h3>État du site</h3>
         <div class="state"><span class="dot" id="st-dot"></span><span id="st-txt">Vérification…</span></div>
@@ -220,6 +293,88 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       <label class="f" style="max-width:340px">Votre prénom, signé dans les messages<input type="text" id="pf-moi" placeholder="ex. Abdoul"></label>
       <label class="f" style="max-width:340px">Chercher<input type="text" id="pr-q" placeholder="Nom, prénom, numéro…"></label>
       <div id="pr-list"></div>
+    </section>
+
+    <!-- DEMANDES -->
+    <section data-panel="demandes" class="hidden">
+      <h1>Demandes reçues</h1>
+      <p class="muted">Chaque fois qu’un visiteur remplit le formulaire de la page Contact, sa demande arrive ici, en plus de WhatsApp. Elles sont privées : vous seul pouvez les lire.</p>
+      <div class="periode" id="dm-f"><button type="button" data-f="nouvelle" class="on">Nouvelles</button><button type="button" data-f="traitee">Traitées</button><button type="button" data-f="toutes">Toutes</button></div>
+      <div id="dm-list"><p class="muted">Chargement…</p></div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section data-panel="clients" class="hidden">
+      <h1>Suivi des clients</h1>
+      <p class="muted">Pour chaque site vendu : touchez une étape quand elle est faite. L’Accueil vous rappelle les sites en retard et les maintenances à renouveler.</p>
+      <details class="card" id="cl-add">
+        <summary class="btn" style="width:100%">+ Ajouter un client</summary>
+        <form id="cl-f" class="pf" style="margin-top:14px">
+          <div class="grid2">
+            <label class="f">Nom du commerce<input type="text" id="cf-nom" required placeholder="ex. Restaurant Le Baobab"></label>
+            <label class="f">Prénom du contact <span>facultatif</span><input type="text" id="cf-prenom"></label>
+            <label class="f">Numéro WhatsApp<input type="tel" id="cf-tel" placeholder="ex. 76 12 34 56"></label>
+            <label class="f">Formule<select id="cf-formule" class="sel"></select></label>
+            <label class="f">Prix total du site<div class="money"><input type="number" id="cf-montant" min="0" step="500" inputmode="numeric"></div></label>
+            <label class="f">Livraison prévue le<input type="date" id="cf-livraison" class="sel"></label>
+            <label class="f">Maintenance par mois <span>0 si pas de maintenance</span><div class="money"><input type="number" id="cf-maint" min="0" step="500" inputmode="numeric" value="0"></div></label>
+          </div>
+          <label class="f">Note <span>facultatif</span><textarea id="cf-note" rows="2" style="min-height:60px"></textarea></label>
+          <button class="btn" type="submit">Ajouter (acompte reçu)</button>
+        </form>
+      </details>
+      <div class="periode" id="cl-f2"><button type="button" data-f="cours" class="on">En cours</button><button type="button" data-f="livre">Livrés</button><button type="button" data-f="tous">Tous</button></div>
+      <div id="cl-list"></div>
+    </section>
+
+    <!-- DEVIS -->
+    <section data-panel="devis" class="hidden">
+      <h1>Faire un devis</h1>
+      <p class="muted">Choisissez la formule et les options : le total se calcule avec vos prix. <b>Ouvrir le devis</b> affiche une page propre à enregistrer en PDF (« Enregistrer au format PDF » dans la fenêtre d’impression) puis à envoyer au client.</p>
+      <div class="card">
+        <div class="grid2">
+          <label class="f">Nom du client ou du commerce<input type="text" id="dv-nom" placeholder="ex. Boutique Awa Mode"></label>
+          <label class="f">Numéro WhatsApp <span>facultatif</span><input type="tel" id="dv-tel" placeholder="ex. 76 12 34 56"></label>
+          <label class="f">Formule<select id="dv-formule" class="sel"></select></label>
+          <label class="f">Pages en plus<input type="number" id="dv-pages" min="0" max="30" value="0" inputmode="numeric"></label>
+          <label class="f">Mois de maintenance inclus<input type="number" id="dv-maint" min="0" max="24" value="0" inputmode="numeric"></label>
+          <label class="f">Remise <span>facultatif</span><div class="money"><input type="number" id="dv-remise" min="0" step="500" value="0" inputmode="numeric"></div></label>
+        </div>
+        <b>Options</b>
+        <div class="dv-opts" id="dv-opts"></div>
+        <label class="f">Remarque sur le devis <span>facultatif, ex. « 3 séances photo comprises »</span><textarea id="dv-note" rows="2" style="min-height:60px"></textarea></label>
+        <div class="dv-tot" id="dv-tot"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" type="button" id="dv-pdf">Ouvrir le devis (PDF)</button>
+          <a class="btn ghost" id="dv-wa" href="#" target="_blank" rel="noopener">Envoyer le résumé sur WhatsApp</a>
+          <button class="btn ghost" type="button" id="dv-copie">Copier le résumé</button>
+          <button class="btn ghost" type="button" id="dv-client">Il accepte : créer le client</button>
+        </div>
+      </div>
+      <div class="card"><h3>Derniers devis</h3><ul class="hist" id="dv-hist"></ul></div>
+    </section>
+
+    <!-- STATISTIQUES -->
+    <section data-panel="stats" class="hidden">
+      <h1>Statistiques</h1>
+      <p class="muted">Mesurées par le site lui-même, sans cookie et sans rien qui identifie les visiteurs.</p>
+      <div class="periode" id="st-p"><button type="button" data-j="7">7 jours</button><button type="button" data-j="30" class="on">30 jours</button><button type="button" data-j="90">3 mois</button></div>
+      <div id="st-box"><p class="muted">Chargement…</p></div>
+      <label style="display:flex;gap:10px;align-items:center;margin-top:16px"><input type="checkbox" id="st-moi" style="width:20px;height:20px" checked> Ne pas compter mes propres visites sur cet appareil</label>
+    </section>
+
+    <!-- AVIS -->
+    <section data-panel="avis" class="hidden">
+      <h1>Avis clients</h1>
+      <p class="muted">Les avis cochés « Publier » s’affichent sur l’accueil du site, dans une section « Ils nous ont fait confiance ». Tant qu’aucun avis n’est publié, la section reste cachée. N’ajoutez que de vrais avis, avec l’accord du client.</p>
+      <div class="card">
+        <h3>Demander un avis à un client</h3>
+        <p class="hint" style="margin:0 0 10px">Message prêt à envoyer quand un site est livré :</p>
+        <div class="bubble" id="av-msg"></div>
+        <div style="margin-top:10px"><button class="btn ghost small" type="button" id="av-copie">Copier le message</button></div>
+      </div>
+      <div id="av-list"></div>
+      <button class="btn ghost" id="av-add" type="button">+ Ajouter un avis</button>
     </section>
 
     <!-- PRIX -->
@@ -273,9 +428,8 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
         <label class="f">Texte du bandeau<input type="text" id="r-ann" maxlength="160" placeholder="ex. Ce mois-ci : le logo est offert pour toute commande de site"></label>
       </div>
       <div class="card">
-        <h3>Google et statistiques</h3>
+        <h3>Google</h3>
         <label class="f">Code Google Search Console <span>Le code entre guillemets après content=, dans la balise donnée par Google.</span><input type="text" id="r-google" spellcheck="false"></label>
-        <label class="f">Code GoatCounter (statistiques de visite) <span>Le nom choisi sur goatcounter.com, par exemple webcraftstudio. Laissez vide pour ne rien mesurer.</span><input type="text" id="r-stats" spellcheck="false"></label>
       </div>
       <div class="card">
         <h3>Quand mes changements sont-ils visibles ?</h3>
@@ -309,6 +463,11 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
           <tr><td>Annoncer une promotion</td><td>Onglet <b>Réglages</b> → Bandeau d’annonce.</td></tr>
           <tr><td>Modifier les questions de l’accueil</td><td>Onglet <b>Questions</b>.</td></tr>
           <tr><td>Suivre les commerces que je démarche</td><td>Onglet <b>Prospects</b> : ajoutez-les, puis <b>Écrire</b>. Les relances à faire s’affichent sur l’Accueil.</td></tr>
+          <tr><td>Voir les demandes envoyées depuis le site</td><td>Onglet <b>Demandes</b>. Répondez sur WhatsApp, ou transformez-la en prospect ou en devis d’un clic.</td></tr>
+          <tr><td>Faire un devis en PDF</td><td>Onglet <b>Devis</b> : formule, options, puis <b>Ouvrir le devis</b> et « Enregistrer au format PDF ». Le résumé peut aussi partir sur WhatsApp.</td></tr>
+          <tr><td>Suivre un site vendu</td><td>Onglet <b>Clients</b> : acompte reçu, maquette validée, site livré, puis la maintenance. L’Accueil vous prévient des retards et des maintenances à renouveler.</td></tr>
+          <tr><td>Savoir combien de personnes visitent le site</td><td>Onglet <b>Stats</b>. Vos propres visites depuis cet appareil ne sont pas comptées.</td></tr>
+          <tr><td>Afficher des avis clients sur le site</td><td>Onglet <b>Avis</b> : ajoutez le vrai message du client, cochez « Publier », puis Enregistrer.</td></tr>
           <tr><td>Démarcher un client sur WhatsApp</td><td>Onglet <b>Messages</b>. Vous pouvez aussi modifier ou ajouter vos propres messages.</td></tr>
           <tr><td>Changer un texte d’une page, ajouter une démo, un article de blog, une page</td><td>Demandez à Claude : ces changements touchent la mise en page.</td></tr>
           <tr><td>Voir si le site est à jour</td><td>Onglet <b>Accueil</b> → État du site.</td></tr>
@@ -320,7 +479,7 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
           <tr><td>donnees/</td><td>Une copie des prix, coordonnées et questions, faite par le robot à partir de Supabase. Ne pas la modifier à la main.</td></tr>
           <tr><td>source/</td><td>Le texte de chaque page (source/pages) et de chaque article (source/blog).</td></tr>
           <tr><td>outils/</td><td>Le programme qui fabrique le site à partir de donnees/ et source/.</td></tr>
-          <tr><td>demo/</td><td>Les sites de démonstration (le restaurant).</td></tr>
+          <tr><td>demo/</td><td>Les sites de démonstration (restaurant, boutique, salon, hôtel).</td></tr>
           <tr><td>admin/</td><td>Cette page.</td></tr>
           <tr><td>css/, js/, fonts/</td><td>L’apparence, les animations et les polices.</td></tr>
           <tr><td>Les fichiers .html à la racine et blog/</td><td>Les pages fabriquées par le robot. Ne pas les modifier à la main.</td></tr>
@@ -328,7 +487,7 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
       </div>
       <div class="card">
         <h3 style="margin-top:0">Sécurité</h3>
-        <p>Il faut votre mot de passe pour entrer. Il est vérifié par Supabase, le service qui garde vos réglages, et il bloque les essais répétés. Sans le mot de passe, la page n’affiche rien et ne permet rien. Elle n’est pas proposée à Google.</p><p>Les messages rapides sont privés : vous seul pouvez les lire. Les prix et les questions sont publics, puisqu’ils sont affichés sur le site.</p><p>Choisissez un mot de passe que vous n’utilisez nulle part ailleurs, et ne le donnez à personne. Pour le changer : onglet Réglages.</p>
+        <p>Il faut votre mot de passe pour entrer. Il est vérifié par Supabase, le service qui garde vos réglages, et il bloque les essais répétés. Sans le mot de passe, la page n’affiche rien et ne permet rien. Elle n’est pas proposée à Google.</p><p>Les messages rapides, les demandes, les clients, les devis et les statistiques sont privés : vous seul pouvez les lire. Les prix, les questions et les avis publiés sont publics, puisqu’ils sont affichés sur le site.</p><p>Choisissez un mot de passe que vous n’utilisez nulle part ailleurs, et ne le donnez à personne. Pour le changer : onglet Réglages.</p>
         <p class="muted">Attention : le projet GitHub est public. Les prix et les questions peuvent donc être lus par quelqu’un qui va sur GitHub (les messages rapides et vos prospects, eux, restent privés dans Supabase). N’y écrivez jamais de mot de passe ni d’information privée sur un client.</p>
       </div>
       <div class="card">
@@ -438,7 +597,7 @@ function changes() {
 function refreshBar() {
   var c = changes();
   $("#savebar").classList.toggle("hidden", !c.length);
-  var noms = {reglages: "prix ou réglages", faq: "questions", messages: "messages"};
+  var noms = {reglages: "prix ou réglages", faq: "questions", messages: "messages", avis: "avis"};
   $("#save-txt").textContent = "Pas encore enregistré : " + c.map(function (k) { return noms[k]; }).join(", ");
 }
 window.addEventListener("beforeunload", function (e) { if (changes().length) { e.preventDefault(); e.returnValue = ""; } });
@@ -486,12 +645,15 @@ function start() {
   sb("/rest/v1/contenu?select=cle,valeur,modifie_le").then(function (rows) {
     var r = {}; (rows || []).forEach(function (x) { r[x.cle] = x.valeur; MODIFIE[x.cle] = x.modifie_le; });
     if (!r.messages || !r.reglages || !r.faq) throw Object.assign(new Error("Ce compte n’a pas accès à l’administration."), {status: 403});
-    D = {reglages: r.reglages, faq: r.faq, messages: r.messages}; ORIG = clone(D);
+    D = {reglages: r.reglages, faq: r.faq, messages: r.messages, avis: Array.isArray(r.avis) ? r.avis : []}; ORIG = clone(D);
     PRIVE = r.prive || {taches_faites: []}; if (!PRIVE.taches_faites) PRIVE.taches_faites = [];
     $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
     if (!Array.isArray(PRIVE.prospects)) PRIVE.prospects = [];
+    if (!Array.isArray(PRIVE.clients)) PRIVE.clients = [];
+    if (!Array.isArray(PRIVE.devis)) PRIVE.devis = [];
+    if (store.get("wcs-admin") !== "0") store.set("wcs-admin", "1"); // vos propres visites du site ne sont pas comptées
     $("#pf-moi").value = PRIVE.moi || ""; if (!$("#p-moi").value) $("#p-moi").value = PRIVE.moi || "";
-    renderAll(); etat();
+    renderAll(); etat(); chargerDemandes(); statsAccueil();
   }).catch(function (err) {
     if (err.status === 401 || err.status === 403) {
       oublierSession(); showLogin(err.status === 403 ? err.message : "Votre session a expiré : entrez à nouveau votre mot de passe.");
@@ -504,12 +666,15 @@ function tab(nom) {
   $$("nav.tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === nom); });
   $$("[data-panel]").forEach(function (p) { p.classList.toggle("hidden", p.dataset.panel !== nom); });
   if (location.hash.slice(1) !== nom) history.replaceState(null, "", "#" + nom);
+  if (nom === "stats" && SESSION) chargerStats();
+  if (nom === "demandes" && SESSION) chargerDemandes();
+  var bt = $('nav.tabs button[data-tab="' + nom + '"]'); if (bt && bt.scrollIntoView && innerWidth < 900) bt.scrollIntoView({block: "nearest", inline: "center"});
   scrollTo(0, 0);
 }
 $$("nav.tabs button").forEach(function (b) { b.addEventListener("click", function () { tab(b.dataset.tab); }); });
 
 function renderAll() {
-  renderAccueil(); renderProspects(); renderPrix(); renderMessages(); renderFaq(); renderReglages(); refreshBar();
+  renderAccueil(); renderProspects(); renderClients(); renderDevis(); renderAvis(); renderPrix(); renderMessages(); renderFaq(); renderReglages(); refreshBar();
   var h = location.hash.slice(1); if ($('[data-panel="' + h + '"]')) tab(h);
 }
 
@@ -540,7 +705,6 @@ function renderAccueil() {
     ["https://github.com/" + DEPOT, "Projet GitHub", "Les fichiers du site"],
     ["https://github.com/" + DEPOT + "/commits/" + BRANCHE, "Historique", "Toutes les modifications"]
   ];
-  if (r.codes.statistiques) L.splice(3, 0, ["https://" + r.codes.statistiques + ".goatcounter.com", "Statistiques", "Combien de visites"]);
   $("#links").innerHTML = L.map(function (l) { return '<a href="' + esc(l[0]) + '" target="_blank" rel="noopener">' + esc(l[1]) + "<small>" + esc(l[2]) + "</small></a>"; }).join("");
   renderTaches();
 }
@@ -553,9 +717,8 @@ function taches() {
   return [
     ["google", 'Google Search Console : sur <a href="https://search.google.com/search-console" target="_blank" rel="noopener">search.google.com/search-console</a>, choisissez « Préfixe de l’URL », collez l’adresse du site, puis « Balise HTML » : copiez la balise et collez-la dans <b>Réglages</b> → Code Google. Enregistrez, attendez 15 minutes, puis cliquez « Valider » chez Google.', !!r.codes.google],
     ["sitemap", 'Dans Google Search Console, menu « Sitemaps » : écrivez <code>sitemap.xml</code> puis « Envoyer ». Google trouvera ainsi toutes vos pages.', false],
-    ["stats", "Activer les statistiques : compte gratuit sur goatcounter.com, puis le code dans <b>Réglages</b>.", !!r.codes.statistiques],
     ["fiche", 'Fiche Google Maps : sur <a href="https://business.google.com/create" target="_blank" rel="noopener">business.google.com/create</a>, nom « WebCraftStudio », catégorie « Concepteur de sites Web », zone desservie Bamako (sans adresse si vous travaillez de chez vous), votre numéro et le lien du site. Google envoie ensuite un code de validation.', false],
-    ["avis", "Demander un avis Google à vos premiers clients.", false],
+    ["avis", "Demander un avis à vos premiers clients (onglet <b>Avis</b>, puis cochez « Publier ») et sur votre fiche Google.", D.avis.some(function (a) { return a.publie; })],
     ["domaine", "Avoir votre propre adresse (ex. webcraftstudio.com) : l’acheter, puis demander à Claude de la brancher.", !/github\.io/.test(r.coordonnees.adresse_site)],
     ["mdp", "Changer le mot de passe de l’admin (onglet <b>Réglages</b>).", false]
   ];
@@ -719,6 +882,340 @@ $("#pr-list").addEventListener("click", function (e) {
   }
 });
 
+/* ============ Outils communs aux nouveaux onglets ============ */
+var auj = function () { return new Date().toISOString().slice(0, 10); };
+var dateFr = function (d) { return d ? new Date(d.length === 10 ? d + "T12:00:00" : d).toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric"}) : ""; };
+var jusqua = function (d) { return Math.round((new Date(d + "T12:00:00").getTime() - new Date(auj() + "T12:00:00").getTime()) / JOUR); };
+var nid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+var copier = function (t, ok) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast(ok || "Copié ✓"); }, function () { window.prompt("Copiez le texte :", t); }); };
+var signe = function () { return $("#pf-moi").value.trim() || PRIVE.moi || ""; };
+function sauverP(msg, cle, avant, rendu) {
+  return ecrire("prive", PRIVE).then(function () { if (msg) toast(msg); }, function (err) {
+    if (avant !== undefined) { PRIVE[cle] = avant; if (rendu) rendu(); }
+    if (err.status === 401) { alert("Votre session a expiré. Entrez à nouveau votre mot de passe."); oublierSession(); showLogin(); return; }
+    alert("Pas enregistré : " + err.message + ". Vérifiez votre connexion.");
+  });
+}
+function rappels() {
+  var nd = DEMANDES.filter(function (d) { return d.statut === "nouvelle"; }).length, cl = alertesClients();
+  $("#nb-dm").textContent = nd; $("#nb-dm").classList.toggle("hidden", !nd);
+  $("#nb-cl").textContent = cl.length; $("#nb-cl").classList.toggle("hidden", !cl.length);
+  $("#acc-dm").classList.toggle("hidden", !nd);
+  $("#acc-dm-t").textContent = nd === 1 ? "1 nouvelle demande de site" : nd + " nouvelles demandes de site";
+  $("#acc-cl").classList.toggle("hidden", !cl.length);
+  $("#acc-cl-t").innerHTML = cl.map(function (a) { return esc(a); }).join("<br>");
+}
+$("#acc-dm").addEventListener("click", function (e) { if (e.target.closest("[data-goto]")) { filtreDm = "nouvelle"; renderDemandes(); tab("demandes"); } });
+$("#acc-cl").addEventListener("click", function (e) { if (e.target.closest("[data-goto]")) { filtreCl = "cours"; renderClients(); tab("clients"); } });
+
+/* ============ DEMANDES (formulaire de la page Contact) ============
+   Table « demandes » de Supabase : le public peut seulement en envoyer, seul ce compte peut les lire. */
+var DEMANDES = [], filtreDm = "nouvelle";
+function chargerDemandes() {
+  return sb("/rest/v1/demandes?select=*&order=cree_le.desc&limit=300").then(function (j) { DEMANDES = j || []; renderDemandes(); },
+    function (err) { $("#dm-list").innerHTML = '<p class="msg-err">Impossible de charger les demandes : ' + esc(err.message) + "</p>"; });
+}
+function renderDemandes() {
+  var L = DEMANDES.filter(function (d) { return filtreDm === "toutes" || d.statut === filtreDm; });
+  $$("#dm-f button").forEach(function (b) { b.classList.toggle("on", b.dataset.f === filtreDm); });
+  $("#dm-list").innerHTML = L.length ? L.map(function (d) {
+    var ch = [["Téléphone", d.telephone], ["Offre", d.offre], ["Activité", d.activite], ["Nom de domaine", d.domaine], ["Délai", d.delai], ["Fonctions", d.fonctions]]
+      .filter(function (x) { return x[1] && x[1] !== "-"; });
+    return '<div class="dm' + (d.statut === "nouvelle" ? " neuve" : "") + '" data-id="' + d.id + '"><div class="h"><div><b>' + esc(d.nom) + '</b><p class="meta">Reçue ' + esc(quand(d.cree_le)) + " · " + esc(new Date(d.cree_le).toLocaleString("fr-FR", {dateStyle: "medium", timeStyle: "short"})) + "</p></div>" +
+      '<span class="st ' + (d.statut === "nouvelle" ? "envoye" : "client") + '">' + (d.statut === "nouvelle" ? "Nouvelle" : "Traitée ✓") + "</span></div>" +
+      "<dl>" + ch.map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl>" +
+      (d.message && d.message !== "-" ? '<div class="note">' + esc(d.message) + "</div>" : "") +
+      '<div class="acts">' + (d.telephone ? '<a class="btn small" data-da="wa" href="#" target="_blank" rel="noopener">Répondre sur WhatsApp</a>' : "") +
+      '<button class="btn ghost small" data-da="prospect" type="button">→ Prospect</button><button class="btn ghost small" data-da="devis" type="button">→ Devis</button>' +
+      '<button class="btn ghost small" data-da="statut" type="button">' + (d.statut === "nouvelle" ? "Marquer traitée" : "Remettre en nouvelle") + "</button>" +
+      '<button class="btn red small" data-da="del" type="button">Supprimer</button></div></div>';
+  }).join("") : '<p class="muted">' + (DEMANDES.length ? "Aucune demande dans cette liste." : "Pas encore de demande. Elles arriveront ici dès qu’un visiteur remplira le formulaire de la page Contact.") + "</p>";
+  rappels();
+}
+function majDemande(d, champs) {
+  var avant = d.statut; Object.assign(d, champs); renderDemandes();
+  return sb("/rest/v1/demandes?id=eq." + d.id, {method: "PATCH", headers: {"Prefer": "return=minimal"}, body: JSON.stringify(champs)})
+    .catch(function (err) { d.statut = avant; renderDemandes(); alert("Pas enregistré : " + err.message); });
+}
+$("#dm-f").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) { filtreDm = b.dataset.f; renderDemandes(); } });
+$("#dm-list").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-da]"), c = e.target.closest(".dm"); if (!b || !c) return;
+  var d = DEMANDES.filter(function (x) { return String(x.id) === c.dataset.id; })[0], a = b.dataset.da;
+  if (a === "wa") {
+    var prenom = String(d.nom).split(" ")[0];
+    b.href = waLink("Bonjour " + prenom + ",\n\nMerci pour votre demande de site" + (d.activite && d.activite !== "-" ? " pour votre activité (" + d.activite + ")" : "") + " sur WebCraftStudio. " +
+      "Je reviens vers vous avec un devis précis. Avez-vous quelques minutes pour en parler ?\n\n" + (signe() ? signe() + ", " : "") + "WebCraftStudio", d.telephone);
+    if (d.statut === "nouvelle") majDemande(d, {statut: "traitee"});
+    return;
+  }
+  e.preventDefault();
+  if (a === "statut") majDemande(d, {statut: d.statut === "nouvelle" ? "traitee" : "nouvelle"});
+  if (a === "del" && confirm("Supprimer la demande de " + d.nom + " ?")) {
+    DEMANDES = DEMANDES.filter(function (x) { return x !== d; }); renderDemandes();
+    sb("/rest/v1/demandes?id=eq." + d.id, {method: "DELETE"}).then(function () { toast("Demande supprimée"); }, function (err) { alert("Pas supprimée : " + err.message); chargerDemandes(); });
+  }
+  if (a === "prospect") {
+    var act = (ACTIVITES.filter(function (x) { return x[2].test(d.activite || "") && x[0] !== "autre"; })[0] || ACTIVITES[6])[0];
+    var avant = clone(PRIVE.prospects);
+    PRIVE.prospects.push({id: nid(), nom: d.activite && d.activite !== "-" ? d.nom + " (" + d.activite + ")" : d.nom, prenom: String(d.nom).split(" ")[0], tel: d.telephone || "", act: act,
+      note: ["Demande du site : " + (d.offre || ""), d.fonctions && d.fonctions !== "-" ? "Fonctions : " + d.fonctions : "", d.delai ? "Délai : " + d.delai : "", d.message && d.message !== "-" ? d.message : ""].filter(Boolean).join("\n"),
+      statut: "interesse", cree: new Date().toISOString(), relances: 0});
+    renderProspects(); sauverPrive("Ajouté à vos prospects (Intéressé) ✓", avant);
+    if (d.statut === "nouvelle") majDemande(d, {statut: "traitee"});
+  }
+  if (a === "devis") {
+    $("#dv-nom").value = d.nom; $("#dv-tel").value = d.telephone || "";
+    var f = Object.keys(FORMULES).filter(function (k) { return new RegExp(FORMULES[k], "i").test(d.offre || ""); })[0];
+    if (f) $("#dv-formule").value = f;
+    calcDevis(); tab("devis");
+  }
+});
+
+/* ============ CLIENTS : suivi après la vente ============
+   PRIVE.clients : {id, nom, prenom, tel, formule, montant, etapes:{acompte, maquette, livre} (dates), livraison (prévue),
+   maint (FCFA par mois), echeance (date de la prochaine maintenance à payer), note, cree} */
+var ETAPES = [["acompte", "Acompte reçu"], ["maquette", "Maquette validée"], ["livre", "Site livré"]], filtreCl = "cours";
+function alertesClients() {
+  var A = [];
+  (PRIVE.clients || []).forEach(function (c) {
+    if (!c.etapes.livre && c.livraison) { var j = jusqua(c.livraison); if (j < 0) A.push(c.nom + " : livraison en retard de " + -j + " jour" + (j < -1 ? "s" : "")); else if (j <= 2) A.push(c.nom + " : site à livrer " + (j === 0 ? "aujourd’hui" : j === 1 ? "demain" : "dans 2 jours")); }
+    if (c.etapes.livre && +c.maint > 0 && c.echeance) { var m = jusqua(c.echeance); if (m < 0) A.push(c.nom + " : maintenance non renouvelée depuis " + -m + " jour" + (m < -1 ? "s" : "")); else if (m <= 7) A.push(c.nom + " : maintenance à renouveler " + (m === 0 ? "aujourd’hui" : "dans " + m + " jour" + (m > 1 ? "s" : ""))); }
+  });
+  return A;
+}
+function moisPlus(d, n) { var x = new Date((d || auj()) + "T12:00:00"); x.setMonth(x.getMonth() + n); return x.toISOString().slice(0, 10); }
+function renderClients() {
+  if (!D.reglages) return;
+  var C = PRIVE.clients || [];
+  $("#cf-formule").innerHTML = Object.keys(FORMULES).map(function (k) { return '<option value="' + k + '">' + FORMULES[k] + " (" + nb(D.reglages.formules[k].prix) + " FCFA)</option>"; }).join("");
+  if (!$("#cf-montant").value) $("#cf-montant").value = D.reglages.formules[$("#cf-formule").value].prix;
+  $$("#cl-f2 button").forEach(function (b) { b.classList.toggle("on", b.dataset.f === filtreCl); });
+  var L = C.filter(function (c) { return filtreCl === "tous" || (filtreCl === "livre" ? !!c.etapes.livre : !c.etapes.livre); })
+    .sort(function (a, b) { return (a.livraison || "9") < (b.livraison || "9") ? -1 : 1; });
+  $("#cl-list").innerHTML = L.length ? L.map(function (c) {
+    var reste = c.etapes.livre ? 0 : Math.round(+c.montant / 2), m = c.echeance ? jusqua(c.echeance) : null;
+    return '<div class="pr cl" data-id="' + esc(c.id) + '"><div class="h"><div><b>' + esc(c.nom) + "</b>" + (c.prenom ? " · " + esc(c.prenom) : "") +
+      '<p class="meta">' + esc(FORMULES[c.formule] || "") + " · " + nb(c.montant) + " FCFA" + (c.tel ? " · " + esc(c.tel) : "") +
+      (!c.etapes.livre && c.livraison ? "<br>Livraison prévue " + esc(dateFr(c.livraison)) : "") + (reste ? "<br>Reste à encaisser à la livraison : " + nb(reste) + " FCFA" : "") + "</p></div>" +
+      '<span class="st ' + (c.etapes.livre ? "client" : "interesse") + '">' + (c.etapes.livre ? "Livré ✓" : c.etapes.maquette ? "En construction" : "Maquette en cours") + "</span></div>" +
+      '<div class="etapes">' + ETAPES.map(function (e) { return '<button type="button" data-ca="etape" data-e="' + e[0] + '" class="' + (c.etapes[e[0]] ? "fait" : "") + '">' + (c.etapes[e[0]] ? "✓ " : "") + e[1] + (c.etapes[e[0]] ? "<small>" + esc(dateFr(c.etapes[e[0]])) + "</small>" : "") + "</button>"; }).join("") + "</div>" +
+      (+c.maint > 0 && c.etapes.livre ? '<div class="maint' + (m !== null && m <= 7 ? " du" : "") + '">Maintenance ' + nb(c.maint) + " FCFA/mois · payée jusqu’au " + esc(dateFr(c.echeance)) +
+        ' <button class="btn small" data-ca="paye" type="button">Paiement reçu (+1 mois)</button>' + (c.tel ? '<a class="btn ghost small" data-ca="rappel" href="#" target="_blank" rel="noopener">Rappel WhatsApp</a>' : "") + "</div>" : "") +
+      (c.note ? '<div class="note">' + esc(c.note) + "</div>" : "") +
+      '<div class="acts">' + (c.tel ? '<a class="btn ghost small" data-ca="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>' : "") +
+      '<button class="btn ghost small" data-ca="modif" type="button">Modifier</button>' + (c.etapes.livre ? '<button class="btn ghost small" data-ca="avis" type="button">Demander un avis</button>' : "") +
+      '<button class="btn red small" data-ca="del" type="button">Supprimer</button></div></div>';
+  }).join("") : '<p class="muted">' + (C.length ? "Aucun client dans cette liste." : "Pas encore de client. Ajoutez-le dès que l’acompte est reçu, ou depuis un devis accepté.") + "</p>";
+  rappels();
+}
+function ajouterClient(c) {
+  var avant = clone(PRIVE.clients);
+  PRIVE.clients.push(Object.assign({id: nid(), etapes: {acompte: auj()}, cree: new Date().toISOString(), echeance: ""}, c));
+  filtreCl = "cours"; renderClients(); return sauverP("Client ajouté ✓", "clients", avant, renderClients);
+}
+$("#cf-formule").addEventListener("change", function () { $("#cf-montant").value = D.reglages.formules[this.value].prix; $("#cf-livraison").value = moisJours(D.reglages.formules[this.value].jours); });
+function moisJours(n) { var x = new Date(); x.setDate(x.getDate() + (+n || 0)); return x.toISOString().slice(0, 10); }
+$("#cl-add").addEventListener("toggle", function () { if (this.open && !$("#cf-livraison").value) $("#cf-livraison").value = moisJours(D.reglages.formules[$("#cf-formule").value].jours); });
+$("#cl-f").addEventListener("submit", function (e) {
+  e.preventDefault();
+  ajouterClient({nom: $("#cf-nom").value.trim(), prenom: $("#cf-prenom").value.trim(), tel: $("#cf-tel").value.replace(/[^\d+ ]/g, "").trim(), formule: $("#cf-formule").value,
+    montant: Math.max(0, Math.round(+$("#cf-montant").value || 0)), livraison: $("#cf-livraison").value, maint: Math.max(0, Math.round(+$("#cf-maint").value || 0)), note: $("#cf-note").value.trim()});
+  this.reset(); $("#cf-maint").value = 0; $("#cl-add").open = false;
+});
+$("#cl-f2").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) { filtreCl = b.dataset.f; renderClients(); } });
+$("#cl-list").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-ca]"), k = e.target.closest(".cl"); if (!b || !k) return;
+  var c = PRIVE.clients.filter(function (x) { return x.id === k.dataset.id; })[0], a = b.dataset.ca, avant = clone(PRIVE.clients);
+  var bonjour = "Bonjour " + (c.prenom || c.nom) + ",\n\n", fin = "\n\n" + (signe() ? signe() + ", " : "") + "WebCraftStudio";
+  if (a === "wa") { b.href = waLink(bonjour + fin.trim(), c.tel); return; }
+  if (a === "rappel") { b.href = waLink(bonjour + "Petit rappel : la maintenance de votre site (" + nb(c.maint) + " FCFA par mois) arrive à échéance le " + dateFr(c.echeance) + ". Elle comprend les mises à jour, les sauvegardes et vos petites modifications.\n\nVous pouvez régler par Orange Money ou Moov Money. Merci !" + fin, c.tel); return; }
+  e.preventDefault();
+  if (a === "etape") {
+    var i = ETAPES.map(function (x) { return x[0]; }).indexOf(b.dataset.e);
+    if (c.etapes[b.dataset.e]) { if (!confirm("Annuler l’étape « " + ETAPES[i][1] + " » ?")) return; ETAPES.slice(i).forEach(function (x) { if (x[0] !== "acompte" || i === 0) delete c.etapes[x[0]]; }); }
+    else {
+      ETAPES.slice(0, i + 1).forEach(function (x) { if (!c.etapes[x[0]]) c.etapes[x[0]] = auj(); });
+      if (b.dataset.e === "livre" && +c.maint > 0 && !c.echeance) c.echeance = moisPlus(auj(), +c.mois_inclus || 1);
+    }
+    renderClients(); sauverP(c.etapes[b.dataset.e] ? ETAPES[i][1] + " ✓" : "Étape annulée", "clients", avant, renderClients);
+    if (b.dataset.e === "livre" && c.etapes.livre && c.tel && confirm("Site livré 🎉 Voulez-vous demander un avis à " + (c.prenom || c.nom) + " sur WhatsApp ?")) window.open(waLink(texteAvis(c), c.tel), "_blank", "noopener");
+  }
+  if (a === "paye") { c.echeance = moisPlus(c.echeance && jusqua(c.echeance) > -30 ? c.echeance : auj(), 1); renderClients(); sauverP("Maintenance payée jusqu’au " + dateFr(c.echeance) + " ✓", "clients", avant, renderClients); }
+  if (a === "avis") { if (c.tel) window.open(waLink(texteAvis(c), c.tel), "_blank", "noopener"); else copier(texteAvis(c), "Message copié ✓"); }
+  if (a === "modif") {
+    var champs = [["Prix total (FCFA)", "montant", 1], ["Livraison prévue (AAAA-MM-JJ)", "livraison"], ["Maintenance par mois (FCFA, 0 = aucune)", "maint", 1], ["Maintenance payée jusqu’au (AAAA-MM-JJ)", "echeance"], ["Numéro WhatsApp", "tel"], ["Note", "note"]];
+    for (var n = 0; n < champs.length; n++) {
+      var v = window.prompt(c.nom + " · " + champs[n][0] + " :", c[champs[n][1]] == null ? "" : c[champs[n][1]]); if (v === null) break;
+      v = v.trim(); if (/^\d{4}-\d{2}-\d{2}$|^$/.test(v) || !/livraison|echeance/.test(champs[n][1])) c[champs[n][1]] = champs[n][2] ? Math.max(0, Math.round(+v || 0)) : v;
+    }
+    renderClients(); sauverP("Client modifié ✓", "clients", avant, renderClients);
+  }
+  if (a === "del" && confirm("Supprimer " + c.nom + " du suivi ?")) { PRIVE.clients = PRIVE.clients.filter(function (x) { return x !== c; }); renderClients(); sauverP("Client supprimé", "clients", avant, renderClients); }
+});
+
+/* ============ DEVIS ============ */
+var DV_OPTS = ["reservation", "photos", "maps", "logo", "textes", "referencement", "domaine"];
+function lignesDevis() {
+  var r = D.reglages, f = $("#dv-formule").value, L = [[FORMULES[f] ? "Site " + FORMULES[f] : f, 1, +r.formules[f].prix]];
+  $$("#dv-opts input:checked").forEach(function (c) { L.push([OPTIONS[c.value], 1, +r.options[c.value]]); });
+  var pg = Math.max(0, Math.round(+$("#dv-pages").value || 0)), mt = Math.max(0, Math.round(+$("#dv-maint").value || 0));
+  if (pg) L.push(["Page supplémentaire", pg, +r.options.page]);
+  if (mt) L.push(["Maintenance (mois)", mt, +r.options.maintenance]);
+  var st = L.reduce(function (s, l) { return s + l[1] * l[2]; }, 0), rem = Math.min(st, Math.max(0, Math.round(+$("#dv-remise").value || 0)));
+  var jours = +r.formules[f].jours + (pg > 2 ? Math.ceil((pg - 2) / 2) : 0);
+  return {L: L, st: st, rem: rem, total: st - rem, acompte: Math.round((st - rem) / 2), jours: jours, f: f};
+}
+function calcDevis() {
+  if (!D.reglages) return;
+  var x = lignesDevis();
+  $("#dv-tot").innerHTML = "<table>" + x.L.map(function (l) { return "<tr><td>" + esc(l[0]) + (l[1] > 1 ? " × " + l[1] : "") + "</td><td>" + nb(l[1] * l[2]) + " FCFA</td></tr>"; }).join("") +
+    (x.rem ? "<tr><td>Remise</td><td>− " + nb(x.rem) + " FCFA</td></tr>" : "") + "</table>Total <b>" + nb(x.total) + " FCFA</b><br>Acompte (50 %) : " + nb(x.acompte) + " FCFA · Délai : environ " + x.jours + " jours";
+  var tel = $("#dv-tel").value.trim(); $("#dv-wa").textContent = tel ? "Envoyer le résumé sur WhatsApp" : "Ouvrir WhatsApp avec le résumé";
+}
+function renderDevis() {
+  if (!D.reglages) return;
+  var f = $("#dv-formule").value || "business";
+  $("#dv-formule").innerHTML = Object.keys(FORMULES).map(function (k) { return '<option value="' + k + '">' + FORMULES[k] + " · " + nb(D.reglages.formules[k].prix) + " FCFA</option>"; }).join("");
+  $("#dv-formule").value = f;
+  var coches = $$("#dv-opts input:checked").map(function (c) { return c.value; });
+  $("#dv-opts").innerHTML = DV_OPTS.map(function (k) { return '<label><input type="checkbox" value="' + k + '"' + (coches.indexOf(k) > -1 ? " checked" : "") + "> " + esc(OPTIONS[k]) + ' <span class="muted">(' + nb(D.reglages.options[k]) + ")</span></label>"; }).join("");
+  $("#dv-hist").innerHTML = (PRIVE.devis || []).slice(-8).reverse().map(function (d) { return "<li><span>N° " + esc(d.n) + " · " + esc(d.client || "Sans nom") + '<br><small class="muted">' + esc(dateFr(d.date)) + "</small></span><b>" + nb(d.total) + " FCFA</b></li>"; }).join("") || '<li class="muted">Aucun devis pour le moment.</li>';
+  calcDevis();
+}
+function resumeDevis(x, num) {
+  var nom = $("#dv-nom").value.trim();
+  return "Bonjour" + (nom ? " " + nom : "") + ",\n\nVoici votre devis WebCraftStudio" + (num ? " (n° " + num + ")" : "") + " :\n\n" +
+    x.L.map(function (l) { return "• " + l[0] + (l[1] > 1 ? " × " + l[1] : "") + " : " + nb(l[1] * l[2]) + " FCFA"; }).join("\n") +
+    (x.rem ? "\n• Remise : − " + nb(x.rem) + " FCFA" : "") + "\n\nTotal : " + nb(x.total) + " FCFA\nAcompte pour démarrer (50 %) : " + nb(x.acompte) + " FCFA\nLivraison : environ " + x.jours + " jours après l’acompte\n" +
+    ($("#dv-note").value.trim() ? "\n" + $("#dv-note").value.trim() + "\n" : "") + "\nPaiement par Orange Money ou Moov Money. Devis valable 30 jours.\n\n" + (signe() ? signe() + ", " : "") + "WebCraftStudio";
+}
+function numeroDevis() {
+  var an = new Date().getFullYear(), L = PRIVE.devis || [], n = L.filter(function (d) { return String(d.n).indexOf(an + "-") === 0; }).length + 1;
+  return an + "-" + String(n).padStart(3, "0");
+}
+function noterDevis(x) {
+  var num = numeroDevis(), avant = clone(PRIVE.devis || []);
+  PRIVE.devis = (PRIVE.devis || []).concat([{n: num, date: auj(), client: $("#dv-nom").value.trim(), total: x.total}]).slice(-60);
+  renderDevis(); sauverP("", "devis", avant, renderDevis);
+  return num;
+}
+["#dv-formule", "#dv-pages", "#dv-maint", "#dv-remise", "#dv-tel"].forEach(function (s) { $(s).addEventListener("input", calcDevis); });
+$("#dv-opts").addEventListener("change", calcDevis);
+$("#dv-copie").addEventListener("click", function () { copier(resumeDevis(lignesDevis()), "Résumé copié : collez-le dans WhatsApp ✓"); });
+$("#dv-wa").addEventListener("click", function () { this.href = waLink(resumeDevis(lignesDevis()), $("#dv-tel").value.trim()); });
+$("#dv-client").addEventListener("click", function () {
+  var x = lignesDevis(), nom = $("#dv-nom").value.trim();
+  if (!nom) { alert("Écrivez d’abord le nom du client."); $("#dv-nom").focus(); return; }
+  if (!confirm("Créer « " + nom + " » dans le suivi des clients (acompte reçu aujourd’hui) ?")) return;
+  var mt = Math.round(+$("#dv-maint").value || 0);
+  ajouterClient({nom: nom, prenom: "", tel: $("#dv-tel").value.trim(), formule: x.f, montant: Math.max(0, x.total - mt * +D.reglages.options.maintenance),
+    livraison: moisJours(x.jours), maint: mt ? +D.reglages.options.maintenance : 0, mois_inclus: mt, note: "Devis : " + x.L.map(function (l) { return l[0] + (l[1] > 1 ? " × " + l[1] : ""); }).join(", ")}).then(function () { tab("clients"); });
+});
+$("#dv-pdf").addEventListener("click", function () {
+  var x = lignesDevis(), w = window.open("about:blank", "_blank");
+  if (!w) { alert("La fenêtre du devis a été bloquée : autorisez les fenêtres pour cette page."); return; }
+  var num = noterDevis(x), r = D.reglages, c = r.coordonnees, base = new URL("../", location.href).href;
+  var fin = new Date(); fin.setDate(fin.getDate() + 30);
+  var tel = "+" + String(c.telephone).replace(/\D/g, "");
+  var css = '@font-face{font-family:Barlow;src:url(' + base + 'fonts/barlow-400.woff2)}@font-face{font-family:Barlow;font-weight:600;src:url(' + base + 'fonts/barlow-600.woff2)}@font-face{font-family:BC;font-weight:700;src:url(' + base + 'fonts/barlow-condensed-700.woff2)}' +
+    "@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:14px/1.5 Barlow,Arial,sans-serif;color:#1f2a1c;margin:0 auto;max-width:180mm;padding:20px}" +
+    "header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #2f6b3a;padding-bottom:14px;margin-bottom:22px}header img{height:46px}" +
+    "h1{font-family:BC,Arial Narrow,sans-serif;font-size:34px;margin:0;color:#2f6b3a;letter-spacing:.02em}.r{text-align:right}.mut{color:#5f6753}" +
+    ".duo{display:flex;justify-content:space-between;gap:20px;margin-bottom:22px}.duo div{flex:1;background:#f3eee3;border-radius:8px;padding:12px 14px}.duo b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5f6753;margin-bottom:2px}" +
+    "table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5f6753;border-bottom:1.5px solid #1f2a1c;padding:8px 6px}td{padding:10px 6px;border-bottom:1px solid #d9ceb4}td.n,th.n{text-align:right;white-space:nowrap}" +
+    ".tot{margin:16px 0 0 auto;width:60%}.tot td{border:0;padding:5px 6px}.tot .g td{font-family:BC,Arial Narrow,sans-serif;font-size:24px;border-top:2px solid #1f2a1c;color:#2f6b3a}" +
+    ".cond{margin-top:26px;font-size:13px}.cond h3{font-family:BC,Arial Narrow,sans-serif;font-size:18px;margin:0 0 6px}.cond li{margin:3px 0}.sig{display:flex;justify-content:space-between;margin-top:34px;gap:20px}.sig div{flex:1;border-top:1px solid #1f2a1c;padding-top:6px;font-size:12px;color:#5f6753;min-height:60px}" +
+    "footer{margin-top:30px;text-align:center;font-size:11px;color:#5f6753}.btns{text-align:center;margin:0 0 20px}.btns button{font:600 15px Barlow,Arial;background:#2f6b3a;color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}@media print{.btns{display:none}body{padding:0}}";
+  store.set("wcs-devis", JSON.stringify({titre: "Devis " + num + " · WebCraftStudio", css: css, html: '<div class="btns"><button onclick="print()">Enregistrer en PDF / Imprimer</button></div>' +
+    '<header><img src="' + base + 'logo.svg" alt="WebCraftStudio"><div class="r"><h1>DEVIS</h1><div>N° ' + esc(num) + '</div><div class="mut">Le ' + esc(dateFr(auj())) + "</div></div></header>" +
+    '<div class="duo"><div><b>De</b>WebCraftStudio<br>Création de sites web · Bamako, Mali<br>' + esc(tel) + "<br>" + esc(c.email) + "</div><div><b>Pour</b>" + esc($("#dv-nom").value.trim() || "—") + ($("#dv-tel").value.trim() ? "<br>" + esc($("#dv-tel").value.trim()) : "") + "</div></div>" +
+    '<table><thead><tr><th>Description</th><th class="n">Qté</th><th class="n">Prix unitaire</th><th class="n">Montant</th></tr></thead><tbody>' +
+    x.L.map(function (l) { return "<tr><td>" + esc(l[0]) + '</td><td class="n">' + l[1] + '</td><td class="n">' + nb(l[2]) + ' FCFA</td><td class="n">' + nb(l[1] * l[2]) + " FCFA</td></tr>"; }).join("") + "</tbody></table>" +
+    '<table class="tot">' + (x.rem ? "<tr><td>Sous-total</td><td class=\"n\">" + nb(x.st) + " FCFA</td></tr><tr><td>Remise</td><td class=\"n\">− " + nb(x.rem) + " FCFA</td></tr>" : "") +
+    '<tr class="g"><td>Total</td><td class="n">' + nb(x.total) + ' FCFA</td></tr><tr><td>Acompte à la commande (50 %)</td><td class="n">' + nb(x.acompte) + ' FCFA</td></tr><tr><td>Solde à la livraison</td><td class="n">' + nb(x.total - x.acompte) + " FCFA</td></tr></table>" +
+    ($("#dv-note").value.trim() ? '<p style="margin-top:18px"><b>Remarque :</b> ' + esc($("#dv-note").value.trim()) + "</p>" : "") +
+    '<div class="cond"><h3>Conditions</h3><ul><li>Délai de livraison : environ ' + x.jours + " jours après réception de l’acompte et des contenus (textes, photos, logo).</li><li>Paiement par Orange Money ou Moov Money au " + esc(tel) + ".</li><li>Retouches incluses jusqu’à la validation de la maquette.</li><li>Devis valable jusqu’au " + esc(dateFr(fin.toISOString())) + ".</li></ul></div>" +
+    '<div class="sig"><div>Pour WebCraftStudio' + (signe() ? "<br>" + esc(signe()) : "") + "</div><div>Bon pour accord, date et signature du client</div></div>" +
+    "<footer>WebCraftStudio · " + esc(String(c.adresse_site).replace(/^https?:\/\//, "").replace(/\/$/, "")) + " · " + esc(tel) + "</footer>"}));
+  w.location.href = new URL("devis.html", location.href).href;
+});
+
+/* ============ STATISTIQUES (fonction Supabase « statistiques ») ============ */
+var PAGES = {"/": "Accueil", "/tarifs.html": "Tarifs", "/demos.html": "Démos", "/contact.html": "Contact", "/blog.html": "Blog", "/realisations.html": "Réalisations", "/services.html": "Services", "/a-propos.html": "À propos",
+  "/demo/restaurant/": "Démo restaurant", "/demo/boutique/": "Démo boutique", "/demo/salon/": "Démo salon", "/demo/hotel/": "Démo hôtel"};
+var nomPage = function (p) { p = String(p).replace(/^\/WebCraft-Studio(?=\/|$)/i, "") || "/"; return PAGES[p] || PAGES[p + "/"] || (/^\/blog\//.test(p) ? "Article : " + p.replace(/^\/blog\/|\.html$/g, "").replace(/-/g, " ") : p); };
+var stJours = 30;
+function barres(L, nom) {
+  if (!L || !L.length) return '<p class="muted">Rien pour le moment.</p>';
+  var mx = Math.max.apply(null, L.map(function (x) { return x[1]; }));
+  return '<ul class="barres">' + L.map(function (x) { return "<li><span>" + esc(nom ? nom(x[0]) : x[0]) + "</span><b>" + nb(x[1]) + '</b><i style="--w:' + Math.max(3, Math.round(x[1] / mx * 100)) + '%"></i></li>'; }).join("") + "</ul>";
+}
+function chargerStats() {
+  $$("#st-p button").forEach(function (b) { b.classList.toggle("on", +b.dataset.j === stJours); });
+  $("#st-box").innerHTML = '<p class="muted">Chargement…</p>';
+  sb("/rest/v1/rpc/statistiques", {method: "POST", body: JSON.stringify({jours: stJours})}).then(function (s) {
+    var e = s.evts || {}, map = {}; (s.jours || []).forEach(function (x) { map[x[0]] = x[1]; });
+    var J = [], d = new Date(); d.setDate(d.getDate() - stJours + 1);
+    for (var i = 0; i < stJours; i++) { var k = d.toISOString().slice(0, 10); J.push([k, map[k] || 0]); d.setDate(d.getDate() + 1); }
+    var mx = Math.max(1, Math.max.apply(null, J.map(function (x) { return x[1]; }))), ap = s.appareils || {}, tot = (ap.mobile || 0) + (ap.ordinateur || 0) + (ap.inconnu || 0);
+    $("#st-box").innerHTML = '<div class="tiles">' + [[s.vues, "pages vues"], [e.whatsapp || 0, "clics WhatsApp"], [e.demo || 0, "démos ouvertes"], [e.devis || 0, "demandes de devis"], [e.simulateur || 0, "simulations envoyées"]]
+      .map(function (t) { return '<div class="tile"><b>' + nb(t[0]) + "</b><span>" + t[1] + "</span></div>"; }).join("") + "</div>" +
+      '<div class="card"><h3>Pages vues par jour</h3><div class="chart" role="img" aria-label="Pages vues par jour">' + J.map(function (x) { return '<i style="height:' + Math.round(x[1] / mx * 100) + '%" title="' + esc(dateFr(x[0])) + " : " + x[1] + '"></i>'; }).join("") +
+      '</div><div class="chart-x"><span>' + esc(dateFr(J[0][0])) + "</span><span>Aujourd’hui</span></div></div>" +
+      '<div class="grid2" style="gap:0 16px"><div class="card"><h3>Pages les plus vues</h3>' + barres(s.pages, nomPage) + '</div><div class="card"><h3>Démos ouvertes</h3>' + barres(s.demos, nomPage) +
+      '</div><div class="card"><h3>D’où viennent les visiteurs</h3>' + barres(s.sources, function (x) { return x === "direct" ? "Lien direct, WhatsApp ou favori" : x; }) +
+      '</div><div class="card"><h3>Appareils</h3>' + (tot ? barres([["Téléphone", ap.mobile || 0], ["Ordinateur", ap.ordinateur || 0]].filter(function (x) { return x[1]; })) : '<p class="muted">Rien pour le moment.</p>') + "</div></div>" +
+      (s.vues ? "" : '<p class="muted">Aucune visite comptée sur cette période. Les visites sont comptées depuis la mise en ligne de cette fonction.</p>');
+  }, function (err) { $("#st-box").innerHTML = '<p class="msg-err">Statistiques indisponibles : ' + esc(err.message) + "</p>"; });
+}
+$("#st-p").addEventListener("click", function (e) { var b = e.target.closest("[data-j]"); if (b) { stJours = +b.dataset.j; chargerStats(); } });
+$("#st-moi").checked = store.get("wcs-admin") !== "0";
+$("#st-moi").addEventListener("change", function () { store.set("wcs-admin", this.checked ? "1" : "0"); toast(this.checked ? "Vos visites ne seront plus comptées sur cet appareil" : "Vos visites seront comptées"); });
+
+/* ============ AVIS CLIENTS (affichés sur l'accueil quand « Publier » est coché) ============ */
+function texteAvis(c) {
+  return "Bonjour " + ((c && (c.prenom || c.nom)) || "[prénom]") + ",\n\nMerci encore pour votre confiance ! Votre avis compte beaucoup pour nous : pourriez-vous écrire en une ou deux phrases ce que vous avez pensé de votre site et de notre travail ?\n\n" +
+    "Avec votre accord, nous l’afficherons sur notre site avec votre prénom et le nom de votre commerce.\n\n" + (signe() ? signe() + ", " : "") + "WebCraftStudio";
+}
+function renderAvis() {
+  $("#av-msg").textContent = texteAvis();
+  $("#av-list").innerHTML = D.avis.map(function (a, i) {
+    return '<div class="av-i' + (a.publie ? " pub" : "") + '" data-i="' + i + '"><div class="grid2"><label class="f">Prénom et nom<input type="text" data-k="nom" maxlength="60" value="' + esc(a.nom || "") + '"></label>' +
+      '<label class="f">Commerce <span>facultatif</span><input type="text" data-k="commerce" maxlength="80" value="' + esc(a.commerce || "") + '"></label></div>' +
+      '<label class="f">Ce que le client a dit<textarea data-k="texte" maxlength="400" rows="3">' + esc(a.texte || "") + "</textarea></label>" +
+      '<div class="acts"><label>Note <select data-k="note" class="sel" style="width:auto;display:inline-block;margin:0 0 0 6px">' + [0, 5, 4, 3].map(function (n) { return '<option value="' + n + '"' + (+a.note === n ? " selected" : "") + ">" + (n ? "★".repeat(n) : "Sans étoiles") + "</option>"; }).join("") + "</select></label>" +
+      '<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-k="publie" style="width:20px;height:20px"' + (a.publie ? " checked" : "") + "> Publier sur le site</label>" +
+      '<button class="btn red small" data-del type="button">Supprimer</button></div></div>';
+  }).join("") || '<p class="muted">Pas encore d’avis. Demandez-en un à chaque client dont le site est livré.</p>';
+}
+$("#av-list").addEventListener("input", function (e) {
+  var k = e.target.dataset.k, c = e.target.closest(".av-i"); if (!k || !c) return;
+  var a = D.avis[+c.dataset.i];
+  a[k] = k === "publie" ? e.target.checked : k === "note" ? +e.target.value : e.target.value;
+  if (k === "publie") c.classList.toggle("pub", a.publie);
+  refreshBar();
+});
+$("#av-list").addEventListener("click", function (e) {
+  if (!e.target.closest("[data-del]")) return;
+  if (!confirm("Supprimer cet avis ?")) return;
+  D.avis.splice(+e.target.closest(".av-i").dataset.i, 1); renderAvis(); refreshBar();
+});
+$("#av-add").addEventListener("click", function () {
+  D.avis.push({nom: "", commerce: "", texte: "", note: 5, publie: false, date: auj()}); renderAvis(); refreshBar();
+  var l = $$(".av-i").pop(); l.scrollIntoView({behavior: "smooth"}); $("input", l).focus();
+});
+$("#av-copie").addEventListener("click", function () { copier(texteAvis(), "Message copié ✓"); });
+
+function statsAccueil() {
+  sb("/rest/v1/rpc/statistiques", {method: "POST", body: JSON.stringify({jours: 7})}).then(function (s) {
+    var e = s.evts || {};
+    $("#acc-st-t").innerHTML = [[s.vues, "pages vues"], [e.whatsapp || 0, "clics WhatsApp"], [e.demo || 0, "démos ouvertes"], [e.devis || 0, "demandes"]]
+      .map(function (t) { return '<div class="tile"><b>' + nb(t[0]) + "</b><span>" + t[1] + "</span></div>"; }).join("");
+    $("#acc-st").classList.remove("hidden");
+  }, function () {});
+}
+$("#acc-st-go").addEventListener("click", function () { tab("stats"); });
+
 /* ============ PRIX ============ */
 function champPrix(valeur, chemin, jours) {
   return '<div class="money' + (jours ? " days" : "") + '"><input type="number" inputmode="numeric" min="0" step="' + (jours ? 1 : 500) + '" value="' + esc(valeur) + '" data-path="' + chemin + '"></div>';
@@ -865,7 +1362,7 @@ $("#faq-add").addEventListener("click", function () {
 /* ============ RÉGLAGES ============ */
 var CHAMPS = {
   "#r-tel": ["coordonnees", "telephone"], "#r-email": ["coordonnees", "email"], "#r-site": ["coordonnees", "adresse_site"],
-  "#r-google": ["codes", "google"], "#r-stats": ["codes", "statistiques"], "#r-ann": ["annonce", "texte"]
+  "#r-google": ["codes", "google"], "#r-ann": ["annonce", "texte"]
 };
 function renderReglages() {
   var r = D.reglages;
@@ -889,13 +1386,14 @@ function probleme() {
   c.adresse_site = c.adresse_site.replace(/\/?$/, "/");
   var g = r.codes.google.match(/content=["']([^"']+)/); if (g) r.codes.google = g[1];
   r.codes.google = r.codes.google.replace(/^google-site-verification[=:]\s*/, "").trim();
-  r.codes.statistiques = r.codes.statistiques.replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "").toLowerCase().trim();
+  r.codes.statistiques = String(r.codes.statistiques || "").replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "").toLowerCase().trim();
   if (r.annonce.active && !r.annonce.texte) return "Écrivez le texte du bandeau, ou décochez « Afficher le bandeau ».";
   var v = valeurs(), bad = null;
   D.faq.forEach(function (q, i) {
     if (!q.question.trim() || !q.reponse.trim()) bad = bad || "La question n° " + (i + 1) + " est vide : remplissez-la ou supprimez-la.";
     (q.question + q.reponse).replace(/\{\{([^}]*)\}\}/g, function (m, w) { if (!(w in v) || w === "site") bad = bad || "Dans les questions, " + m + " n’existe pas. Touchez un des mots proposés pour le copier."; });
   });
+  D.avis.forEach(function (a, i) { if (a.publie && (!String(a.nom).trim() || !String(a.texte).trim())) bad = bad || "L’avis n° " + (i + 1) + " est coché « Publier » mais son nom ou son texte est vide."; });
   return bad;
 }
 

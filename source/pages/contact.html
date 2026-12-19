@@ -14,13 +14,14 @@ menu: contact
     <h3>Détaillez votre demande</h3>
     <p>Remplissez ce formulaire : votre message complet s’ouvrira dans WhatsApp, prêt à être envoyé.</p>
     <form id="rq" class="fm">
-      <label>Votre nom<input id="f-nom" required autocomplete="name"></label>
+      <label>Votre nom<input id="f-nom" required autocomplete="name" maxlength="80"></label>
+      <label>Votre numéro WhatsApp<input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="Ex : 76 12 34 56"></label>
       <label>Offre souhaitée<select id="f-offre"><option>Vitrine ({{prix_vitrine}} FCFA)</option><option>Business ({{prix_business}} FCFA)</option><option>Boutique ({{prix_boutique}} FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
-      <label>Votre activité<input id="f-act" placeholder="Ex : restaurant, boutique de vêtements…" required></label>
+      <label>Votre activité<input id="f-act" maxlength="120" placeholder="Ex : restaurant, boutique de vêtements…" required></label>
       <label>Avez-vous déjà un nom de domaine ?<select id="f-dom"><option>Non</option><option>Oui</option><option>Je ne sais pas</option></select></label>
       <label>Délai souhaité<select id="f-del"><option>Le plus vite possible</option><option>Sous 2 semaines</option><option>Sous 1 mois</option><option>Pas pressé</option></select></label>
-      <label>Fonctionnalités voulues<input id="f-fon" placeholder="Ex : vente en ligne, galerie photos, blog…"></label>
-      <label class="full">Décrivez votre projet<textarea id="f-msg" rows="5" placeholder="Parlez-nous de votre activité, de vos couleurs préférées, de sites que vous aimez…"></textarea></label>
+      <label>Fonctionnalités voulues<input id="f-fon" maxlength="300" placeholder="Ex : vente en ligne, galerie photos, blog…"></label>
+      <label class="full">Décrivez votre projet<textarea id="f-msg" rows="5" maxlength="2000" placeholder="Parlez-nous de votre activité, de vos couleurs préférées, de sites que vous aimez…"></textarea></label>
       <button class="btn full" type="submit">Envoyer ma demande sur WhatsApp</button>
     </form>
   </div></div>

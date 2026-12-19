@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Devis · WebCraftStudio</title>
+<style id="css">body{font:16px/1.5 system-ui,sans-serif;padding:40px;text-align:center;color:#1f2a1c}</style>
+</head>
+<body>
+<p id="vide">Aucun devis à afficher. Ouvrez l’espace admin, onglet Devis, puis « Ouvrir le devis ».</p>
+<script>
+/* Page d'impression du devis : le contenu est préparé par l'espace admin (onglet Devis) et passé par le stockage du navigateur. */
+(function () {
+  var d = null;
+  try { d = JSON.parse(localStorage.getItem("wcs-devis") || "null"); } catch (e) {}
+  if (!d || !d.html) return;
+  document.title = d.titre || document.title;
+  document.getElementById("css").textContent = d.css;
+  document.body.innerHTML = d.html;
+  var fait = false, go = function () { if (!fait) { fait = true; window.print(); } };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(go, 400); });
+  setTimeout(go, 2000);
+})();
+</script>
+</body>
+</html>
