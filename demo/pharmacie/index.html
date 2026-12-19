@@ -382,6 +382,7 @@ body.swap main{animation:swap .45s ease}
 <script>
 {const T=["quartier","para","garde"];let t=new URLSearchParams(location.search).get("theme");try{if(!T.includes(t))t=localStorage.getItem("wcs-pharmacie-theme")}catch(e){}if(T.includes(t))document.documentElement.dataset.style=t}
 </script>
+<script src="../perso.js"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Pharmacie du Fleuve</span> est imaginaire<span class="lg"> : nom, produits, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">← Quitter l’exemple</a></div></div>
@@ -604,7 +605,7 @@ function themes(cfg){
     $("sty").innerHTML=cfg.themes.map(t=>`<button type="button" data-k="${t.k}"><i style="background:${t.c[0]}">${t.ico}</i>${esc(t.n)}</button>`).join("");
     $("ths").innerHTML=cfg.themes.map(t=>`<button class="th" type="button" data-k="${t.k}"><span class="sw" style="background:${t.c[0]}">${t.ico}</span><span><b>${esc(t.n)}</b><small>${esc(t.d)}</small><span class="dots">${t.c.map(c=>`<i style="background:${c}"></i>`).join("")}</span></span></button>`).join("");
     $("pth").innerHTML=cfg.themes.map(t=>`<button type="button" data-k="${t.k}">${esc(t.n)}</button>`).join("")};
-  const choisis=(k,doux)=>{if(!T.includes(k))k=T[0];if(k===cur)return;cur=k;const S=cfg.sites[k];
+  const choisis=(k,doux)=>{if(!T.includes(k))k=T[0];if(k===cur)return;cur=k;const S=cfg.sites[k];if(window.wcsPerso)wcsPerso(S);
     document.documentElement.dataset.style=k;try{localStorage.setItem(cfg.cle,k)}catch(e){}
     const u=new URL(location.href);u.searchParams.set("theme",k);history.replaceState(null,"",u);
     $$("[data-t]").forEach(e=>{const v=S[e.dataset.t];if(v!=null)e.innerHTML=v});

@@ -314,3 +314,25 @@ if(window.fetch&&document.querySelector("[data-v],[data-vp],#faq-l,main")){
     .catch(function(){});
 }
 })();
+
+/* Page Démos : on passe d'une démo à l'autre en glissant, avec les flèches, les onglets ou le clavier.
+   L'adresse garde la démo affichée (#demo-pharmacie), pour pouvoir envoyer le lien. */
+(function(){
+  var c=document.querySelector("[data-carou]");if(!c)return;
+  var tr=c.querySelector(".c-track"),S=[].slice.call(tr.children),T=[].slice.call(c.querySelectorAll(".c-tabs button")),D=[].slice.call(c.querySelectorAll(".c-dots i")),
+      pv=c.querySelector(".c-prev"),nx=c.querySelector(".c-next"),cur=-1;
+  var bloque=0,va=function(i,doux){i=Math.max(0,Math.min(S.length-1,i));maj(i);bloque=Date.now()+900;tr.scrollTo({left:S[i].offsetLeft-tr.offsetLeft,behavior:doux===false?"auto":"smooth"})};
+  var maj=function(i){if(i===cur)return;cur=i;
+    T.forEach(function(b,k){b.setAttribute("aria-selected",k===i?"true":"false")});D.forEach(function(d,k){d.classList.toggle("on",k===i)});
+    pv.disabled=i===0;nx.disabled=i===S.length-1;
+    var t=T[i];if(t&&t.scrollIntoView&&c.getBoundingClientRect().top<innerHeight)t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.offsetWidth/2+t.offsetWidth/2,behavior:"smooth"});
+    try{history.replaceState(null,"","#"+S[i].id)}catch(x){}};
+  var ici=function(){var x=tr.scrollLeft,w=tr.clientWidth;return Math.round(x/(w+parseFloat(getComputedStyle(tr).columnGap||18)))};
+  var att;tr.addEventListener("scroll",function(){clearTimeout(att);att=setTimeout(function(){if(Date.now()<bloque)return;maj(Math.max(0,Math.min(S.length-1,ici())))},60)},{passive:true});
+  pv.addEventListener("click",function(){va(cur-1)});nx.addEventListener("click",function(){va(cur+1)});
+  T.forEach(function(b,k){b.addEventListener("click",function(){va(k)})});
+  tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();va(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();va(cur-1)}});
+  var h=location.hash.slice(1),d=S.map(function(s){return s.id}).indexOf(h);
+  maj(0);if(d>0){cur=-1;requestAnimationFrame(function(){va(d,false);maj(d)})}
+  addEventListener("resize",function(){va(cur,false)});
+})();
