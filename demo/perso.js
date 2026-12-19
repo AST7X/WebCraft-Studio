@@ -62,7 +62,7 @@
     var ex = document.querySelector(".ex .in > span");
     if (ex && !ex.dataset.perso) {
       ex.dataset.perso = 1;
-      ex.innerHTML = "<b>Aperçu préparé pour " + html(nom) + ".</b> Les produits, les prix et les dessins sont des exemples<span class=\"lg\"> : sur votre site, ce seront les vôtres</span>.";
+      ex.innerHTML = "<b>Aperçu préparé pour " + html(nom) + ".</b> Les produits, les prix et les photos sont des exemples<span class=\"lg\"> : sur votre site, ce seront les vôtres</span>.";
     }
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, L = [];
     while ((n = w.nextNode())) L.push(n);
