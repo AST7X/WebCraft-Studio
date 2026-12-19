@@ -505,7 +505,7 @@ select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--
           <tr><td>donnees/</td><td>Une copie des prix, coordonnées et questions, faite par le robot à partir de Supabase. Ne pas la modifier à la main.</td></tr>
           <tr><td>source/</td><td>Le texte de chaque page (source/pages) et de chaque article (source/blog).</td></tr>
           <tr><td>outils/</td><td>Le programme qui fabrique le site à partir de donnees/ et source/.</td></tr>
-          <tr><td>demo/</td><td>Les sites de démonstration (restaurant, boutique, salon, hôtel).</td></tr>
+          <tr><td>demo/</td><td>Les sites de démonstration (restaurant, boutique, salon, hôtel, école, pharmacie, immobilier).</td></tr>
           <tr><td>admin/</td><td>Cette page.</td></tr>
           <tr><td>css/, js/, fonts/</td><td>L’apparence, les animations et les polices.</td></tr>
           <tr><td>Les fichiers .html à la racine et blog/</td><td>Les pages fabriquées par le robot. Ne pas les modifier à la main.</td></tr>
@@ -725,7 +725,7 @@ function renderAccueil() {
   var L = [
     [site, "Voir le site", "Comme vos clients"],
     [site + "tarifs.html", "Page Tarifs", "Prix et simulateur"],
-    [site + "demos.html", "Démos", "4 démos, 14 styles"],
+    [site + "demos.html", "Démos", "7 démos, 23 styles"],
     ["https://search.google.com/search-console", "Google Search Console", "Votre site dans Google"],
     ["https://business.google.com/", "Fiche Google", "Google Maps et avis"],
     ["https://github.com/" + DEPOT, "Projet GitHub", "Les fichiers du site"],
@@ -1232,7 +1232,8 @@ $("#dv-pdf").addEventListener("click", function () {
 
 /* ============ STATISTIQUES (fonction Supabase « statistiques ») ============ */
 var PAGES = {"/": "Accueil", "/tarifs.html": "Tarifs", "/demos.html": "Démos", "/contact.html": "Contact", "/blog.html": "Blog", "/realisations.html": "Réalisations", "/services.html": "Services", "/a-propos.html": "À propos",
-  "/demo/restaurant/": "Démo restaurant", "/demo/boutique/": "Démo boutique", "/demo/salon/": "Démo salon", "/demo/hotel/": "Démo hôtel"};
+  "/demo/restaurant/": "Démo restaurant", "/demo/boutique/": "Démo boutique", "/demo/salon/": "Démo salon", "/demo/hotel/": "Démo hôtel",
+  "/demo/ecole/": "Démo école", "/demo/pharmacie/": "Démo pharmacie", "/demo/immobilier/": "Démo immobilier"};
 var nomPage = function (p) { p = String(p).replace(/^\/WebCraft-Studio(?=\/|$)/i, "") || "/"; return PAGES[p] || PAGES[p + "/"] || (/^\/blog\//.test(p) ? "Article : " + p.replace(/^\/blog\/|\.html$/g, "").replace(/-/g, " ") : p); };
 var stJours = 30;
 function barres(L, nom) {

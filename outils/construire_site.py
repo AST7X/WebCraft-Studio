@@ -186,7 +186,7 @@ def pied(pre, msg_wa):
     site = "".join(f'<a href="{pre}{c or "./"}">{"Réalisations" if k == "realisations" else l}</a>' for k, c, l, _ in MENU if k not in ("contact", "demos"))
     site += f'<a href="{pre}comment-ca-marche.html">Comment ça marche</a><a href="{pre}conditions.html">Conditions</a>'
     demos = "".join(f'<a href="{pre}demo/{d}/">{n}</a>' for d, n in
-                    [("restaurant", "Restaurant"), ("boutique", "Boutique"), ("salon", "Salon de coiffure"), ("hotel", "Hôtel et résidence")])
+                    [("restaurant", "Restaurant"), ("boutique", "Boutique"), ("salon", "Salon de coiffure"), ("hotel", "Hôtel et résidence"), ("ecole", "École et formation"), ("pharmacie", "Pharmacie"), ("immobilier", "Agence immobilière")])
     wa = f"{WA}{quote(msg_wa, safe='')}"
     return f"""<footer class="ft"><div class="wrap">
   <div class="ft-g">
