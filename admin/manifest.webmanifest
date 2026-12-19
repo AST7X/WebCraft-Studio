@@ -1,0 +1,21 @@
+{
+  "name": "Admin WebCraftStudio",
+  "short_name": "WCS Admin",
+  "description": "Demandes, clients, devis et statistiques de WebCraftStudio.",
+  "lang": "fr",
+  "start_url": "./#accueil",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3eee3",
+  "theme_color": "#17271b",
+  "icons": [
+    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Demandes", "url": "./#demandes"},
+    {"name": "Faire un devis", "url": "./#devis"},
+    {"name": "Clients", "url": "./#clients"}
+  ]
+}

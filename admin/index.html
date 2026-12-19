@@ -8,6 +8,12 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#17271b">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WCS Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../fonts/barlow-400.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../fonts/barlow-600.woff2) format("woff2")}
@@ -247,6 +253,7 @@ select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--
     <!-- ACCUEIL -->
     <section data-panel="accueil">
       <h1 id="hello">Bonjour</h1>
+      <div class="alerte ok hidden" id="acc-notif"><span>📲 Recevez une notification à chaque nouvelle demande de site.</span><span style="display:flex;gap:8px"><button class="btn ghost small" type="button" data-plus-tard>Plus tard</button><button class="btn small" type="button" data-activer>Activer</button></span></div>
       <div class="alerte info hidden" id="acc-dm"><span id="acc-dm-t"></span><button class="btn small" type="button" data-goto="demandes">Voir</button></div>
       <div class="alerte hidden" id="acc-cl"><span id="acc-cl-t"></span><button class="btn small" type="button" data-goto="clients">Voir</button></div>
       <div class="alerte hidden" id="acc-rel"><span id="acc-rel-t"></span><button class="btn small" type="button" data-goto="prospects">Voir</button></div>
@@ -416,6 +423,23 @@ select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--
     <!-- RÉGLAGES -->
     <section data-panel="reglages" class="hidden">
       <h1>Réglages</h1>
+      <div class="card" id="appli">
+        <h3>Application et notifications</h3>
+        <p class="hint" style="margin:0 0 6px"><b>Installer l’appli</b> : l’espace admin s’ouvre depuis l’écran d’accueil de votre téléphone, comme une vraie application.</p>
+        <div id="ap-inst"></div>
+        <p class="hint" style="margin:16px 0 6px"><b>Notifications</b> : votre téléphone sonne à chaque nouvelle demande envoyée depuis le site, et chaque matin à 8 h s’il y a des rappels (livraisons, maintenances, relances).</p>
+        <div id="ap-notif"></div>
+      </div>
+      <div class="card">
+        <h3>Mentions sur les devis, factures et reçus</h3>
+        <p class="hint" style="margin:0 0 10px">Facultatif. Remplissez quand vous les avez (enregistré tout de suite, en privé).</p>
+        <div class="grid2">
+          <label class="f">Nom de l’entreprise<input type="text" id="e-nom" data-ent="nom" placeholder="WebCraftStudio"></label>
+          <label class="f">Adresse<input type="text" id="e-adresse" data-ent="adresse" placeholder="ex. Hamdallaye ACI, Bamako"></label>
+          <label class="f">N° RCCM<input type="text" id="e-rccm" data-ent="rccm"></label>
+          <label class="f">N° NIF<input type="text" id="e-nif" data-ent="nif"></label>
+        </div>
+      </div>
       <div class="card">
         <h3>Vos coordonnées</h3>
         <label class="f">Numéro WhatsApp <span>Avec l’indicatif, par exemple +22379303841. Il est utilisé par tous les boutons WhatsApp du site.</span><input type="tel" id="r-tel"></label>
@@ -465,9 +489,11 @@ select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--
           <tr><td>Suivre les commerces que je démarche</td><td>Onglet <b>Prospects</b> : ajoutez-les, puis <b>Écrire</b>. Les relances à faire s’affichent sur l’Accueil.</td></tr>
           <tr><td>Voir les demandes envoyées depuis le site</td><td>Onglet <b>Demandes</b>. Répondez sur WhatsApp, ou transformez-la en prospect ou en devis d’un clic.</td></tr>
           <tr><td>Faire un devis en PDF</td><td>Onglet <b>Devis</b> : formule, options, puis <b>Ouvrir le devis</b> et « Enregistrer au format PDF ». Le résumé peut aussi partir sur WhatsApp.</td></tr>
+          <tr><td>Faire une facture ou un reçu</td><td>Onglet <b>Clients</b> → <b>Paiement reçu → reçu</b> ou <b>Facture</b>. Vos n° RCCM et NIF se règlent dans <b>Réglages</b>.</td></tr>
           <tr><td>Suivre un site vendu</td><td>Onglet <b>Clients</b> : acompte reçu, maquette validée, site livré, puis la maintenance. L’Accueil vous prévient des retards et des maintenances à renouveler.</td></tr>
           <tr><td>Savoir combien de personnes visitent le site</td><td>Onglet <b>Stats</b>. Vos propres visites depuis cet appareil ne sont pas comptées.</td></tr>
           <tr><td>Afficher des avis clients sur le site</td><td>Onglet <b>Avis</b> : ajoutez le vrai message du client, cochez « Publier », puis Enregistrer.</td></tr>
+          <tr><td>Avoir l’admin comme une appli et être prévenu des demandes</td><td>Onglet <b>Réglages</b> → Application et notifications.</td></tr>
           <tr><td>Démarcher un client sur WhatsApp</td><td>Onglet <b>Messages</b>. Vous pouvez aussi modifier ou ajouter vos propres messages.</td></tr>
           <tr><td>Changer un texte d’une page, ajouter une démo, un article de blog, une page</td><td>Demandez à Claude : ces changements touchent la mise en page.</td></tr>
           <tr><td>Voir si le site est à jour</td><td>Onglet <b>Accueil</b> → État du site.</td></tr>
@@ -653,7 +679,7 @@ function start() {
     if (!Array.isArray(PRIVE.devis)) PRIVE.devis = [];
     if (store.get("wcs-admin") !== "0") store.set("wcs-admin", "1"); // vos propres visites du site ne sont pas comptées
     $("#pf-moi").value = PRIVE.moi || ""; if (!$("#p-moi").value) $("#p-moi").value = PRIVE.moi || "";
-    renderAll(); etat(); chargerDemandes(); statsAccueil();
+    renderAll(); etat(); chargerDemandes(); statsAccueil(); etatAppli(); etatNotif();
   }).catch(function (err) {
     if (err.status === 401 || err.status === 403) {
       oublierSession(); showLogin(err.status === 403 ? err.message : "Votre session a expiré : entrez à nouveau votre mot de passe.");
@@ -984,6 +1010,35 @@ function alertesClients() {
   return A;
 }
 function moisPlus(d, n) { var x = new Date((d || auj()) + "T12:00:00"); x.setMonth(x.getMonth() + n); return x.toISOString().slice(0, 10); }
+function payeSite(c) { return (c.paiements || []).filter(function (x) { return x.site !== false; }).reduce(function (s, x) { return s + (+x.montant || 0); }, 0); }
+function numero(lettre) {
+  var an = new Date().getFullYear(), k = lettre + an; PRIVE.compteurs = PRIVE.compteurs || {};
+  PRIVE.compteurs[k] = (PRIVE.compteurs[k] || 0) + 1;
+  return lettre + an + "-" + String(PRIVE.compteurs[k]).padStart(3, "0");
+}
+function faireRecu(c, pm, w) {
+  if (!w) { alert("La fenêtre a été bloquée : autorisez les fenêtres pour cette page."); return; }
+  var mode = pm.mode || window.prompt("Payé comment ? (Orange Money, Moov Money, espèces, virement…)", "Orange Money") || "";
+  pm.mode = mode.trim(); if (!pm.num) pm.num = numero("R");
+  sauverP("Paiement et reçu enregistrés ✓"); renderClients();
+  var idx = c.paiements.indexOf(pm), jusque = c.paiements.slice(0, idx + 1).filter(function (x) { return x.site !== false; }).reduce(function (s2, x) { return s2 + (+x.montant || 0); }, 0);
+  var rs = Math.max(0, +c.montant - jusque);
+  docPDF(w, {type: "REÇU", num: pm.num, date: pm.date, pour: {nom: c.nom + (c.prenom ? " (" + c.prenom + ")" : ""), tel: c.tel},
+    avant: '<p style="font-size:16px;margin:0 0 18px">Nous avons bien reçu la somme de <b>' + nb(pm.montant) + " FCFA</b>" + (pm.mode ? " par " + esc(pm.mode) : "") + ", le " + esc(dateFr(pm.date)) + ", pour : <b>" + esc(pm.objet) + "</b>.</p>",
+    totaux: [["Montant reçu", +pm.montant, 1]].concat(pm.site !== false ? [["Prix total du site", +c.montant], ["Total payé à ce jour", jusque], ["Reste à payer", rs]] : []),
+    tampon: "PAYÉ", conds: []});
+}
+function faireFacture(c) {
+  var w = window.open("about:blank", "_blank");
+  if (!w) { alert("La fenêtre a été bloquée : autorisez les fenêtres pour cette page."); return; }
+  if (!c.facture) { c.facture = {num: numero("F"), date: auj()}; var avant = clone(PRIVE.clients); sauverP("", "clients", avant, renderClients); }
+  var L = c.lignes && c.lignes.length ? c.lignes : [["Création du site " + (FORMULES[c.formule] || ""), 1, +c.montant]];
+  var st = L.reduce(function (s, l) { return s + l[1] * l[2]; }, 0), rem = Math.max(0, st - +c.montant), paye = payeSite(c), rs = Math.max(0, +c.montant - paye);
+  docPDF(w, {type: "FACTURE", num: c.facture.num, date: c.facture.date, pour: {nom: c.nom + (c.prenom ? " (" + c.prenom + ")" : ""), tel: c.tel}, lignes: L,
+    totaux: (rem ? [["Sous-total", st], ["Remise", -rem]] : []).concat([["Total", +c.montant, 1], ["Déjà payé", paye], ["Reste à payer", rs]]),
+    tampon: rs ? "" : "PAYÉE", note: c.mois_inclus ? "Maintenance : " + nb(c.maint) + " FCFA par mois, facturée à part." : "",
+    conds: rs ? ["Reste à payer à la livraison du site, par Orange Money ou Moov Money au " + telWCS() + "."] : []});
+}
 function renderClients() {
   if (!D.reglages) return;
   var C = PRIVE.clients || [];
@@ -993,16 +1048,17 @@ function renderClients() {
   var L = C.filter(function (c) { return filtreCl === "tous" || (filtreCl === "livre" ? !!c.etapes.livre : !c.etapes.livre); })
     .sort(function (a, b) { return (a.livraison || "9") < (b.livraison || "9") ? -1 : 1; });
   $("#cl-list").innerHTML = L.length ? L.map(function (c) {
-    var reste = c.etapes.livre ? 0 : Math.round(+c.montant / 2), m = c.echeance ? jusqua(c.echeance) : null;
+    var paye = payeSite(c), reste = Math.max(0, +c.montant - paye), m = c.echeance ? jusqua(c.echeance) : null;
     return '<div class="pr cl" data-id="' + esc(c.id) + '"><div class="h"><div><b>' + esc(c.nom) + "</b>" + (c.prenom ? " · " + esc(c.prenom) : "") +
       '<p class="meta">' + esc(FORMULES[c.formule] || "") + " · " + nb(c.montant) + " FCFA" + (c.tel ? " · " + esc(c.tel) : "") +
-      (!c.etapes.livre && c.livraison ? "<br>Livraison prévue " + esc(dateFr(c.livraison)) : "") + (reste ? "<br>Reste à encaisser à la livraison : " + nb(reste) + " FCFA" : "") + "</p></div>" +
+      (!c.etapes.livre && c.livraison ? "<br>Livraison prévue " + esc(dateFr(c.livraison)) : "") + "<br>Payé : " + nb(paye) + " FCFA" + (reste ? " · <b>Reste : " + nb(reste) + " FCFA</b>" : " · tout est payé ✓") + "</p></div>" +
       '<span class="st ' + (c.etapes.livre ? "client" : "interesse") + '">' + (c.etapes.livre ? "Livré ✓" : c.etapes.maquette ? "En construction" : "Maquette en cours") + "</span></div>" +
       '<div class="etapes">' + ETAPES.map(function (e) { return '<button type="button" data-ca="etape" data-e="' + e[0] + '" class="' + (c.etapes[e[0]] ? "fait" : "") + '">' + (c.etapes[e[0]] ? "✓ " : "") + e[1] + (c.etapes[e[0]] ? "<small>" + esc(dateFr(c.etapes[e[0]])) + "</small>" : "") + "</button>"; }).join("") + "</div>" +
       (+c.maint > 0 && c.etapes.livre ? '<div class="maint' + (m !== null && m <= 7 ? " du" : "") + '">Maintenance ' + nb(c.maint) + " FCFA/mois · payée jusqu’au " + esc(dateFr(c.echeance)) +
         ' <button class="btn small" data-ca="paye" type="button">Paiement reçu (+1 mois)</button>' + (c.tel ? '<a class="btn ghost small" data-ca="rappel" href="#" target="_blank" rel="noopener">Rappel WhatsApp</a>' : "") + "</div>" : "") +
       (c.note ? '<div class="note">' + esc(c.note) + "</div>" : "") +
       '<div class="acts">' + (c.tel ? '<a class="btn ghost small" data-ca="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>' : "") +
+      '<button class="btn ghost small" data-ca="recu" type="button">Paiement reçu → reçu</button><button class="btn ghost small" data-ca="facture" type="button">Facture</button>' +
       '<button class="btn ghost small" data-ca="modif" type="button">Modifier</button>' + (c.etapes.livre ? '<button class="btn ghost small" data-ca="avis" type="button">Demander un avis</button>' : "") +
       '<button class="btn red small" data-ca="del" type="button">Supprimer</button></div></div>';
   }).join("") : '<p class="muted">' + (C.length ? "Aucun client dans cette liste." : "Pas encore de client. Ajoutez-le dès que l’acompte est reçu, ou depuis un devis accepté.") + "</p>";
@@ -1010,7 +1066,8 @@ function renderClients() {
 }
 function ajouterClient(c) {
   var avant = clone(PRIVE.clients);
-  PRIVE.clients.push(Object.assign({id: nid(), etapes: {acompte: auj()}, cree: new Date().toISOString(), echeance: ""}, c));
+  PRIVE.clients.push(Object.assign({id: nid(), etapes: {acompte: auj()}, cree: new Date().toISOString(), echeance: "",
+    paiements: [{date: auj(), montant: Math.round(+c.montant / 2), mode: "", objet: "Acompte (50 %)", site: true}]}, c));
   filtreCl = "cours"; renderClients(); return sauverP("Client ajouté ✓", "clients", avant, renderClients);
 }
 $("#cf-formule").addEventListener("change", function () { $("#cf-montant").value = D.reglages.formules[this.value].prix; $("#cf-livraison").value = moisJours(D.reglages.formules[this.value].jours); });
@@ -1040,7 +1097,27 @@ $("#cl-list").addEventListener("click", function (e) {
     renderClients(); sauverP(c.etapes[b.dataset.e] ? ETAPES[i][1] + " ✓" : "Étape annulée", "clients", avant, renderClients);
     if (b.dataset.e === "livre" && c.etapes.livre && c.tel && confirm("Site livré 🎉 Voulez-vous demander un avis à " + (c.prenom || c.nom) + " sur WhatsApp ?")) window.open(waLink(texteAvis(c), c.tel), "_blank", "noopener");
   }
-  if (a === "paye") { c.echeance = moisPlus(c.echeance && jusqua(c.echeance) > -30 ? c.echeance : auj(), 1); renderClients(); sauverP("Maintenance payée jusqu’au " + dateFr(c.echeance) + " ✓", "clients", avant, renderClients); }
+  if (a === "paye") {
+    var du = c.echeance && jusqua(c.echeance) > -30 ? c.echeance : auj(); c.echeance = moisPlus(du, 1);
+    var pm = {date: auj(), montant: +c.maint, mode: "", objet: "Maintenance du " + dateFr(du) + " au " + dateFr(c.echeance), site: false};
+    (c.paiements = c.paiements || []).push(pm);
+    renderClients(); sauverP("Maintenance payée jusqu’au " + dateFr(c.echeance) + " ✓ Pour le reçu : « Paiement reçu → reçu »", "clients", avant, renderClients);
+  }
+  if (a === "recu") {
+    var w = window.open("about:blank", "_blank"); // ouverte tout de suite, sinon le téléphone peut la bloquer
+    if (!w) { alert("La fenêtre a été bloquée : autorisez les fenêtres pour cette page."); return; }
+    c.paiements = c.paiements || [];
+    var sans = c.paiements.filter(function (x) { return !x.num; })[0];
+    if (sans && confirm("Faire le reçu de « " + sans.objet + " » (" + nb(sans.montant) + " FCFA, le " + dateFr(sans.date) + ") ?\n\nAnnuler pour enregistrer un nouveau paiement.")) { faireRecu(c, sans, w); return; }
+    var rs = Math.max(0, +c.montant - payeSite(c));
+    var mo = window.prompt("Nouveau paiement de " + c.nom + " : montant reçu (FCFA)", rs || "");
+    mo = mo === null ? 0 : Math.round(+String(mo).replace(/\s/g, "") || 0);
+    if (!(mo > 0) || (rs && mo > rs && !confirm(nb(mo) + " FCFA, c’est plus que le reste à payer (" + nb(rs) + " FCFA). Continuer ?"))) { w.close(); return; }
+    var np = {date: auj(), montant: mo, mode: "", objet: mo >= rs && rs > 0 ? "Solde du site" : "Paiement pour le site", site: true};
+    c.paiements.push(np); renderClients();
+    faireRecu(c, np, w);
+  }
+  if (a === "facture") faireFacture(c);
   if (a === "avis") { if (c.tel) window.open(waLink(texteAvis(c), c.tel), "_blank", "noopener"); else copier(texteAvis(c), "Message copié ✓"); }
   if (a === "modif") {
     var champs = [["Prix total (FCFA)", "montant", 1], ["Livraison prévue (AAAA-MM-JJ)", "livraison"], ["Maintenance par mois (FCFA, 0 = aucune)", "maint", 1], ["Maintenance payée jusqu’au (AAAA-MM-JJ)", "echeance"], ["Numéro WhatsApp", "tel"], ["Note", "note"]];
@@ -1109,13 +1186,12 @@ $("#dv-client").addEventListener("click", function () {
   if (!confirm("Créer « " + nom + " » dans le suivi des clients (acompte reçu aujourd’hui) ?")) return;
   var mt = Math.round(+$("#dv-maint").value || 0);
   ajouterClient({nom: nom, prenom: "", tel: $("#dv-tel").value.trim(), formule: x.f, montant: Math.max(0, x.total - mt * +D.reglages.options.maintenance),
-    livraison: moisJours(x.jours), maint: mt ? +D.reglages.options.maintenance : 0, mois_inclus: mt, note: "Devis : " + x.L.map(function (l) { return l[0] + (l[1] > 1 ? " × " + l[1] : ""); }).join(", ")}).then(function () { tab("clients"); });
+    livraison: moisJours(x.jours), maint: mt ? +D.reglages.options.maintenance : 0, mois_inclus: mt,
+    lignes: x.L.filter(function (l) { return l[0] !== "Maintenance (mois)"; }), remise: x.rem, note: "Devis : " + x.L.map(function (l) { return l[0] + (l[1] > 1 ? " × " + l[1] : ""); }).join(", ")}).then(function () { tab("clients"); });
 });
-$("#dv-pdf").addEventListener("click", function () {
-  var x = lignesDevis(), w = window.open("about:blank", "_blank");
-  if (!w) { alert("La fenêtre du devis a été bloquée : autorisez les fenêtres pour cette page."); return; }
-  var num = noterDevis(x), r = D.reglages, c = r.coordonnees, base = new URL("../", location.href).href;
-  var fin = new Date(); fin.setDate(fin.getDate() + 30);
+/* Page imprimable commune aux devis, factures et reçus (ouverte dans admin/devis.html). */
+function docPDF(w, o) {
+  var r = D.reglages, c = r.coordonnees, base = new URL("../", location.href).href, E = PRIVE.entreprise || {};
   var tel = "+" + String(c.telephone).replace(/\D/g, "");
   var css = '@font-face{font-family:Barlow;src:url(' + base + 'fonts/barlow-400.woff2)}@font-face{font-family:Barlow;font-weight:600;src:url(' + base + 'fonts/barlow-600.woff2)}@font-face{font-family:BC;font-weight:700;src:url(' + base + 'fonts/barlow-condensed-700.woff2)}' +
     "@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:14px/1.5 Barlow,Arial,sans-serif;color:#1f2a1c;margin:0 auto;max-width:180mm;padding:20px}" +
@@ -1125,19 +1201,33 @@ $("#dv-pdf").addEventListener("click", function () {
     "table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5f6753;border-bottom:1.5px solid #1f2a1c;padding:8px 6px}td{padding:10px 6px;border-bottom:1px solid #d9ceb4}td.n,th.n{text-align:right;white-space:nowrap}" +
     ".tot{margin:16px 0 0 auto;width:60%}.tot td{border:0;padding:5px 6px}.tot .g td{font-family:BC,Arial Narrow,sans-serif;font-size:24px;border-top:2px solid #1f2a1c;color:#2f6b3a}" +
     ".cond{margin-top:26px;font-size:13px}.cond h3{font-family:BC,Arial Narrow,sans-serif;font-size:18px;margin:0 0 6px}.cond li{margin:3px 0}.sig{display:flex;justify-content:space-between;margin-top:34px;gap:20px}.sig div{flex:1;border-top:1px solid #1f2a1c;padding-top:6px;font-size:12px;color:#5f6753;min-height:60px}" +
-    "footer{margin-top:30px;text-align:center;font-size:11px;color:#5f6753}.btns{text-align:center;margin:0 0 20px}.btns button{font:600 15px Barlow,Arial;background:#2f6b3a;color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}@media print{.btns{display:none}body{padding:0}}";
-  store.set("wcs-devis", JSON.stringify({titre: "Devis " + num + " · WebCraftStudio", css: css, html: '<div class="btns"><button onclick="print()">Enregistrer en PDF / Imprimer</button></div>' +
-    '<header><img src="' + base + 'logo.svg" alt="WebCraftStudio"><div class="r"><h1>DEVIS</h1><div>N° ' + esc(num) + '</div><div class="mut">Le ' + esc(dateFr(auj())) + "</div></div></header>" +
-    '<div class="duo"><div><b>De</b>WebCraftStudio<br>Création de sites web · Bamako, Mali<br>' + esc(tel) + "<br>" + esc(c.email) + "</div><div><b>Pour</b>" + esc($("#dv-nom").value.trim() || "—") + ($("#dv-tel").value.trim() ? "<br>" + esc($("#dv-tel").value.trim()) : "") + "</div></div>" +
-    '<table><thead><tr><th>Description</th><th class="n">Qté</th><th class="n">Prix unitaire</th><th class="n">Montant</th></tr></thead><tbody>' +
-    x.L.map(function (l) { return "<tr><td>" + esc(l[0]) + '</td><td class="n">' + l[1] + '</td><td class="n">' + nb(l[2]) + ' FCFA</td><td class="n">' + nb(l[1] * l[2]) + " FCFA</td></tr>"; }).join("") + "</tbody></table>" +
-    '<table class="tot">' + (x.rem ? "<tr><td>Sous-total</td><td class=\"n\">" + nb(x.st) + " FCFA</td></tr><tr><td>Remise</td><td class=\"n\">− " + nb(x.rem) + " FCFA</td></tr>" : "") +
-    '<tr class="g"><td>Total</td><td class="n">' + nb(x.total) + ' FCFA</td></tr><tr><td>Acompte à la commande (50 %)</td><td class="n">' + nb(x.acompte) + ' FCFA</td></tr><tr><td>Solde à la livraison</td><td class="n">' + nb(x.total - x.acompte) + " FCFA</td></tr></table>" +
-    ($("#dv-note").value.trim() ? '<p style="margin-top:18px"><b>Remarque :</b> ' + esc($("#dv-note").value.trim()) + "</p>" : "") +
-    '<div class="cond"><h3>Conditions</h3><ul><li>Délai de livraison : environ ' + x.jours + " jours après réception de l’acompte et des contenus (textes, photos, logo).</li><li>Paiement par Orange Money ou Moov Money au " + esc(tel) + ".</li><li>Retouches incluses jusqu’à la validation de la maquette.</li><li>Devis valable jusqu’au " + esc(dateFr(fin.toISOString())) + ".</li></ul></div>" +
-    '<div class="sig"><div>Pour WebCraftStudio' + (signe() ? "<br>" + esc(signe()) : "") + "</div><div>Bon pour accord, date et signature du client</div></div>" +
+    "footer{margin-top:30px;text-align:center;font-size:11px;color:#5f6753}.btns{text-align:center;margin:0 0 20px}.btns button{font:600 15px Barlow,Arial;background:#2f6b3a;color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}@media print{.btns{display:none}body{padding:0}}" + ".tampon{display:inline-block;border:3px solid #2f6b3a;color:#2f6b3a;border-radius:8px;padding:6px 14px;font-family:BC,Arial Narrow,sans-serif;font-size:22px;transform:rotate(-4deg);margin-top:14px}";
+  var lig = o.lignes ? '<table><thead><tr><th>Description</th><th class="n">Qté</th><th class="n">Prix unitaire</th><th class="n">Montant</th></tr></thead><tbody>' +
+    o.lignes.map(function (l) { return "<tr><td>" + esc(l[0]) + '</td><td class="n">' + l[1] + '</td><td class="n">' + nb(l[2]) + ' FCFA</td><td class="n">' + nb(l[1] * l[2]) + " FCFA</td></tr>"; }).join("") + "</tbody></table>" : "";
+  var mentions = [E.adresse, E.rccm ? "RCCM : " + E.rccm : "", E.nif ? "NIF : " + E.nif : ""].filter(Boolean).map(esc).join("<br>");
+  store.set("wcs-devis", JSON.stringify({titre: o.type.charAt(0) + o.type.slice(1).toLowerCase() + " " + o.num + " · WebCraftStudio", css: css, html: '<div class="btns"><button onclick="print()">Enregistrer en PDF / Imprimer</button></div>' +
+    '<header><img src="' + base + 'logo.svg" alt="WebCraftStudio"><div class="r"><h1>' + esc(o.type) + "</h1><div>N° " + esc(o.num) + '</div><div class="mut">Le ' + esc(dateFr(o.date || auj())) + "</div></div></header>" +
+    '<div class="duo"><div><b>De</b>' + esc(E.nom || "WebCraftStudio") + "<br>Création de sites web · Bamako, Mali<br>" + esc(tel) + "<br>" + esc(c.email) + (mentions ? "<br>" + mentions : "") + "</div><div><b>" + (o.type === "REÇU" ? "Reçu de" : "Pour") + "</b>" + esc(o.pour.nom || "—") + (o.pour.tel ? "<br>" + esc(o.pour.tel) : "") + "</div></div>" +
+    (o.avant || "") + lig +
+    '<table class="tot">' + o.totaux.map(function (t) { return "<tr" + (t[2] ? ' class="g"' : "") + "><td>" + esc(t[0]) + '</td><td class="n">' + (t[1] < 0 ? "− " : "") + nb(Math.abs(t[1])) + " FCFA</td></tr>"; }).join("") + "</table>" +
+    (o.tampon ? '<div style="text-align:right"><span class="tampon">' + esc(o.tampon) + "</span></div>" : "") +
+    (o.note ? '<p style="margin-top:18px"><b>Remarque :</b> ' + esc(o.note) + "</p>" : "") +
+    (o.conds && o.conds.length ? '<div class="cond"><h3>Conditions</h3><ul>' + o.conds.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" : "") +
+    '<div class="sig"><div>Pour WebCraftStudio' + (signe() ? "<br>" + esc(signe()) : "") + "</div>" + (o.sig2 ? "<div>" + esc(o.sig2) + "</div>" : "<div style=\"border:0\"></div>") + "</div>" +
     "<footer>WebCraftStudio · " + esc(String(c.adresse_site).replace(/^https?:\/\//, "").replace(/\/$/, "")) + " · " + esc(tel) + "</footer>"}));
   w.location.href = new URL("devis.html", location.href).href;
+}
+function telWCS() { return "+" + String(D.reglages.coordonnees.telephone).replace(/\D/g, ""); }
+$("#dv-pdf").addEventListener("click", function () {
+  var x = lignesDevis(), w = window.open("about:blank", "_blank");
+  if (!w) { alert("La fenêtre du devis a été bloquée : autorisez les fenêtres pour cette page."); return; }
+  var fin = new Date(); fin.setDate(fin.getDate() + 30);
+  docPDF(w, {type: "DEVIS", num: noterDevis(x), pour: {nom: $("#dv-nom").value.trim(), tel: $("#dv-tel").value.trim()}, lignes: x.L,
+    totaux: (x.rem ? [["Sous-total", x.st], ["Remise", -x.rem]] : []).concat([["Total", x.total, 1], ["Acompte à la commande (50 %)", x.acompte], ["Solde à la livraison", x.total - x.acompte]]),
+    note: $("#dv-note").value.trim(),
+    conds: ["Délai de livraison : environ " + x.jours + " jours après réception de l’acompte et des contenus (textes, photos, logo).", "Paiement par Orange Money ou Moov Money au " + telWCS() + ".",
+      "Retouches incluses jusqu’à la validation de la maquette.", "Devis valable jusqu’au " + dateFr(fin.toISOString()) + "."],
+    sig2: "Bon pour accord, date et signature du client"});
 });
 
 /* ============ STATISTIQUES (fonction Supabase « statistiques ») ============ */
@@ -1215,6 +1305,80 @@ function statsAccueil() {
   }, function () {});
 }
 $("#acc-st-go").addEventListener("click", function () { tab("stats"); });
+
+/* ============ APPLICATION (installation) ET NOTIFICATIONS ============
+   sw.js affiche les notifications ; la fonction Supabase « notifier » les envoie (nouvelle demande, rappels du matin). */
+var FN = "/functions/v1/notifier", swReg = null, installEvt = null;
+var estIOS = function () { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); };
+var installee = function () { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; };
+var pushPossible = function () { return !!(swReg && "PushManager" in window && "Notification" in window); };
+function etatAppli() {
+  var el = $("#ap-inst");
+  if (installee()) el.innerHTML = '<p class="msg-ok" style="margin:0">✓ L’appli est installée sur cet appareil.</p>';
+  else if (installEvt) el.innerHTML = '<button class="btn" type="button" id="ap-go">Installer l’appli</button>';
+  else if (estIOS()) el.innerHTML = '<ol class="hint" style="margin:0;padding-left:20px"><li>Ouvrez cette page dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Choisissez <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li></ol>';
+  else el.innerHTML = '<p class="hint" style="margin:0">Sur Android, ouvrez cette page dans <b>Chrome</b>, puis menu <b>⋮</b> → <b>Installer l’application</b> (ou « Ajouter à l’écran d’accueil »).</p>';
+}
+function etatNotif() {
+  var el = $("#ap-notif"), acc = $("#acc-notif");
+  var montrerAcc = function (v) { acc.classList.toggle("hidden", !v || store.get("wcs-notif-plus-tard") === "1"); };
+  if (!pushPossible()) {
+    montrerAcc(false);
+    el.innerHTML = '<p class="hint" style="margin:0">' + (estIOS() && !installee() ? "Sur iPhone, installez d’abord l’appli (ci-dessus), ouvrez-la depuis l’écran d’accueil, puis revenez ici." : "Ce navigateur ne permet pas les notifications. Essayez avec Chrome.") + "</p>";
+    return;
+  }
+  if (Notification.permission === "denied") {
+    montrerAcc(false);
+    el.innerHTML = '<p class="msg-err" style="margin:0">Les notifications sont bloquées pour cette page. Autorisez-les dans les réglages du navigateur (le cadenas à côté de l’adresse), puis rechargez.</p>';
+    return;
+  }
+  swReg.pushManager.getSubscription().then(function (sub) {
+    montrerAcc(!sub);
+    el.innerHTML = sub ? '<p class="msg-ok" style="margin:0 0 10px">✓ Notifications activées sur cet appareil.</p><button class="btn ghost small" type="button" id="nt-test">Envoyer une notification test</button> <button class="btn red small" type="button" id="nt-off">Désactiver</button>'
+      : '<button class="btn" type="button" data-activer>Activer les notifications sur cet appareil</button>';
+  });
+}
+function b64url(s) {
+  var p = "=".repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(b.length);
+  for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+  return a;
+}
+function nomAppareil() {
+  var u = navigator.userAgent;
+  return (/iphone/i.test(u) ? "iPhone" : /ipad/i.test(u) ? "iPad" : /android/i.test(u) ? "Android" : "Ordinateur") + " · " + new Date().toLocaleDateString("fr-FR");
+}
+function activerNotif(b) {
+  if (!pushPossible()) { tab("reglages"); return; }
+  if (b) b.disabled = true;
+  Notification.requestPermission().then(function (perm) {
+    if (perm !== "granted") throw new Error("Vous n’avez pas autorisé les notifications.");
+    return fetch(SB_URL + FN, {headers: {apikey: SB_CLE}}).then(function (r) { return r.json(); });
+  }).then(function (j) {
+    return swReg.pushManager.getSubscription().then(function (old) { return old || swReg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64url(j.cle)}); });
+  }).then(function (sub) {
+    var o = sub.toJSON();
+    return sb("/rest/v1/abonnements_push?on_conflict=endpoint", {method: "POST", headers: {Prefer: "resolution=merge-duplicates,return=minimal"}, body: JSON.stringify({endpoint: o.endpoint, abonnement: o, appareil: nomAppareil()})});
+  }).then(function () {
+    toast("Notifications activées ✓"); etatNotif();
+    return sb(FN, {method: "POST", body: JSON.stringify({type: "test"})});
+  }).catch(function (err) { alert("Activation impossible : " + err.message); etatNotif(); })
+    .then(function () { if (b) b.disabled = false; });
+}
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (t.closest("[data-activer]")) activerNotif(t.closest("[data-activer]"));
+  if (t.closest("[data-plus-tard]")) { store.set("wcs-notif-plus-tard", "1"); $("#acc-notif").classList.add("hidden"); }
+  if (t.id === "ap-go" && installEvt) { installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; etatAppli(); }); }
+  if (t.id === "nt-test") { t.disabled = true; sb(FN, {method: "POST", body: JSON.stringify({type: "test"})}).then(function (j) { toast(j && j.envoyees ? "Notification envoyée ✓" : "Pas envoyée : réactivez les notifications"); if (!(j && j.envoyees)) etatNotif(); }, function (err) { alert(err.message); }).then(function () { t.disabled = false; }); }
+  if (t.id === "nt-off") swReg.pushManager.getSubscription().then(function (sub) {
+    if (!sub) return etatNotif();
+    var ep = sub.endpoint;
+    return sub.unsubscribe().then(function () { return sb("/rest/v1/abonnements_push?endpoint=eq." + encodeURIComponent(ep), {method: "DELETE"}); }).then(function () { toast("Notifications désactivées"); etatNotif(); });
+  }).catch(function (err) { alert(err.message); });
+});
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; etatAppli(); });
+window.addEventListener("appinstalled", function () { installEvt = null; etatAppli(); toast("Appli installée ✓"); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(function (r) { swReg = r; etatNotif(); }, function () { etatNotif(); });
 
 /* ============ PRIX ============ */
 function champPrix(valeur, chemin, jours) {
@@ -1364,8 +1528,12 @@ var CHAMPS = {
   "#r-tel": ["coordonnees", "telephone"], "#r-email": ["coordonnees", "email"], "#r-site": ["coordonnees", "adresse_site"],
   "#r-google": ["codes", "google"], "#r-ann": ["annonce", "texte"]
 };
+$$("[data-ent]").forEach(function (el) {
+  el.addEventListener("change", function () { PRIVE.entreprise = PRIVE.entreprise || {}; PRIVE.entreprise[el.dataset.ent] = el.value.trim(); sauverP("Enregistré ✓"); });
+});
 function renderReglages() {
   var r = D.reglages;
+  $$("[data-ent]").forEach(function (el) { el.value = (PRIVE.entreprise || {})[el.dataset.ent] || ""; });
   Object.keys(CHAMPS).forEach(function (s) { var c = CHAMPS[s]; $(s).value = r[c[0]][c[1]] || ""; });
   $("#r-ann-on").checked = !!r.annonce.active;
 }
