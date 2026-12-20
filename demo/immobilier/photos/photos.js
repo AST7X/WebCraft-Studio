@@ -47,5 +47,19 @@ window.PHOTOS={
 "art": "Fatou kine doucoure",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Case_en_ciment.jpg"
+},
+"interieur": {
+"f": "interieur.jpg",
+"t": "A standard living room in Accra.jpg",
+"art": "Kwameghana",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:A_standard_living_room_in_Accra.jpg"
+},
+"interieur~2": {
+"f": "interieur-2.jpg",
+"t": "1- TANG TRET (2).jpg",
+"art": "Moc hoa binh",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:1-_TANG_TRET_(2).jpg"
 }
 };
