@@ -4,7 +4,8 @@
 "use strict";
 var D=(location.pathname.match(/demo\/([a-z]+)\//)||[])[1];
 var SC={};
-document.documentElement.classList.add("vit","vit-haut");
+var OVER={restaurant:1,hotel:1,immobilier:1};
+document.documentElement.classList.add("vit","vit-haut","vit-"+D,OVER[D]?"vit-over":"vit-split");
 
 /* Petits outils */
 function rnd(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -155,7 +156,7 @@ var ICO={restaurant:'<path d="M5 12h14a7 7 0 0 1-14 0z"/><path d="M3 12h18M9 8c0
   immobilier:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>'};
 
 function style(){return document.documentElement.dataset.style||""}
-var bg,em,dernier;
+var bg,dernier;
 /* Vraies photos (générées pour WebCraftStudio) : elles remplacent le dessin quand elles existent. */
 var PHOTO={restaurant:{pos:"50% 45%",cr:"Photo : Bakayoko Malal, CC BY-SA 4.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Menue_des_restaurants_au_S%C3%A9n%C3%A9gal_08.jpg"},
   boutique:{th:{tech:{src:"photo-tech.jpg",pos:"50% 50%",cr:"Photo : Karim Diarra, CC BY-SA 4.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:R%C3%A9parateur-d%C3%A9panneur_de_t%C3%A9l%C3%A9phones_mobiles_2.jpg"}},pos:"50% 50%",cr:"Photo : Jorge Franganillo, CC BY 2.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Erdo%C4%9Fan_D%C3%BC%C4%9Fme_(11588643494).jpg"},
@@ -167,22 +168,21 @@ var PHOTO={restaurant:{pos:"50% 45%",cr:"Photo : Bakayoko Malal, CC BY-SA 4.0, W
 function dessine(){if(!SC[D]||!bg)return;var k=style();if(k===dernier)return;dernier=k;
   if(PHOTO[D]){var P=PHOTO[D];P=(P.th&&P.th[k])||P;var src=P.src||"photo.jpg";document.documentElement.classList.add("vit-photo");
     var im=bg.querySelector("img");if(!im||im.getAttribute("src")!==src){bg.innerHTML='<img src="'+src+'" alt="" decoding="async" fetchpriority="high" style="object-position:'+P.pos+'">'}
-    var a=bg.parentNode.querySelector(".vit-cr");if(P.cr){if(!a){a=document.createElement("a");a.className="vit-cr";a.target="_blank";a.rel="noopener";bg.parentNode.appendChild(a)}a.href=P.lien;a.textContent=P.cr}return}
+    var a=bg.querySelector(".vit-cr");if(P.cr){if(!a){a=document.createElement("a");a.className="vit-cr";a.target="_blank";a.rel="noopener";bg.appendChild(a)}a.href=P.lien;a.textContent=P.cr}return}
   bg.innerHTML=SC[D](k)}
-function nom(){var b=document.querySelector(".top .brand");if(b&&em)em.querySelector(".vit-nm").textContent=(b.textContent||"").replace(/\s+/g," ").trim()}
+/* « Résidence meublée · ACI 2000 » devient « Résidence meublée, ACI 2000 » */
+function virgule(){var e=document.querySelector(".hero .eye");if(e&&e.textContent.indexOf(" · ")>=0)e.textContent=e.textContent.split(" · ").join(", ")}
+/* Les émojis servant d'icônes décoratives sont masqués : ils font « modèle tout fait ». */
+var EMO=/^[\s\u200d\ufe0f]*(\p{Extended_Pictographic}[\s\u200d\ufe0f]*)+$/u;
+function sansEmoji(){document.querySelectorAll('main [aria-hidden="true"]:not(svg):not(.vit-bg),main .ic,main .ico').forEach(function(e){if(!e.children.length&&e.offsetHeight>0&&e.offsetHeight<=56&&EMO.test(e.textContent))e.style.display="none"})}
 function hauteur(){var t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}
-function init(){var h=document.querySelector(".hero");if(!h||!SC[D]){document.documentElement.classList.remove("vit","vit-haut");return}
+function init(){var h=document.querySelector(".hero");if(!h||!SC[D]){document.documentElement.classList.remove("vit","vit-haut","vit-over","vit-split");return}
   bg=document.createElement("div");bg.className="vit-bg";h.insertBefore(bg,h.firstChild);
-  var c=h.querySelector(".in>div");em=document.createElement("div");em.className="vit-em";
-  em.innerHTML='<span class="vit-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[D]+'</svg></span><b class="vit-nm"></b>';
-  if(c)c.insertBefore(em,c.firstChild);
-  var fl=document.createElement("span");fl.className="vit-fl";fl.setAttribute("aria-hidden","true");h.appendChild(fl);
-  dessine();nom();hauteur();
-  new MutationObserver(function(){dessine();setTimeout(nom,0)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-style"]});
-  var br=document.querySelector(".top .brand");if(br)new MutationObserver(nom).observe(br,{childList:true,characterData:true,subtree:true});
+  dessine();hauteur();virgule();sansEmoji();var te=0;new MutationObserver(function(){clearTimeout(te);te=setTimeout(sansEmoji,60)}).observe(document.body,{childList:true,subtree:true});
+  var e=h.querySelector(".eye");if(e)new MutationObserver(virgule).observe(e,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(dessine).observe(document.documentElement,{attributes:true,attributeFilter:["data-style"]});
   addEventListener("resize",hauteur);
-  var calme=matchMedia("(prefers-reduced-motion: reduce)").matches,tk=0;
-  addEventListener("scroll",function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var y=scrollY;document.documentElement.classList.toggle("vit-haut",y<8);
-    if(!calme&&y<h.offsetHeight+200)bg.style.transform="translateY("+(y*.3).toFixed(1)+"px)"})},{passive:true})}
+  var tk=0;
+  addEventListener("scroll",function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;document.documentElement.classList.toggle("vit-haut",scrollY<8)})},{passive:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

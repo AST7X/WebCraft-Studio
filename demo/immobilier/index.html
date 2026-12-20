@@ -438,7 +438,7 @@ body.swap main{animation:swap .45s ease}
 
 <section class="band sect"><div class="in"><div class="nums" id="nums"></div></div></section>
 
-<section class="band sect" id="biens" style="padding-top:0"><div class="in">
+<section class="band sect" id="biens"><div class="in">
   <span class="eye" data-t="beye"></span>
   <h2 data-t="bh2"></h2>
   <p class="lead">Filtrez par quartier, budget et nombre de chambres. Touchez un bien pour voir ses photos, calculer ce que vous paierez et programmer une visite. Le cœur l’ajoute à vos favoris.</p>
@@ -579,7 +579,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 const ouvre=id=>{const d=$(id);if(!d.open)d.showModal()};
 /* Apparitions au défilement */
 const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");vu.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rv","on"),900+70*(+e.target.style.getPropertyValue("--i")||0))}}),{rootMargin:"0px 0px -8% 0px"});
-function revele(sel){if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
+function revele(sel){/* pas d’apparition animée des cartes */return;if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
   $$(sel).forEach(el=>{if(el.classList.contains("rv"))return;const r=el.getBoundingClientRect();if(r.top<h*.92)return;
     if(el.parentElement!==last){k=0;last=el.parentElement}el.style.setProperty("--i",Math.min(k++,5));el.classList.add("rv");vu.observe(el)})}
 /* En-tête qui prend une ombre */
@@ -660,7 +660,7 @@ function skyline(){let x="",X=0,i=0;while(X<1200){const w=50+((i*37)%60),h=40+((
    B = biens : t (titre), tx (type d'offre), q (quartier), px (prix ; à la nuit pour les meublés), pm (au mois, meublés), ch, sdb, m2, k (dessin), h (teinte), bd (badges), eq (équipements), d
    TX = [clé, libellé, unité]  CALC : "loc" coût d'entrée, "vente" paiement en plusieurs fois, "sejour" nuits ou mois ===== */
 const SITES={
-agence:{name:"Kanu Immobilier",brand:"Kanu <span>Immobilier</span>",eye:"Agence immobilière · ACI 2000",h1:"Trouvez où vivre, <em>sans tourner en rond</em>",
+agence:{name:"Kanu Immobilier",brand:"Kanu <span>Immobilier</span>",eye:"Agence immobilière · ACI 2000",h1:"Villas et appartements à louer ou à vendre à Bamako",
   hp:"Villas, appartements et bureaux à louer ou à vendre à Bamako. Des biens visités et vérifiés par nos agents, des prix clairs, et la visite programmée en deux minutes.",
   navb:"Nos biens",navc:"Confier mon bien",beye:"Biens disponibles",bh2:"À louer et <em>à vendre</em>",qh2:"Combien coûte un loyer <em>par quartier</em> ?",qp:"Loyer moyen d’une villa de 3 chambres, d’après les biens que nous avons loués cette année.",
   ceye:"Propriétaires",ch2:"Confiez-nous <em>votre bien</em>",cft:"Mettre mon bien en location ou en vente",sft:"Nos engagements",ah2:"Ils ont trouvé <em>leur chez-eux</em>",dt:"Documents à prévoir",
@@ -685,7 +685,7 @@ agence:{name:"Kanu Immobilier",brand:"Kanu <span>Immobilier</span>",eye:"Agence 
   docs:[["Pièce d’identité","obligatoire"],["Justificatif de revenus","location"],["Caution et avance","à la signature"],["Attestation de titre foncier","achat"]],
   rev:[["En une semaine, nous avions visité trois villas et signé. Tout était clair dès le départ.","Famille Coulibaly"],["J’ai confié mon appartement : il a été loué en quatre jours.","M. Traoré, propriétaire"],["Pratique de trier par budget sans appeler dix agents.","Aïcha, Hamdallaye"]],
   faq:[["Combien faut-il payer pour entrer dans une location ?","En général deux mois de caution, un mois d’avance et un mois de frais d’agence. La fiche de chaque bien fait le calcul."],["Les visites sont-elles payantes ?","Non, jamais."],["Peut-on acheter en plusieurs fois ?","Oui, pour certains biens, avec un plan de paiement directement avec le vendeur. Sans intérêts bancaires, la fiche fait le calcul."],["Comment vérifiez-vous les biens ?","Un agent visite chaque bien et vérifie les papiers du propriétaire avant de le publier."]]},
-meuble:{name:"Résidences Sabali",brand:"Résidences <span>Sabali</span>",eye:"Appartements meublés · Hippodrome",h1:"Chez vous à Bamako, <em>dès ce soir</em>",
+meuble:{name:"Résidences Sabali",brand:"Résidences <span>Sabali</span>",eye:"Appartements meublés · Hippodrome",h1:"Appartements meublés à l’Hippodrome, libres dès ce soir",
   hp:"Appartements meublés et équipés pour quelques nuits ou plusieurs mois : missions, familles de passage, diaspora en vacances. Ménage, wifi et électricité compris.",
   navb:"Appartements",navc:"Propriétaires",beye:"Nos appartements",bh2:"Choisissez <em>votre appartement</em>",qh2:"Le prix d’une nuit <em>par quartier</em>",qp:"Prix moyen d’une nuit pour un appartement de 2 chambres.",
   ceye:"Propriétaires",ch2:"Votre appartement <em>rapporte plus</em> meublé",cft:"Faire gérer mon appartement",sft:"Inclus dans chaque séjour",ah2:"Ils ont séjourné <em>chez nous</em>",dt:"À votre arrivée",
@@ -708,7 +708,7 @@ meuble:{name:"Résidences Sabali",brand:"Résidences <span>Sabali</span>",eye:"A
   docs:[["Pièce d’identité","à l’arrivée"],["Caution","rendue au départ"],["Arrivée","à partir de 13 h"],["Départ","avant 11 h"]],
   rev:[["Venus de France pour les vacances, nous avions tout : climatisation, wifi, et un accueil adorable.","Famille Keïta, Paris"],["Trois mois de mission dans le studio affaires, rien à redire.","Paul, consultant"],["Le groupe électrogène a tout changé pendant les coupures.","Mariam, Dakar"]],
   faq:[["Peut-on réserver pour une seule nuit ?","Oui, à partir d’une nuit. Dès 7 nuits, 10 % de moins ; au mois, le tarif mensuel s’applique."],["Comment se passe l’arrivée ?","Un agent vous attend avec les clés à l’heure convenue, même tard le soir."],["Que comprend le prix ?","Électricité, eau, wifi, ménage et linge. Rien à ajouter."],["Comment payer ?","Orange Money, virement ou espèces à l’arrivée. Un acompte confirme la réservation."]]},
-terrains:{name:"Sahel Terrains & Construction",brand:"Sahel <span>Terrains</span>",eye:"Terrains et maisons clés en main · Kati",h1:"Votre terrain, <em>votre maison</em>, en toute sécurité",
+terrains:{name:"Sahel Terrains & Construction",brand:"Sahel <span>Terrains</span>",eye:"Terrains et maisons clés en main · Kati",h1:"Terrains titrés et maisons clés en main à Kati",
   hp:"Des parcelles avec papiers vérifiés, payables en plusieurs fois, et des maisons construites clés en main. Pour les familles d’ici et la diaspora.",
   navb:"Terrains",navc:"Vendre",beye:"Parcelles et maisons",bh2:"Des terrains <em>aux papiers vérifiés</em>",qh2:"Le prix d’une parcelle <em>par zone</em>",qp:"Prix moyen d’une parcelle de 300 m² viabilisée, cette année.",
   ceye:"Vendeurs",ch2:"Vous vendez <em>un terrain</em> ?",cft:"Proposer mon terrain",sft:"Avant d’acheter un terrain, vérifiez toujours",ah2:"Ils ont acheté <em>en confiance</em>",dt:"Papiers fournis",

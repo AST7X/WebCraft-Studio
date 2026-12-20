@@ -586,7 +586,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 const ouvre=id=>{const d=$(id);if(!d.open)d.showModal()};
 /* Apparitions au défilement */
 const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");vu.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rv","on"),900+70*(+e.target.style.getPropertyValue("--i")||0))}}),{rootMargin:"0px 0px -8% 0px"});
-function revele(sel){if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
+function revele(sel){/* pas d’apparition animée des cartes */return;if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
   $$(sel).forEach(el=>{if(el.classList.contains("rv"))return;const r=el.getBoundingClientRect();if(r.top<h*.92)return;
     if(el.parentElement!==last){k=0;last=el.parentElement}el.style.setProperty("--i",Math.min(k++,5));el.classList.add("rv");vu.observe(el)})}
 /* En-tête qui prend une ombre */
@@ -646,7 +646,7 @@ function art(k){
    P = produits : n, c (catégorie), d, ic, px (prix), st (stock : 0 = sur commande), t (badge), k (mots de recherche)
    Z = quartiers livrés : [nom, prix] (null = prix confirmé sur WhatsApp) ===== */
 const SITES={
-quartier:{name:"Pharmacie du Fleuve",brand:"Pharmacie <span>du Fleuve</span>",eye:"Pharmacie · Badalabougou",h1:"Votre pharmacie, <em>à deux pas</em>",
+quartier:{name:"Pharmacie du Fleuve",brand:"Pharmacie <span>du Fleuve</span>",eye:"Pharmacie · Badalabougou",h1:"La pharmacie de Badalabougou, aussi sur WhatsApp",
   hp:"Envoyez votre ordonnance sur WhatsApp, vérifiez qu’un produit est disponible avant de vous déplacer, et faites-vous livrer dans le quartier.",
   cta:"Chercher un produit",navp:"Produits",navg:"Garde",gb:"De garde cette semaine",
   facts:[["4 000","produits en rayon"],["30 min","pour préparer une ordonnance"],["2","pharmaciens diplômés"]],
@@ -677,7 +677,7 @@ quartier:{name:"Pharmacie du Fleuve",brand:"Pharmacie <span>du Fleuve</span>",ey
         ["❤️","Tension artérielle",["Contrôle gratuit à la pharmacie, sans rendez-vous.","Moins de sel, plus de marche.","Prenez votre traitement chaque jour, même sans symptôme."],"Contrôle gratuit"]],
   rev:[["J’ai envoyé la photo de l’ordonnance de ma mère à 19 h, tout était prêt à 19 h 30. Plus besoin d’attendre au comptoir.","Aminata, Badalabougou"],["Pratique de vérifier si le lait de bébé est là avant de traverser le pont.","Ibrahim, Torokorobougou"],["Ils m’ont proposé un générique deux fois moins cher. Toujours de bons conseils.","Mme Sidibé, cliente fidèle"]],
   faq:[["Puis-je vous envoyer mon ordonnance sur WhatsApp ?","Oui. Envoyez la photo, on prépare et on vous dit le prix. L’ordonnance originale est demandée au moment de la remise."],["Livrez-vous les médicaments sur ordonnance ?","Oui, le livreur récupère l’ordonnance originale à la livraison. Pour certains médicaments, il faut passer à la pharmacie."],["Comment savoir quelle pharmacie est de garde ?","Nos semaines de garde sont sur ce site. Les autres semaines, la liste officielle est affichée sur notre porte."],["Prenez-vous l’assurance maladie (AMO) ?","Oui, apportez votre carte AMO et votre ordonnance : vous ne payez que votre part."]]},
-para:{name:"Pharma Beauté Sira",brand:"Pharma <span>Beauté Sira</span>",eye:"Pharmacie et parapharmacie · ACI 2000",h1:"Prendre soin de soi, <em>en confiance</em>",
+para:{name:"Pharma Beauté Sira",brand:"Pharma <span>Beauté Sira</span>",eye:"Pharmacie et parapharmacie · ACI 2000",h1:"Soins du visage, des cheveux et du bébé, conseillés par nos pharmaciens",
   hp:"Soins du visage, du corps et des cheveux choisis par nos pharmaciennes, des produits authentiques et des conseils adaptés aux peaux noires et métissées.",
   cta:"Voir les soins",navp:"Soins",navg:"Ouverture",gb:"De garde cette semaine",
   facts:[["100 %","produits authentiques"],["Conseil","peau offert"],["Livraison","dans tout Bamako"]],

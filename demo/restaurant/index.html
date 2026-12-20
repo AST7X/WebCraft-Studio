@@ -244,6 +244,7 @@ legend{font-weight:700;margin-bottom:8px}
 .story{background:var(--card)}
 .story .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
 .story svg{width:100%;height:auto;max-height:420px}
+.story-ph{width:100%;max-width:440px;aspect-ratio:1;object-fit:cover;border-radius:var(--r,18px);display:block}
 .story p{color:var(--muted);margin:14px 0 0;max-width:60ch}
 .story .sig{margin-top:18px;font-weight:700;color:var(--ink)}
 .trait{background:var(--earth);color:var(--cream)}
@@ -384,7 +385,7 @@ footer a{color:var(--cream)}
 </div></section>
 
 <section class="story band" id="histoire"><div class="in">
-  <svg viewBox="0 0 400 360" role="img" aria-label="Une marmite sur trois pierres, au-dessus du feu" id="pot"></svg>
+  <img class="story-ph" src="plats/to.jpg" alt="Un plat de tô" width="480" height="480" loading="lazy" decoding="async">
   <div>
     <span class="tag">Texte d’exemple</span>
     <h2 style="margin-top:12px;font-size:clamp(28px,4vw,46px)" data-t="sh2">Les recettes de la grand-mère, <em>servies depuis 2012</em></h2>
@@ -618,7 +619,7 @@ maquis:{q:"brochette",name:"Le Grin de Badala",brand:'Le Grin <span>de Badala</s
  {cat:"Desserts",items:[
   {id:"degue",n:"Dégué",d:"Lait caillé sucré et grains de mil.",p:1000,b:"#f3ead8",g:"#d8c08a",c:"#d8c08a",x:"#f3ead8",t:["Fait maison"]}]}]},
 fleuve:{q:"capitaine",name:"La Terrasse du Fleuve",brand:'La Terrasse <span>du Fleuve</span>',eye:"Poissons du Niger · Badalabougou",
-  h1:"Le poisson du Niger, <em>au bord de l’eau</em>",
+  h1:"Capitaine et carpe grillés, au bord du Niger",
   hp:"Capitaine braisé, carpe grillée, brochettes de poisson et attiéké, face au fleuve. Le poisson arrive chaque matin des pêcheurs : frais, simple et généreux.",
   sh2:"Le poisson arrive <em>chaque matin des pirogues</em>",
   sp1:"Adama a grandi au bord du fleuve, dans une famille de pêcheurs bozo. En 2016, il installe quelques tables sur la berge pour griller la pêche du jour. La terrasse a grandi, mais la règle n’a pas changé : on ne sert que le poisson du matin.",
@@ -647,7 +648,7 @@ fleuve:{q:"capitaine",name:"La Terrasse du Fleuve",brand:'La Terrasse <span>du F
  {cat:"Desserts",items:[
   {id:"ananas",n:"Ananas frais",d:"Ananas en cubes, citron vert et menthe.",p:1000,b:"#f2d04a",g:"#f8e070",c:"#e0b020",x:"#4f8a3a",k:"cubes",t:["Végétarien"]}]}]},
 prestige:{q:"fonio",name:"Maison Kanaga",brand:'Maison <span>Kanaga</span>',eye:"Cuisine malienne contemporaine · ACI 2000",
-  h1:"La cuisine malienne, <em>réinventée</em>",
+  h1:"La cuisine malienne de saison, servie à l’assiette",
   hp:"Un menu de saison qui revisite les classiques maliens : fonio, capitaine, karité, bissap. Dîner sur réservation, service à table, traiteur pour vos réceptions.",
   sh2:"Les produits du Mali, <em>avec le regard d’un chef</em>",
   sp1:"Formé à Dakar puis à Paris, le chef Ibrahim revient à Bamako en 2019 avec une idée : servir les produits du Mali comme dans les grandes maisons. Fonio de Kayes, capitaine du Niger, miel du Wassoulou, mangues de Sikasso : chaque assiette raconte une région.",
@@ -796,7 +797,7 @@ function drawTable(){
   $("table").innerHTML=s+st.map(p=>steam(...p)).join("");
 }
 /* ---------- La marmite de l'histoire ---------- */
-$("pot").innerHTML=`<circle cx="200" cy="190" r="160" style="fill:var(--ochre)"/><circle cx="200" cy="190" r="160" fill="url(#bg)" opacity=".12"/>
+if($("pot"))$("pot").innerHTML=`<circle cx="200" cy="190" r="160" style="fill:var(--ochre)"/><circle cx="200" cy="190" r="160" fill="url(#bg)" opacity=".12"/>
 <ellipse cx="200" cy="318" rx="140" ry="18" fill="#2a1810" opacity=".25"/>
 <path d="M150 300q50 -90 100 0z" fill="#c4361c"/><path d="M170 300q30 -60 60 0z" fill="#f2b35c"/><path d="M188 300q12 -30 24 0z" fill="#fff3c4"/>
 <ellipse cx="120" cy="296" rx="40" ry="24" fill="#6b5446"/><ellipse cx="112" cy="288" rx="22" ry="10" fill="#8a7262"/><ellipse cx="280" cy="296" rx="40" ry="24" fill="#6b5446"/><ellipse cx="272" cy="288" rx="22" ry="10" fill="#8a7262"/><ellipse cx="200" cy="312" rx="36" ry="16" fill="#5a4436"/>
