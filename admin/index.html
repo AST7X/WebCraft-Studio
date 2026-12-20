@@ -112,6 +112,9 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
 .pf select{width:100%;margin-top:6px;font-size:16px}
 .st{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--soft);white-space:nowrap}
 .pr .vu{margin:8px 0 0;font-size:.92rem;font-weight:700;color:#1d5a2a;background:#e4f4e7;border-radius:8px;padding:6px 10px;display:inline-block}
+.pr .rap{margin:8px 0 0;font-size:.92rem;font-weight:600;color:#6b4a00;background:#fff3cc;border-radius:8px;padding:6px 10px;display:inline-block}
+.bilan{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:.95rem;line-height:1.5}
+.bilan b{font-size:1.05rem}
 .dp{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1.5px dashed var(--line)}
 .dp .sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .dp .sw button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;font-size:12px;padding:0;background:#fff}
@@ -297,8 +300,9 @@ select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--
     <!-- PROSPECTS -->
     <section data-panel="prospects" class="hidden">
       <h1>Mes prospects</h1>
-      <p class="muted">Les commerces que vous démarchez. <b>Écrire</b> ouvre WhatsApp avec le bon message déjà rempli. Trois jours après un message sans réponse, le prospect passe en <b>À relancer</b>. Tout est enregistré tout de suite, en privé.</p>
+      <p class="muted">Les commerces que vous démarchez. <b>Écrire</b> ouvre WhatsApp avec le bon message déjà rempli. Trois jours après un message sans réponse, le prospect passe en <b>À relancer</b> (ou au jour que vous choisissez avec <b>Me le rappeler</b>). Tout est enregistré tout de suite, en privé.</p>
       <div class="cnt" id="pr-cnt"></div>
+      <p class="bilan hidden" id="pr-bilan"></p>
       <details class="card" id="pr-add">
         <summary class="btn" style="width:100%">+ Ajouter un prospect</summary>
         <form id="pr-f" class="pf" style="margin-top:14px">
@@ -311,6 +315,15 @@ select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--
           <label class="f">Note <span>facultatif : où vous l’avez trouvé, ce qu’il veut…</span><textarea id="pf-note" rows="3" style="min-height:70px"></textarea></label>
           <button class="btn" type="submit">Ajouter</button>
         </form>
+        <details style="margin-top:16px">
+          <summary style="cursor:pointer;font-weight:600">Ajouter plusieurs prospects d’un coup</summary>
+          <form id="pr-imp" class="pf" style="margin-top:10px">
+            <label class="f">Un commerce par ligne : le nom, puis le numéro <span>(et le prénom du gérant si vous l’avez, séparés par une virgule)</span>
+              <textarea id="pi-l" rows="6" required placeholder="Maquis Le Baobab, 76 12 34 56, Awa&#10;Salon Fatou, 65 43 21 00&#10;Pharmacie du Lac, 70 11 22 33"></textarea></label>
+            <label class="f">Activité de tous ces commerces<select id="pi-act"></select></label>
+            <button class="btn" type="submit">Ajouter la liste</button>
+          </form>
+        </details>
       </details>
       <label class="f" style="max-width:340px">Votre prénom, signé dans les messages<input type="text" id="pf-moi" placeholder="ex. Abdoul"></label>
       <label class="f" style="max-width:340px">Chercher<input type="text" id="pr-q" placeholder="Nom, prénom, numéro…"></label>
@@ -890,7 +903,10 @@ var ACTIVITES = [["restaurant", "Restaurant, maquis", /restaurant/i], ["boutique
 var ACT_AUTRE = ACTIVITES.filter(function (a) { return a[0] === "autre"; })[0];
 var STATUTS = {nouveau: "À contacter", envoye: "Message envoyé", relancer: "À relancer", interesse: "Intéressé", client: "Client ✓", non: "Pas intéressé"};
 var JOUR = 864e5, filtrePr = "tous";
-function statutVu(p) { return p.statut === "envoye" && Date.now() - new Date(p.dernier || p.cree).getTime() >= 3 * JOUR ? "relancer" : p.statut; }
+function statutVu(p) {
+  if (p.rappel && p.statut !== "client" && p.statut !== "non") return p.rappel <= auj() ? "relancer" : p.statut;
+  return p.statut === "envoye" && Date.now() - new Date(p.dernier || p.cree).getTime() >= 3 * JOUR ? "relancer" : p.statut;
+}
 /* Démo à son nom : le lien ouvre la démo avec le nom du commerce (fichier demo/perso.js).
    p = numéro du prospect : quand il ouvre le lien, la base le note et vous envoie une notification. */
 var DEMOS = {restaurant: ["Restaurant", [["bogolan", "Bogolan, cuisine traditionnelle"], ["maquis", "Maquis, grillades"], ["fleuve", "Fleuve, poisson, terrasse"], ["prestige", "Prestige, restaurant chic"], ["express", "Express, fast-food"]]],
@@ -950,9 +966,49 @@ function sauverPrive(msg, avant) {
     alert("Pas enregistré : " + err.message + ". Vérifiez votre connexion.");
   });
 }
+function relDefaut(rg, p) {
+  var i2 = rg.messages.map(function (m) { return m.titre; }).findIndex(function (t) { return /deuxi[eè]me relance/i.test(t); });
+  return (p.relances || 0) >= 1 && i2 > -1 ? i2 : 0;
+}
+/* Petit bilan : ce qui s’est passé ces 7 derniers jours, et le taux de réponse depuis le début. */
+function bilanProspects() {
+  var L = PRIVE.prospects, b = $("#pr-bilan");
+  if (!L.length) { b.classList.add("hidden"); return; }
+  var sem = Date.now() - 7 * JOUR, envoyes = 0, contactes = 0, rep = 0, clients = 0, vus = 0;
+  L.forEach(function (p) {
+    if (p.dernier && new Date(p.dernier).getTime() >= sem) envoyes++;
+    if (p.statut !== "nouveau") contactes++;
+    if (p.statut === "interesse" || p.statut === "client") rep++;
+    if (p.statut === "client") clients++;
+    if (DEMOS_VUES[p.id]) vus++;
+  });
+  b.innerHTML = "<b>Ces 7 derniers jours :</b> " + envoyes + " prospect" + (envoyes > 1 ? "s" : "") + " contacté" + (envoyes > 1 ? "s" : "") + "." +
+    (contactes ? "<br><b>Depuis le début :</b> " + contactes + " contacté" + (contactes > 1 ? "s" : "") + ", " + rep + " intéressé" + (rep > 1 ? "s" : "") + " ou client" + (rep > 1 ? "s" : "") +
+      " (" + Math.round(rep * 100 / contactes) + " %), dont " + clients + " client" + (clients > 1 ? "s" : "") + "." + (vus ? " " + vus + " " + (vus > 1 ? "ont" : "a") + " ouvert sa démo." : "") : "");
+  b.classList.remove("hidden");
+}
+$("#pr-imp").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var act = $("#pi-act").value, ok = [], ko = [], avant = PRIVE.prospects.slice();
+  $("#pi-l").value.split(/\n+/).forEach(function (ligne) {
+    ligne = ligne.trim(); if (!ligne) return;
+    var parts = ligne.split(/\s*[,;]\s*/), nom = parts[0], tel = "", prenom = "";
+    parts.slice(1).forEach(function (x) { if (/\d/.test(x) && !tel) tel = x.replace(/[^\d+ ]/g, "").trim(); else if (x && !prenom) prenom = x; });
+    var num = tel.replace(/\D/g, "");
+    if (!nom || (tel && num.length !== 8 && !(num.length >= 10 && num.length <= 15))) { ko.push(ligne); return; }
+    ok.push({id: nid(), nom: nom, prenom: prenom, tel: tel, act: act, note: "", statut: "nouveau", cree: new Date().toISOString(), relances: 0});
+  });
+  if (!ok.length) { alert("Aucune ligne valide. Écrivez un commerce par ligne : le nom, une virgule, puis le numéro (8 chiffres)."); return; }
+  PRIVE.prospects = PRIVE.prospects.concat(ok);
+  $("#pi-l").value = ko.join("\n"); filtrePr = "nouveau"; renderProspects();
+  sauverPrive(ok.length + " prospect" + (ok.length > 1 ? "s" : "") + " ajouté" + (ok.length > 1 ? "s" : "") + " ✓", avant);
+  if (ko.length) alert(ko.length + " ligne" + (ko.length > 1 ? "s" : "") + " non ajoutée" + (ko.length > 1 ? "s" : "") + " (numéro incorrect) : elles restent dans la case pour que vous les corrigiez.");
+  else $("#pr-add").open = false;
+});
 function renderProspects() {
   if (!D.messages) return;
-  $("#pf-act").innerHTML = ACTIVITES.map(function (a) { return '<option value="' + a[0] + '">' + esc(a[1]) + "</option>"; }).join("");
+  $("#pf-act").innerHTML = $("#pi-act").innerHTML = ACTIVITES.map(function (a) { return '<option value="' + a[0] + '">' + esc(a[1]) + "</option>"; }).join("");
+  bilanProspects();
   var L = PRIVE.prospects, n = {tous: L.length};
   L.forEach(function (p) { var s = statutVu(p); n[s] = (n[s] || 0) + 1; });
   $("#pr-cnt").innerHTML = [["tous", "Tous"], ["nouveau", "À contacter"], ["relancer", "À relancer"], ["envoye", "En attente"], ["interesse", "Intéressés"], ["client", "Clients"]]
@@ -965,17 +1021,18 @@ function renderProspects() {
   $("#pr-list").innerHTML = vus.length ? vus.map(function (p) {
     var s = statutVu(p), g = groupeDe(p.act), rg = groupeRelance();
     var opts = '<optgroup label="' + esc(g.titre) + '">' + g.messages.map(function (m, i) { return '<option value="a' + i + '">' + esc(m.titre) + "</option>"; }).join("") + "</optgroup>" +
-      (rg ? '<optgroup label="' + esc(rg.titre) + '">' + rg.messages.map(function (m, i) { return '<option value="r' + i + '"' + ((s === "relancer" || s === "envoye") && i === 0 ? " selected" : "") + ">" + esc(m.titre) + "</option>"; }).join("") + "</optgroup>" : "");
+      (rg ? '<optgroup label="' + esc(rg.titre) + '">' + rg.messages.map(function (m, i) { return '<option value="r' + i + '"' + ((s === "relancer" || s === "envoye") && i === relDefaut(rg, p) ? " selected" : "") + ">" + esc(m.titre) + "</option>"; }).join("") + "</optgroup>" : "");
     var act = (ACTIVITES.filter(function (a) { return a[0] === p.act; })[0] || ACT_AUTRE)[1];
     var suivi = p.dernier ? "Dernier message " + quand(p.dernier) + (p.relances ? " · " + p.relances + " relance" + (p.relances > 1 ? "s" : "") : "") : "Ajouté " + quand(p.cree);
     return '<div class="pr' + (s === "relancer" ? " rel" : "") + '" data-id="' + esc(p.id) + '"><div class="h"><div><b>' + esc(p.nom) + "</b>" + (p.prenom ? " · " + esc(p.prenom) : "") +
       '<p class="meta">' + esc(act) + (p.tel ? " · " + esc(p.tel) : "") + "<br>" + esc(suivi) + '</p></div><span class="st ' + s + '">' + STATUTS[s] + "</span></div>" +
       (DEMOS_VUES[p.id] ? '<p class="vu">👀 A ouvert sa démo ' + depuis(DEMOS_VUES[p.id].derniere) + (DEMOS_VUES[p.id].fois > 1 ? " · " + DEMOS_VUES[p.id].fois + " jours différents" : "") + "</p>" : "") +
+      (p.rappel ? '<p class="rap">⏰ Rappel ' + (p.rappel <= auj() ? "aujourd’hui" : "le " + dateFr(p.rappel)) + "</p>" : "") +
       (p.note ? '<div class="note">' + esc(p.note) + "</div>" : "") +
       '<div class="acts"><select data-msg aria-label="Message à envoyer">' + opts + "</select>" +
       '<a class="btn small" data-pa="ecrire" href="#" target="_blank" rel="noopener">' + (s === "nouveau" ? "Écrire" : "Relancer") + "</a>" +
       '<select data-statut aria-label="Statut">' + Object.keys(STATUTS).filter(function (k) { return k !== "relancer"; }).map(function (k) { return '<option value="' + k + '"' + (p.statut === k ? " selected" : "") + ">" + STATUTS[k] + "</option>"; }).join("") + "</select>" +
-      '<button class="btn ghost small" data-pa="demo" type="button" aria-expanded="' + (demoOuverte === p.id) + '">Démo à son nom</button><button class="btn ghost small" data-pa="note" type="button">Note</button><button class="btn red small" data-pa="del" type="button">Supprimer</button></div>' + (demoOuverte === p.id ? panneauDemo(p) : "") + "</div>";
+      '<button class="btn ghost small" data-pa="demo" type="button" aria-expanded="' + (demoOuverte === p.id) + '">Démo à son nom</button><button class="btn ghost small" data-pa="note" type="button">Note</button><button class="btn ghost small" data-pa="rappel" type="button">Me le rappeler</button><button class="btn red small" data-pa="del" type="button">Supprimer</button></div>' + (demoOuverte === p.id ? panneauDemo(p) : "") + "</div>";
   }).join("") : '<p class="muted">' + (L.length ? "Aucun prospect dans cette liste." : "Pas encore de prospect. Ajoutez le premier commerce que vous voulez démarcher.") + "</p>";
   var r = aRelancer();
   $("#acc-rel").classList.toggle("hidden", !r);
@@ -1017,7 +1074,7 @@ $("#pr-list").addEventListener("click", function (e) {
     if (!p.tel) { e.preventDefault(); (navigator.clipboard ? navigator.clipboard.writeText(texte) : Promise.reject()).then(function () { toast("Pas de numéro : message copié ✓"); }, function () { window.prompt("Copiez le message :", texte); }); }
     else b.href = waLink(texte, p.tel);
     if (p.statut === "nouveau") p.statut = "envoye"; else if (p.statut === "envoye") p.relances = (p.relances || 0) + 1;
-    p.dernier = new Date().toISOString();
+    p.dernier = new Date().toISOString(); delete p.rappel;
     setTimeout(renderProspects, 300); sauverPrive("", avant);
     return;
   }
@@ -1027,6 +1084,15 @@ $("#pr-list").addEventListener("click", function (e) {
   if (b.dataset.pa === "copier") {
     var l = lienDemo(p); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function () { toast("Lien copié ✓"); }, function () { window.prompt("Copiez le lien :", l); });
     return;
+  }
+  if (b.dataset.pa === "rappel") {
+    var dj = window.prompt("Dans combien de jours voulez-vous recontacter " + p.nom + " ?\n\n(ex. 2 pour après-demain, 7 pour la semaine prochaine. Laissez vide pour enlever le rappel.)", p.rappel ? String(Math.max(0, jusqua(p.rappel))) : "3");
+    if (dj === null) return;
+    dj = dj.trim();
+    if (!dj) { delete p.rappel; renderProspects(); sauverPrive("Rappel enlevé", avant); return; }
+    if (!/^\d{1,3}$/.test(dj)) { alert("Indiquez un nombre de jours, par exemple 3."); return; }
+    var dr = new Date(); dr.setDate(dr.getDate() + (+dj)); p.rappel = dr.toISOString().slice(0, 10);
+    renderProspects(); sauverPrive(+dj === 0 ? "Rappel aujourd’hui ✓" : "Rappel le " + dateFr(p.rappel) + " ✓", avant); return;
   }
   if (b.dataset.pa === "note") {
     var n = window.prompt("Note pour " + p.nom + " :", p.note || ""); if (n === null) return;
