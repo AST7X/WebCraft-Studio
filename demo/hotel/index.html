@@ -554,7 +554,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 const ouvre=id=>{const d=$(id);if(!d.open)d.showModal()};
 /* Apparitions au défilement */
 const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");vu.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rv","on"),900+70*(+e.target.style.getPropertyValue("--i")||0))}}),{rootMargin:"0px 0px -8% 0px"});
-function revele(sel){if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
+function revele(sel){/* pas d’apparition animée des cartes */return;if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
   $$(sel).forEach(el=>{if(el.classList.contains("rv"))return;const r=el.getBoundingClientRect();if(r.top<h*.92)return;
     if(el.parentElement!==last){k=0;last=el.parentElement}el.style.setProperty("--i",Math.min(k++,5));el.classList.add("rv");vu.observe(el)})}
 /* En-tête qui prend une ombre */
@@ -636,7 +636,7 @@ const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 /* Chambre : n, d, p (prix par nuit), cap (personnes), dispo (nombre libre), s (surface), am (équipements), dessin (k, w, b…) */
 /* x = options : n, p, u (par : nuit, pers (personne et nuit), sejour) */
 const SITES={
-residence:{name:"Résidence Les Hirondelles",brand:"Les <span>Hirondelles</span>",eye:"Résidence meublée · ACI 2000, Bamako",h1:"Chez vous, <em>à Bamako</em>",
+residence:{name:"Résidence Les Hirondelles",brand:"Les <span>Hirondelles</span>",eye:"Résidence meublée · ACI 2000, Bamako",h1:"Un appartement meublé, pour une nuit ou pour six mois",
   hp:"Studios et appartements meublés à l’ACI 2000, pour quelques nuits ou plusieurs mois. Cuisine équipée, wifi fibre, groupe électrogène et gardien jour et nuit.",
   facts:"<span>Groupe électrogène <b>24 h/24</b></span><span><b>−10 %</b> dès 7 nuits, <b>−25 %</b> dès 30 nuits</span><span>Ménage <b>2 fois par semaine</b></span>",
   ch2:"Studios et <em>appartements</em>",sh2:"Tout est <em>prévu</em>",
@@ -652,7 +652,7 @@ residence:{name:"Résidence Les Hirondelles",brand:"Les <span>Hirondelles</span>
   dist:[["Aéroport Modibo Keïta","25 min"],["ACI 2000, banques","5 min"],["Grand Marché","15 min"],["Bord du fleuve","10 min"]],
   rev:[["Trois mois de mission, je me suis senti chez moi. Le groupe électrogène change tout.","Thomas, consultant"],["Appartement propre, bien placé, et le prix au mois est honnête.","Aïcha, Dakar"],["Réservé sur WhatsApp en dix minutes, la navette m’attendait à l’aéroport.","Karim, Abidjan"]],
   faq:[["Y a-t-il des tarifs au mois ?","Oui : −10 % à partir de 7 nuits et −25 % à partir de 30 nuits, déjà calculés dans le prix affiché."],["Le ménage est-il compris ?","Deux fois par semaine, draps et serviettes compris. Le ménage quotidien est en option."],["Peut-on cuisiner ?","Oui, chaque logement a une cuisine équipée."],["Acceptez-vous les sociétés et ONG ?","Oui, avec facture au nom de votre structure."]]},
-affaires:{name:"Hôtel Kanaga Business",brand:"Kanaga <span>Business</span>",eye:"Hôtel d’affaires · Hamdallaye ACI",h1:"Dormez bien, <em>travaillez mieux</em>",
+affaires:{name:"Hôtel Kanaga Business",brand:"Kanaga <span>Business</span>",eye:"Hôtel d’affaires · Hamdallaye ACI",h1:"Des chambres calmes, à cinq minutes des bureaux de l’ACI",
   hp:"Chambres calmes, wifi fibre, salle de réunion et navette aéroport, au cœur du quartier des affaires. Facture au nom de votre société.",
   facts:"<span>Navette aéroport <b>offerte</b></span><span>Salle de réunion <b>20 places</b></span><span>Petit-déjeuner <b>dès 6 h</b></span>",
   ch2:"Nos <em>chambres</em>",sh2:"Pensé pour les <em>déplacements pro</em>",
@@ -668,7 +668,7 @@ affaires:{name:"Hôtel Kanaga Business",brand:"Kanaga <span>Business</span>",eye
   dist:[["Aéroport Modibo Keïta","20 min"],["Cité administrative","3 min"],["Centre de conférences","10 min"],["Ambassades","8 min"]],
   rev:[["Navette à l’heure à 2 h du matin, chambre calme, wifi qui marche. Tout ce qu’on demande.","Jean-Marc, Paris"],["Nous y logeons nos équipes depuis deux ans. Facturation simple.","Fatoumata, ONG"],["La salle de réunion est parfaite pour nos ateliers.","Sékou, Bamako"]],
   faq:[["La navette est-elle vraiment offerte ?","Oui, à l’arrivée, si vous nous donnez votre numéro de vol."],["Faites-vous des factures pour les sociétés ?","Oui, au nom de votre société ou de votre ONG, avec NIF."],["Peut-on louer la salle sans dormir à l’hôtel ?","Oui, demandez-nous sur WhatsApp."],["Le petit-déjeuner est-il compris ?","Non, il est en option : 7 500 FCFA par personne et par nuit."]]},
-lodge:{name:"Kôrè Lodge",brand:"Kôrè <span>Lodge</span>",eye:"Écolodge au bord du Niger · Ségou",h1:"Le fleuve, <em>le silence</em>",
+lodge:{name:"Kôrè Lodge",brand:"Kôrè <span>Lodge</span>",eye:"Écolodge au bord du Niger · Ségou",h1:"Des cases au bord du Niger, à Ségou",
   hp:"Cases en banco au bord du Niger, à Ségou. Balades en pinasse, visite des potières de Kalabougou, dîners sous les étoiles. Le Mali, en douceur.",
   facts:"<span><b>8 cases</b> seulement</span><span>Énergie <b>solaire</b></span><span>Petit-déjeuner <b>compris</b></span>",
   ch2:"Nos <em>cases</em>",sh2:"Vivre le <em>fleuve</em>",

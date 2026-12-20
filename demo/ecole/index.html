@@ -391,7 +391,7 @@ body.swap main{animation:swap .45s ease}
 
 <section class="band sect"><div class="in"><div class="nums" id="nums"></div></div></section>
 
-<section class="band sect" id="offre" style="padding-top:0"><div class="in">
+<section class="band sect" id="offre"><div class="in">
   <span class="eye" data-t="oeye"></span>
   <h2 data-t="oh2"></h2>
   <p class="lead">Touchez une ou plusieurs cartes : les frais se calculent tout seuls, avec le paiement au mois, au trimestre ou à l’année. La pré-inscription part sur WhatsApp, déjà rédigée.</p>
@@ -524,7 +524,8 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 const ouvre=id=>{const d=$(id);if(!d.open)d.showModal()};
 /* Apparitions au défilement */
 const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");vu.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rv","on"),900+70*(+e.target.style.getPropertyValue("--i")||0))}}),{rootMargin:"0px 0px -8% 0px"});
-function revele(sel){if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
+function ini(n){const w=n.trim().split(/\s+/).pop();return `<svg viewBox="0 0 120 120" aria-hidden="true"><text x="60" y="76" text-anchor="middle" font-size="46" font-weight="600" style="font-family:var(--hf);fill:var(--ink)">${esc(w[0])}</text></svg>`}
+function revele(sel){/* pas d’apparition animée des cartes */return;if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
   $$(sel).forEach(el=>{if(el.classList.contains("rv"))return;const r=el.getBoundingClientRect();if(r.top<h*.92)return;
     if(el.parentElement!==last){k=0;last=el.parentElement}el.style.setProperty("--i",Math.min(k++,5));el.classList.add("rv");vu.observe(el)})}
 /* En-tête qui prend une ombre */
@@ -584,7 +585,7 @@ function art(k){
 
 /* ===== Un établissement par thème. P = classes/formations : n, c (catégorie), d, ic, ins (inscription), mens (par mois), mois, h (horaires), t (badge), pl (places) ===== */
 const SITES={
-ecole:{name:"Groupe scolaire Les Baobabs",brand:"Les <span>Baobabs</span>",eye:"École privée · Sébénikoro",h1:"Grandir, apprendre, <em>réussir</em>",
+ecole:{name:"Groupe scolaire Les Baobabs",brand:"Les <span>Baobabs</span>",eye:"École privée · Sébénikoro",h1:"Une école à taille humaine, à Sébénikoro",
   hp:"De la petite section à la 9e année, dans une école à taille humaine : 25 élèves par classe au maximum, cantine, transport et suivi des parents sur WhatsApp.",
   stat:"Inscriptions ouvertes",cta:"Voir les classes et les frais",navo:"Classes et frais",oeye:"Classes et frais de scolarité",oh2:"Une place pour <em>chaque âge</em>",
   jh2:"Une journée aux <em>Baobabs</em>",eh2:"Des enseignants <em>engagés</em>",ah2:"Ce qu’en disent les <em>parents</em>",eleve:"Nom de l’élève",niv:"Âge ou classe actuelle",nivp:"Ex. 7 ans, CE1",
@@ -627,7 +628,7 @@ formation:{name:"Centre Kalanso Pro",brand:"Kalanso<span>Pro</span>",eye:"Format
   vie:[["🎓","Attestation reconnue","Remise en fin de formation, après un projet final."],["🤝","Stage en entreprise","Nous vous mettons en relation avec nos partenaires."],["🔁","Séance ratée ?","La vidéo et les exercices sont envoyés sur WhatsApp."]],
   rev:[["Après la formation web, j’ai fait le site de mon oncle, puis trois autres. J’ai maintenant ma petite activité.","Boubacar, 24 ans"],["Les cours du soir m’ont permis de me former sans quitter mon travail.","Awa, secrétaire"],["La comptabilité sur logiciel m’a ouvert les portes d’un cabinet à Hamdallaye.","Moussa, comptable"]],
   faq:[["Faut-il un ordinateur ?","Non, chaque élève a un ordinateur au centre. Avoir le sien aide pour s’entraîner."],["Quel niveau faut-il ?","Savoir lire et écrire le français. Pour le web et la comptabilité, le niveau BAC est conseillé."],["Peut-on payer en plusieurs fois ?","Oui : inscription au départ, puis chaque mois. En une fois, vous avez 8 % de réduction."],["Les entreprises peuvent-elles inscrire leurs employés ?","Oui, nous faisons aussi des formations sur mesure dans vos locaux."]]},
-langues:{name:"Institut Parlons",brand:"Institut <span>Parlons</span>",eye:"Langues et soutien scolaire · Hamdallaye",h1:"Parler, comprendre, <em>avancer</em>",
+langues:{name:"Institut Parlons",brand:"Institut <span>Parlons</span>",eye:"Langues et soutien scolaire · Hamdallaye",h1:"Cours d’anglais et soutien scolaire à Hamdallaye",
   hp:"Anglais, français, arabe, et cours de soutien pour réussir le DEF et le BAC. Petits groupes, professeurs diplômés, horaires après l’école et le samedi.",
   stat:"Groupes en cours de formation",cta:"Voir les cours",navo:"Cours et tarifs",oeye:"Cours et tarifs",oh2:"Un cours pour <em>chaque objectif</em>",
   jh2:"Un cours chez <em>Parlons</em>",eh2:"Nos <em>professeurs</em>",ah2:"Ils ont <em>progressé</em>",eleve:"Nom de l’élève",niv:"Niveau ou classe",nivp:"Ex. débutant, 9e",
@@ -665,7 +666,7 @@ function compte(){clearTimeout(cdT);const r=prochaine(),ms=Math.max(0,r-new Date
 function liste(){
   $("flt").innerHTML=["Tout",...S.cats].map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
   const L=S.P.filter(p=>cat==="Tout"||p.c===cat);
-  $("prgs").innerHTML=L.map(p=>`<button class="prg" type="button" data-id="${p.id}" aria-pressed="${SEL.includes(p.id)}"><span class="ic" aria-hidden="true">${p.ic}</span>${p.t?`<span class="bd ${p.t==="Nouveau"?"new":p.t==="Places limitées"?"lw":"pop"} pl">${p.t}${p.pl?" · "+p.pl:""}</span>`:""}<b>${esc(p.n)}</b><span class="d">${esc(p.d)}</span><span class="m">${p.opt?`<span class="bd">En option</span>`:`<span class="bd">${p.mois} mois</span>`}${p.ins?`<span class="bd">Inscription ${fmt(p.ins)}</span>`:""}</span><span class="fr"><span><small>par mois</small><span class="price">${fmt(p.mens)}</span></span><span class="ck" aria-hidden="true">${SEL.includes(p.id)?"✓":"+"}</span></span></button>`).join("");
+  $("prgs").innerHTML=L.map(p=>`<button class="prg" type="button" data-id="${p.id}" aria-pressed="${SEL.includes(p.id)}"><span class="ic" aria-hidden="true">${p.ic}</span>${p.t?`<span class="bd ${p.t==="Nouveau"?"new":p.t==="Places limitées"?"lw":"pop"} pl">${p.pl?p.pl+" places restantes":p.t}</span>`:""}<b>${esc(p.n)}</b><span class="d">${esc(p.d)}</span><span class="m">${p.opt?`<span class="bd">En option</span>`:`<span class="bd">${p.mois} mois</span>`}${p.ins?`<span class="bd">Inscription ${fmt(p.ins)}</span>`:""}</span><span class="fr"><span><small>par mois</small><span class="price">${fmt(p.mens)}</span></span><span class="ck" aria-hidden="true">${SEL.includes(p.id)?"✓":"+"}</span></span></button>`).join("");
   revele(".prg")}
 $("flt").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;liste()};
 $("prgs").onclick=e=>{const b=e.target.closest(".prg");if(!b)return;const id=b.dataset.id,i=SEL.indexOf(id),p=S.P.find(x=>x.id===id);
@@ -724,7 +725,7 @@ const THEMES=[{k:"ecole",n:"École privée",d:"Maternelle, primaire et collège,
 themes({cle:"wcs-ecole-theme",themes:THEMES,sites:SITES,
   rendu(s,k){S=s;K=k;SEL=[];cat="Tout";hor=0;plan=0;
     $("art").innerHTML=art(k);compte();chiffres();journee();horaires(S.H,"hours");
-    $("team").innerHTML=S.team.map(p=>`<div class="mem">${perso(p[2],p[3],p[4],p[5],p[6])}<b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("");
+    $("team").innerHTML=S.team.map(p=>`<div class="mem">${ini(p[0])}<b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("");
     $("vie").innerHTML=S.vie.map(v=>`<div><i aria-hidden="true">${v[0]}</i><b>${esc(v[1])}</b><p>${esc(v[2])}</p></div>`).join("");
     $("revs").innerHTML=S.rev.map(r=>`<figure class="rev"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><p>« ${esc(r[0])} »</p><cite>${esc(r[1])}</cite></figure>`).join("");
     $("faqL").innerHTML=S.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");

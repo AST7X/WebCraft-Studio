@@ -558,7 +558,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 const ouvre=id=>{const d=$(id);if(!d.open)d.showModal()};
 /* Apparitions au défilement */
 const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");vu.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rv","on"),900+70*(+e.target.style.getPropertyValue("--i")||0))}}),{rootMargin:"0px 0px -8% 0px"});
-function revele(sel){if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
+function revele(sel){/* pas d’apparition animée des cartes */return;if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
   $$(sel).forEach(el=>{if(el.classList.contains("rv"))return;const r=el.getBoundingClientRect();if(r.top<h*.92)return;
     if(el.parentElement!==last){k=0;last=el.parentElement}el.style.setProperty("--i",Math.min(k++,5));el.classList.add("rv");vu.observe(el)})}
 /* En-tête qui prend une ombre */
@@ -611,6 +611,7 @@ function themes(cfg){
 /* ===== Dessins (remplacés par vos photos sur votre site) ===== */
 let gid=0;
 /* Portrait : h = coiffure, p = peau, c = cheveux, f = fond, a = accent */
+function ini(n){return `<svg viewBox="0 0 120 120" aria-hidden="true"><text x="60" y="76" text-anchor="middle" font-size="46" font-weight="600" style="font-family:var(--hf);fill:var(--ink)">${esc(n.trim()[0])}</text></svg>`}
 function tete(h,p,c,f,a){const id="g"+(++gid);let back="",front="";
   switch(h){
   case"box":back=`<g stroke="${c}" stroke-width="7" stroke-linecap="round">${[-34,-26,-18,18,26,34].map(x=>`<path d="M${60+x} 44q${x>0?6:-6} 40 ${x>0?2:-2} 82"/>`).join("")}</g>`;front=`<path d="M30 48q0-30 30-30t30 30q-8-14-30-14T30 48z" fill="${c}"/><g stroke="${a}" stroke-width="5">${[-30,30].map(x=>`<path d="M${60+x} 108v8"/>`).join("")}</g>`;break;
@@ -635,7 +636,7 @@ function main(v,k,p,f){const id="n"+(++gid);const fill=k==="degrade"?`url(#${id}
 
 /* ===== Un salon par thème. s = prestations : n, d, p (prix), m (minutes), a (« à partir de ») ===== */
 const SITES={
-tresses:{name:"Chez Awa Coiffure",brand:"Chez Awa <span>Coiffure</span>",eye:"Coiffure et tresses · Bamako",h1:"Vos tresses, <em>sans attendre</em>",
+tresses:{name:"Chez Awa Coiffure",brand:"Chez Awa <span>Coiffure</span>",eye:"Coiffure et tresses · Bamako",h1:"Tresses, tissages et soins à Kalaban Coura",
   hp:"Box braids, nattes, tissages et soins des cheveux naturels à Kalaban Coura. Choisissez votre coiffure, votre jour et votre heure : on vous attend.",
   facts:"<span><b>3 coiffeuses</b> expérimentées</span><span>Mèches <b>fournies</b> ou apportées</span><span>Rendez-vous <b>sur WhatsApp</b></span>",
   ph2:"La carte du <em>salon</em>",eh2:"Des mains <em>expertes</em>",gh2:"Nos dernières <em>coiffures</em>",
@@ -648,7 +649,7 @@ tresses:{name:"Chez Awa Coiffure",brand:"Chez Awa <span>Coiffure</span>",eye:"Co
   cats:[{n:"Tresses et nattes",s:[{id:"t1",n:"Box braids mi-longues",d:"Tresses classiques, mèches non comprises.",p:15000,m:240,t:"Populaire"},{id:"t2",n:"Box braids longues",d:"Jusqu’au bas du dos.",p:20000,m:330},{id:"t3",n:"Nattes collées",d:"Lignes droites ou motifs, au choix.",p:5000,m:90,a:1},{id:"t4",n:"Knotless braids",d:"Sans nœud à la racine, plus léger.",p:25000,m:360,t:"Nouveau"}]},
     {n:"Tissages et perruques",s:[{id:"w1",n:"Tissage fermé",d:"Pose avec closure, coupe et mise en forme.",p:12000,m:150},{id:"w2",n:"Pose de perruque",d:"Collée ou cousue, avec coiffage.",p:8000,m:75}]},
     {n:"Soins et coiffage",s:[{id:"s1",n:"Shampoing et soin profond",d:"Masque au karité, sous casque chauffant.",p:4000,m:45,t:"Populaire"},{id:"s2",n:"Brushing",d:"Sur cheveux défrisés ou naturels.",p:3500,m:40},{id:"s3",n:"Chignon de cérémonie",d:"Mariage, baptême, soirée.",p:10000,m:60,a:1}]}]},
-barbier:{name:"Le Barbier du Fleuve",brand:"Barbier <span>du Fleuve</span>",eye:"Barbier · Badalabougou",h1:"Coupe nette, <em>barbe propre</em>",
+barbier:{name:"Le Barbier du Fleuve",brand:"Barbier <span>du Fleuve</span>",eye:"Barbier · Badalabougou",h1:"Coupes, dégradés et barbe, du lundi au samedi",
   hp:"Dégradés, tracés, barbe à la serviette chaude et soins pour hommes, au bord du fleuve à Badalabougou. Réservez votre fauteuil, zéro attente.",
   facts:"<span>Coupe <b>dès 2 500 FCFA</b></span><span><b>Serviette chaude</b> à chaque barbe</span><span>Ouvert <b>jusqu’à 22 h</b></span>",
   ph2:"Le <em>tarif</em>",eh2:"Les <em>barbiers</em>",gh2:"Dernières <em>coupes</em>",
@@ -661,7 +662,7 @@ barbier:{name:"Le Barbier du Fleuve",brand:"Barbier <span>du Fleuve</span>",eye:
   cats:[{n:"Coupes",s:[{id:"c1",n:"Coupe classique",d:"Tondeuse et ciseaux, finition au rasoir.",p:2500,m:30,t:"Populaire"},{id:"c2",n:"Dégradé",d:"Américain, à blanc ou bas, avec tracé.",p:3500,m:45,t:"Populaire"},{id:"c3",n:"Coupe enfant",d:"Jusqu’à 12 ans.",p:1500,m:25}]},
     {n:"Barbe",s:[{id:"b1",n:"Taille de barbe",d:"Contours au rasoir, huile à barbe.",p:2000,m:20},{id:"b2",n:"Rasage serviette chaude",d:"Rasage complet à l’ancienne.",p:3000,m:30,t:"Nouveau"}]},
     {n:"Soins",s:[{id:"o1",n:"Soin visage homme",d:"Gommage, masque et hydratation.",p:5000,m:35},{id:"o2",n:"Coloration barbe ou cheveux",d:"Noir naturel, couvre les cheveux blancs.",p:4000,m:30},{id:"o3",n:"Formule mariage",d:"Coupe, barbe, soin visage, le matin du jour J.",p:12000,m:90,a:1}]}]},
-ongles:{name:"Studio Nailah",brand:"Studio <span>Nailah</span>",eye:"Ongles et spa · ACI 2000",h1:"Un moment <em>pour vous</em>",
+ongles:{name:"Studio Nailah",brand:"Studio <span>Nailah</span>",eye:"Ongles et spa · ACI 2000",h1:"Ongles, soins du visage et maquillage",
   hp:"Manucure, pose gel, pédicure spa et massages dans un studio calme de l’ACI 2000. Choisissez vos soins, on s’occupe du reste.",
   facts:"<span><b>Plus de 80</b> couleurs de vernis</span><span>Matériel <b>stérilisé</b></span><span>Thé et jus <b>offerts</b></span>",
   ph2:"Nos <em>soins</em>",eh2:"Les <em>praticiennes</em>",gh2:"Les dernières <em>poses</em>",
@@ -694,7 +695,7 @@ function rdv(){const ch=SEL.map(id=>tous().find(s=>s.id===id)),tot=ch.reduce((a,
   if(!$("cart"))return;
   $("lines").innerHTML=ch.map(s=>`<li><span>${esc(s.n)}</span><span><span class="price">${s.a?"dès ":""}${fmt(s.p)}</span><button type="button" data-x="${s.id}" aria-label="Retirer ${esc(s.n)}">×</button></span></li>`).join("");
   $("empty").hidden=ch.length>0;
-  $("pros").innerHTML=[["Peu importe","Le premier libre"],...S.pros].map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="${i===pro}">${i?tete(p[2],p[3],p[4],p[5],p[6]):`<svg viewBox="0 0 120 120" aria-hidden="true"><text x="60" y="78" text-anchor="middle" font-size="54" fill="currentColor">✦</text></svg>`}${esc(p[0])}</button>`).join("");
+  $("pros").innerHTML=[["Peu importe","Le premier libre"],...S.pros].map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="${i===pro}">${i?ini(p[0]):`<svg viewBox="0 0 120 120" aria-hidden="true"><text x="60" y="78" text-anchor="middle" font-size="54" fill="currentColor">✦</text></svg>`}${esc(p[0])}</button>`).join("");
   const N=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."],t0=new Date();t0.setHours(0,0,0,0);
   const js=[...Array(10)].map((_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return d});
   if(jour==null||!S.H[js[jour].getDay()])jour=js.findIndex((d,i)=>S.H[d.getDay()]&&(i>0||new Date().getHours()<S.H[d.getDay()][1]-1));
@@ -758,7 +759,7 @@ function fidelite(){const n=K==="barbier"?"la 6e coupe offerte":K==="ongles"?"la
 themes({cle:"wcs-salon-theme",themes:THEMES,sites:SITES,
   rendu(s,k){S=s;K=k;SEL=[];pro=0;jour=null;heure=null;cadeau();fidelite();
     const e=etat(S.H);$("status").className="status"+(e.o?" open":"");$("status").lastElementChild.textContent=e.t;horaires(S.H,"hours");
-    $("team").innerHTML=S.pros.map(p=>`<div class="mem">${tete(p[2],p[3],p[4],p[5],p[6])}<b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("");
+    $("team").innerHTML=S.pros.map(p=>`<div class="mem">${ini(p[0])}<b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("");
     $("gal").innerHTML=S.gal.map((g,i)=>`<figure>${dessinGal(g,i)}<figcaption>${esc(g[g.length-1])}</figcaption></figure>`).join("");
     $("revs").innerHTML=S.rev.map(r=>`<figure class="rev"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><p>« ${esc(r[0])} »</p><cite>${esc(r[1])}</cite></figure>`).join("");
     $("faqL").innerHTML=S.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");

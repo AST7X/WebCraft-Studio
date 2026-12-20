@@ -383,7 +383,7 @@ body.swap main{animation:swap .45s ease}
   <div>
     <div class="status" id="status"><i></i><span>…</span></div>
     <span class="eye" data-t="eye">Téléphones et accessoires · Bamako</span>
-    <h1 data-t="h1">Le bon téléphone, <em>au bon prix</em></h1>
+    <h1 data-t="h1">Téléphones neufs garantis 12 mois, livrés le jour même</h1>
     <p data-t="hp">…</p>
     <div class="facts" data-t="facts"></div>
   </div>
@@ -534,7 +534,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 const ouvre=id=>{const d=$(id);if(!d.open)d.showModal()};
 /* Apparitions au défilement */
 const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");vu.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rv","on"),900+70*(+e.target.style.getPropertyValue("--i")||0))}}),{rootMargin:"0px 0px -8% 0px"});
-function revele(sel){if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
+function revele(sel){/* pas d’apparition animée des cartes */return;if(calme||!("IntersectionObserver" in window))return;const h=innerHeight;let k=0,last=null;
   $$(sel).forEach(el=>{if(el.classList.contains("rv"))return;const r=el.getBoundingClientRect();if(r.top<h*.92)return;
     if(el.parentElement!==last){k=0;last=el.parentElement}el.style.setProperty("--i",Math.min(k++,5));el.classList.add("rv");vu.observe(el)})}
 /* En-tête qui prend une ombre */
@@ -626,7 +626,7 @@ const UNIQUE={t:"Taille",c:[["Taille unique",0]],d:0};
 /* ===== Une boutique par thème ===== */
 const ZONES=[["Retrait en boutique",0],["Hamdallaye, ACI 2000",1000],["Badalabougou, Torokorobougou",1000],["Kalaban Coura, Baco Djicoroni",1500],["Faladié, Sotuba, Magnambougou",1500],["Kati, Sénou, Samé",2500]];
 const SITES={
-wax:{name:"Maison Kadia",brand:"Maison <span>Kadia</span>",eye:"Mode africaine · Bamako",h1:"Le wax qui vous <em>ressemble</em>",
+wax:{name:"Maison Kadia",brand:"Maison <span>Kadia</span>",eye:"Mode africaine · Bamako",h1:"Wax, bazin et boubous, coupés à vos mesures",
   hp:"Robes, chemises et boubous cousus à Bamako dans des wax, des bazins et des bogolans choisis un par un. Sur mesure ou prêt-à-porter, livrés chez vous en 24 h.",
   facts:"<span><b>Cousu main</b> à Bamako</span><span>Livraison offerte <b class=\"nw\">dès 50 000 FCFA</b></span><span>Retouches <b>offertes</b></span>",
   ch2:"La collection <em>du moment</em>",clead:"Chaque modèle existe en plusieurs tissus. Touchez un article pour choisir la taille et la couleur.",
@@ -652,7 +652,7 @@ wax:{name:"Maison Kadia",brand:"Maison <span>Kadia</span>",eye:"Mode africaine �
     {id:"a1",n:"Sac cabas wax",d:"Grand sac doublé avec poche intérieure.",p:9000,k:"sac",m:"pois",o:[UNIQUE],cl:[["Indigo",0,"#273a8f","#f2b134"],["Terre",0,"#b5522b","#f6d58a"]]},
     {id:"a2",n:"Foulard tête",d:"Grand foulard à nouer, assorti aux robes.",p:5000,k:"foulard",m:"feuille",o:[UNIQUE],cl:[["Jaune",0,"#efb92c","#7b2f1c"],["Indigo",0,"#273a8f","#f2b134"],["Rouge",0,"#b8322a","#f6d58a"]]},
     {id:"a3",n:"Boucles créoles",d:"Créoles légères en laiton doré et perles de verre.",p:6500,k:"boucles",o:[UNIQUE],cl:[["Or",0,"#c9a24a","#b8322a"],["Argent",0,"#a8adb5","#273a8f"]],t:["Nouveau"]}]}]},
-beaute:{name:"Éclat de Fanta",brand:"Éclat de <span>Fanta</span>",eye:"Beauté naturelle · Bamako",h1:"Le karité, <em>tout simplement</em>",
+beaute:{name:"Éclat de Fanta",brand:"Éclat de <span>Fanta</span>",eye:"Beauté naturelle · Bamako",h1:"Karité, savon noir et huiles, faits à Bamako",
   hp:"Beurre de karité pur de Koutiala, savon noir, huiles et encens thiouraye préparés en petites séries. Des soins d’ici, pour la peau et les cheveux.",
   facts:"<span><b>100 % naturel</b>, fait au Mali</span><span>Livraison offerte <b class=\"nw\">dès 25 000 FCFA</b></span><span>Conseils <b>sur WhatsApp</b></span>",
   ch2:"Nos soins <em>préférés</em>",clead:"Touchez un produit pour choisir la contenance ou la teinte.",
@@ -677,7 +677,7 @@ beaute:{name:"Éclat de Fanta",brand:"Éclat de <span>Fanta</span>",eye:"Beauté
   {n:"Encens et parfums",items:[
     {id:"e1",n:"Thiouraye de la maison",d:"Mélange secret, parfume la maison des heures.",p:3000,k:"encens",o:[{t:"Sachet",c:[["Petit",0],["Grand",3500]],d:0}],cl:[["Terre",0,"#b0704a","#3b2420"]],t:["Populaire"]},
     {id:"e2",n:"Coffret cadeau",d:"Karité, savon noir, encens et un mot de votre part.",p:15000,k:"sac",m:"pois",o:[UNIQUE],cl:[["Rose",0,"#e7a3a9","#fff"],["Or",0,"#d4a23c","#fff"]],t:["Nouveau"]}]}]},
-tech:{name:"Kanté Mobile",brand:"Kanté <span>Mobile</span>",eye:"Téléphones et accessoires · Bamako",h1:"Le bon téléphone, <em>au bon prix</em>",
+tech:{name:"Kanté Mobile",brand:"Kanté <span>Mobile</span>",eye:"Téléphones et accessoires · Bamako",h1:"Téléphones neufs garantis 12 mois, livrés le jour même",
   hp:"Smartphones neufs garantis 12 mois, écouteurs, chargeurs rapides et montres connectées. Livraison en moins de 3 heures dans Bamako, paiement à la réception.",
   facts:"<span>Garantie <b>12 mois</b></span><span>Livré <b class=\"nw\">en moins de 3 h</b></span><span>Livraison offerte <b class=\"nw\">dès 100 000 FCFA</b></span>",
   ch2:"Les plus <em>demandés</em>",clead:"Touchez un produit pour choisir la mémoire et la couleur.",
