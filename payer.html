@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payer l’acompte par Orange Money ou Wave | WebCraftStudio</title>
+<meta name="description" content="Réglez l’acompte de votre site web par Orange Money ou Wave en quelques secondes, puis prévenez WebCraftStudio : la création démarre aussitôt.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#2f6b3a">
+<meta name="google-site-verification" content="vYzOhudV_KbESjIGkLyjbmPv82Z49_Q-jIcLPavu9QU">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://ast7x.github.io/WebCraft-Studio/payer.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ast7x.github.io/WebCraft-Studio/payer.html">
+<meta property="og:site_name" content="WebCraftStudio">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Payer l’acompte par Orange Money ou Wave | WebCraftStudio">
+<meta property="og:description" content="Réglez l’acompte de votre site web par Orange Money ou Wave en quelques secondes, puis prévenez WebCraftStudio : la création démarre aussitôt.">
+<meta property="og:image" content="https://ast7x.github.io/WebCraft-Studio/og-image.jpg">
+<meta property="og:image:secure_url" content="https://ast7x.github.io/WebCraft-Studio/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WebCraftStudio, création de sites web au Mali">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Payer l’acompte par Orange Money ou Wave | WebCraftStudio">
+<meta name="twitter:description" content="Réglez l’acompte de votre site web par Orange Money ou Wave en quelques secondes, puis prévenez WebCraftStudio : la création démarre aussitôt.">
+<meta name="twitter:image" content="https://ast7x.github.io/WebCraft-Studio/og-image.jpg">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="p-payer" data-page="payer">
+<header class="top"><div class="wrap">
+  <a class="logo" href="./" aria-label="WebCraftStudio – accueil"><img src="logo.svg" alt="" width="190" height="36"></a>
+  <a class="tl" href="a-propos.html">À propos</a>
+  <nav id="nv" aria-label="Menu principal">
+    <a href="./"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</a>
+    <a href="services.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services</a>
+    <a href="realisations.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Projets</a>
+    <a href="demos.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Démos</a>
+    <a href="tarifs.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Tarifs</a>
+    <a href="blog/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Blog</a>
+    <a href="a-propos.html" class="d">À propos</a>
+    <a href="contact.html" class="k"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Contact</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="wrap page-h"><div class="obj" aria-hidden="true" data-t="coins" data-l="Orange Money|Wave|50 %"></div><h1>Payer l’acompte, en une minute.</h1><p>Payez par Orange Money ou par Wave, puis prévenez-nous en bas de la page. Dès que nous voyons votre paiement, la création de votre site démarre.</p></div>
+  <div class="wrap pay" id="pay" data-om="" data-wave="" data-wl="">
+    <div class="card pay-mt">
+      <h2>1. Le montant</h2>
+      <div class="fm">
+        <label>Pour quoi ?<select id="py-f">
+          <option value="Acompte site Vitrine" data-m="75000">Acompte site Vitrine (50 %)</option>
+          <option value="Acompte site Business" data-m="150000">Acompte site Business (50 %)</option>
+          <option value="Acompte site Boutique" data-m="300000">Acompte site Boutique (50 %)</option>
+          <option value="Paiement WebCraftStudio" data-m="">Autre montant (devis, solde, maintenance…)</option>
+        </select></label>
+        <label>Montant à payer (FCFA)<input id="py-m" type="number" inputmode="numeric" min="100" step="1" required></label>
+      </div>
+      <p class="pay-tot">À payer : <b id="py-tot">–</b></p>
+    </div>
+    <h2 class="pay-h">2. Payez avec l’application de votre choix</h2>
+    <div class="pay-g">
+      <div class="card pay-om">
+        <h3><span class="pay-lg om" aria-hidden="true">OM</span>Orange Money</h3>
+        <ol class="pay-st">
+          <li>Composez <b>#144#</b> sur votre téléphone Orange.</li>
+          <li>Choisissez <b>Transfert d’argent</b>.</li>
+          <li>Envoyez <b class="py-mt">–</b> au <b class="py-om">–</b>.</li>
+          <li>Validez avec votre code secret : vous recevez un SMS de confirmation.</li>
+        </ol>
+        <div class="row"><a class="btn" href="tel:%23144%23">Composer #144#</a><button class="btn ghost" type="button" data-copie="om">Copier le numéro</button></div>
+      </div>
+      <div class="card pay-wv">
+        <h3><span class="pay-lg wv" aria-hidden="true">W</span>Wave</h3>
+        <ol class="pay-st">
+          <li>Ouvrez l’application <b>Wave</b>.</li>
+          <li>Touchez <b>Envoyer</b>, puis entrez le <b class="py-wv">–</b>.</li>
+          <li>Envoyez <b class="py-mt">–</b>.</li>
+          <li>Validez : vous recevez une confirmation dans l’application.</li>
+        </ol>
+        <div class="row"><a class="btn hidden" id="py-wl" href="#" target="_blank" rel="noopener">Payer avec Wave</a><button class="btn ghost" type="button" data-copie="wv">Copier le numéro</button></div>
+      </div>
+    </div>
+    <div class="card pay-vide hidden" id="py-vide"><h3>Le numéro de paiement vous est envoyé sur WhatsApp</h3><p>Écrivez-nous : nous vous donnons le numéro Orange Money ou Wave à utiliser, et nous vérifions le montant avec vous.</p><a class="btn" id="py-wa0" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20voudrais%20payer%20l%E2%80%99acompte%20de%20mon%20site.%20%C3%80%20quel%20num%C3%A9ro%20Orange%20Money%20ou%20Wave%20dois-je%20envoyer%20%3F" target="_blank" rel="noopener">Demander le numéro sur WhatsApp</a></div>
+    <div class="card" id="py-dec">
+      <h2>3. Prévenez-nous que vous avez payé</h2>
+      <p>Le numéro de la transaction se trouve dans le SMS (Orange Money) ou dans l’historique de l’application (Wave). Il nous permet de retrouver votre paiement tout de suite.</p>
+      <form id="py-form" class="fm">
+        <label>Votre nom<input id="py-nom" required maxlength="80" autocomplete="name"></label>
+        <label>Votre numéro WhatsApp<input id="py-tel" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="Ex : 76 12 34 56"></label>
+        <label>Payé avec<select id="py-moy"><option>Orange Money</option><option>Wave</option></select></label>
+        <label>Numéro de la transaction <small>(facultatif)</small><input id="py-ref" maxlength="60" placeholder="Ex : CI241220.1530.A12345"></label>
+        <button class="btn full" type="submit">J’ai payé : prévenir WebCraftStudio</button>
+      </form>
+    </div>
+    <p class="pay-note">Le paiement va directement sur le compte de WebCraftStudio : nous ne vous demandons jamais votre code secret. En cas de doute, appelez-nous au <a href="tel:+22379303841">+223 79 30 38 41</a>. Les conditions de paiement sont dans nos <a href="conditions.html">conditions</a>.</p>
+  </div>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft-g">
+    <div class="ft-b"><a class="logo" href="./" aria-label="WebCraftStudio – accueil"><img src="logo.svg" alt="" width="190" height="36" loading="lazy"></a>
+      <p>Des sites web rapides et solides pour les commerces et entreprises du Mali. Devis gratuit, paiement Orange Money.</p>
+      <a class="btn" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20souhaite%20un%20devis%20pour%20mon%20site%20web" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+    <nav class="ft-c" aria-label="Pages du site"><b>Le site</b><a href="./">Accueil</a><a href="services.html">Services</a><a href="realisations.html">Réalisations</a><a href="tarifs.html">Tarifs</a><a href="blog/">Blog</a><a href="a-propos.html">À propos</a><a href="comment-ca-marche.html">Comment ça marche</a><a href="conditions.html">Conditions</a></nav>
+    <nav class="ft-c" aria-label="Démos"><b>Démos à essayer</b><a href="demo/restaurant/">Restaurant</a><a href="demo/boutique/">Boutique</a><a href="demo/salon/">Salon de coiffure</a><a href="demo/hotel/">Hôtel et résidence</a><a href="demo/ecole/">École et formation</a><a href="demo/pharmacie/">Pharmacie</a><a href="demo/immobilier/">Agence immobilière</a><a href="demos.html">Toutes les démos</a></nav>
+    <div class="ft-c"><b>Contact</b><a href="contact.html">Nous écrire</a><a href="tel:+22379303841">+223 79 30 38 41</a><a href="mailto:WebCraftStudio112@gmail.com">WebCraftStudio112@gmail.com</a><span>Bamako, Mali</span></div>
+  </div>
+  <div class="ft-bot"><span>© 2026 WebCraftStudio · fait avec soin au Mali</span><span>Taillé pour la route</span></div>
+</div></footer>
+<a class="wa" aria-label="Écrire sur WhatsApp" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20souhaite%20un%20devis%20pour%20mon%20site%20web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
+<script src="js/stats.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

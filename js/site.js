@@ -105,11 +105,11 @@ if(rq)rq.addEventListener("submit",function(e){
   /* Copie de la demande dans l'espace admin (onglet Demandes), en plus de WhatsApp. */
   if(!rq.getAttribute("data-envoye")){
     rq.setAttribute("data-envoye","1");
-    sbPost("demandes",{nom:w("f-nom",80)||"Sans nom",telephone:w("f-tel",30),offre:w("f-offre",80),activite:w("f-act",120),domaine:w("f-dom",120),delai:w("f-del",60),fonctions:w("f-fon",300),message:w("f-msg",2000)});
+    sbPost("demandes",{nom:w("f-nom",80)||"Sans nom",telephone:w("f-tel",30),email:(function(m){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)?m:""})(w("f-mail",120)),offre:w("f-offre",80),activite:w("f-act",120),domaine:w("f-dom",120),delai:w("f-del",60),fonctions:w("f-fon",300),message:w("f-msg",2000)});
     compter("devis");
   }
   var t="Bonjour WebCraftStudio,\n\nVoici ma demande de site web :\n"+
-   "• Nom : "+v("f-nom")+(w("f-tel",30)?"\n• WhatsApp : "+w("f-tel",30):"")+"\n• Offre : "+v("f-offre")+"\n• Activité : "+v("f-act")+
+   "• Nom : "+v("f-nom")+(w("f-tel",30)?"\n• WhatsApp : "+w("f-tel",30):"")+(w("f-mail",120)?"\n• E-mail : "+w("f-mail",120):"")+"\n• Offre : "+v("f-offre")+"\n• Activité : "+v("f-act")+
    "\n• Nom de domaine : "+v("f-dom")+"\n• Délai : "+v("f-del")+"\n• Fonctionnalités : "+v("f-fon")+
    "\n\nDescription du projet :\n"+v("f-msg");
   var p=document.getElementById("rs");
@@ -124,6 +124,50 @@ if(rq)rq.addEventListener("submit",function(e){
   try{p.scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}
   try{a.click()}catch(x){}
 });
+
+/* ---------- Page Payer l'acompte : montant, numéros Orange Money / Wave, déclaration du paiement ---------- */
+var pay=document.getElementById("pay");
+if(pay){
+  var $p=function(i){return document.getElementById(i)},Q=new URLSearchParams(location.search),fF=$p("py-f"),fM=$p("py-m");
+  var fcfa=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"};
+  var lisible=function(t){var c=String(t||"").replace(/\D/g,"");if(c.length===11&&c.indexOf("223")===0)c=c.slice(3);return c.length===8?c.replace(/(\d{2})(?=\d)/g,"$1 "):String(t||"").trim()};
+  var NUM={om:"",wv:""};
+  window.wcsPay=function(P){
+    NUM.om=lisible(P.orange||P.orange_money||"");NUM.wv=lisible(P.wave||"");var wl=String(P.wave_lien||"").trim();
+    [].forEach.call(pay.querySelectorAll(".py-om"),function(b){b.textContent=NUM.om?"numéro "+NUM.om:"–"});
+    [].forEach.call(pay.querySelectorAll(".py-wv"),function(b){b.textContent=NUM.wv?"numéro "+NUM.wv:"–"});
+    pay.querySelector(".pay-om").classList.toggle("hidden",!NUM.om);
+    pay.querySelector(".pay-wv").classList.toggle("hidden",!NUM.wv&&!/^https:\/\//.test(wl));
+    var a=$p("py-wl");if(/^https:\/\//.test(wl)){a.href=wl;a.classList.remove("hidden")}else a.classList.add("hidden");
+    pay.querySelector("[data-copie=wv]").classList.toggle("hidden",!NUM.wv);
+    $p("py-vide").classList.toggle("hidden",!!(NUM.om||NUM.wv||/^https:\/\//.test(wl)));
+    $p("py-moy").innerHTML=(NUM.om||!NUM.wv?"<option>Orange Money</option>":"")+(NUM.wv||/^https:\/\//.test(wl)||!NUM.om?"<option>Wave</option>":"");
+  };
+  wcsPay({orange:pay.getAttribute("data-om"),wave:pay.getAttribute("data-wave"),wave_lien:pay.getAttribute("data-wl")});
+  var montant=function(){var m=Math.round(+fM.value||0);$p("py-tot").textContent=m>0?fcfa(m):"–";[].forEach.call(pay.querySelectorAll(".py-mt"),function(b){b.textContent=m>0?fcfa(m):"le montant"});return m};
+  var deF=function(){var o=fF.options[fF.selectedIndex],m=+o.getAttribute("data-m");if(m)fM.value=Math.round(m/2);else if(!+fM.value)fM.value="";montant()};
+  var q=+Q.get("montant"),obj=(Q.get("objet")||"").slice(0,120);
+  if(obj){var trouve=[].filter.call(fF.options,function(o){return o.value===obj})[0];if(trouve)fF.value=obj;else{var o=document.createElement("option");o.value=obj;o.textContent=obj;o.setAttribute("data-m","");fF.insertBefore(o,fF.firstChild);fF.value=obj}}
+  if(q>0){if(!obj)fF.value="Paiement WebCraftStudio";fM.value=Math.round(q);montant()}else deF();
+  if(Q.get("nom"))$p("py-nom").value=Q.get("nom").slice(0,80);
+  fF.addEventListener("change",deF);fM.addEventListener("input",montant);
+  pay.addEventListener("click",function(e){var b=e.target.closest("[data-copie]");if(!b)return;var n=NUM[b.getAttribute("data-copie")].replace(/\s/g,"");
+    try{navigator.clipboard.writeText(n).then(function(){b.textContent="Copié ✓"},function(){window.prompt("Copiez ce numéro :",n)})}catch(x){window.prompt("Copiez ce numéro :",n)}});
+  $p("py-form").addEventListener("submit",function(e){
+    e.preventDefault();var f=this,m=montant(),btn=f.querySelector("button[type=submit]");
+    if(!(m>=100)){fM.focus();alert("Indiquez le montant payé (en FCFA).");return}
+    var c={nom:$p("py-nom").value.trim().slice(0,80)||"Sans nom",telephone:$p("py-tel").value.trim().slice(0,30),moyen:$p("py-moy").value,montant:m,reference:$p("py-ref").value.trim().slice(0,60),objet:fF.value.slice(0,120)};
+    var msg="Bonjour WebCraftStudio,\n\nJe viens de payer "+fcfa(m)+" par "+c.moyen+" ("+c.objet+").\n• Nom : "+c.nom+(c.reference?"\n• Transaction : "+c.reference:"")+"\n\nMerci de me confirmer la réception.";
+    var fini=function(ok){
+      var d=document.createElement("div");d.className="pay-ok";
+      d.innerHTML="<b>"+(ok?"Merci, c’est noté ✓":"Envoyez-nous la confirmation sur WhatsApp")+"</b><p>"+(ok?"Nous vérifions la réception de votre paiement et nous vous confirmons sur WhatsApp. Pour aller plus vite, envoyez-nous aussi la capture du SMS de confirmation.":"Votre déclaration n’a pas pu être enregistrée (connexion ?). Envoyez-nous le message ci-dessous, avec la capture du SMS de confirmation.")+'</p><div class="row"><a class="btn" target="_blank" rel="noopener">Envoyer la confirmation sur WhatsApp</a></div>';
+      d.querySelector("a").href=WA+encodeURIComponent(msg);f.replaceWith(d);compter("paiement");
+    };
+    btn.disabled=true;btn.textContent="Envoi…";
+    fetch(SB_URL+"/rest/v1/paiements",{method:"POST",headers:{apikey:SB_CLE,Authorization:"Bearer "+SB_CLE,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(c)})
+      .then(function(r){fini(r.ok)},function(){fini(false)});
+  });
+}
 
 /* ---------- Scène 3D de l'accueil : particules et inclinaison à la souris ---------- */
 var sc=document.getElementById("sc");
@@ -258,6 +302,7 @@ var remplis=function(t,V){
     .replace(/\{\{whatsapp:\s*([\s\S]*?)\}\}/g,function(m,x){return "https://wa.me/"+V.telephone_wa+"?text="+encodeURIComponent(x)});
 };
 var applique=function(D){
+  if(window.wcsPay&&D.reglages)window.wcsPay(D.reglages.paiement||{});
 /* Avis clients (accueil) : la section reste cachée tant qu'aucun avis n'est publié dans l'admin. */
   var avisL=document.getElementById("avis-l");
   if(avisL&&Array.isArray(D.avis)){

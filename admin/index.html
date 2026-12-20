@@ -173,6 +173,15 @@ nav.tabs .pas{position:absolute;top:4px;right:calc(50% - 20px);background:var(--
 .dm dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 0;font-size:.95rem}
 .dm dt{color:var(--muted)}.dm dd{margin:0}
 .dm .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.st.devis{background:#fff0bf;color:#6b4e00}
+.dm .suivi{margin:10px 0 0;font-size:.93rem;background:#f7f3ea;border-radius:8px;padding:8px 10px}
+.dm .suivi b{color:var(--accent)}
+.py{border-color:#e0a050;box-shadow:inset 4px 0 0 #e0a050}
+.py .mt{font-size:1.35rem;font-weight:700}
+#py-box h3{margin:0 0 10px}
+#py-box details summary{cursor:pointer;color:var(--muted);margin:4px 0 10px}
+.guide ol{margin:8px 0;padding-left:20px}.guide li{margin:4px 0}
+.guide pre{white-space:pre-wrap;background:#f7f3ea;border-radius:8px;padding:10px;font:inherit;font-size:.93rem;margin:6px 0}
 
 /* ---------- Clients ---------- */
 .etapes{display:flex;gap:4px;margin:12px 0 4px}
@@ -311,8 +320,10 @@ select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--
     <!-- DEMANDES -->
     <section data-panel="demandes" class="hidden">
       <h1>Demandes reçues</h1>
-      <p class="muted">Chaque fois qu’un visiteur remplit le formulaire de la page Contact, sa demande arrive ici, en plus de WhatsApp. Elles sont privées : vous seul pouvez les lire.</p>
-      <div class="periode" id="dm-f"><button type="button" data-f="nouvelle" class="on">Nouvelles</button><button type="button" data-f="traitee">Traitées</button><button type="button" data-f="toutes">Toutes</button></div>
+      <p class="muted">Chaque fois qu’un visiteur remplit le formulaire de la page Contact, sa demande arrive ici, en plus de WhatsApp. Elles sont privées : vous seul pouvez les lire.
+        Quand vous envoyez un devis, touchez <b>« Devis envoyé »</b> : s’il ne répond pas, il est relancé par e-mail (s’il a laissé son adresse et que les relances sont activées dans Réglages), sinon l’Accueil vous rappelle de le relancer sur WhatsApp.</p>
+      <div id="py-box" class="hidden"></div>
+      <div class="periode" id="dm-f"><button type="button" data-f="nouvelle" class="on">Nouvelles</button><button type="button" data-f="devis">Devis envoyés</button><button type="button" data-f="traitee">Traitées</button><button type="button" data-f="toutes">Toutes</button></div>
       <div id="dm-list"><p class="muted">Chargement…</p></div>
     </section>
 
@@ -452,6 +463,31 @@ select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--
         <label class="f">Adresse e-mail<input type="email" id="r-email"></label>
       </div>
       <div class="card">
+        <h3>Paiement de l’acompte : Orange Money et Wave</h3>
+        <p class="hint" style="margin:0 0 10px">Ces numéros s’affichent sur la page <a href="../payer.html" target="_blank" rel="noopener">Payer l’acompte</a> du site, sur les devis et dans les e-mails de relance. Laissez vide ce que vous n’utilisez pas. Si tout est vide, la page propose au client de vous demander le numéro sur WhatsApp.</p>
+        <div class="grid2">
+          <label class="f">Numéro Orange Money<input type="tel" id="r-om" placeholder="ex. 76 12 34 56"></label>
+          <label class="f">Numéro Wave<input type="tel" id="r-wave" placeholder="ex. 65 12 34 56"></label>
+        </div>
+        <label class="f">Lien de paiement Wave <span>Facultatif. Avec un compte Wave Business : le lien de votre QR code marchand (il commence par https://pay.wave.com/).</span><input type="text" inputmode="url" id="r-wl" spellcheck="false"></label>
+      </div>
+      <div class="card guide" id="ml-card">
+        <h3>Relances automatiques par e-mail</h3>
+        <p class="hint" style="margin:0 0 10px">Quand une demande est marquée <b>« Devis envoyé »</b> et que le client a laissé son e-mail, il reçoit un rappel <b>3 jours</b> plus tard s’il n’a pas répondu, puis un dernier <b>4 jours</b> après, avec le lien pour payer l’acompte. Les e-mails partent de votre Gmail et apparaissent dans vos « Messages envoyés » : les réponses arrivent chez vous.</p>
+        <div id="ml-etat" class="hint">Vérification…</div>
+        <details><summary>Comment obtenir le mot de passe d’application Gmail (5 minutes)</summary>
+          <ol>
+            <li>Ouvrez <b>myaccount.google.com</b>, connecté avec le compte de l’agence.</li>
+            <li>Menu <b>Sécurité</b> : activez la <b>Validation en deux étapes</b> si ce n’est pas déjà fait.</li>
+            <li>Dans la barre de recherche du compte Google, tapez <b>Mots de passe des applications</b>. Créez-en un nommé « WebCraftStudio ».</li>
+            <li>Google affiche <b>16 lettres</b> : copiez-les ci-dessous et touchez « Activer ». Un e-mail de test vous est envoyé.</li>
+          </ol>
+          <p class="hint">Ce n’est pas votre mot de passe Gmail : il sert seulement à envoyer des e-mails. Il est gardé sur le serveur Supabase, jamais affiché ensuite. Vous pouvez le supprimer à tout moment depuis votre compte Google.</p>
+        </details>
+        <label class="f">Mot de passe d’application Gmail<input type="password" id="ml-mdp" autocomplete="off" spellcheck="false" placeholder="abcd efgh ijkl mnop"></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="ml-go">Activer les relances</button><button class="btn ghost hidden" type="button" id="ml-off">Désactiver</button></div>
+      </div>
+      <div class="card">
         <h3>Bandeau d’annonce</h3>
         <p class="hint" style="margin:0 0 10px">Un bandeau orange en haut de toutes les pages, par exemple pour une promotion.</p>
         <label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:10px"><input type="checkbox" id="r-ann-on" style="width:22px;height:22px"> Afficher le bandeau</label>
@@ -460,6 +496,35 @@ select.sel{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--
       <div class="card">
         <h3>Google</h3>
         <label class="f">Code Google Search Console <span>Le code entre guillemets après content=, dans la balise donnée par Google.</span><input type="text" id="r-google" spellcheck="false"></label>
+      </div>
+      <div class="card guide" id="gbp">
+        <h3>Être trouvé sur Google et Google Maps</h3>
+        <p class="hint" style="margin:0 0 8px">Le site est prêt pour Google : titres, descriptions, plan du site et fiche d’entreprise lisible par Google sont en place. Trois actions restent à faire par vous, une seule fois.</p>
+        <details><summary><b>1. Créer la fiche Google de l’agence</b> (Google Business Profile, gratuit, 15 minutes)</summary>
+          <ol>
+            <li>Ouvrez <b>business.google.com</b> avec le compte Gmail de l’agence, puis « Ajouter votre entreprise ».</li>
+            <li>Nom : <b>WebCraftStudio</b>. Catégorie principale : <b>Concepteur de sites Web</b>. Catégories en plus : <b>Agence de marketing internet</b>, <b>Service de référencement</b>.</li>
+            <li>« Je n’ai pas de boutique » : choisissez <b>zone desservie</b> et indiquez <b>Bamako</b> (et Mali). Votre adresse reste cachée.</li>
+            <li>Téléphone : <b id="gbp-tel"></b>. Site web : <b id="gbp-site"></b>.</li>
+            <li>Google vous demandera de confirmer (code par SMS, appel ou courte vidéo). Faites-le tout de suite.</li>
+            <li>Collez cette description (750 caractères maximum) :<pre id="gbp-desc"></pre><button class="btn ghost small" type="button" id="gbp-copie">Copier la description</button></li>
+            <li>Ajoutez au moins <b>5 photos</b> : votre logo, des captures des démos sur téléphone, vous au travail. Ajoutez vos horaires et les services (Site vitrine, Site business, Boutique en ligne) avec leurs prix.</li>
+          </ol>
+        </details>
+        <details><summary><b>2. Donner le plan du site à Google</b> (Search Console, 2 minutes)</summary>
+          <ol>
+            <li>Ouvrez <b>search.google.com/search-console</b> (le site est déjà vérifié grâce au code ci-dessus).</li>
+            <li>Menu <b>Sitemaps</b> : collez <b id="gbp-sitemap"></b> puis « Envoyer ».</li>
+            <li>Menu <b>Inspection de l’URL</b> : collez l’adresse de l’accueil puis « Demander l’indexation ». Faites de même pour Tarifs et Démos.</li>
+          </ol>
+        </details>
+        <details><summary><b>3. Obtenir des avis Google</b> (le plus important pour Google Maps)</summary>
+          <ol>
+            <li>Dans votre fiche Google, touchez « Demander des avis » et copiez le lien.</li>
+            <li>Envoyez-le sur WhatsApp à chaque client content, le jour de la livraison de son site. Visez 10 avis les premiers mois.</li>
+            <li>Répondez à chaque avis, même en une phrase : Google le remarque.</li>
+          </ol>
+        </details>
       </div>
       <div class="card">
         <h3>Quand mes changements sont-ils visibles ?</h3>
@@ -677,6 +742,7 @@ function start() {
   sb("/rest/v1/contenu?select=cle,valeur,modifie_le").then(function (rows) {
     var r = {}; (rows || []).forEach(function (x) { r[x.cle] = x.valeur; MODIFIE[x.cle] = x.modifie_le; });
     if (!r.messages || !r.reglages || !r.faq) throw Object.assign(new Error("Ce compte n’a pas accès à l’administration."), {status: 403});
+    if (!r.reglages.paiement) r.reglages.paiement = {orange: "", wave: "", wave_lien: ""};
     D = {reglages: r.reglages, faq: r.faq, messages: r.messages, avis: Array.isArray(r.avis) ? r.avis : []}; ORIG = clone(D);
     PRIVE = r.prive || {taches_faites: []}; if (!PRIVE.taches_faites) PRIVE.taches_faites = [];
     $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
@@ -685,7 +751,7 @@ function start() {
     if (!Array.isArray(PRIVE.devis)) PRIVE.devis = [];
     if (store.get("wcs-admin") !== "0") store.set("wcs-admin", "1"); // vos propres visites du site ne sont pas comptées
     $("#pf-moi").value = PRIVE.moi || ""; if (!$("#p-moi").value) $("#p-moi").value = PRIVE.moi || "";
-    renderAll(); etat(); chargerDemandes(); statsAccueil(); etatAppli(); etatNotif();
+    renderAll(); etat(); chargerDemandes(); statsAccueil(); etatAppli(); etatNotif(); etatMail();
   }).catch(function (err) {
     if (err.status === 401 || err.status === 403) {
       oublierSession(); showLogin(err.status === 403 ? err.message : "Votre session a expiré : entrez à nouveau votre mot de passe.");
@@ -988,20 +1054,25 @@ function sauverP(msg, cle, avant, rendu) {
 }
 function rappels() {
   var nd = DEMANDES.filter(function (d) { return d.statut === "nouvelle"; }).length, cl = alertesClients();
+  var np = PAIEMENTS.filter(function (x) { return x.statut === "declare"; }).length;
+  var nr = DEMANDES.filter(function (d) { var p = prochaineRelance(d); return p && p <= new Date() && !(d.email && MAIL_PRET); }).length;
+  var tdm = [nd ? (nd === 1 ? "1 nouvelle demande de site" : nd + " nouvelles demandes de site") : "", np ? (np === 1 ? "1 acompte à vérifier" : np + " acomptes à vérifier") : "", nr ? (nr === 1 ? "1 devis à relancer sur WhatsApp" : nr + " devis à relancer sur WhatsApp") : ""].filter(Boolean);
+  nd += np + nr;
   $("#nb-dm").textContent = nd; $("#nb-dm").classList.toggle("hidden", !nd);
   $("#nb-cl").textContent = cl.length; $("#nb-cl").classList.toggle("hidden", !cl.length);
   $("#acc-dm").classList.toggle("hidden", !nd);
-  $("#acc-dm-t").textContent = nd === 1 ? "1 nouvelle demande de site" : nd + " nouvelles demandes de site";
+  $("#acc-dm-t").innerHTML = tdm.map(esc).join("<br>");
   $("#acc-cl").classList.toggle("hidden", !cl.length);
   $("#acc-cl-t").innerHTML = cl.map(function (a) { return esc(a); }).join("<br>");
 }
-$("#acc-dm").addEventListener("click", function (e) { if (e.target.closest("[data-goto]")) { filtreDm = "nouvelle"; renderDemandes(); tab("demandes"); } });
+$("#acc-dm").addEventListener("click", function (e) { if (e.target.closest("[data-goto]")) { filtreDm = DEMANDES.some(function (d) { return d.statut === "nouvelle"; }) ? "nouvelle" : "devis"; renderDemandes(); tab("demandes"); } });
 $("#acc-cl").addEventListener("click", function (e) { if (e.target.closest("[data-goto]")) { filtreCl = "cours"; renderClients(); tab("clients"); } });
 
 /* ============ DEMANDES (formulaire de la page Contact) ============
    Table « demandes » de Supabase : le public peut seulement en envoyer, seul ce compte peut les lire. */
 var DEMANDES = [], filtreDm = "nouvelle";
 function chargerDemandes() {
+  chargerPaiements();
   return sb("/rest/v1/demandes?select=*&order=cree_le.desc&limit=300").then(function (j) { DEMANDES = j || []; renderDemandes(); },
     function (err) { $("#dm-list").innerHTML = '<p class="msg-err">Impossible de charger les demandes : ' + esc(err.message) + "</p>"; });
 }
@@ -1009,24 +1080,83 @@ function renderDemandes() {
   var L = DEMANDES.filter(function (d) { return filtreDm === "toutes" || d.statut === filtreDm; });
   $$("#dm-f button").forEach(function (b) { b.classList.toggle("on", b.dataset.f === filtreDm); });
   $("#dm-list").innerHTML = L.length ? L.map(function (d) {
-    var ch = [["Téléphone", d.telephone], ["Offre", d.offre], ["Activité", d.activite], ["Nom de domaine", d.domaine], ["Délai", d.delai], ["Fonctions", d.fonctions]]
+    var ch = [["Téléphone", d.telephone], ["E-mail", d.email], ["Offre", d.offre], ["Activité", d.activite], ["Nom de domaine", d.domaine], ["Délai", d.delai], ["Fonctions", d.fonctions]]
       .filter(function (x) { return x[1] && x[1] !== "-"; });
     return '<div class="dm' + (d.statut === "nouvelle" ? " neuve" : "") + '" data-id="' + d.id + '"><div class="h"><div><b>' + esc(d.nom) + '</b><p class="meta">Reçue ' + esc(quand(d.cree_le)) + " · " + esc(new Date(d.cree_le).toLocaleString("fr-FR", {dateStyle: "medium", timeStyle: "short"})) + "</p></div>" +
-      '<span class="st ' + (d.statut === "nouvelle" ? "envoye" : "client") + '">' + (d.statut === "nouvelle" ? "Nouvelle" : "Traitée ✓") + "</span></div>" +
+      '<span class="st ' + ({nouvelle: "envoye", devis: "devis", traitee: "client"}[d.statut]) + '">' + ({nouvelle: "Nouvelle", devis: "Devis envoyé", traitee: "Traitée ✓"}[d.statut]) + "</span></div>" +
       "<dl>" + ch.map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl>" +
-      (d.message && d.message !== "-" ? '<div class="note">' + esc(d.message) + "</div>" : "") +
-      '<div class="acts">' + (d.telephone ? '<a class="btn small" data-da="wa" href="#" target="_blank" rel="noopener">Répondre sur WhatsApp</a>' : "") +
-      '<button class="btn ghost small" data-da="prospect" type="button">→ Prospect</button><button class="btn ghost small" data-da="devis" type="button">→ Devis</button>' +
-      '<button class="btn ghost small" data-da="statut" type="button">' + (d.statut === "nouvelle" ? "Marquer traitée" : "Remettre en nouvelle") + "</button>" +
+      (d.message && d.message !== "-" ? '<div class="note">' + esc(d.message) + "</div>" : "") + suiviDevis(d) +
+      '<div class="acts">' + (d.statut === "devis" ? (d.telephone ? '<a class="btn small" data-da="relwa" href="#" target="_blank" rel="noopener">Relancer sur WhatsApp</a>' : "") +
+        (d.email && MAIL_PRET && d.relances < 2 ? '<button class="btn ghost small" data-da="relmail" type="button">Relancer par e-mail maintenant</button>' : "") +
+        '<button class="btn ghost small" data-da="lien" type="button">Copier le lien de paiement</button><button class="btn small" data-da="signe" type="button">Il a accepté ✓</button>'
+      : (d.telephone ? '<a class="btn small" data-da="wa" href="#" target="_blank" rel="noopener">Répondre sur WhatsApp</a>' : "") +
+        '<button class="btn ghost small" data-da="devis" type="button">→ Devis</button><button class="btn ghost small" data-da="devisok" type="button">Devis envoyé</button><button class="btn ghost small" data-da="prospect" type="button">→ Prospect</button>' +
+        '<button class="btn ghost small" data-da="statut" type="button">' + (d.statut === "nouvelle" ? "Marquer traitée" : "Remettre en nouvelle") + "</button>") +
       '<button class="btn red small" data-da="del" type="button">Supprimer</button></div></div>';
   }).join("") : '<p class="muted">' + (DEMANDES.length ? "Aucune demande dans cette liste." : "Pas encore de demande. Elles arriveront ici dès qu’un visiteur remplira le formulaire de la page Contact.") + "</p>";
   rappels();
 }
 function majDemande(d, champs) {
-  var avant = d.statut; Object.assign(d, champs); renderDemandes();
+  var avant = {}; Object.keys(champs).forEach(function (k) { avant[k] = d[k]; }); Object.assign(d, champs); renderDemandes();
   return sb("/rest/v1/demandes?id=eq." + d.id, {method: "PATCH", headers: {"Prefer": "return=minimal"}, body: JSON.stringify(champs)})
-    .catch(function (err) { d.statut = avant; renderDemandes(); alert("Pas enregistré : " + err.message); });
+    .catch(function (err) { Object.assign(d, avant); renderDemandes(); alert("Pas enregistré : " + err.message); });
 }
+/* Devis envoyé : où en sont les relances ? (3 jours après le devis, puis 4 jours après la 1re relance, 2 au plus) */
+function prochaineRelance(d) {
+  if (d.statut !== "devis" || !d.devis_le || d.relances >= 2) return null;
+  return new Date(new Date(d.relance_le || d.devis_le).getTime() + (d.relances ? 4 : 3) * 864e5);
+}
+function suiviDevis(d) {
+  if (d.statut !== "devis") return "";
+  var p = prochaineRelance(d), auto = d.email && MAIL_PRET, retard = p && p <= new Date();
+  var txt = "Devis" + (d.montant ? " de <b>" + nb(d.montant) + " FCFA</b>" : "") + " envoyé " + esc(quand(d.devis_le)) + " · relances : " + (d.relances || 0) + "/2" + (d.relance_le ? " (dernière " + esc(quand(d.relance_le)) + ")" : "") + "<br>";
+  if (!p) txt += "Plus de relance prévue : s’il ne répond pas, marquez-la traitée.";
+  else if (auto) txt += "Relance automatique par e-mail " + (retard ? "ce matin à 9 h" : "le " + esc(dateFr(p.toISOString()))) + ".";
+  else txt += (retard ? "<b>À relancer maintenant sur WhatsApp.</b>" : "À relancer sur WhatsApp le " + esc(dateFr(p.toISOString())) + ".") + (d.email && !MAIL_PRET ? " (Activez les relances par e-mail dans Réglages pour le faire automatiquement.)" : "");
+  return '<div class="suivi">' + txt + "</div>";
+}
+function montantOffre(d) {
+  var f = Object.keys(FORMULES).filter(function (k) { return new RegExp(FORMULES[k], "i").test(d.offre || ""); })[0];
+  return f ? +D.reglages.formules[f].prix : 0;
+}
+/* ============ ACOMPTES déclarés depuis la page Payer du site (table « paiements ») ============ */
+var PAIEMENTS = [];
+function chargerPaiements() {
+  return sb("/rest/v1/paiements?select=*&order=cree_le.desc&limit=100").then(function (j) { PAIEMENTS = j || []; renderPaiements(); rappels(); }, function () {});
+}
+function renderPaiements() {
+  var a = PAIEMENTS.filter(function (x) { return x.statut === "declare"; }), r = PAIEMENTS.filter(function (x) { return x.statut === "recu"; });
+  var carte = function (x) {
+    return '<div class="dm' + (x.statut === "declare" ? " py" : "") + '" data-py="' + x.id + '"><div class="h"><div><span class="mt">' + nb(x.montant) + " FCFA</span> par " + esc(x.moyen) + "<br><b>" + esc(x.nom) + '</b><p class="meta">' + esc(x.objet || "") + " · déclaré " + esc(quand(x.cree_le)) + "</p></div>" +
+      '<span class="st ' + (x.statut === "recu" ? "client" : "relancer") + '">' + (x.statut === "recu" ? "Reçu ✓" : "À vérifier") + "</span></div>" +
+      "<dl>" + [["Téléphone", x.telephone], ["Transaction", x.reference]].filter(function (y) { return y[1]; }).map(function (y) { return "<dt>" + y[0] + "</dt><dd>" + esc(y[1]) + "</dd>"; }).join("") + "</dl>" +
+      '<div class="acts">' + (x.statut === "declare" ? '<button class="btn small" data-pa="recu" type="button">Je l’ai bien reçu ✓</button>' : "") +
+      (x.telephone ? '<a class="btn ghost small" data-pa="wa" href="#" target="_blank" rel="noopener">' + (x.statut === "recu" ? "Confirmer au client" : "Écrire au client") + "</a>" : "") +
+      '<button class="btn red small" data-pa="del" type="button">Supprimer</button></div></div>';
+  };
+  $("#py-box").classList.toggle("hidden", !PAIEMENTS.length);
+  $("#py-box").innerHTML = PAIEMENTS.length ? "<h3>Acomptes déclarés par les clients</h3>" + (a.length ? '<p class="muted">Vérifiez dans votre appli Orange Money ou Wave que l’argent est bien arrivé avant de confirmer.</p>' + a.map(carte).join("") : '<p class="muted">Aucun acompte à vérifier.</p>') +
+    (r.length ? "<details><summary>Acomptes confirmés (" + r.length + ")</summary>" + r.map(carte).join("") + "</details>" : "") : "";
+}
+$("#py-box").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-pa]"), c = e.target.closest("[data-py]"); if (!b || !c) return;
+  var x = PAIEMENTS.filter(function (y) { return String(y.id) === c.dataset.py; })[0], a = b.dataset.pa;
+  if (a === "wa") {
+    b.href = waLink("Bonjour " + String(x.nom).split(" ")[0] + ",\n\n" + (x.statut === "recu" ? "Nous avons bien reçu votre paiement de " + nb(x.montant) + " FCFA par " + x.moyen + ". Merci ! La création de votre site démarre : nous revenons vers vous très vite." :
+      "Merci pour votre paiement de " + nb(x.montant) + " FCFA par " + x.moyen + ". Pouvez-vous nous envoyer la capture du SMS de confirmation ? Nous ne le retrouvons pas encore.") + "\n\n" + (signe() ? signe() + ", " : "") + "WebCraftStudio", x.telephone);
+    return;
+  }
+  e.preventDefault();
+  if (a === "recu") {
+    x.statut = "recu"; renderPaiements(); rappels();
+    sb("/rest/v1/paiements?id=eq." + x.id, {method: "PATCH", headers: {"Prefer": "return=minimal"}, body: JSON.stringify({statut: "recu"})})
+      .then(function () { toast("Confirmé ✓ Pensez à cocher « Acompte reçu » dans Clients."); }, function (err) { x.statut = "declare"; renderPaiements(); rappels(); alert("Pas enregistré : " + err.message); });
+  }
+  if (a === "del" && confirm("Supprimer la déclaration de " + x.nom + " ?")) {
+    PAIEMENTS = PAIEMENTS.filter(function (y) { return y !== x; }); renderPaiements(); rappels();
+    sb("/rest/v1/paiements?id=eq." + x.id, {method: "DELETE"}).then(function () { toast("Supprimé"); }, function (err) { alert("Pas supprimé : " + err.message); chargerPaiements(); });
+  }
+});
 $("#dm-f").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) { filtreDm = b.dataset.f; renderDemandes(); } });
 $("#dm-list").addEventListener("click", function (e) {
   var b = e.target.closest("[data-da]"), c = e.target.closest(".dm"); if (!b || !c) return;
@@ -1038,8 +1168,32 @@ $("#dm-list").addEventListener("click", function (e) {
     if (d.statut === "nouvelle") majDemande(d, {statut: "traitee"});
     return;
   }
+  if (a === "relwa") {
+    var pr = String(d.nom).split(" ")[0], ac = d.montant ? Math.round(d.montant / 2) : 0;
+    b.href = waLink("Bonjour " + pr + ",\n\n" + (d.relances ? "Je me permets un dernier petit message au sujet de votre site. Si le moment n’est pas idéal, aucun souci : dites-le-moi simplement." :
+      "Je reviens vers vous au sujet du devis de site" + (d.montant ? " (" + nb(d.montant) + " FCFA)" : "") + " que je vous ai envoyé. Avez-vous pu le regarder ? Je peux répondre à vos questions ou adapter la formule à votre budget.") +
+      (ac ? "\n\nPour lancer le travail, l’acompte de " + nb(ac) + " FCFA se paie par Orange Money ou Wave : " + lienPayer(ac, "Acompte site " + String(d.offre || "").replace(/\s*\(.*\)$/, ""), d.nom) : "") +
+      "\n\n" + (signe() ? signe() + ", " : "") + "WebCraftStudio", d.telephone);
+    majDemande(d, {relances: Math.min(10, (d.relances || 0) + 1), relance_le: new Date().toISOString()});
+    return;
+  }
   e.preventDefault();
   if (a === "statut") majDemande(d, {statut: d.statut === "nouvelle" ? "traitee" : "nouvelle"});
+  if (a === "devisok") {
+    var m = window.prompt("Montant total du devis envoyé à " + d.nom + " (FCFA) :", montantOffre(d) || "");
+    if (m === null) return;
+    m = Math.round(+String(m).replace(/[^\d]/g, "") || 0);
+    majDemande(d, {statut: "devis", devis_le: new Date().toISOString(), montant: m || null, relances: 0, relance_le: null});
+    toast(d.email ? (MAIL_PRET ? "Noté ✓ Relance automatique par e-mail dans 3 jours s’il ne répond pas." : "Noté ✓ Activez les relances par e-mail dans Réglages pour le relancer automatiquement.") : "Noté ✓ L’Accueil vous rappellera de le relancer dans 3 jours.");
+  }
+  if (a === "relmail") {
+    b.disabled = true; b.textContent = "Envoi…";
+    sb(FN, {method: "POST", body: JSON.stringify({type: "relancer", id: d.id})}).then(function () {
+      d.relances = (d.relances || 0) + 1; d.relance_le = new Date().toISOString(); renderDemandes(); toast("E-mail de relance envoyé à " + d.email + " ✓");
+    }, function (err) { alert("Pas envoyé : " + err.message); b.disabled = false; b.textContent = "Relancer par e-mail maintenant"; });
+  }
+  if (a === "lien") { var ac2 = d.montant ? Math.round(d.montant / 2) : 0; copier(lienPayer(ac2, "Acompte site " + String(d.offre || "").replace(/\s*\(.*\)$/, ""), d.nom), "Lien de paiement copié ✓"); }
+  if (a === "signe") majDemande(d, {statut: "traitee"}).then(function () { toast("Bravo ✓ Créez-le dans Clients quand l’acompte est reçu."); });
   if (a === "del" && confirm("Supprimer la demande de " + d.nom + " ?")) {
     DEMANDES = DEMANDES.filter(function (x) { return x !== d; }); renderDemandes();
     sb("/rest/v1/demandes?id=eq." + d.id, {method: "DELETE"}).then(function () { toast("Demande supprimée"); }, function (err) { alert("Pas supprimée : " + err.message); chargerDemandes(); });
@@ -1054,7 +1208,7 @@ $("#dm-list").addEventListener("click", function (e) {
     if (d.statut === "nouvelle") majDemande(d, {statut: "traitee"});
   }
   if (a === "devis") {
-    $("#dv-nom").value = d.nom; $("#dv-tel").value = d.telephone || "";
+    $("#dv-nom").value = d.nom; $("#dv-tel").value = d.telephone || ""; DV_DEMANDE = d.id;
     var f = Object.keys(FORMULES).filter(function (k) { return new RegExp(FORMULES[k], "i").test(d.offre || ""); })[0];
     if (f) $("#dv-formule").value = f;
     calcDevis(); tab("devis");
@@ -1082,7 +1236,7 @@ function numero(lettre) {
 }
 function faireRecu(c, pm, w) {
   if (!w) { alert("La fenêtre a été bloquée : autorisez les fenêtres pour cette page."); return; }
-  var mode = pm.mode || window.prompt("Payé comment ? (Orange Money, Moov Money, espèces, virement…)", "Orange Money") || "";
+  var mode = pm.mode || window.prompt("Payé comment ? (Orange Money, Wave, espèces, virement…)", "Orange Money") || "";
   pm.mode = mode.trim(); if (!pm.num) pm.num = numero("R");
   sauverP("Paiement et reçu enregistrés ✓"); renderClients();
   var idx = c.paiements.indexOf(pm), jusque = c.paiements.slice(0, idx + 1).filter(function (x) { return x.site !== false; }).reduce(function (s2, x) { return s2 + (+x.montant || 0); }, 0);
@@ -1101,7 +1255,7 @@ function faireFacture(c) {
   docPDF(w, {type: "FACTURE", num: c.facture.num, date: c.facture.date, pour: {nom: c.nom + (c.prenom ? " (" + c.prenom + ")" : ""), tel: c.tel}, lignes: L,
     totaux: (rem ? [["Sous-total", st], ["Remise", -rem]] : []).concat([["Total", +c.montant, 1], ["Déjà payé", paye], ["Reste à payer", rs]]),
     tampon: rs ? "" : "PAYÉE", note: c.mois_inclus ? "Maintenance : " + nb(c.maint) + " FCFA par mois, facturée à part." : "",
-    conds: rs ? ["Reste à payer à la livraison du site, par Orange Money ou Moov Money au " + telWCS() + "."] : []});
+    conds: rs ? ["Reste à payer à la livraison du site, par " + modesPaiement() + "."] : []});
 }
 function renderClients() {
   if (!D.reglages) return;
@@ -1228,7 +1382,7 @@ function resumeDevis(x, num) {
   return "Bonjour" + (nom ? " " + nom : "") + ",\n\nVoici votre devis WebCraftStudio" + (num ? " (n° " + num + ")" : "") + " :\n\n" +
     x.L.map(function (l) { return "• " + l[0] + (l[1] > 1 ? " × " + l[1] : "") + " : " + nb(l[1] * l[2]) + " FCFA"; }).join("\n") +
     (x.rem ? "\n• Remise : − " + nb(x.rem) + " FCFA" : "") + "\n\nTotal : " + nb(x.total) + " FCFA\nAcompte pour démarrer (50 %) : " + nb(x.acompte) + " FCFA\nLivraison : environ " + x.jours + " jours après l’acompte\n" +
-    ($("#dv-note").value.trim() ? "\n" + $("#dv-note").value.trim() + "\n" : "") + "\nPaiement par Orange Money ou Moov Money. Devis valable 30 jours.\n\n" + (signe() ? signe() + ", " : "") + "WebCraftStudio";
+    ($("#dv-note").value.trim() ? "\n" + $("#dv-note").value.trim() + "\n" : "") + "\nPaiement par " + modesPaiement() + ". Payer l’acompte en ligne : " + lienPayer(x.acompte, "Acompte site " + FORMULES[x.f], $("#dv-nom").value.trim()) + "\nDevis valable 30 jours.\n\n" + (signe() ? signe() + ", " : "") + "WebCraftStudio";
 }
 function numeroDevis() {
   var an = new Date().getFullYear(), L = PRIVE.devis || [], n = L.filter(function (d) { return String(d.n).indexOf(an + "-") === 0; }).length + 1;
@@ -1243,7 +1397,13 @@ function noterDevis(x) {
 ["#dv-formule", "#dv-pages", "#dv-maint", "#dv-remise", "#dv-tel"].forEach(function (s) { $(s).addEventListener("input", calcDevis); });
 $("#dv-opts").addEventListener("change", calcDevis);
 $("#dv-copie").addEventListener("click", function () { copier(resumeDevis(lignesDevis()), "Résumé copié : collez-le dans WhatsApp ✓"); });
-$("#dv-wa").addEventListener("click", function () { this.href = waLink(resumeDevis(lignesDevis()), $("#dv-tel").value.trim()); });
+$("#dv-wa").addEventListener("click", function () { this.href = waLink(resumeDevis(lignesDevis()), $("#dv-tel").value.trim()); devisLie(); });
+/* Devis ouvert depuis une demande : il passe en « Devis envoyé » (relances) quand on l'envoie. */
+var DV_DEMANDE = null;
+function devisLie() {
+  var d = DEMANDES.filter(function (x) { return x.id === DV_DEMANDE; })[0]; DV_DEMANDE = null;
+  if (d && d.statut !== "devis") majDemande(d, {statut: "devis", devis_le: new Date().toISOString(), montant: lignesDevis().total, relances: 0, relance_le: null});
+}
 $("#dv-client").addEventListener("click", function () {
   var x = lignesDevis(), nom = $("#dv-nom").value.trim();
   if (!nom) { alert("Écrivez d’abord le nom du client."); $("#dv-nom").focus(); return; }
@@ -1282,14 +1442,26 @@ function docPDF(w, o) {
   w.location.href = new URL("devis.html", location.href).href;
 }
 function telWCS() { return "+" + String(D.reglages.coordonnees.telephone).replace(/\D/g, ""); }
+/* Où payer : les numéros des Réglages, sinon « numéro donné sur WhatsApp ». */
+function modesPaiement() {
+  var p = D.reglages.paiement || {}, L = [];
+  if (p.orange) L.push("Orange Money au " + p.orange);
+  if (p.wave) L.push("Wave au " + p.wave);
+  return L.length ? L.join(" ou ") : "Orange Money ou Wave (numéro donné sur WhatsApp)";
+}
+function lienPayer(montant, objet, nom) {
+  var q = new URLSearchParams(); if (montant) q.set("montant", Math.round(montant)); if (objet) q.set("objet", objet); if (nom) q.set("nom", nom);
+  return String(D.reglages.coordonnees.adresse_site).replace(/\/?$/, "/") + "payer.html?" + q.toString();
+}
 $("#dv-pdf").addEventListener("click", function () {
   var x = lignesDevis(), w = window.open("about:blank", "_blank");
   if (!w) { alert("La fenêtre du devis a été bloquée : autorisez les fenêtres pour cette page."); return; }
   var fin = new Date(); fin.setDate(fin.getDate() + 30);
+  devisLie();
   docPDF(w, {type: "DEVIS", num: noterDevis(x), pour: {nom: $("#dv-nom").value.trim(), tel: $("#dv-tel").value.trim()}, lignes: x.L,
     totaux: (x.rem ? [["Sous-total", x.st], ["Remise", -x.rem]] : []).concat([["Total", x.total, 1], ["Acompte à la commande (50 %)", x.acompte], ["Solde à la livraison", x.total - x.acompte]]),
     note: $("#dv-note").value.trim(),
-    conds: ["Délai de livraison : environ " + x.jours + " jours après réception de l’acompte et des contenus (textes, photos, logo).", "Paiement par Orange Money ou Moov Money au " + telWCS() + ".",
+    conds: ["Délai de livraison : environ " + x.jours + " jours après réception de l’acompte et des contenus (textes, photos, logo).", "Paiement par " + modesPaiement() + ". Pour payer l’acompte en ligne : " + lienPayer(x.acompte, "Acompte site " + FORMULES[x.f], $("#dv-nom").value.trim()),
       "Retouches incluses jusqu’à la validation de la maquette.", "Devis valable jusqu’au " + dateFr(fin.toISOString()) + "."],
     sig2: "Bon pour accord, date et signature du client"});
 });
@@ -1592,7 +1764,8 @@ $("#faq-add").addEventListener("click", function () {
 /* ============ RÉGLAGES ============ */
 var CHAMPS = {
   "#r-tel": ["coordonnees", "telephone"], "#r-email": ["coordonnees", "email"], "#r-site": ["coordonnees", "adresse_site"],
-  "#r-google": ["codes", "google"], "#r-ann": ["annonce", "texte"]
+  "#r-google": ["codes", "google"], "#r-ann": ["annonce", "texte"],
+  "#r-om": ["paiement", "orange"], "#r-wave": ["paiement", "wave"], "#r-wl": ["paiement", "wave_lien"]
 };
 $$("[data-ent]").forEach(function (el) {
   el.addEventListener("change", function () { PRIVE.entreprise = PRIVE.entreprise || {}; PRIVE.entreprise[el.dataset.ent] = el.value.trim(); sauverP("Enregistré ✓"); });
@@ -1600,11 +1773,46 @@ $$("[data-ent]").forEach(function (el) {
 function renderReglages() {
   var r = D.reglages;
   $$("[data-ent]").forEach(function (el) { el.value = (PRIVE.entreprise || {})[el.dataset.ent] || ""; });
-  Object.keys(CHAMPS).forEach(function (s) { var c = CHAMPS[s]; $(s).value = r[c[0]][c[1]] || ""; });
+  Object.keys(CHAMPS).forEach(function (s) { var c = CHAMPS[s]; $(s).value = (r[c[0]] || {})[c[1]] || ""; });
   $("#r-ann-on").checked = !!r.annonce.active;
+  guideGoogle();
 }
+/* Guide « Être trouvé sur Google » : textes prêts à copier, avec les vrais prix et coordonnées. */
+function descGoogle() {
+  var r = D.reglages, f = r.formules;
+  return ("WebCraftStudio crée des sites web pour les commerces et entreprises du Mali, depuis Bamako : site vitrine dès " + nb(f.vitrine.prix) + " FCFA, site business, boutique en ligne avec commande sur WhatsApp, sites pour restaurants, hôtels, salons, écoles, pharmacies et agences immobilières. " +
+    "Devis gratuit sur WhatsApp, paiement par Orange Money ou Wave, site livré en " + Math.min(f.vitrine.jours, f.business.jours, f.boutique.jours) + " à " + Math.max(f.vitrine.jours, f.business.jours, f.boutique.jours) + " jours. " +
+    "Référencement Google, Google Maps, hébergement et maintenance inclus selon la formule. Testez nos démos sur notre site.").slice(0, 750);
+}
+function guideGoogle() {
+  var c = D.reglages.coordonnees, site = String(c.adresse_site).replace(/\/?$/, "/");
+  $("#gbp-tel").textContent = c.telephone; $("#gbp-site").textContent = site; $("#gbp-sitemap").textContent = "sitemap.xml"; $("#gbp-desc").textContent = descGoogle();
+}
+$("#gbp-copie").addEventListener("click", function () { copier(descGoogle(), "Description copiée ✓"); });
+
+/* Relances par e-mail : le mot de passe d'application Gmail est envoyé à la fonction « notifier », qui le garde côté serveur. */
+var MAIL_PRET = false;
+function etatMail() {
+  return sb(FN, {method: "POST", body: JSON.stringify({type: "email_etat"})}).then(function (j) {
+    MAIL_PRET = !!(j && j.pret);
+    $("#ml-etat").innerHTML = MAIL_PRET ? '<span class="st client">Activées ✓</span> Les e-mails partent de ' + esc(j.adresse) + "." : '<span class="st non">Pas encore activées</span> Suivez les 4 étapes ci-dessous.';
+    $("#ml-off").classList.toggle("hidden", !MAIL_PRET); $("#ml-go").textContent = MAIL_PRET ? "Changer le mot de passe" : "Activer les relances";
+    if (DEMANDES.length) renderDemandes();
+  }, function () { $("#ml-etat").textContent = "État inconnu (connexion ?)."; });
+}
+$("#ml-go").addEventListener("click", function () {
+  var m = $("#ml-mdp").value.replace(/\s/g, ""), b = this;
+  if (!/^[a-zA-Z]{16}$/.test(m)) { alert("Collez les 16 lettres données par Google (les espaces ne comptent pas)."); $("#ml-mdp").focus(); return; }
+  b.disabled = true; b.textContent = "Essai avec Gmail…";
+  sb(FN, {method: "POST", body: JSON.stringify({type: "email_regler", mdp: m})}).then(function () { $("#ml-mdp").value = ""; toast("Relances activées ✓ Un e-mail de test vous a été envoyé."); },
+    function (err) { alert(err.message); }).then(function () { b.disabled = false; etatMail(); });
+});
+$("#ml-off").addEventListener("click", function () {
+  if (!confirm("Désactiver les relances par e-mail ? Le mot de passe d’application sera effacé du serveur.")) return;
+  sb(FN, {method: "POST", body: JSON.stringify({type: "email_regler", mdp: ""})}).then(function () { toast("Relances par e-mail désactivées"); }, function (err) { alert(err.message); }).then(etatMail);
+});
 Object.keys(CHAMPS).forEach(function (s) {
-  $(s).addEventListener("input", function () { var c = CHAMPS[s]; D.reglages[c[0]][c[1]] = $(s).value.trim(); refreshBar(); });
+  $(s).addEventListener("input", function () { var c = CHAMPS[s]; D.reglages[c[0]] = D.reglages[c[0]] || {}; D.reglages[c[0]][c[1]] = $(s).value.trim(); refreshBar(); });
 });
 $("#r-ann-on").addEventListener("change", function () { D.reglages.annonce.active = this.checked; refreshBar(); });
 
@@ -1621,6 +1829,10 @@ function probleme() {
   var g = r.codes.google.match(/content=["']([^"']+)/); if (g) r.codes.google = g[1];
   r.codes.google = r.codes.google.replace(/^google-site-verification[=:]\s*/, "").trim();
   r.codes.statistiques = String(r.codes.statistiques || "").replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "").toLowerCase().trim();
+  var pm = r.paiement || {};
+  if (pm.orange && String(pm.orange).replace(/\D/g, "").length < 8) return "Le numéro Orange Money semble incomplet (8 chiffres, ex. 76 12 34 56).";
+  if (pm.wave && String(pm.wave).replace(/\D/g, "").length < 8) return "Le numéro Wave semble incomplet (8 chiffres, ex. 65 12 34 56).";
+  if (pm.wave_lien && !/^https:\/\/\S+$/.test(pm.wave_lien)) return "Le lien de paiement Wave doit commencer par https://";
   if (r.annonce.active && !r.annonce.texte) return "Écrivez le texte du bandeau, ou décochez « Afficher le bandeau ».";
   var v = valeurs(), bad = null;
   D.faq.forEach(function (q, i) {

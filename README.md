@@ -13,6 +13,9 @@ Votre espace admin : https://ast7x.github.io/WebCraft-Studio/admin/
 | Modifier les questions de l’accueil | **Page admin**, onglet Questions | Pareil. |
 | Démarcher sur WhatsApp | **Page admin**, onglet Messages | Copier ou envoyer, modifier, ajouter des messages. |
 | Ajouter le code Google Search Console ou les statistiques | **Page admin**, onglet Réglages | Coller le code. |
+| Recevoir les acomptes par Orange Money ou Wave | **Page admin**, Réglages → Paiement de l’acompte | Mettre vos numéros. Ils s’affichent sur la page `payer.html` du site, sur les devis et dans les relances. Les clients y déclarent leur paiement : il arrive dans l’onglet Demandes (« Acomptes déclarés »). |
+| Relancer automatiquement les devis sans réponse | **Page admin**, Réglages → Relances automatiques par e-mail | Coller un mot de passe d’application Gmail (les étapes sont expliquées). Puis, dans Demandes, toucher « Devis envoyé » : relance par e-mail 3 jours après, puis 4 jours après (2 au plus). Sans e-mail, l’Accueil rappelle de relancer sur WhatsApp. |
+| Être trouvé sur Google Maps | **Page admin**, Réglages → Être trouvé sur Google | Suivre le guide (fiche Google, plan du site, avis). |
 | Changer un texte, ajouter une page, une démo, un article | Demander à Claude | Ça touche aux fichiers de `source/`. |
 
 La page admin demande seulement un **mot de passe**. Il est vérifié par **Supabase** (projet « WebCraftStudio »),
@@ -42,6 +45,8 @@ ils seraient remplacés à la prochaine construction.
 |---|---|
 | `donnees/reglages.json` | Copie (faite par le robot depuis Supabase) des coordonnées, prix des formules et des options, délais, bandeau d’annonce, codes Google et statistiques |
 | `donnees/faq.json` | Copie des questions fréquentes de l’accueil |
+| `donnees/dates.json` | Date de dernière modification de chaque page, pour le plan du site (mise à jour seulement quand la page change) |
+| `supabase/functions/notifier/` | Fonction serveur : notifications de l’admin, relances par e-mail des devis, alerte des acomptes déclarés |
 | `admin/` | La page admin |
 | `source/pages/*.html` | Le texte de chaque page (`accueil.html` devient `index.html`, `blog.html` devient `blog/index.html`) |
 | `source/blog/*.html` | Un fichier par article de blog |
@@ -60,6 +65,7 @@ le chiffre est pris dans `donnees/reglages.json` à chaque construction. Changer
 
 - Formules (`vitrine`, `business`, `boutique`) : `{{prix_vitrine}}` (« 75 000 »), `{{p_vitrine}}` (« 75000 », pour le simulateur), `{{acompte_vitrine}}`, `{{jours_vitrine}}`.
 - Options (`reservation`, `photos`, `maps`, `logo`, `textes`, `referencement`, `domaine`, `page`, `maintenance`) : `{{prix_logo}}`, `{{p_logo}}`…
+- Paiement : `{{orange_money}}`, `{{wave}}`, `{{wave_lien}}` (vides tant qu’ils ne sont pas remplis dans l’admin).
 - Autres : `{{jours_min}}`, `{{jours_max}}`, `{{prix_min}}`, `{{prix_max}}`, `{{email}}`, `{{telephone}}`, `{{telephone_affiche}}`, `{{telephone_local}}`, `{{site}}`.
 - Lien WhatsApp avec un message : `{{whatsapp: Bonjour, je veux un site}}`.
 

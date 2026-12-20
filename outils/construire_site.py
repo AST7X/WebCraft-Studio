@@ -21,11 +21,22 @@ donnees/reglages.json : {{prix_vitrine}}, {{jours_boutique}}, {{email}}, {{whats
 
 En-tête, menu, pied de page et bouton WhatsApp sont communs : ils se modifient ici, une seule fois.
 """
-import datetime, html, json, os, re
+import hashlib, datetime, html, json, os, re
 from urllib.parse import quote
 
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 AUJOURDHUI = datetime.date.today().isoformat()
+# Date de dernière modification de chaque page (pour le plan du site) : elle ne change que si le contenu change.
+# Google ignore les dates qui bougent tous les jours ; une date juste l'aide à revenir sur les pages modifiées.
+_DATES_F = os.path.join(RACINE, "donnees", "dates.json")
+DATES = json.load(open(_DATES_F, encoding="utf-8")) if os.path.exists(_DATES_F) else {}
+
+
+def date_contenu(url, page):
+    h = hashlib.sha1(page.encode("utf-8")).hexdigest()[:16]
+    if DATES.get(url, {}).get("h") != h:
+        DATES[url] = {"h": h, "d": AUJOURDHUI}
+    return DATES[url]["d"]
 
 # ---------------------------------------------------------------------------
 # RÉGLAGES : tout se trouve dans donnees/reglages.json (modifiable depuis la page admin).
@@ -67,6 +78,10 @@ VALEURS.update({"jours_min": str(min(_jours)), "jours_max": str(max(_jours)),
                 "prix_max": nombre(max(f["prix"] for f in REGLAGES["formules"].values()))})
 for _k, _v in REGLAGES["options"].items():
     VALEURS.update({f"prix_{_k}": nombre(_v), f"p_{_k}": str(int(_v))})
+# Numéros de paiement de l'acompte (admin, onglet Réglages) : vides tant qu'ils ne sont pas remplis.
+_pay = REGLAGES.get("paiement") or {}
+VALEURS.update({"orange_money": str(_pay.get("orange", "")).strip(), "wave": str(_pay.get("wave", "")).strip(),
+                "wave_lien": str(_pay.get("wave_lien", "")).strip() if str(_pay.get("wave_lien", "")).strip().startswith("https://") else ""})
 
 
 # Les prix et délais se mettent aussi à jour en direct dans le navigateur (js/site.js lit Supabase) :
@@ -202,7 +217,7 @@ def pied(pre, msg_wa):
 <a class="wa" aria-label="Écrire sur WhatsApp" href="{wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>"""
 
 
-def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra=""):
+def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra="", indexer=True):
     og_titre = og_titre or titre
     verif = f'<meta name="google-site-verification" content="{e(GOOGLE_VERIFICATION)}">\n' if GOOGLE_VERIFICATION else ""
     return f"""<!DOCTYPE html>
@@ -212,7 +227,7 @@ def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(titre)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{"index, follow" if indexer else "noindex, follow"}">
 <meta name="theme-color" content="#2f6b3a">
 {verif}<link rel="icon" type="image/svg+xml" href="{pre}favicon.svg">
 <link rel="canonical" href="{url}">
@@ -288,7 +303,7 @@ def construire():
                  "logo": ADRESSE_SITE + "apple-touch-icon.png", "image": ADRESSE_SITE + "og-image.jpg",
                  "description": "Agence de création et de vente de sites web au Mali : sites vitrines, boutiques en ligne, sites de restaurant, référencement Google.",
                  "telephone": TELEPHONE, "email": EMAIL, "priceRange": f"{VALEURS['prix_min']} – {VALEURS['prix_max']} FCFA", "currenciesAccepted": "XOF",
-                 "paymentAccepted": "Orange Money", "areaServed": {"@type": "Country", "name": "Mali"},
+                 "paymentAccepted": "Orange Money, Wave", "areaServed": {"@type": "Country", "name": "Mali"},
                  "address": {"@type": "PostalAddress", "addressLocality": "Bamako", "addressCountry": "ML"},
                  "knowsAbout": ["Création de site web", "Site vitrine", "Boutique en ligne", "Référencement Google", "Site de restaurant"],
                  "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Sites web", "itemListElement": [
@@ -308,14 +323,21 @@ def construire():
       <a class="more" href="{a["slug"]}.html">Lire l’article →</a></article>''')
             corps = corps.replace("<!-- LISTE_ARTICLES -->", '<h2 class="vh">Tous les articles</h2>\n' + "\n".join(cartes).lstrip())
         actif = menu if any(menu == m[0] for m in MENU) else ""
-        page = (tete(pre, infos["titre"], infos["description"], url, extra=extra, og_titre=infos.get("partage"))
+        if menu != "accueil" and infos.get("index", "oui") != "non":
+            nom_court = next((m[2] for m in MENU if m[0] == menu), infos["titre"].split("|")[0].strip())
+            extra += jsonld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Accueil", "item": ADRESSE_SITE},
+                {"@type": "ListItem", "position": 2, "name": nom_court, "item": url}]})
+        indexer = infos.get("index", "oui") != "non"
+        page = (tete(pre, infos["titre"], infos["description"], url, extra=extra, og_titre=infos.get("partage"), indexer=indexer)
                 + f'\n<body class="p-{cle}" data-page="{cle}">\n' + debut
                 + entete_menu(pre, actif) + "\n" + annonce() + "\n<main>\n" + corps.rstrip() + "\n</main>\n\n"
                 + pied(pre, "Bonjour WebCraftStudio, je souhaite un devis pour mon site web") + "\n" + scripts(pre))
         cible = os.path.join(RACINE, sortie)
         os.makedirs(os.path.dirname(cible), exist_ok=True)
         open(cible, "w", encoding="utf-8").write(page)
-        plan.append((url, AUJOURDHUI))
+        if indexer:
+            plan.append((url, date_contenu(url, page)))
 
     # ---------- Articles ----------
     for a in articles:
@@ -362,6 +384,7 @@ def construire():
     lignes = []
     for url, date in plan:
         lignes.append(f"  <url><loc>{url}</loc>" + (f"<lastmod>{date}</lastmod>" if date else "") + "</url>")
+    json.dump(DATES, open(_DATES_F, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     open(os.path.join(RACINE, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(lignes) + "\n</urlset>\n")
     stats = os.path.join(RACINE, "js", "stats.js")
