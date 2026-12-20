@@ -349,7 +349,8 @@ body.swap main{animation:swap .45s ease}
 .room.full .btn{pointer-events:none}
 /* Panneau réservation */
 .pan .stay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin:14px 0 4px;padding:10px;border-radius:16px;background:var(--dark2)}
-.pan .stay svg{width:84px;height:64px;border-radius:10px}
+.pan .stay svg,.pan .stay .phx{width:84px;height:64px;border-radius:10px;flex:none}
+.room .ph .phx{position:absolute;inset:0}
 .pan .stay b{display:block}
 .pan .stay small{color:var(--soft)}
 .xtr{display:grid;gap:8px;margin-top:6px}
@@ -391,6 +392,7 @@ body.swap main{animation:swap .45s ease}
 </script>
 <script src="../perso.js"></script>
 <link rel="stylesheet" href="../vitrine.css"><script src="../vitrine.js"></script>
+<script src="photos/photos.js"></script><script src="../photos.js"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Résidence Les Hirondelles</span> est un hébergement imaginaire<span class="lg"> : nom, chambres, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">← Quitter l’exemple</a></div></div>
@@ -604,7 +606,7 @@ function themes(cfg){
 
 /* ===== Dessins (remplacés par vos photos) ===== */
 /* Chambre : k = lit | twin | suite | apt | case ; w = mur ; b = couvre-lit ; c = ciel */
-function chambre(r,mini){const w=r.w,b=r.b,k=r.k;
+function chambre(r,mini){const w=r.w,b=r.b,k=r.k;{const ph=window.photoDe?photoDe(k,S.rooms.indexOf(r)):"";if(ph)return ph}
   if(k==="case")return`<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="#f3c98b"/><circle cx="320" cy="60" r="26" fill="#fff3d0"/><rect y="170" width="400" height="70" fill="#c99a5b"/><path d="M0 178q100-14 200 0t200 0v8H0z" fill="#8fb0b8"/>
     <rect x="110" y="96" width="150" height="90" fill="${w}"/><path d="M96 104q89-90 178 0z" fill="#9c7a3a"/><path d="M96 104q89-90 178 0" fill="none" stroke="#6e5222" stroke-width="3" stroke-dasharray="4 6"/>
     <path d="M168 186v-46a17 17 0 0 1 34 0v46z" fill="#3b2a1a"/><rect x="226" y="128" width="20" height="22" rx="3" fill="#3b2a1a"/><g fill="${b}"><path d="M120 150h24v8h-24zM120 164h24v8h-24z"/></g>

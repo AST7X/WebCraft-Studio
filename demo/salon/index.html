@@ -364,6 +364,7 @@ body.swap main{animation:swap .45s ease}
 .mem span{color:var(--muted);font-size:14px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:12px;margin-top:24px}
 .gal figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--card);position:relative}
+.gal figure .phx{aspect-ratio:1/1;height:auto;transition:transform .6s}.gal figure:hover .phx{transform:scale(1.06)}
 .gal svg{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .gal figure:hover svg{transform:scale(1.06)}
 .gal figcaption{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:var(--bg);font-size:13px;font-weight:700}
@@ -378,6 +379,7 @@ body.swap main{animation:swap .45s ease}
 </script>
 <script src="../perso.js"></script>
 <link rel="stylesheet" href="../vitrine.css"><script src="../vitrine.js"></script>
+<script src="photos/photos.js"></script><script src="../photos.js"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Chez Awa Coiffure</span> est un salon imaginaire<span class="lg"> : nom, prestations, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">← Quitter l’exemple</a></div></div>
@@ -729,10 +731,10 @@ const ouvreRdv=()=>{monte($("cartSlot"));ouvre("cartDlg")};
 $("cartBtn").onclick=ouvreRdv;$("bar").onclick=ouvreRdv;
 $("cartDlg").addEventListener("close",place);
 
-function dessinGal(g,i){return S.nails?main(g[0],g[1],["#6b4532","#8a5a3c","#4a2e22"][i%3],["#e9efe9","#f6e7ea","#f8f4ef"][i%3]):tete(g[0],["#6b4532","#8a5a3c","#4a2e22","#5a3a2a"][i%4],["#1d1210","#2a1a14","#3a2418"][i%3],["var(--card)","var(--line)"][i%2],["var(--acc)","var(--hi)","var(--dark2)"][i%3])}
+function dessinGal(g,i,svg){if(!svg&&window.photoDe){const ph=photoDe(S.nails?"ongles":g[0],i);if(ph)return ph}return S.nails?main(g[0],g[1],["#6b4532","#8a5a3c","#4a2e22"][i%3],["#e9efe9","#f6e7ea","#f8f4ef"][i%3]):tete(g[0],["#6b4532","#8a5a3c","#4a2e22","#5a3a2a"][i%4],["#1d1210","#2a1a14","#3a2418"][i%3],["var(--card)","var(--line)"][i%2],["var(--acc)","var(--hi)","var(--dark2)"][i%3])}
 function scene(){let g='<rect width="1200" height="300" fill="var(--dark)"/><path d="M0 268h1200" stroke="var(--dark2)" stroke-width="64"/>';
   for(let i=0;i<7;i++){const x=24+i*170,G=S.gal[i%S.gal.length];
-    g+=`<g class="fr" style="--d:${-i*.8}s"><path d="M${x} 250V110a70 70 0 0 1 140 0v140z" fill="var(--hi)"/><g transform="translate(${x+8} 70) scale(1.03)"><path d="M0 172V44a62 62 0 0 1 124 0v128z" fill="var(--cream)"/><svg x="2" y="8" width="120" height="164" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice">${dessinGal(G,i).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg></g></g>`}
+    g+=`<g class="fr" style="--d:${-i*.8}s"><path d="M${x} 250V110a70 70 0 0 1 140 0v140z" fill="var(--hi)"/><g transform="translate(${x+8} 70) scale(1.03)"><path d="M0 172V44a62 62 0 0 1 124 0v128z" fill="var(--cream)"/><svg x="2" y="8" width="120" height="164" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice">${dessinGal(G,i,1).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg></g></g>`}
   $("scene").innerHTML=g}
 
 const THEMES=[{k:"tresses",n:"Coiffure et tresses",d:"Tresses, nattes, tissages, soins des cheveux.",ico:"💇🏾‍♀️",c:["#3a1530","#f4a259","#c0395b","#fff9f5"]},
