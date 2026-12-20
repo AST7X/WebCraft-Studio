@@ -1,6 +1,6 @@
 <!--
 titre: Devis gratuit pour votre site web au Mali | WebCraftStudio
-description: Demandez un devis gratuit pour votre site web au Mali : écrivez à WebCraftStudio sur WhatsApp au {{telephone_affiche}}. Réponse rapide, paiement Orange Money.
+description: Demandez un devis gratuit pour votre site web au Mali : écrivez à WebCraftStudio sur WhatsApp au {{telephone_affiche}}. Réponse rapide, paiement Orange Money ou Wave.
 menu: contact
 -->
   <div class="wrap page-h"><div class="obj" aria-hidden="true" data-t="chat" data-l="x"></div><h1>Prenons la route ensemble.</h1><p>Écrivez-nous comme vous parleriez à un ami : quelques mots suffisent. Une vraie personne vous répond, sans jargon.</p></div>
@@ -8,7 +8,7 @@ menu: contact
     <div class="card"><h3>WhatsApp</h3><div class="big">{{telephone_affiche}}</div>
       <p style="margin:-6px 0 16px"><a href="tel:{{telephone}}" style="color:var(--accent);font-weight:600">Appeler</a> · <button type="button" id="cp" class="lnk">Copier le numéro</button></p><a class="btn" href="{{whatsapp: Bonjour WebCraftStudio, je souhaite un devis pour mon site web}}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
       <p style="margin-top:18px">Ou par e-mail :<br><a href="mailto:{{email}}" style="color:var(--accent);font-weight:600">{{email}}</a></p></div>
-    <div class="card"><h3>Paiement</h3><p>Le paiement se fait par Orange Money. Après validation du devis, nous vous communiquons les détails sur WhatsApp.</p></div>
+    <div class="card"><h3>Paiement</h3><p>Le paiement se fait par <b>Orange Money</b> ou <b>Wave</b> : un acompte de 50 % pour lancer le travail, le reste à la livraison.</p><a class="btn ghost" href="payer.html">Payer un acompte</a></div>
   </div>
   <div class="card" style="margin-top:18px">
     <h3>Détaillez votre demande</h3>
@@ -16,6 +16,7 @@ menu: contact
     <form id="rq" class="fm">
       <label>Votre nom<input id="f-nom" required autocomplete="name" maxlength="80"></label>
       <label>Votre numéro WhatsApp<input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="Ex : 76 12 34 56"></label>
+      <label>Votre e-mail <small>(facultatif, pour recevoir le devis)</small><input id="f-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Ex : awa@gmail.com"></label>
       <label>Offre souhaitée<select id="f-offre"><option>Vitrine ({{prix_vitrine}} FCFA)</option><option>Business ({{prix_business}} FCFA)</option><option>Boutique ({{prix_boutique}} FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
       <label>Votre activité<input id="f-act" maxlength="120" placeholder="Ex : restaurant, boutique de vêtements…" required></label>
       <label>Avez-vous déjà un nom de domaine ?<select id="f-dom"><option>Non</option><option>Oui</option><option>Je ne sais pas</option></select></label>

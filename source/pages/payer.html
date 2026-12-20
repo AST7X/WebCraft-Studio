@@ -1,0 +1,58 @@
+<!--
+titre: Payer l’acompte par Orange Money ou Wave | WebCraftStudio
+description: Réglez l’acompte de votre site web par Orange Money ou Wave en quelques secondes, puis prévenez WebCraftStudio : la création démarre aussitôt.
+menu: payer
+index: non
+-->
+  <div class="wrap page-h"><div class="obj" aria-hidden="true" data-t="coins" data-l="Orange Money|Wave|50 %"></div><h1>Payer l’acompte, en une minute.</h1><p>Payez par Orange Money ou par Wave, puis prévenez-nous en bas de la page. Dès que nous voyons votre paiement, la création de votre site démarre.</p></div>
+  <div class="wrap pay" id="pay" data-om="{{orange_money}}" data-wave="{{wave}}" data-wl="{{wave_lien}}">
+    <div class="card pay-mt">
+      <h2>1. Le montant</h2>
+      <div class="fm">
+        <label>Pour quoi ?<select id="py-f">
+          <option value="Acompte site Vitrine" data-m="{{p_vitrine}}">Acompte site Vitrine (50 %)</option>
+          <option value="Acompte site Business" data-m="{{p_business}}">Acompte site Business (50 %)</option>
+          <option value="Acompte site Boutique" data-m="{{p_boutique}}">Acompte site Boutique (50 %)</option>
+          <option value="Paiement WebCraftStudio" data-m="">Autre montant (devis, solde, maintenance…)</option>
+        </select></label>
+        <label>Montant à payer (FCFA)<input id="py-m" type="number" inputmode="numeric" min="100" step="1" required></label>
+      </div>
+      <p class="pay-tot">À payer : <b id="py-tot">–</b></p>
+    </div>
+    <h2 class="pay-h">2. Payez avec l’application de votre choix</h2>
+    <div class="pay-g">
+      <div class="card pay-om">
+        <h3><span class="pay-lg om" aria-hidden="true">OM</span>Orange Money</h3>
+        <ol class="pay-st">
+          <li>Composez <b>#144#</b> sur votre téléphone Orange.</li>
+          <li>Choisissez <b>Transfert d’argent</b>.</li>
+          <li>Envoyez <b class="py-mt">–</b> au <b class="py-om">–</b>.</li>
+          <li>Validez avec votre code secret : vous recevez un SMS de confirmation.</li>
+        </ol>
+        <div class="row"><a class="btn" href="tel:%23144%23">Composer #144#</a><button class="btn ghost" type="button" data-copie="om">Copier le numéro</button></div>
+      </div>
+      <div class="card pay-wv">
+        <h3><span class="pay-lg wv" aria-hidden="true">W</span>Wave</h3>
+        <ol class="pay-st">
+          <li>Ouvrez l’application <b>Wave</b>.</li>
+          <li>Touchez <b>Envoyer</b>, puis entrez le <b class="py-wv">–</b>.</li>
+          <li>Envoyez <b class="py-mt">–</b>.</li>
+          <li>Validez : vous recevez une confirmation dans l’application.</li>
+        </ol>
+        <div class="row"><a class="btn hidden" id="py-wl" href="#" target="_blank" rel="noopener">Payer avec Wave</a><button class="btn ghost" type="button" data-copie="wv">Copier le numéro</button></div>
+      </div>
+    </div>
+    <div class="card pay-vide hidden" id="py-vide"><h3>Le numéro de paiement vous est envoyé sur WhatsApp</h3><p>Écrivez-nous : nous vous donnons le numéro Orange Money ou Wave à utiliser, et nous vérifions le montant avec vous.</p><a class="btn" id="py-wa0" href="{{whatsapp: Bonjour WebCraftStudio, je voudrais payer l’acompte de mon site. À quel numéro Orange Money ou Wave dois-je envoyer ?}}" target="_blank" rel="noopener">Demander le numéro sur WhatsApp</a></div>
+    <div class="card" id="py-dec">
+      <h2>3. Prévenez-nous que vous avez payé</h2>
+      <p>Le numéro de la transaction se trouve dans le SMS (Orange Money) ou dans l’historique de l’application (Wave). Il nous permet de retrouver votre paiement tout de suite.</p>
+      <form id="py-form" class="fm">
+        <label>Votre nom<input id="py-nom" required maxlength="80" autocomplete="name"></label>
+        <label>Votre numéro WhatsApp<input id="py-tel" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="Ex : 76 12 34 56"></label>
+        <label>Payé avec<select id="py-moy"><option>Orange Money</option><option>Wave</option></select></label>
+        <label>Numéro de la transaction <small>(facultatif)</small><input id="py-ref" maxlength="60" placeholder="Ex : CI241220.1530.A12345"></label>
+        <button class="btn full" type="submit">J’ai payé : prévenir WebCraftStudio</button>
+      </form>
+    </div>
+    <p class="pay-note">Le paiement va directement sur le compte de WebCraftStudio : nous ne vous demandons jamais votre code secret. En cas de doute, appelez-nous au <a href="tel:{{telephone}}">{{telephone_affiche}}</a>. Les conditions de paiement sont dans nos <a href="conditions.html">conditions</a>.</p>
+  </div>
