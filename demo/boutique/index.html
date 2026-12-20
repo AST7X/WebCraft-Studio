@@ -333,7 +333,8 @@ body.swap main{animation:swap .45s ease}
 .nores{padding:30px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:20px;margin-top:14px}
 .lines{list-style:none;margin:14px 0;padding:0;display:grid;gap:12px}
 .lines li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
-.lines svg{width:48px;height:48px;border-radius:12px;background:var(--dark2)}
+.lines svg,.lines .phx{width:48px;height:48px;border-radius:12px;background:var(--dark2)}
+.prod .ph .phx{position:absolute;inset:0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.prod:hover .ph .phx{transform:scale(1.04)}#pd-pic .phx{aspect-ratio:1/1;height:auto}
 .lines .nm{font-weight:600;line-height:1.25}
 .lines .op{display:block;font-size:13px;color:var(--soft)}
 .lines .qc{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
@@ -362,6 +363,7 @@ body.swap main{animation:swap .45s ease}
 </script>
 <script src="../perso.js"></script>
 <link rel="stylesheet" href="../vitrine.css"><script src="../vitrine.js"></script>
+<script src="photos/photos.js"></script><script src="../photos.js"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Kanté Mobile</span> est une boutique imaginaire<span class="lg"> : nom, produits, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">← Quitter l’exemple</a></div></div>
@@ -591,7 +593,8 @@ function motif(a,b,k){const id="m"+(++pid);
     feuille:`<path d="M6 1c3 2 3 8 0 10C3 9 3 3 6 1z" fill="${b}"/>`,
     uni:""}[k||"uni"];
   return[`<pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${a}"/>${f}</pattern>`,`url(#${id})`]}
-function dessin(p,c){const a=c?c[2]:p.a,b=c?(c[3]||p.b):p.b;const[def,fill]=motif(a,b,p.m);const k=p.k,o='stroke="rgba(0,0,0,.18)" stroke-width="1.5"';
+function dessin(p,c,svg){if(!svg&&window.photoDe){const ph=photoDe(p.k,parseInt(String(p.id).replace(/\D/g,""),10)||0);if(ph)return ph}
+const a=c?c[2]:p.a,b=c?(c[3]||p.b):p.b;const[def,fill]=motif(a,b,p.m);const k=p.k,o='stroke="rgba(0,0,0,.18)" stroke-width="1.5"';
   let s="";
   switch(k){
   case"robe":s=`<path d="M48 18h24l4 14-6 6 22 58H28l22-58-6-6z" fill="${fill}" ${o}/><path d="M50 18q10 10 20 0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/><path d="M44 38h32" stroke="${b}" stroke-width="4"/>`;break;
@@ -790,7 +793,7 @@ $("cartDlg").addEventListener("close",place);
 /* ===== Vitrine animée de l'accueil ===== */
 function vitrine(){const it=tous();let g='<rect width="1200" height="300" fill="var(--dark)"/><path d="M0 250h1200" stroke="var(--dark2)" stroke-width="40"/><path d="M40 52h1120" stroke="var(--hi)" stroke-width="5" stroke-linecap="round"/>';
   for(let i=0;i<9;i++){const p=it[i%it.length],x=40+i*128,c=p.cl[i%p.cl.length];const pend=p.k==="robe"||p.k==="chemise"||p.k==="boubou";
-    g+=`<g class="itm" style="--d:${i*.25}s"><g transform="translate(${x} ${pend?58:110}) scale(1.05)">${pend?`<path d="M60 -6v14M52 8q8-10 16 0" stroke="var(--soft)" stroke-width="3" fill="none"/>`:""}${dessin(p,c).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g>`}
+    g+=`<g class="itm" style="--d:${i*.25}s"><g transform="translate(${x} ${pend?58:110}) scale(1.05)">${pend?`<path d="M60 -6v14M52 8q8-10 16 0" stroke="var(--soft)" stroke-width="3" fill="none"/>`:""}${dessin(p,c,1).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g>`}
   $("scene").innerHTML=g}
 
 /* ===== Mise en place ===== */
