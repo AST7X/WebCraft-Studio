@@ -32,14 +32,13 @@
       "jours": 14
     }
   },
+  "paiement": {
+    "wave": "79 30 38 41",
+    "orange": "79 30 38 41"
+  },
   "coordonnees": {
     "email": "WebCraftStudio112@gmail.com",
     "telephone": "+22379303841",
     "adresse_site": "https://ast7x.github.io/WebCraft-Studio/"
-  },
-  "paiement": {
-    "orange": "79 30 38 41",
-    "wave": "79 30 38 41",
-    "wave_lien": ""
   }
 }
