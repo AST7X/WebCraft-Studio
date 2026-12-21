@@ -29,7 +29,26 @@ var appareil=window.matchMedia&&window.matchMedia("(max-width:760px),(pointer:co
 var source="";try{var rf=document.referrer?new URL(document.referrer).hostname:"";if(rf&&rf!==location.hostname)source=rf.replace(/^www\./,"").slice(0,80)}catch(x){}
 var compter=function(evt,page){if(moi||/^(localhost|127\.)/.test(location.hostname)&&!window.wcsTest)return;sbPost("visites",{page:chemin(page||location.pathname),evt:evt,source:evt==="vue"?source:"",appareil:appareil})};
 window.wcsCompter=compter;
-compter("vue");
+/* Une page préchargée (voir plus bas) n'est comptée que si la personne l'ouvre vraiment. */
+if(document.prerendering)document.addEventListener("prerenderingchange",function(){compter("vue")},{once:true});else compter("vue");
+
+/* ---------- Pages plus rapides ---------- */
+/* Dès que le doigt touche un lien (ou que la souris le survole), la page suivante est téléchargée :
+   au moment du clic, elle est déjà là. Chrome fait mieux encore grâce aux « speculationrules » de l'en-tête. */
+(function(){
+  var faits={},lk=document.createElement("link");
+  if(!(lk.relList&&lk.relList.supports&&lk.relList.supports("prefetch")))return;
+  var pre=function(e){
+    var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+    var u;try{u=new URL(a.href,location.href)}catch(x){return}
+    if(u.origin!==location.origin||/\/admin\//.test(u.pathname)||u.pathname===location.pathname)return;
+    var k=u.origin+u.pathname;if(faits[k])return;faits[k]=1;
+    var l=document.createElement("link");l.rel="prefetch";l.href=k;document.head.appendChild(l);
+  };
+  document.addEventListener("pointerdown",pre,{passive:true});
+  document.addEventListener("mouseover",pre,{passive:true});
+  document.addEventListener("touchstart",pre,{passive:true});
+})();
 document.addEventListener("click",function(e){
   var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;
   var h=a.getAttribute("href")||"";
@@ -227,7 +246,7 @@ if(!calme&&"IntersectionObserver" in window){
   var compte=function(el){ // les prix comptent jusqu'à leur valeur
     var t=el.firstChild;if(t&&t.nodeType===1&&t.hasAttribute("data-v"))t=t.firstChild;if(!t||t.nodeType!==3)return;
     var fin=parseInt(t.nodeValue.replace(/\D/g,""),10);if(!fin)return;
-    var reste=t.nodeValue.replace(/[\d\s  ]+/,""),d=900,t0=null;
+    var reste=t.nodeValue.replace(/[\d\s  ]+/,""),d=600,t0=null;
     var pas=function(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),v=Math.round(fin*(1-Math.pow(1-k,3)));
       t.nodeValue=v.toLocaleString("fr-FR").replace(/\s/g," ")+" "+reste.trim()+(reste.trim()?" ":"");if(k<1)requestAnimationFrame(pas);else t.nodeValue=fin.toLocaleString("fr-FR").replace(/\s/g," ")+" "};
     requestAnimationFrame(pas);
@@ -235,14 +254,14 @@ if(!calme&&"IntersectionObserver" in window){
   var obs=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;var el=e.target;obs.unobserve(el);el.classList.add("in");
     el.querySelectorAll(".price,.cnt").forEach(compte);
-    setTimeout(function(){el.classList.remove("rv","in","zoom","left");el.style.removeProperty("--i")},1400+(+el.style.getPropertyValue("--i")||0)*90);
+    setTimeout(function(){el.classList.remove("rv","in","zoom","left");el.style.removeProperty("--i")},800+(+el.style.getPropertyValue("--i")||0)*45);
   })},{rootMargin:"0px 0px -8% 0px",threshold:.08});
   var bas=window.innerHeight;
   [["main section.s h2,.faq>h2,.more-posts h2",""],
    [".grid>*,.steps li,.flow li,.faq details,.opts>label,.acts>label,.post,.case,.more-posts a,.pay2>*,.duo>*,.stats li,.shelf>*,.ft-g>*",""],
    [".cta","zoom"],[".page-h .obj","zoom"]].forEach(function(g){
     document.querySelectorAll(g[0]).forEach(function(el){
-      if(el.closest(".rv")||el.getBoundingClientRect().top<bas)return; // déjà visible au chargement : on n'y touche pas
+      if(el.closest(".rv,.c-track")||el.getBoundingClientRect().top<bas)return; // les démos du carrousel restent affichées : pas d'attente en changeant d'onglet // déjà visible au chargement : on n'y touche pas
       var freres=Array.prototype.filter.call(el.parentNode.children,function(x){return x.matches(g[0])});
       el.style.setProperty("--i",Math.min(freres.indexOf(el),5));
       el.classList.add("rv");if(g[1])el.classList.add(g[1]);obs.observe(el);
@@ -354,7 +373,7 @@ if(window.fetch&&document.querySelector("[data-v],[data-vp],#faq-l,main")){
       var D={};rows.forEach(function(r){D[r.cle]=r.valeur});
       try{sessionStorage.setItem(CACHE,JSON.stringify(D))}catch(x){}
       applique(D);
-      setTimeout(function(){applique(D)},1500); // après l'animation des prix qui comptent
+      setTimeout(function(){applique(D)},800); // après l'animation des prix qui comptent
     })
     .catch(function(){});
 }
@@ -366,7 +385,13 @@ if(window.fetch&&document.querySelector("[data-v],[data-vp],#faq-l,main")){
   var c=document.querySelector("[data-carou]");if(!c)return;
   var tr=c.querySelector(".c-track"),S=[].slice.call(tr.children),T=[].slice.call(c.querySelectorAll(".c-tabs button")),D=[].slice.call(c.querySelectorAll(".c-dots i")),
       pv=c.querySelector(".c-prev"),nx=c.querySelector(".c-next"),cur=-1;
-  var bloque=0,va=function(i,doux){i=Math.max(0,Math.min(S.length-1,i));maj(i);bloque=Date.now()+900;tr.scrollTo({left:S[i].offsetLeft-tr.offsetLeft,behavior:doux===false?"auto":"smooth"})};
+  var bloque=0,va=function(i,doux){i=Math.max(0,Math.min(S.length-1,i));
+    /* Démo voisine : glissement doux. Démo éloignée (onglet) : on y va directement, sans faire défiler toutes celles du milieu. */
+    var loin=doux===false||Math.abs(i-cur)>1;maj(i);bloque=Date.now()+(loin?150:600);
+    tr.style.scrollBehavior=loin?"auto":"";tr.scrollTo({left:S[i].offsetLeft-tr.offsetLeft,behavior:loin?"auto":"smooth"});if(loin)requestAnimationFrame(function(){tr.style.scrollBehavior=""})};
+  /* Les aperçus des autres démos se chargent dès que la page est prête : ils sont déjà là quand on change d'onglet. */
+  var tout=function(){tr.querySelectorAll("img[loading=lazy]").forEach(function(im){im.loading="eager"})};
+  if(document.readyState==="complete")setTimeout(tout,300);else addEventListener("load",function(){setTimeout(tout,300)});
   var maj=function(i){if(i===cur)return;cur=i;
     T.forEach(function(b,k){b.setAttribute("aria-selected",k===i?"true":"false")});D.forEach(function(d,k){d.classList.toggle("on",k===i)});
     pv.disabled=i===0;nx.disabled=i===S.length-1;

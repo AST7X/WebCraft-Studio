@@ -435,7 +435,7 @@ details p{color:var(--muted);margin:10px 0 0;max-width:62ch}
 /* ---------- Animations au défilement et au survol ----------
    Les éléments encore sous l'écran au chargement apparaissent en glissant quand on arrive dessus
    (js/site.js leur ajoute .rv puis .in). Ceux déjà visibles ne bougent pas : rien ne clignote. */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .4s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*45ms)}
 .rv.in{opacity:1;transform:none}
 .rv.zoom{transform:scale(.94)}
 .rv.zoom.in{transform:none}
@@ -494,10 +494,13 @@ html .rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bez
 .top{view-transition-name:entete}
 #nv{view-transition-name:menu}
 .wa{view-transition-name:wa}
-::view-transition-old(root){animation:vt-out .22s ease both}
-::view-transition-new(root){animation:vt-in .5s var(--ease) both}
-@keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+::view-transition-old(root){animation:vt-out .12s ease both}
+::view-transition-new(root){animation:vt-in .2s ease-out both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+/* Le titre de l'accueil n'arrive mot par mot qu'à la première page de la visite : ensuite, tout s'affiche tout de suite. */
+.deja .split .w>span,.deja .hero-t>*,.deja .hero .scene{animation:none!important;transform:none;opacity:1}
+.deja .hero h1 em::after{animation:none!important;transform:none}
 
 /* En-tête qui s'affine quand on descend */
 .top .wrap{transition:height .35s var(--ease)}
