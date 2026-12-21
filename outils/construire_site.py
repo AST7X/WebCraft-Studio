@@ -251,6 +251,8 @@ def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra="", inde
 {extra}<link rel="preload" href="{pre}fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}css/site.css">
+<script>try{{if(sessionStorage.getItem("wcs-vu"))document.documentElement.classList.add("deja");sessionStorage.setItem("wcs-vu","1")}}catch(e){{}}</script>
+<script type="speculationrules">{{"prefetch":[{{"where":{{"selector_matches":"#nv a[href]:not([aria-current])"}},"eagerness":"eager"}}],"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/*/admin/*"}}}},{{"not":{{"selector_matches":"[target=_blank],[download]"}}}}]}},"eagerness":"moderate"}}]}}</script>
 </head>"""
 
 
