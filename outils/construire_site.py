@@ -24,6 +24,13 @@ En-tête, menu, pied de page et bouton WhatsApp sont communs : ils se modifient 
 import hashlib, datetime, html, json, os, re
 from urllib.parse import quote
 
+
+def version_de(chemin):
+    """Petite empreinte du fichier : quand il change, les navigateurs rechargent la nouvelle version au lieu de garder l'ancienne en mémoire."""
+    import hashlib
+    from pathlib import Path
+    return hashlib.md5((Path(__file__).resolve().parent.parent / chemin).read_bytes()).hexdigest()[:8]
+
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 AUJOURDHUI = datetime.date.today().isoformat()
 # Date de dernière modification de chaque page (pour le plan du site) : elle ne change que si le contenu change.
@@ -187,6 +194,7 @@ def entete_menu(pre, actif):
 {tl}  <nav id="nv" aria-label="Menu principal">
 {chr(10).join(liens)}
   </nav>
+  <button class="thsw" type="button" aria-label="Changer les couleurs du site (Terre cuite ou Fleuve)" title="Changer les couleurs"><i></i><i></i></button>
 </div></header>"""
 
 
@@ -228,7 +236,7 @@ def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra="", inde
 <title>{e(titre)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="{"index, follow" if indexer else "noindex, follow"}">
-<meta name="theme-color" content="#2f6b3a">
+<meta name="theme-color" content="#a6431f">
 {verif}<link rel="icon" type="image/svg+xml" href="{pre}favicon.svg">
 <link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
@@ -250,7 +258,8 @@ def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra="", inde
 <meta name="twitter:image" content="{ADRESSE_SITE}og-image.jpg">
 {extra}<link rel="preload" href="{pre}fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{pre}css/site.css">
+<link rel="stylesheet" href="{pre}css/site.css?v={version_de("css/site.css")}">
+<script>window.WCS_THF="{pre}css/theme-fleuve.css?v={version_de("css/theme-fleuve.css")}";try{{if(localStorage.getItem("wcs-theme")==="fleuve")document.write('<link id="thf" rel="stylesheet" href="'+WCS_THF+'">')}}catch(e){{}}</script>
 <script>try{{if(sessionStorage.getItem("wcs-vu"))document.documentElement.classList.add("deja");sessionStorage.setItem("wcs-vu","1")}}catch(e){{}}</script>
 <script type="speculationrules">{{"prefetch":[{{"where":{{"selector_matches":"#nv a[href]:not([aria-current])"}},"eagerness":"eager"}}],"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/*/admin/*"}}}},{{"not":{{"selector_matches":"[target=_blank],[download]"}}}}]}},"eagerness":"moderate"}}]}}</script>
 </head>"""
@@ -261,7 +270,7 @@ def jsonld(obj):
 
 
 def scripts(pre):
-    return f'<script src="{pre}js/stats.js"></script>\n<script src="{pre}js/site.js"></script>\n</body>\n</html>\n'
+    return f'<script src="{pre}js/stats.js?v={version_de("js/stats.js")}"></script>\n<script src="{pre}js/site.js?v={version_de("js/site.js")}"></script>\n</body>\n</html>\n'
 
 
 # Anciennes adresses en « #section » (avant le passage à une page par section) : redirection.
@@ -418,5 +427,7 @@ def prix_des_demos():
 
 
 if __name__ == "__main__":
+    import theme_fleuve
+    theme_fleuve.generer()  # le thème Fleuve suit toujours site.css
     construire()
     prix_des_demos()

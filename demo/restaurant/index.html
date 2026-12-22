@@ -157,6 +157,9 @@ h1 em,h2 em{font-style:var(--em);color:var(--ochre);font-weight:var(--hw1)}
 .dish svg{width:92px;height:92px}
 .dish h4{font-family:var(--hf);font-weight:var(--hw);font-size:19px}
 .dish p{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.dish.np .open{grid-template-columns:minmax(0,1fr)}.dish.np .foot{padding-left:16px}
+.today.np{grid-template-columns:minmax(0,1fr) auto}
+.dl .pic.np{min-height:56px;padding:0}
 .dish .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px 14px 124px;margin-top:auto}
 .add{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
 .add:hover{background:var(--ink);color:var(--bg)}
@@ -785,7 +788,8 @@ function dish(it,cx,cy,R){
   return g;
 }
 const photoDe=it=>it.img||(window.PLATS&&PLATS[it.id]?"plats/"+it.id+".jpg":"");
-const icon=(it,s=84)=>photoDe(it)?`<img class="ph" src="${photoDe(it)}" alt="" width="${s}" height="${s}" loading="lazy">`:`<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true">${dish(it,47,47,42)}</svg>`;
+/* Plat sans vraie photo : pas d’image (plutôt qu’un dessin) */
+const icon=(it,s=84)=>photoDe(it)?`<img class="ph" src="${photoDe(it)}" alt="" width="${s}" height="${s}" loading="lazy">`:"";
 const steam=(x,y)=>`<g class="steam" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round">${[-18,0,18].map(d=>`<path d="M${x+d} ${y}q-9 -14 0 -28t0 -28"/>`).join("")}</g>`;
 
 /* ---------- La table du bandeau ---------- */
@@ -834,9 +838,9 @@ function addLine(id,ch,q,note){
 let tabs=[];
 function buildMenu(){
   const it=byId[SHOP.pdj[dow]];
-  $("today").innerHTML=`${icon(it,88)}<div><small>${SHOP.today} · ${DAYS[dow].toLowerCase()}</small><h3>${it.n}</h3><p>${it.d} <b class="price" style="color:var(--cream)">${fmt(it.p)}</b></p></div><button class="btn och" type="button" data-open="${it.id}">Ajouter</button>`;
+  $("today").classList.toggle("np",!photoDe(it));$("today").innerHTML=`${icon(it,88)}<div><small>${SHOP.today} · ${DAYS[dow].toLowerCase()}</small><h3>${it.n}</h3><p>${it.d} <b class="price" style="color:var(--cream)">${fmt(it.p)}</b></p></div><button class="btn och" type="button" data-open="${it.id}">Ajouter</button>`;
   $("tabs").innerHTML=MENU.map((c,i)=>`<button class="tab" type="button" data-go="c${i}" aria-current="${i===0}">${c.cat}</button>`).join("");
-    $("cats").innerHTML=MENU.map((c,i)=>`<section class="cat" id="c${i}"><h3>${c.cat}</h3><div class="dishes">${c.items.map(it=>`<div class="dish" data-id="${it.id}" data-s="${norm(it.n+" "+it.d+" "+c.cat)}"><button class="open" type="button" data-open="${it.id}" aria-label="${it.n} : voir le plat et les options">${icon(it,92)}<span><h4>${it.n}</h4>${it.t?`<span class="bds">${it.t.map(t=>`<span class="bd ${t==="Populaire"?"pop":t==="Végétarien"?"veg":""}">${t}</span>`).join("")}</span>`:""}<p>${it.d}</p></span></button><div class="foot"><span class="price">${fmt(it.p)}</span><span class="ctl" data-ctl="${it.id}"></span></div></div>`).join("")}</div></section>`).join("");
+    $("cats").innerHTML=MENU.map((c,i)=>`<section class="cat" id="c${i}"><h3>${c.cat}</h3><div class="dishes">${c.items.map(it=>`<div class="dish${photoDe(it)?"":" np"}" data-id="${it.id}" data-s="${norm(it.n+" "+it.d+" "+c.cat)}"><button class="open" type="button" data-open="${it.id}" aria-label="${it.n} : voir le plat et les options">${icon(it,92)}<span><h4>${it.n}</h4>${it.t?`<span class="bds">${it.t.map(t=>`<span class="bd ${t==="Populaire"?"pop":t==="Végétarien"?"veg":""}">${t}</span>`).join("")}</span>`:""}<p>${it.d}</p></span></button><div class="foot"><span class="price">${fmt(it.p)}</span><span class="ctl" data-ctl="${it.id}"></span></div></div>`).join("")}</div></section>`).join("");
   tabs=[...document.querySelectorAll(".tab")];
   spy.disconnect();document.querySelectorAll(".cat").forEach(s=>spy.observe(s));
   $("q").value="";$("nores").hidden=true;$("tabs").hidden=false;
@@ -857,7 +861,7 @@ const dlgOpen=d=>{try{d.showModal()}catch(e){d.setAttribute("open","")}};
 let cur=null,curQ=1;
 function openDish(id){
   const it=byId[id];cur=it;curQ=1;
-  $("dd-pic").innerHTML=icon(it,180);$("dd-t").textContent=it.n;$("dd-d").textContent=it.d;
+  $("dd-pic").innerHTML=icon(it,180);$("dd-pic").parentNode.classList.toggle("np",!photoDe(it));$("dd-t").textContent=it.n;$("dd-d").textContent=it.d;
   $("dd-bd").innerHTML=(it.t||[]).map(t=>`<span class="bd ${t==="Populaire"?"pop":t==="Végétarien"?"veg":""}">${t}</span>`).join("");
   $("dd-opts").innerHTML=(it.o||[]).map((k,i)=>`<fieldset><legend>${OPTS[k].t}</legend><div class="ch">${OPTS[k].c.map((c,j)=>`<label><input type="radio" name="o${i}" value="${j}"${j===OPTS[k].d?" checked":""}><span>${c[0]}${c[1]?` <small>+ ${fmt(c[1])}</small>`:""}</span></label>`).join("")}</div></fieldset>`).join("");
   $("dd-note").value="";upDish();dlgOpen($("dishDlg"));

@@ -204,38 +204,60 @@ if(sc){
   }
 }
 
-/* ---------- Objets animés des en-têtes de page ---------- */
-var sp=function(){var s="";for(var i=0;i<7;i++)s+='<span class="sp" style="left:'+Math.round(Math.random()*90+5)+'%;top:'+Math.round(Math.random()*85+5)+'%;animation-delay:'+(Math.random()*3).toFixed(1)+'s"></span>';return s};
+/* ---------- Vignettes animées des en-têtes de page ---------- */
+/* Chaque page a sa petite interface (voir css/site.css, « Vignettes animées »). */
 document.querySelectorAll(".obj").forEach(function(o){
-  var t=o.dataset.t,L=o.dataset.l.split("|"),h="",i;
+  var t=o.dataset.t,L=(o.dataset.l||"").split("|"),h="",i,ok='<b>✓</b>';
+  var d=function(s){return ' style="--d:'+s+'s"'};
   if(t==="build"){
-    var P=[[0,26,"-110px","-40px","-14deg"],[34,66,"120px","-20px","10deg"],[108,36,"-120px","30px","12deg"],[152,18,"110px","50px","-10deg"]];
-    h='<div class="shadow"></div><div class="bld">';
-    P.forEach(function(p,k){h+='<div class="bk" style="top:'+p[0]+'px;height:'+p[1]+'px;--fx:'+p[2]+';--fy:'+p[3]+';--r:'+p[4]+';--n:'+k+'">'+L[k]+'</div>'});
+    h='<div class="vc vb"><div class="bar"><i></i><i></i><i></i><u>votre-commerce.ml</u></div>'+
+      '<div class="nav vin"'+d(0)+'><span></span><span></span><span></span><span></span></div>'+
+      '<div class="hero2 vin"'+d(.5)+'></div>'+
+      '<span class="ln vgr" style="--d:1.1s;width:82%"></span><span class="ln vgr" style="--d:1.4s;width:60%"></span>'+
+      '<span class="btn2 vin"'+d(1.9)+'>Commander</span>'+
+      '<div class="row3 vin"'+d(2.4)+'><span></span><span></span><span></span></div>'+
+      '<span class="cur"><svg viewBox="0 0 16 16"><path d="M2 1l11 7-5 1-2 5z"/></svg></span>'+
+      '<span class="chip">'+ok+'Site en ligne</span></div>';
+  }else if(t==="steps"){
+    var S=["Vous écrivez","On vous montre","On construit","Vos clients arrivent"];
+    h='<div class="vc vs"><ol>';
+    for(i=0;i<L.length;i++)h+='<li><i'+d(i*1.25+.2)+'>'+(i+1)+'</i><span>'+L[i]+'<small>'+(S[i]||"")+'</small></span></li>';
+    h+='</ol></div>';
+  }else if(t==="coins"){
+    var N=["Vitrine","Business","Boutique"];
+    h='<div class="vc vq"><h5>Votre devis <small>gratuit</small></h5>';
+    for(i=0;i<3;i++)h+='<div class="r"'+d(i*2)+'><span>'+N[i]+'</span><b>'+L[i]+'</b></div>';
+    h+='<div class="pay"><span class="om">Orange Money</span><span class="wv">Wave</span></div><span class="chip">'+ok+'Sans surprise</span></div>';
+  }else if(t==="pay"){
+    h='<div class="vc vp"><h5>Acompte <small>pour démarrer</small></h5><div class="amt">50 %</div><span class="ln" style="width:70%"></span>'+
+      '<div class="m"><span class="om"'+d(0)+'>Orange Money</span><span class="wv"'+d(3.2)+'>Wave</span></div>'+
+      '<div class="okk vin"'+d(1.6)+'>'+ok+'Paiement reçu, on démarre</div></div>';
+  }else if(t==="chat"){
+    h='<div class="vc vt"><div class="hd"><i></i><span>WebCraftStudio<small>répond en général dans l’heure</small></span></div><div class="bd">'+
+      '<div class="m r vin"'+d(0)+'>Bonjour, je veux un site pour mon commerce<small>10:02 ✓✓</small></div>'+
+      '<div class="typ"><b></b><b></b><b></b></div>'+
+      '<div class="m l vin"'+d(3.2)+'>Avec plaisir ! Dites-nous ce que vous vendez.</div>'+
+      '<div class="m r vin"'+d(4.6)+'>Des pagnes, à Bamako<small>10:04 ✓✓</small></div></div></div>';
+  }else if(t==="orbit"){
+    var P=[["2%","8%"],["58%","0%"],["0%","74%"],["54%","84%"]];
+    h='<div class="vc va"><div class="rg"></div><div class="lg">W</div>';
+    for(i=0;i<4&&i<L.length;i++)h+='<span class="chip" style="left:'+P[i][0]+';top:'+P[i][1]+';--d:-'+(i*1.3)+'s">'+ok+L[i]+'</span>';
+    h+='</div>';
+  }else if(t==="book"){
+    var A=[["Combien coûte un site au Mali ?","4 min de lecture","var(--accent)","var(--rust)"],["Site web ou page Facebook ?","3 min de lecture","var(--dark)","var(--accent)"],["Vendre avec WhatsApp et Orange Money","5 min de lecture","var(--rust)","#e9a36f"]];
+    h='<div class="vc vk">';
+    for(i=0;i<3;i++)h+='<div class="ar" style="--d:-'+(i*3)+'s;--c1:'+A[i][2]+';--c2:'+A[i][3]+';transform:translateY('+(i*16)+'px) scale('+(1-i*.06)+');z-index:'+(3-i)+'"><i></i><span><b>'+A[i][0]+'</b><small>'+A[i][1]+'</small></span></div>';
     h+='</div>';
   }else if(t==="phone"){
-    var it="";for(i=0;i<8;i++)it+='<div class="it"></div>';
-    h='<div class="shadow"></div><div class="ph"><div class="scr"><div class="hd">'+L[0]+'</div><div class="lst">'+it+'</div></div></div><div class="fb o">Orange Money ✓</div><div class="fb g">WhatsApp ✓</div>';
-  }else if(t==="coins"){
-    h='<div class="shadow"></div>';
-    var X=[-100,0,100],Y=[130,85,30];
-    for(i=0;i<3;i++)h+='<div class="coin" style="--x:'+X[i]+'px;--y:'+Y[i]+'px">'+L[i]+'</div>';
-  }else if(t==="book"){
-    h='<div class="shadow"></div><div class="book">';
-    var A=[-165,-140,-115,-90];
-    for(i=0;i<4;i++)h+='<div class="pg" style="--i:'+i+';--a:'+A[i]+'deg"></div>';
-    h+='<div class="pg cv" style="--i:5;--a:-150deg">'+L[0]+'</div></div>';
-  }else if(t==="orbit"){
-    h='<div class="rg" style="--d:170px"></div><div class="rg" style="--d:110px"></div><div class="sun">W</div>';
-    for(i=0;i<4;i++)h+='<div class="oc" style="--d:'+i+'"><span>'+L[i]+'</span></div>';
+    var demo=L[0]==="Démos",src=demo?"demo/restaurant/apercu.jpg":"img/ast-store-mobile.jpg";
+    h='<div class="vc vf"><div class="sc"><img src="'+src+'" alt="" loading="lazy" decoding="async"></div>'+
+      '<span class="chip">'+ok+(demo?"7 démos à tester":"Commande WhatsApp")+'</span><span class="chip c2">'+ok+(demo?"Comme un vrai client":"Orange Money")+'</span></div>';
   }else if(t==="docs"){
-    h='<div class="shadow"></div>';
-    var DX=[-44,0,44],DY=[18,0,-18],DZ=[0,40,80];
-    for(i=0;i<3;i++)h+='<div class="doc" style="--x:'+DX[i]+'px;--y:'+DY[i]+'px;--z:'+DZ[i]+'px">'+L[i]+'<u style="--dl:'+(i*.8)+'s">✓</u></div>';
-  }else if(t==="chat"){
-    h='<div class="shadow"></div><div class="bub l" style="top:12%;left:4%">Bonjour, je veux un site</div><div class="bub r" style="top:38%;right:2%;animation-delay:1.4s">Devis gratuit ✓</div><div class="bub l" style="top:62%;left:10%;animation-delay:2.8s">Paiement Orange Money ✓</div><div class="bub t" style="top:84%;right:12%;animation-delay:4.2s"><b></b><b></b><b></b></div>';
+    h='<div class="vc vd"><h5>Conditions <small style="font:600 .64rem Barlow,sans-serif;color:var(--muted)">1 page</small></h5>';
+    for(i=0;i<L.length;i++)h+='<div class="it"><i'+d(i*1.2+.3)+'>✓</i><span>'+L[i]+'<u></u></span></div>';
+    h+='<svg class="sig" viewBox="0 0 160 26"><path d="M4 18c14-14 22-14 18 0s10-12 20-6 6 10 16 2 14-10 18 0 12-8 22-4 20 6 40 0"/></svg></div>';
   }
-  o.innerHTML='<div class="w3">'+h+sp()+'</div>';
+  o.innerHTML=h;
 });
 
 /* ---------- Animations au défilement ---------- */
@@ -406,3 +428,12 @@ if(window.fetch&&document.querySelector("[data-v],[data-vp],#faq-l,main")){
   maj(0);if(d>0){cur=-1;requestAnimationFrame(function(){va(d,false);maj(d)})}
   addEventListener("resize",function(){va(cur,false)});
 })();
+
+/* ---------- Deux thèmes : Terre cuite (par défaut) ou Fleuve, au choix du visiteur ---------- */
+document.querySelectorAll(".thsw").forEach(function(b){b.addEventListener("click",function(){
+  var l=document.getElementById("thf"),m=document.querySelector('meta[name="theme-color"]');
+  if(l){l.remove();try{localStorage.removeItem("wcs-theme")}catch(e){}if(m)m.content="#a6431f"}
+  else{l=document.createElement("link");l.id="thf";l.rel="stylesheet";l.href=window.WCS_THF;document.head.appendChild(l);
+    try{localStorage.setItem("wcs-theme","fleuve")}catch(e){}if(m)m.content="#1b4f8a"}
+})});
+if(document.getElementById("thf")){var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.content="#1b4f8a"}
