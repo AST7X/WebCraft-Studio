@@ -34,15 +34,26 @@ jobs:
         run: python3 outils/verifier_site.py
 
       - name: Enregistrer les pages mises à jour
+        # Si une autre mise à jour est arrivée entre-temps (deux envois rapprochés), on repart
+        # de la dernière version de main et on reconstruit, au lieu de s'arrêter sur un conflit.
         run: |
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Les pages étaient déjà à jour."
-            exit 0
-          fi
           git config user.name "WebCraftStudio (robot)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --cached --quiet -- donnees; then message="Site reconstruit automatiquement"; else message="Réglages de la page admin mis en ligne"; fi
-          git commit -m "$message"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for essai in 1 2 3; do
+            git add -A
+            if git diff --cached --quiet; then
+              echo "Les pages étaient déjà à jour."
+              exit 0
+            fi
+            if git diff --cached --quiet -- donnees; then message="Site reconstruit automatiquement"; else message="Réglages de la page admin mis en ligne"; fi
+            git commit -q -m "$message"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main a changé pendant la construction : nouvel essai ($essai) à partir de la dernière version."
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 outils/recuperer_reglages.py
+            python3 outils/construire_site.py
+            python3 outils/verifier_site.py
+          done
+          echo "Échec après 3 essais."
+          exit 1
