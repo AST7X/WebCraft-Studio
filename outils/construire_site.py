@@ -190,7 +190,7 @@ def entete_menu(pre, actif):
         liens.append(f'    <a href="{pre}{cible or "./"}"{attrs}>{svg}{libelle}</a>')
     tl = "" if actif == "apropos" else f'  <a class="tl" href="{pre}a-propos.html">À propos</a>\n'
     return f"""<header class="top"><div class="wrap">
-  <a class="logo" href="{pre or "./"}" aria-label="WebCraftStudio – accueil"><img src="{pre}logo.svg" alt="" width="190" height="36"></a>
+  <a class="logo" href="{pre or "./"}" aria-label="WebCraftStudio – accueil"><img src="{pre}logo.svg?v={version_de("logo.svg")}" alt="" width="190" height="36"></a>
 {tl}  <nav id="nv" aria-label="Menu principal">
 {chr(10).join(liens)}
   </nav>
@@ -213,7 +213,7 @@ def pied(pre, msg_wa):
     wa = f"{WA}{quote(msg_wa, safe='')}"
     return f"""<footer class="ft"><div class="wrap">
   <div class="ft-g">
-    <div class="ft-b"><a class="logo" href="{pre or "./"}" aria-label="WebCraftStudio – accueil"><img src="{pre}logo.svg" alt="" width="190" height="36" loading="lazy"></a>
+    <div class="ft-b"><a class="logo" href="{pre or "./"}" aria-label="WebCraftStudio – accueil"><img src="{pre}logo.svg?v={version_de("logo.svg")}" alt="" width="190" height="36" loading="lazy"></a>
       <p>Des sites web rapides et solides pour les commerces et entreprises du Mali. Devis gratuit, paiement Orange Money ou Wave.</p>
       <a class="btn" href="{wa}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
     <nav class="ft-c" aria-label="Pages du site"><b>Le site</b>{site}</nav>
@@ -237,9 +237,9 @@ def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra="", inde
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="{"index, follow" if indexer else "noindex, follow"}">
 <meta name="theme-color" content="#a6431f">
-{verif}<link rel="icon" type="image/svg+xml" href="{pre}favicon.svg">
+{verif}<link rel="icon" type="image/svg+xml" href="{pre}favicon.svg?v={version_de("favicon.svg")}">
 <link rel="canonical" href="{url}">
-<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
+<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png?v={version_de("apple-touch-icon.png")}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="WebCraftStudio">
