@@ -15,7 +15,7 @@ PALETTE = {
     "#f5ede3": "#eef2f5", "#fdf8f2": "#fbfcfd", "#2a1b14": "#0f1e2e", "#6e5a4c": "#52606e",
     "#a6431f": "#1b4f8a", "#7a2f14": "#123661", "#c4612f": "#2c6cb5", "#e2cdb8": "#cfd9e3",
     "#f3dccb": "#dce7f2", "#2a1710": "#0b1a2b", "#3a1f14": "#10263f", "#1e0f09": "#06121f",
-    "#140a06": "#040c15", "#d1b9a8": "#a9b8c8", "#f2b134": "#f2b134",
+    "#140a06": "#040c15", "#d1b9a8": "#a9b8c8", "#f2b134": "#f2b134", "#ffd08a": "#f2b134",
 }
 # Couleurs de marques et de démos à ne jamais toucher
 GARDER = {"ff7900", "1dc3f0", "25d366", "128c4a", "d9fdd3", "4a8a5a", "1b2b1b", "ef6a5e", "f4bf4f",
@@ -86,7 +86,7 @@ def _calque(a, b):
 def generer():
     terre = re.sub(r"/\*.*?\*/", "", (RACINE / "css/site.css").read_text(), flags=re.S)
     calque = _calque(terre, convertir(terre))
-    calque += "\n.logo img{content:url(../logo-fleuve.svg)}.thsw i{background:#a6431f}.thsw i+i{background:#1b4f8a}"
+    calque += "\n.logo img{content:url(../logo-fleuve.svg)}.thsw i{background:#a6431f}.thsw i+i{background:#1b4f8a}circle[fill=\"#ffd08a\"]{fill:#f2b134}"
     calque += "\n#wcg stop:first-child,#wcg2 stop:first-child{stop-color:#2c6cb5}#wcg stop:last-child,#wcg2 stop:last-child{stop-color:#123661}\n"
     (RACINE / "css/theme-fleuve.css").write_text(
         "/* Thème « Fleuve » : généré par outils/theme_fleuve.py à partir de css/site.css. Ne pas modifier à la main. */\n" + calque)
