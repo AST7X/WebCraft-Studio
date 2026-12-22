@@ -206,7 +206,7 @@ def pied(pre, msg_wa):
     return f"""<footer class="ft"><div class="wrap">
   <div class="ft-g">
     <div class="ft-b"><a class="logo" href="{pre or "./"}" aria-label="WebCraftStudio – accueil"><img src="{pre}logo.svg" alt="" width="190" height="36" loading="lazy"></a>
-      <p>Des sites web rapides et solides pour les commerces et entreprises du Mali. Devis gratuit, paiement Orange Money.</p>
+      <p>Des sites web rapides et solides pour les commerces et entreprises du Mali. Devis gratuit, paiement Orange Money ou Wave.</p>
       <a class="btn" href="{wa}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
     <nav class="ft-c" aria-label="Pages du site"><b>Le site</b>{site}</nav>
     <nav class="ft-c" aria-label="Démos"><b>Démos à essayer</b>{demos}<a href="{pre}demos.html">Toutes les démos</a></nav>
