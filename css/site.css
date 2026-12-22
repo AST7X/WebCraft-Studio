@@ -722,3 +722,14 @@ details[open]::details-content{block-size:auto}
 .shp img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;border:5px solid #17271b;border-radius:20px;box-shadow:0 22px 40px -24px rgba(23,39,27,.7);background:#111;margin-bottom:10px;transition:transform .45s var(--ease)}
 @media (hover:hover){.shp a:hover img{transform:translateY(-8px)}}
 @media (max-width:860px){.shw{grid-template-columns:1fr;gap:26px}.shp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;margin:0 -22px;padding:30px 22px 6px;scrollbar-width:none}.shp a{flex:0 0 42%;scroll-snap-align:start}}
+
+/* ---------- AST Store : vraies captures du site ---------- */
+.astpic{position:relative;display:block;padding:34px 34px 30px;background:radial-gradient(circle at 70% 20%,#e9efe6,#d9e3d4 60%,#cdd9c7);overflow:hidden;min-height:300px}
+.astd{display:block;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(23,39,27,.6);width:88%}
+.astb{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#f1f3f2;border-bottom:1px solid #e1e5e2}
+.astb i{width:9px;height:9px;border-radius:50%;background:#d0d5d2}.astb i:first-child{background:#ef6a5e}.astb i:nth-child(2){background:#f4bf4f}.astb i:nth-child(3){background:#61c454}
+.astb u{text-decoration:none;margin-left:10px;padding:3px 12px;border-radius:999px;background:#fff;font-size:.72rem;color:#555;font-family:system-ui,sans-serif}
+.astd img{display:block;width:100%;height:auto}
+.astm{position:absolute;right:24px;bottom:-40px;width:27%;max-width:150px;height:auto;border:5px solid #17271b;border-radius:22px;box-shadow:0 24px 44px -20px rgba(23,39,27,.7);background:#fff;transition:transform .5s var(--ease)}
+@media (hover:hover){.case:hover .astm{transform:translateY(-10px)}}
+@media (max-width:860px){.astpic{padding:22px 18px 20px;min-height:0}.astd{width:92%}.astm{right:12px;width:30%;bottom:-30px}}
