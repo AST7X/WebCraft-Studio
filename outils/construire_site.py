@@ -85,6 +85,8 @@ VALEURS.update({"jours_min": str(min(_jours)), "jours_max": str(max(_jours)),
                 "prix_max": nombre(max(f["prix"] for f in REGLAGES["formules"].values()))})
 for _k, _v in REGLAGES["options"].items():
     VALEURS.update({f"prix_{_k}": nombre(_v), f"p_{_k}": str(int(_v))})
+# Site avec rendez-vous ou réservation : formule Business + option (même calcul dans js/site.js).
+VALEURS["prix_rdv"] = nombre(REGLAGES["formules"]["business"]["prix"] + REGLAGES["options"]["reservation"])
 # Numéros de paiement de l'acompte (admin, onglet Réglages) : vides tant qu'ils ne sont pas remplis.
 _pay = REGLAGES.get("paiement") or {}
 VALEURS.update({"orange_money": str(_pay.get("orange", "")).strip(), "wave": str(_pay.get("wave", "")).strip(),

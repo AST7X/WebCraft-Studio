@@ -190,20 +190,19 @@ if(pay){
   });
 }
 
-/* ---------- Scène 3D de l'accueil : particules et inclinaison à la souris ---------- */
-var sc=document.getElementById("sc");
-if(sc){
-  var tl=sc.querySelector(".tilt");
-  for(var i=0;i<26;i++){
-    var pt=document.createElement("i");pt.className="pt";
-    pt.style.left=(Math.random()*100)+"%";pt.style.top=(Math.random()*85)+"%";
-    pt.style.animationDelay=(Math.random()*4)+"s";pt.style.setProperty("--s",(2+Math.random()*3)+"px");
-    sc.appendChild(pt);
-  }
-  if(window.matchMedia("(hover:hover)").matches){
-    sc.addEventListener("pointermove",function(e){var r=sc.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tl.style.transform="rotateX("+(-y*14)+"deg) rotateY("+(x*18)+"deg)"});
-    sc.addEventListener("pointerleave",function(){tl.style.transform=""});
-  }
+/* ---------- Accueil : choisir son commerce ---------- */
+var met=document.querySelector("[data-metiers]");
+if(met){
+  var mT=[].slice.call(met.querySelectorAll("[role=tab]")),mP=[].slice.call(met.querySelectorAll(".mt"));
+  var choisir=function(i,focus){
+    mT.forEach(function(b,k){b.setAttribute("aria-selected",k===i?"true":"false");b.tabIndex=k===i?0:-1});
+    mP.forEach(function(p,k){p.hidden=k!==i;p.classList.toggle("entre",k===i)});
+    var b=mT[i],l=b.parentNode;l.scrollTo({left:b.offsetLeft-l.offsetWidth/2+b.offsetWidth/2,behavior:calme?"auto":"smooth"});if(focus)b.focus({preventScroll:true});
+  };
+  mT.forEach(function(b,i){b.tabIndex=i?-1:0;b.addEventListener("click",function(){choisir(i)});
+    b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();choisir((i+d+mT.length)%mT.length,true)}})});
+  /* Les captures des autres métiers se chargent quand on approche : elles sont là au moment du choix. */
+  if("IntersectionObserver" in window){var oM=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;oM.disconnect();met.querySelectorAll("img").forEach(function(im){im.loading="eager"})},{rootMargin:"300px"});OBS.push(oM);oM.observe(met)}
 }
 
 /* ---------- Vignettes animées des en-têtes de page ---------- */
@@ -280,9 +279,12 @@ if(!calme&&"IntersectionObserver" in window){
     setTimeout(function(){el.classList.remove("rv","in","zoom","left");el.style.removeProperty("--i")},800+(+el.style.getPropertyValue("--i")||0)*45);
   })},{rootMargin:"0px 0px -8% 0px",threshold:.08});
   OBS.push(obs);
+  var av=document.querySelector(".avap"); // avant / après : les messages arrivent quand on les voit
+  if(av&&av.getBoundingClientRect().top>window.innerHeight*.8){av.classList.add("pret");
+    var oA=new IntersectionObserver(function(es){if(es[0].isIntersecting){oA.disconnect();av.classList.add("joue")}},{threshold:.35});OBS.push(oA);oA.observe(av)}
   var bas=window.innerHeight;
   [["main section.s h2,.faq>h2,.more-posts h2",""],
-   [".grid>*,.steps li,.flow li,.faq details,.opts>label,.acts>label,.post,.case,.more-posts a,.pay2>*,.duo>*,.stats li,.shelf>*,.ft-g>*",""],
+   [".grid>*,.steps li,.flow li,.faq details,.opts>label,.acts>label,.post,.case,.more-posts a,.pay2>*,.duo>*,.ft-g>*",""],
    [".cta","zoom"],[".page-h .obj","zoom"]].forEach(function(g){
     document.querySelectorAll(g[0]).forEach(function(el){
       if(el.closest(".rv,.c-track")||el.getBoundingClientRect().top<bas)return; // les démos du carrousel restent affichées : pas d'attente en changeant d'onglet // déjà visible au chargement : on n'y touche pas
@@ -302,7 +304,7 @@ if(art&&!calme){barre=document.createElement("div");barre.className="lecture";ba
 if("IntersectionObserver" in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("paused",!e.isIntersecting)})},{rootMargin:"80px"});
   OBS.push(io);
-  document.querySelectorAll(".scene,.obj,.marquee").forEach(function(el){io.observe(el)});
+  document.querySelectorAll(".film,.obj").forEach(function(el){io.observe(el)});
 }
 carrousel();
 };
@@ -344,6 +346,7 @@ var valeurs=function(R){
   for(k in F){V["prix_"+k]=nb(F[k].prix);V["p_"+k]=String(Math.round(F[k].prix));V["acompte_"+k]=nb(Math.round(F[k].prix/2));V["jours_"+k]=String(Math.round(F[k].jours));J.push(+F[k].jours);P.push(+F[k].prix)}
   if(J.length){V.jours_min=String(Math.min.apply(0,J));V.jours_max=String(Math.max.apply(0,J));V.prix_min=nb(Math.min.apply(0,P));V.prix_max=nb(Math.max.apply(0,P))}
   for(k in O){V["prix_"+k]=nb(O[k]);V["p_"+k]=String(Math.round(O[k]))}
+  if(F.business&&O.reservation)V.prix_rdv=nb(+F.business.prix+ +O.reservation); // site avec rendez-vous ou réservation
   return V;
 };
 var remplis=function(t,V){
@@ -497,6 +500,8 @@ if(top_&&window.fetch&&window.DOMParser&&history.pushState){(function(){
       fin();if(n!==tour)return;
       var d=new DOMParser().parseFromString(h,"text/html");
       if(!d.querySelector("main")||version(d)!==V0)throw 0; // le site a été mis à jour : vrai chargement
+      /* Images pas encore chargées de la page qu'on quitte : l'adresse va changer, elles ne doivent plus partir. */
+      document.querySelectorAll("main img,.ft img").forEach(function(i){if(!i.complete)i.removeAttribute("src")});
       if(!retour){note();cle=String(Date.now());history.pushState({k:cle},"",u.href)}
       ici=u.pathname;pose(d,u,retour);compter("vue");
     }).catch(function(){fin();if(n===tour){if(retour)location.reload();else location.href=u.href}});

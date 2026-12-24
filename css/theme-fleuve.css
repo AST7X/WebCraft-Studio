@@ -34,15 +34,14 @@ body{
 #intro{background:radial-gradient(ellipse at 50% 35%,#273647,#0f1419 70%)}
 #intro .mark svg{filter:drop-shadow(0 18px 30px rgba(27,79,138,.8))}
 #intro .tg{color:#acb8c5}
-.scene{background:#0f1419;border:1px solid #28323e;box-shadow:0 40px 90px -40px rgba(27,79,138,.6)}
-.glow.g1{background:rgba(27,79,138,.6)}
-.glow.g2{background:rgba(37,67,101,.4)}
-.floor::before{background-image:linear-gradient(rgba(145,168,195,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(145,168,195,.35) 1px,transparent 1px)}
-.gw{box-shadow:0 0 0 1px rgba(145,168,195,.25),0 30px 70px -20px rgba(27,79,138,.8)}
-.gw .bar.hl{background:linear-gradient(90deg,#2c6cb5,#254365);box-shadow:0 0 30px rgba(37,67,101,.6)}
-.gw small{color:#b1c2d5}
-.sph{background:radial-gradient(circle at 30% 30%,#fff,#94adca 45%,#123661);box-shadow:0 0 40px rgba(125,153,185,.8)}
-.pt{background:#c7d5e5}
+.fp{background:#0a0d11}
+.fe{background:#edf3fa;color:#0f1e2e}
+.pl small{color:#52606e}
+.pl i{background:#0f1e2e}
+.dgt{background:rgba(15,30,46,.28)}
+@keyframes f-t1{0%,10%{background:#0f1e2e}16.36%,100%{background:#0f1e2e}}
+@keyframes f-t2{0%,18.18%{background:#0f1e2e}23.18%{background:#0f1e2e}29.09%,100%{background:#0f1e2e}}
+.mp{border:6px solid #0a0d11;background:#0a0d11}
 .vc{box-shadow:0 30px 60px -34px rgba(15,30,46,.55),0 2px 0 rgba(255,255,255,.6) inset}
 @media (hover:hover){.card:hover,.case:hover,.flow li:hover{box-shadow:0 22px 40px -24px rgba(11,26,43,.45)}
 .btn:hover{box-shadow:0 6px 0 #123661}}
@@ -50,7 +49,6 @@ body{
 ::selection{background:#c6d3e1}
 @media (min-width:861px){@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.top{background:rgba(238,242,245,.82)}
 .top.scrolled{background:rgba(238,242,245,.9)}}}
-.stats{box-shadow:0 24px 50px -40px rgba(11,26,43,.5)}
 .dcard .scr{border:5px solid #0b1a2b;box-shadow:0 18px 36px -22px rgba(11,26,43,.7)}
 @media (hover:hover){.dcard:hover{box-shadow:0 34px 60px -36px color-mix(in srgb,var(--c,#1b4f8a) 70%,transparent)}}
 @media (hover:hover){.card::after,.dcard::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(27,79,138,.11),transparent 45%)}}
