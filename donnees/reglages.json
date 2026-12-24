@@ -8,11 +8,11 @@
     "active": false
   },
   "options": {
-    "logo": 5000,
+    "logo": 20000,
     "maps": 15000,
     "page": 10000,
     "photos": 20000,
-    "textes": 5000,
+    "textes": 15000,
     "domaine": 25000,
     "maintenance": 15000,
     "reservation": 25000,
