@@ -83,9 +83,27 @@ def _calque(a, b):
     return "\n".join(res)
 
 
+def _couleurs_seules(css, terre):
+    """Ne garde, dans chaque règle, que les déclarations dont la valeur change : recopier une règle entière
+    écraserait les réglages de taille ou de position prévus pour ordinateur."""
+    connues = {}
+    for sel, corps in re.findall(r"([^{}]+)\{([^{}]*)\}", terre):
+        connues.setdefault(sel.strip(), set()).update(d.strip() for d in _declarations(corps))
+
+    def regle(m):
+        garde = [d for d in _declarations(m.group(2)) if d.strip() not in connues.get(m.group(1).strip(), ())]
+        return m.group(1) + "{" + ";".join(garde) + "}" if garde else ""
+    return re.sub(r"([^{}]+)\{([^{}]*)\}", regle, css)
+
+
+def _declarations(corps):
+    """Découpe sur « ; » sans couper les url(data:…;…)."""
+    return [d for d in re.split(r";(?![^(]*\))", corps) if d.strip()]
+
+
 def generer():
     terre = re.sub(r"/\*.*?\*/", "", (RACINE / "css/site.css").read_text(), flags=re.S)
-    calque = _calque(terre, convertir(terre))
+    calque = _couleurs_seules(_calque(terre, convertir(terre)), terre)
     calque += "\n.logo img{content:url(../logo-fleuve.svg)}.thsw i{background:#a6431f}.thsw i+i{background:#1b4f8a}circle[fill=\"#ffd08a\"]{fill:#f2b134}"
     calque += "\n#wcg stop:first-child,#wcg2 stop:first-child{stop-color:#2c6cb5}#wcg stop:last-child,#wcg2 stop:last-child{stop-color:#123661}\n"
     (RACINE / "css/theme-fleuve.css").write_text(

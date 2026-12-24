@@ -68,11 +68,10 @@ if(window.wcsPage)wcsPage(location.pathname);
 var sim=document.getElementById("sim");
 if(sim){
   var f=function(n){return n.toLocaleString("fr-FR").replace(/ | /g," ")},$s=function(q){return sim.querySelector(q)};
-  var auto=false;
   var calc=function(){
-    var cmd=$s('.ex[value="cmd"]');
     var p=$s('input[name="pk"]:checked'),act=$s('input[name="act"]:checked');
     var t=+p.dataset.p,L=[[ "Formule "+p.dataset.n,+p.dataset.p]],j=+p.dataset.j;
+    if(p.dataset.k==="boutique")L.push(["Commande en ligne",0]);
     sim.querySelectorAll(".ex:checked").forEach(function(c){if(+c.dataset.p){t+=+c.dataset.p;L.push([c.dataset.n,+c.dataset.p])}else L.push([c.dataset.n,0]);if(c.value==="resa")j+=3;if(c.value==="photos")j+=2});
     var pg=Math.max(0,parseInt(document.getElementById("s-pg").value)||0);
     var pp=+document.getElementById("s-pg").dataset.p||0;
@@ -83,16 +82,13 @@ if(sim){
     document.getElementById("s-dep").textContent=f(Math.round(t/2))+" FCFA";
     document.getElementById("s-del").textContent="environ "+j+" jours";
     document.getElementById("s-mo").hidden=!m;
-    var note=document.getElementById("s-note");note.hidden=!(cmd.checked&&auto);note.textContent="La commande en ligne demande la formule Boutique : nous l’avons choisie pour vous.";
     var d=document.getElementById("s-demo");d.hidden=!(act&&act.dataset.demo);if(act&&act.dataset.demo)d.href=act.dataset.demo;
     sim.querySelectorAll(".ft").forEach(function(l){l.classList.toggle("is-rec",!!act&&act.dataset.rec.split(",").indexOf(l.querySelector("input").value)>-1)});
     return {t:t,L:L,m:m,j:j,act:act,p:p};
   };
   sim.addEventListener("change",function(e){
     var x=e.target;
-    if(x.name==="act"){var rec=x.dataset.rec.split(",");sim.querySelectorAll(".ex").forEach(function(c){c.checked=rec.indexOf(c.value)>-1});$s('input[name="pk"][data-k="'+x.dataset.base+'"]').checked=true;auto=false}
-    if(x.name==="pk"){auto=false;if(x.dataset.n!=="Boutique")$s('.ex[value="cmd"]').checked=false}
-    if(x.value==="cmd"&&x.checked&&!$s('input[name="pk"][data-n="Boutique"]').checked){$s('input[name="pk"][data-n="Boutique"]').checked=true;auto=true}
+    if(x.name==="act"){var rec=x.dataset.rec.split(",");sim.querySelectorAll(".ex").forEach(function(c){c.checked=rec.indexOf(c.value)>-1});$s('input[name="pk"][data-k="'+x.dataset.base+'"]').checked=true}
     calc();
   });
   document.getElementById("s-pg").addEventListener("input",calc);
@@ -306,7 +302,7 @@ if(art&&!calme){barre=document.createElement("div");barre.className="lecture";ba
 if("IntersectionObserver" in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("paused",!e.isIntersecting)})},{rootMargin:"80px"});
   OBS.push(io);
-  document.querySelectorAll(".scene,.stage2,.obj,.marquee").forEach(function(el){io.observe(el)});
+  document.querySelectorAll(".scene,.obj,.marquee").forEach(function(el){io.observe(el)});
 }
 carrousel();
 };
@@ -449,6 +445,7 @@ affiche();
    Si quelque chose manque (vieux navigateur, coupure de réseau), le lien marche normalement. */
 if(top_&&window.fetch&&window.DOMParser&&history.pushState){(function(){
   var racine=document.querySelector(".top .logo").href,PG={},IM={},ici=location.pathname,tour=0,cle=String(Date.now()),pos={};
+  var LIENS="a:not(.logo)";
   var version=function(d){var x=d.querySelector('script[src*="js/site.js"]');return x?x.getAttribute("src").split("?")[1]:""},V0=version(document);
   /* Adresses fixes pour ce qui reste en place (le blog est dans un sous-dossier). */
   if(window.WCS_THF)window.WCS_THF=new URL(WCS_THF,location.href).href;
@@ -468,7 +465,7 @@ if(top_&&window.fetch&&window.DOMParser&&history.pushState){(function(){
   try{pos=JSON.parse(sessionStorage.getItem("wcs-pos")||"{}")}catch(x){}
   var saute=function(y){window.scrollTo({top:y,left:0,behavior:"instant"})};
   var actif=function(u){ // l'onglet touché s'allume tout de suite
-    top_.querySelectorAll("#nv a").forEach(function(a){var o=new URL(a.href,location.href).pathname===u.pathname;a.classList.toggle("on",o);if(o)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    top_.querySelectorAll(LIENS).forEach(function(a){var o=new URL(a.href,location.href).pathname===u.pathname;a.classList.toggle("on",o);if(o)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   };
   var pose=function(d,u,retour){
     var neuf=d.querySelector("main"),vieux=document.querySelector("main");
@@ -478,11 +475,9 @@ if(top_&&window.fetch&&window.DOMParser&&history.pushState){(function(){
     document.title=d.title;
     ['meta[name="description"]','link[rel="canonical"]'].forEach(function(q){var a=document.querySelector(q),b=d.querySelector(q);if(a&&b){var t=a.tagName==="META"?"content":"href";a.setAttribute(t,b.getAttribute(t))}});
     document.body.className=d.body.className;document.body.setAttribute("data-page",d.body.getAttribute("data-page")||"");
-    var A=top_.querySelectorAll("#nv a"),B=d.querySelectorAll("#nv a");
+    var A=top_.querySelectorAll(LIENS),B=d.querySelectorAll(".top "+LIENS);
     B.forEach(function(b,i){var a=A[i];if(!a)return;a.setAttribute("href",b.getAttribute("href"));a.className=b.className;if(b.hasAttribute("aria-current"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
     top_.querySelector(".logo").setAttribute("href",d.querySelector(".top .logo").getAttribute("href"));
-    var t1=top_.querySelector(".tl"),t2=d.querySelector(".top .tl");
-    if(t1&&t2)t1.setAttribute("href",t2.getAttribute("href"));else if(t1)t1.remove();else if(t2)top_.querySelector("#nv").before(document.importNode(t2,true));
     if(waBtn)waBtn.href=d.querySelector("a.wa").href;
     neuf=document.importNode(neuf,true);if(!calme&&!retour)neuf.classList.add("arrive");
     neuf.tabIndex=-1;vieux.replaceWith(neuf);
@@ -532,7 +527,7 @@ if(top_&&window.fetch&&window.DOMParser&&history.pushState){(function(){
   var co=navigator.connection||{};
   if(!co.saveData&&!/2g/.test(co.effectiveType||"")){
     var avance=function(){
-      var L=[].map.call(top_.querySelectorAll("#nv a"),function(a){return new URL(a.href)}).filter(function(u){return u.pathname!==location.pathname});
+      var L=[].map.call(top_.querySelectorAll(LIENS),function(a){return new URL(a.href)}).filter(function(u){return u.pathname!==location.pathname});
       var suite=function(){var u=L.shift();if(!u)return;
         cherche(u).then(function(h){ // les premières images aussi, pour qu'elles n'apparaissent pas en retard
           var d=new DOMParser().parseFromString(h,"text/html");

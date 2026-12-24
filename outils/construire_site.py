@@ -181,20 +181,20 @@ def date_fr(iso):
 def entete_menu(pre, actif):
     liens = []
     for cle, cible, libelle, icone in MENU:
+        if cle == "apropos":  # écrit une seule fois, à part (en haut sur téléphone, dans le menu sur ordinateur)
+            continue
         attrs = ' class="on" aria-current="page"' if cle == actif else ""
-        if cle == "apropos":
-            attrs = attrs.replace('class="on"', 'class="on d"') if attrs else ' class="d"'
         if cle == "contact":
             attrs = attrs.replace('class="on"', 'class="on k"') if attrs else ' class="k"'
         svg = f'<svg aria-hidden="true" viewBox="0 0 24 24">{icone}</svg>' if icone else ""
         liens.append(f'    <a href="{pre}{cible or "./"}"{attrs}>{svg}{libelle}</a>')
-    tl = "" if actif == "apropos" else f'  <a class="tl" href="{pre}a-propos.html">À propos</a>\n'
+    tl = f'  <a class="tl{" on" if actif == "apropos" else ""}" href="{pre}a-propos.html"{' aria-current="page"' if actif == "apropos" else ""}>À propos</a>\n'
     return f"""<header class="top"><div class="wrap">
   <a class="logo" href="{pre or "./"}" aria-label="WebCraftStudio – accueil"><img src="{pre}logo.svg?v={version_de("logo.svg")}" alt="" width="190" height="36"></a>
-{tl}  <nav id="nv" aria-label="Menu principal">
+  <nav id="nv" aria-label="Menu principal">
 {chr(10).join(liens)}
   </nav>
-  <button class="thsw" type="button" aria-label="Changer les couleurs du site (Terre cuite ou Fleuve)" title="Changer les couleurs"><i></i><i></i></button>
+{tl}  <button class="thsw" type="button" aria-label="Changer les couleurs du site (Terre cuite ou Fleuve)" title="Changer les couleurs"><i></i><i></i></button>
 </div></header>"""
 
 
@@ -206,7 +206,7 @@ def annonce():
 
 
 def pied(pre, msg_wa):
-    site = "".join(f'<a href="{pre}{c or "./"}">{"Réalisations" if k == "realisations" else l}</a>' for k, c, l, _ in MENU if k not in ("contact", "demos"))
+    site = "".join(f'<a href="{pre}{c or "./"}">{l}</a>' for k, c, l, _ in MENU if k not in ("contact", "demos"))
     site += f'<a href="{pre}comment-ca-marche.html">Comment ça marche</a><a href="{pre}conditions.html">Conditions</a>'
     demos = "".join(f'<a href="{pre}demo/{d}/">{n}</a>' for d, n in
                     [("restaurant", "Restaurant"), ("boutique", "Boutique"), ("salon", "Salon de coiffure"), ("hotel", "Hôtel et résidence"), ("ecole", "École et formation"), ("pharmacie", "Pharmacie"), ("immobilier", "Agence immobilière")])

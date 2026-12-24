@@ -1533,7 +1533,7 @@ $("#dv-pdf").addEventListener("click", function () {
 });
 
 /* ============ STATISTIQUES (fonction Supabase « statistiques ») ============ */
-var PAGES = {"/": "Accueil", "/tarifs.html": "Tarifs", "/demos.html": "Démos", "/contact.html": "Contact", "/blog.html": "Blog", "/realisations.html": "Réalisations", "/services.html": "Services", "/a-propos.html": "À propos",
+var PAGES = {"/": "Accueil", "/tarifs.html": "Tarifs", "/demos.html": "Démos", "/contact.html": "Contact", "/blog.html": "Blog", "/realisations.html": "Projets", "/services.html": "Services", "/a-propos.html": "À propos",
   "/demo/restaurant/": "Démo restaurant", "/demo/boutique/": "Démo boutique", "/demo/salon/": "Démo salon", "/demo/hotel/": "Démo hôtel",
   "/demo/ecole/": "Démo école", "/demo/pharmacie/": "Démo pharmacie", "/demo/immobilier/": "Démo immobilier"};
 var nomPage = function (p) { p = String(p).replace(/^\/WebCraft-Studio(?=\/|$)/i, "") || "/"; return PAGES[p] || PAGES[p + "/"] || (/^\/blog\//.test(p) ? "Article : " + p.replace(/^\/blog\/|\.html$/g, "").replace(/-/g, " ") : p); };
