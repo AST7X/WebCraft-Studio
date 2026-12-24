@@ -33,15 +33,14 @@ window.wcsCompter=compter;
 if(document.prerendering)document.addEventListener("prerenderingchange",function(){compter("vue")},{once:true});else compter("vue");
 
 /* ---------- Pages plus rapides ---------- */
-/* Dès que le doigt touche un lien (ou que la souris le survole), la page suivante est téléchargée :
-   au moment du clic, elle est déjà là. Chrome fait mieux encore grâce aux « speculationrules » de l'en-tête. */
+/* Démos : téléchargées dès que le doigt touche le lien. Chrome les prépare aussi grâce aux « speculationrules ». */
 (function(){
   var faits={},lk=document.createElement("link");
   if(!(lk.relList&&lk.relList.supports&&lk.relList.supports("prefetch")))return;
   var pre=function(e){
     var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
     var u;try{u=new URL(a.href,location.href)}catch(x){return}
-    if(u.origin!==location.origin||/\/admin\//.test(u.pathname)||u.pathname===location.pathname)return;
+    if(u.origin!==location.origin||/\/admin\//.test(u.pathname)||!/\/demo\//.test(u.pathname))return;
     var k=u.origin+u.pathname;if(faits[k])return;faits[k]=1;
     var l=document.createElement("link");l.rel="prefetch";l.href=k;document.head.appendChild(l);
   };
@@ -55,7 +54,14 @@ document.addEventListener("click",function(e){
   if(h.indexOf("wa.me/")>-1)compter("whatsapp");
   else if(/(^|\/)demo\/[a-z]+\/?/.test(h))compter("demo",new URL(a.href,location.href).pathname);
 },true);
+var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var OBS=[],barre=null,art=null; // à nettoyer quand on quitte la page
+
+/* ---------- Tout ce qui dépend du contenu affiché ---------- */
+/* Appelé au chargement, puis à chaque changement d'onglet (voir « Passage d'un onglet à l'autre »). */
+var page=function(){
 window.wcsWhere=document.body.getAttribute("data-page")||"site";
+window.wcsPay=window.wcsSimCalc=null;
 if(window.wcsPage)wcsPage(location.pathname);
 
 /* ---------- Simulateur de prix (tarifs) ---------- */
@@ -101,7 +107,7 @@ if(sim){
   var mini=document.getElementById("s-mini"),vis={main:false,sum:false};
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target===sim.querySelector(".sim-sum")?"sum":"main"]=e.isIntersecting});mini.classList.toggle("on",vis.main&&!vis.sum)});
-    io.observe(sim.querySelector(".sim-main"));io.observe(sim.querySelector(".sim-sum"));
+    OBS.push(io);io.observe(sim.querySelector(".sim-main"));io.observe(sim.querySelector(".sim-sum"));
   }
   mini.addEventListener("click",function(){sim.querySelector(".sim-sum").scrollIntoView({behavior:"smooth",block:"start"})});
   window.wcsSimCalc=calc;
@@ -263,7 +269,6 @@ document.querySelectorAll(".obj").forEach(function(o){
 /* ---------- Animations au défilement ---------- */
 /* Les blocs encore sous l'écran apparaissent en glissant quand on arrive dessus, les uns après les autres.
    Rien ne bouge si la personne a demandé « moins d'animations » sur son appareil. */
-var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!calme&&"IntersectionObserver" in window){
   var compte=function(el){ // les prix comptent jusqu'à leur valeur
     var t=el.firstChild;if(t&&t.nodeType===1&&t.hasAttribute("data-v"))t=t.firstChild;if(!t||t.nodeType!==3)return;
@@ -278,6 +283,7 @@ if(!calme&&"IntersectionObserver" in window){
     el.querySelectorAll(".price,.cnt").forEach(compte);
     setTimeout(function(){el.classList.remove("rv","in","zoom","left");el.style.removeProperty("--i")},800+(+el.style.getPropertyValue("--i")||0)*45);
   })},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  OBS.push(obs);
   var bas=window.innerHeight;
   [["main section.s h2,.faq>h2,.more-posts h2",""],
    [".grid>*,.steps li,.flow li,.faq details,.opts>label,.acts>label,.post,.case,.more-posts a,.pay2>*,.duo>*,.stats li,.shelf>*,.ft-g>*",""],
@@ -291,6 +297,20 @@ if(!calme&&"IntersectionObserver" in window){
   });
 }
 
+/* ---------- Articles : barre de lecture ---------- */
+art=document.querySelector(".p-article .art");
+if(art&&!calme){barre=document.createElement("div");barre.className="lecture";barre.setAttribute("aria-hidden","true");document.body.appendChild(barre)}
+
+/* ---------- Économie de batterie ---------- */
+/* Les animations hors de l'écran sont mises en pause. */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("paused",!e.isIntersecting)})},{rootMargin:"80px"});
+  OBS.push(io);
+  document.querySelectorAll(".scene,.stage2,.obj,.marquee").forEach(function(el){io.observe(el)});
+}
+carrousel();
+};
+
 /* ---------- Cartes : un reflet suit la souris ---------- */
 if(window.matchMedia&&matchMedia("(hover:hover)").matches){
   document.addEventListener("pointermove",function(e){
@@ -299,23 +319,15 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){
   },{passive:true});
 }
 
-/* ---------- En-tête : ombre quand on descend ; articles : barre de lecture ---------- */
-var top_=document.querySelector(".top"),art=document.querySelector(".p-article .art"),barre=null,prevu=false;
-if(art&&!calme){barre=document.createElement("div");barre.className="lecture";barre.setAttribute("aria-hidden","true");document.body.appendChild(barre)}
+/* ---------- En-tête : ombre quand on descend ---------- */
+var top_=document.querySelector(".top"),prevu=false;
 var defile=function(){
   prevu=false;
   if(top_)top_.classList.toggle("scrolled",window.scrollY>8);
-  if(barre){var r=art.getBoundingClientRect(),h=r.height-window.innerHeight;barre.style.transform="scaleX("+Math.max(0,Math.min(1,h>0?-r.top/h:1))+")"}
+  if(barre&&art){var r=art.getBoundingClientRect(),h=r.height-window.innerHeight;barre.style.transform="scaleX("+Math.max(0,Math.min(1,h>0?-r.top/h:1))+")"}
 };
 window.addEventListener("scroll",function(){if(!prevu){prevu=true;requestAnimationFrame(defile)}},{passive:true});
-defile();
 
-/* ---------- Économie de batterie ---------- */
-/* Les animations hors de l'écran sont mises en pause. */
-if("IntersectionObserver" in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("paused",!e.isIntersecting)})},{rootMargin:"80px"});
-  document.querySelectorAll(".scene,.stage2,.obj,.marquee").forEach(function(el){io.observe(el)});
-}
 /* L'intro (accueil, première visite) est retirée de la page une fois terminée. */
 var intro=document.getElementById("intro");
 if(intro){
@@ -386,24 +398,24 @@ var applique=function(D){
     }
   }
 };
-var CACHE="wcs-reglages";
-try{var dej=sessionStorage.getItem(CACHE);if(dej)applique(JSON.parse(dej))}catch(x){}
+var CACHE="wcs-reglages",RD=null;
+try{RD=JSON.parse(sessionStorage.getItem(CACHE)||"null")}catch(x){}
+var affiche=function(){page();if(RD)try{applique(RD)}catch(x){}defile()};
 if(window.fetch&&document.querySelector("[data-v],[data-vp],#faq-l,main")){
   fetch(SB_URL+"/rest/v1/contenu?select=cle,valeur&cle=in.(reglages,faq,avis)",{headers:{apikey:SB_CLE,Authorization:"Bearer "+SB_CLE}})
     .then(function(r){if(!r.ok)throw r;return r.json()})
     .then(function(rows){
       var D={};rows.forEach(function(r){D[r.cle]=r.valeur});
       try{sessionStorage.setItem(CACHE,JSON.stringify(D))}catch(x){}
-      applique(D);
+      RD=D;applique(D);
       setTimeout(function(){applique(D)},800); // après l'animation des prix qui comptent
     })
     .catch(function(){});
 }
-})();
 
 /* Page Démos : on passe d'une démo à l'autre en glissant, avec les flèches, les onglets ou le clavier.
    L'adresse garde la démo affichée (#demo-pharmacie), pour pouvoir envoyer le lien. */
-(function(){
+var carrousel=function(){
   var c=document.querySelector("[data-carou]");if(!c)return;
   var tr=c.querySelector(".c-track"),S=[].slice.call(tr.children),T=[].slice.call(c.querySelectorAll(".c-tabs button")),D=[].slice.call(c.querySelectorAll(".c-dots i")),
       pv=c.querySelector(".c-prev"),nx=c.querySelector(".c-next"),cur=-1;
@@ -418,7 +430,7 @@ if(window.fetch&&document.querySelector("[data-v],[data-vp],#faq-l,main")){
     T.forEach(function(b,k){b.setAttribute("aria-selected",k===i?"true":"false")});D.forEach(function(d,k){d.classList.toggle("on",k===i)});
     pv.disabled=i===0;nx.disabled=i===S.length-1;
     var t=T[i];if(t&&t.scrollIntoView&&c.getBoundingClientRect().top<innerHeight)t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.offsetWidth/2+t.offsetWidth/2,behavior:"smooth"});
-    try{history.replaceState(null,"","#"+S[i].id)}catch(x){}};
+    try{history.replaceState(history.state,"","#"+S[i].id)}catch(x){}};
   var ici=function(){var x=tr.scrollLeft,w=tr.clientWidth;return Math.round(x/(w+parseFloat(getComputedStyle(tr).columnGap||18)))};
   var att;tr.addEventListener("scroll",function(){clearTimeout(att);att=setTimeout(function(){if(Date.now()<bloque)return;maj(Math.max(0,Math.min(S.length-1,ici())))},60)},{passive:true});
   pv.addEventListener("click",function(){va(cur-1)});nx.addEventListener("click",function(){va(cur+1)});
@@ -426,7 +438,111 @@ if(window.fetch&&document.querySelector("[data-v],[data-vp],#faq-l,main")){
   tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();va(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();va(cur-1)}});
   var h=location.hash.slice(1),d=S.map(function(s){return s.id}).indexOf(h);
   maj(0);if(d>0){cur=-1;requestAnimationFrame(function(){va(d,false);maj(d)})}
-  addEventListener("resize",function(){va(cur,false)});
+  var rz=function(){if(!c.isConnected)return removeEventListener("resize",rz);va(cur,false)};addEventListener("resize",rz);
+};
+
+affiche();
+
+/* ---------- Passage d'un onglet à l'autre ---------- */
+/* L'en-tête et le menu restent en place : seul le contenu change, sans recharger la page.
+   Les pages du menu sont téléchargées à l'avance, donc l'onglet s'ouvre tout de suite.
+   Si quelque chose manque (vieux navigateur, coupure de réseau), le lien marche normalement. */
+if(top_&&window.fetch&&window.DOMParser&&history.pushState){(function(){
+  var racine=document.querySelector(".top .logo").href,PG={},IM={},ici=location.pathname,tour=0,cle=String(Date.now()),pos={};
+  var version=function(d){var x=d.querySelector('script[src*="js/site.js"]');return x?x.getAttribute("src").split("?")[1]:""},V0=version(document);
+  /* Adresses fixes pour ce qui reste en place (le blog est dans un sous-dossier). */
+  if(window.WCS_THF)window.WCS_THF=new URL(WCS_THF,location.href).href;
+  var lg=top_.querySelector(".logo img");if(lg)lg.src=lg.src;
+  var interne=function(a){
+    if(!a||a.target==="_blank"||a.hasAttribute("download"))return null;
+    var u;try{u=new URL(a.href,location.href)}catch(x){return null}
+    if(u.href.indexOf(racine)!==0)return null;
+    return /^(blog\/)?([a-z0-9-]+\.html)?$/.test(u.pathname.slice(new URL(racine).pathname.length))?u:null;
+  };
+  var cherche=function(u){
+    var k=u.pathname;
+    if(!PG[k])PG[k]=fetch(u.origin+k).then(function(r){if(!r.ok)throw r;return r.text()}).catch(function(x){delete PG[k];throw x});
+    return PG[k];
+  };
+  var note=function(){pos[cle]=window.scrollY;try{sessionStorage.setItem("wcs-pos",JSON.stringify(pos))}catch(x){}};
+  try{pos=JSON.parse(sessionStorage.getItem("wcs-pos")||"{}")}catch(x){}
+  var saute=function(y){window.scrollTo({top:y,left:0,behavior:"instant"})};
+  var actif=function(u){ // l'onglet touché s'allume tout de suite
+    top_.querySelectorAll("#nv a").forEach(function(a){var o=new URL(a.href,location.href).pathname===u.pathname;a.classList.toggle("on",o);if(o)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  };
+  var pose=function(d,u,retour){
+    var neuf=d.querySelector("main"),vieux=document.querySelector("main");
+    OBS.forEach(function(o){o.disconnect()});OBS=[];if(barre){barre.remove();barre=null}
+    var it=document.getElementById("intro");if(it)it.remove();
+    document.documentElement.classList.add("deja");
+    document.title=d.title;
+    ['meta[name="description"]','link[rel="canonical"]'].forEach(function(q){var a=document.querySelector(q),b=d.querySelector(q);if(a&&b){var t=a.tagName==="META"?"content":"href";a.setAttribute(t,b.getAttribute(t))}});
+    document.body.className=d.body.className;document.body.setAttribute("data-page",d.body.getAttribute("data-page")||"");
+    var A=top_.querySelectorAll("#nv a"),B=d.querySelectorAll("#nv a");
+    B.forEach(function(b,i){var a=A[i];if(!a)return;a.setAttribute("href",b.getAttribute("href"));a.className=b.className;if(b.hasAttribute("aria-current"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    top_.querySelector(".logo").setAttribute("href",d.querySelector(".top .logo").getAttribute("href"));
+    var t1=top_.querySelector(".tl"),t2=d.querySelector(".top .tl");
+    if(t1&&t2)t1.setAttribute("href",t2.getAttribute("href"));else if(t1)t1.remove();else if(t2)top_.querySelector("#nv").before(document.importNode(t2,true));
+    if(waBtn)waBtn.href=d.querySelector("a.wa").href;
+    neuf=document.importNode(neuf,true);if(!calme&&!retour)neuf.classList.add("arrive");
+    neuf.tabIndex=-1;vieux.replaceWith(neuf);
+    document.querySelector(".ft").replaceWith(document.importNode(d.querySelector(".ft"),true));
+    /* La position d'abord : les animations au défilement regardent ce qui est visible. */
+    var cible=!retour&&u.hash.length>1&&document.getElementById(decodeURIComponent(u.hash.slice(1)));
+    if(!cible)saute(retour?pos[cle]||0:0);
+    neuf.focus({preventScroll:true});
+    var y=window.scrollY;affiche();if(!cible)saute(retour?pos[cle]||0:y); // les vignettes ont pu décaler la page
+    if(cible)cible.scrollIntoView({behavior:"instant",block:"start"});
+  };
+  var va=function(u,retour){
+    var n=++tour,lent=setTimeout(function(){document.documentElement.classList.add("charge")},150);
+    var fin=function(){clearTimeout(lent);if(n===tour)document.documentElement.classList.remove("charge")};
+    if(!retour)actif(u);
+    cherche(u).then(function(h){
+      fin();if(n!==tour)return;
+      var d=new DOMParser().parseFromString(h,"text/html");
+      if(!d.querySelector("main")||version(d)!==V0)throw 0; // le site a été mis à jour : vrai chargement
+      if(!retour){note();cle=String(Date.now());history.pushState({k:cle},"",u.href)}
+      ici=u.pathname;pose(d,u,retour);compter("vue");
+    }).catch(function(){fin();if(n===tour){if(retour)location.reload();else location.href=u.href}});
+  };
+  document.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest("a[href]"),u=interne(a);if(!u)return;
+    if(u.pathname===location.pathname){
+      if(u.hash||u.search!==location.search)return;
+      e.preventDefault();tour++;document.documentElement.classList.remove("charge");actif(u);window.scrollTo({top:0,behavior:calme?"auto":"smooth"});return; // onglet déjà ouvert : on remonte
+    }
+    e.preventDefault();va(u,false);
+  });
+  /* Retour et avance du navigateur : on retrouve la page là où on l'avait laissée. */
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  addEventListener("popstate",function(){
+    var k=history.state&&history.state.k;
+    if(location.pathname===ici){if(k){tour++;cle=k;saute(pos[k]||0)}return}
+    cle=k||cle;va(new URL(location.href),true);
+  });
+  var att;addEventListener("scroll",function(){clearTimeout(att);var k=cle;att=setTimeout(function(){if(k===cle)note()},120)},{passive:true});
+  addEventListener("pagehide",note);
+  if(history.state&&history.state.k){cle=history.state.k;var y0=pos[cle];if(y0){saute(y0);addEventListener("load",function(){if(Math.abs(window.scrollY-y0)>4&&window.scrollY<4)saute(y0)})}}
+  else history.replaceState({k:cle},"");
+  /* À l'avance : dès qu'on touche un lien, et toutes les pages du menu une fois la page prête. */
+  ["touchstart","pointerdown","mouseover"].forEach(function(t){document.addEventListener(t,function(e){
+    var u=interne(e.target.closest&&e.target.closest("a[href]"));if(u&&u.pathname!==location.pathname)cherche(u).catch(function(){})},{passive:true})});
+  var co=navigator.connection||{};
+  if(!co.saveData&&!/2g/.test(co.effectiveType||"")){
+    var avance=function(){
+      var L=[].map.call(top_.querySelectorAll("#nv a"),function(a){return new URL(a.href)}).filter(function(u){return u.pathname!==location.pathname});
+      var suite=function(){var u=L.shift();if(!u)return;
+        cherche(u).then(function(h){ // les premières images aussi, pour qu'elles n'apparaissent pas en retard
+          var d=new DOMParser().parseFromString(h,"text/html");
+          [].slice.call(d.querySelectorAll("main img"),0,2).forEach(function(i){var s=new URL(i.getAttribute("src"),u.href).href;if(!IM[s]){IM[s]=new Image();IM[s].src=s}});
+        }).catch(function(){}).then(suite)};
+      suite();
+    };
+    if(document.readyState==="complete")setTimeout(avance,400);else addEventListener("load",function(){setTimeout(avance,400)});
+  }
+})()}
 })();
 
 /* ---------- Deux thèmes : Terre cuite (par défaut) ou Fleuve, au choix du visiteur ---------- */

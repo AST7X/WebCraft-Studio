@@ -261,7 +261,7 @@ def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra="", inde
 <link rel="stylesheet" href="{pre}css/site.css?v={version_de("css/site.css")}">
 <script>window.WCS_THF="{pre}css/theme-fleuve.css?v={version_de("css/theme-fleuve.css")}";try{{if(localStorage.getItem("wcs-theme")==="fleuve")document.write('<link id="thf" rel="stylesheet" href="'+WCS_THF+'">')}}catch(e){{}}</script>
 <script>try{{if(sessionStorage.getItem("wcs-vu"))document.documentElement.classList.add("deja");sessionStorage.setItem("wcs-vu","1")}}catch(e){{}}</script>
-<script type="speculationrules">{{"prefetch":[{{"where":{{"selector_matches":"#nv a[href]:not([aria-current])"}},"eagerness":"eager"}}],"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/*/admin/*"}}}},{{"not":{{"selector_matches":"[target=_blank],[download]"}}}}]}},"eagerness":"moderate"}}]}}</script>
+<script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*/demo/*"}},{{"not":{{"selector_matches":"[target=_blank],[download]"}}}}]}},"eagerness":"moderate"}}]}}</script>
 </head>"""
 
 

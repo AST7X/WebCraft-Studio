@@ -545,15 +545,13 @@ html .rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bez
 :root{--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.65,0,.35,1)}
 ::selection{background:#e3ccc4;color:var(--ink)}
 
-/* Passage d'une page à l'autre en fondu (navigateurs récents, sinon rien ne change) */
-@view-transition{navigation:auto}
-.top{view-transition-name:entete}
-#nv{view-transition-name:menu}
-.wa{view-transition-name:wa}
-::view-transition-old(root){animation:vt-out .12s ease both}
-::view-transition-new(root){animation:vt-in .2s ease-out both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0}}
+/* Passage d'un onglet à l'autre : l'en-tête et le menu ne bougent pas, le contenu arrive en fondu (js/site.js) */
+main:focus{outline:none}
+main.arrive{animation:arrive .18s ease-out}
+@keyframes arrive{from{opacity:0}}
+#nv a,.btn,.top a,.thsw{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html.charge::before{content:"";position:fixed;z-index:999;left:0;top:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;animation:charge 6s cubic-bezier(.1,.7,.3,1) both}
+@keyframes charge{from{transform:scaleX(.05)}to{transform:scaleX(.92)}}
 /* Le titre de l'accueil n'arrive mot par mot qu'à la première page de la visite : ensuite, tout s'affiche tout de suite. */
 .deja .split .w>span,.deja .hero-t>*,.deja .hero .scene{animation:none!important;transform:none;opacity:1}
 .deja .hero h1 em::after{animation:none!important;transform:none}
@@ -673,7 +671,6 @@ details[open]::details-content{block-size:auto}
 
 /* ---------- Mouvement réduit : tout reste immobile ---------- */
 @media (prefers-reduced-motion:reduce){
-  @view-transition{navigation:none}
   .split .w>span{transform:none;animation:none}
   .hero h1 em::after{transform:none;animation:none}
   .hero-t>*,.hero .scene{animation:none}
