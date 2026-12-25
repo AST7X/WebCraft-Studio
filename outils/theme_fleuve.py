@@ -104,7 +104,7 @@ def _declarations(corps):
 def generer():
     terre = re.sub(r"/\*.*?\*/", "", (RACINE / "css/site.css").read_text(), flags=re.S)
     calque = _couleurs_seules(_calque(terre, convertir(terre)), terre)
-    calque += "\n.logo img{content:url(../logo-fleuve.svg)}.thsw i{background:#a6431f}.thsw i+i{background:#1b4f8a}circle[fill=\"#ffd08a\"]{fill:#f2b134}"
+    calque += "\n.logo img{content:url(../logo-fleuve.svg)}.thsw{background:linear-gradient(90deg,#a6431f 50%,#1b4f8a 50%)}.thsw i{transform:translateX(22px)}.thsw:active i{transform:translateX(12px)}.thsw i::after{background:#1b4f8a}circle[fill=\"#ffd08a\"]{fill:#f2b134}"
     calque += "\n#wcg stop:first-child,#wcg2 stop:first-child{stop-color:#2c6cb5}#wcg stop:last-child,#wcg2 stop:last-child{stop-color:#123661}\n"
     (RACINE / "css/theme-fleuve.css").write_text(
         "/* Thème « Fleuve » : généré par outils/theme_fleuve.py à partir de css/site.css. Ne pas modifier à la main. */\n" + calque)

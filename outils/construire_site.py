@@ -196,7 +196,7 @@ def entete_menu(pre, actif):
   <nav id="nv" aria-label="Menu principal">
 {chr(10).join(liens)}
   </nav>
-{tl}  <button class="thsw" type="button" aria-label="Changer les couleurs du site (Terre cuite ou Fleuve)" title="Changer les couleurs"><i></i><i></i></button>
+{tl}  <button class="thsw" type="button" aria-label="Changer les couleurs du site (Terre cuite ou Fleuve)" title="Changer les couleurs"><i></i></button>
 </div></header>"""
 
 

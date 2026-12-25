@@ -57,6 +57,26 @@ document.addEventListener("click",function(e){
 var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var OBS=[],barre=null,art=null; // à nettoyer quand on quitte la page
 
+/* ---------- Pastille décalée (menu et onglets) ---------- */
+/* La pastille suit l'onglet allumé : le bord de devant part vite, celui de derrière le rattrape. */
+var pastille=function(zone,parent,actif){
+  if(!window.MutationObserver||!window.ResizeObserver)return [];
+  var p=document.createElement("span"),avant=null,la=false;p.className="pst net";p.setAttribute("aria-hidden","true");p.style.opacity=0;parent.appendChild(p);zone.classList.add("pa");
+  var place=function(net){
+    var a=zone.querySelector(actif),o=p.offsetParent;
+    if(!a||!o||a.offsetParent!==o||a.matches("#nv .k")&&window.innerWidth>860){p.style.opacity=0;la=false;return}
+    var x=a.offsetLeft,d=o.clientWidth-x-a.offsetWidth;
+    if(net===true||!la)p.classList.add("net");else if(x===avant)return;else p.classList.remove("net");
+    p.classList.toggle("arr",x<avant);avant=x;la=true;
+    p.style.left=x+"px";p.style.right=d+"px";p.style.opacity=1;
+  };
+  var m=new MutationObserver(function(){place()});m.observe(zone,{subtree:true,attributes:true,attributeFilter:["class","aria-selected"]});
+  /* Seulement si la largeur change : l'en-tête change de hauteur en défilant, ça ne doit pas couper le glissement. */
+  var w0=0,z=new ResizeObserver(function(){if(zone.clientWidth!==w0){w0=zone.clientWidth;place(true)}});z.observe(zone);
+  if(document.fonts&&document.fonts.status!=="loaded")document.fonts.ready.then(function(){place(true)});
+  place(true);return [m,z];
+};
+
 /* ---------- Tout ce qui dépend du contenu affiché ---------- */
 /* Appelé au chargement, puis à chaque changement d'onglet (voir « Passage d'un onglet à l'autre »). */
 var page=function(){
@@ -91,7 +111,15 @@ if(sim){
     if(x.name==="act"){var rec=x.dataset.rec.split(",");sim.querySelectorAll(".ex").forEach(function(c){c.checked=rec.indexOf(c.value)>-1});$s('input[name="pk"][data-k="'+x.dataset.base+'"]').checked=true}
     calc();
   });
-  document.getElementById("s-pg").addEventListener("input",calc);
+  var pgI=document.getElementById("s-pg"),pgB=document.getElementById("s-pgb"),pgV=0,pgT=0,pgR;
+  var bulle=function(){
+    var v=+pgI.value,m=+pgI.max,k=v/m,t=Date.now(),vit=(v-pgV)/Math.max(16,t-pgT)*1000; // pages par seconde
+    pgB.textContent=v;pgB.style.setProperty("--v",k);pgI.style.setProperty("--p",(k*100)+"%");
+    if(v!==pgV&&!calme){pgB.classList.add("vite");pgB.style.setProperty("--r",Math.max(-24,Math.min(24,-vit*.9))+"deg");clearTimeout(pgR);pgR=setTimeout(function(){pgB.classList.remove("vite");pgB.style.setProperty("--r","0deg")},90)}
+    pgV=v;pgT=t;
+  };
+  pgI.addEventListener("input",function(){bulle();calc()});bulle();
+  pgI.addEventListener("pointerdown",function(){pgI.parentNode.classList.add("doigt")});pgI.addEventListener("keydown",function(){pgI.parentNode.classList.remove("doigt")});
   document.getElementById("s-go").addEventListener("click",function(){
     var r=calc();
     var msg="Bonjour WebCraftStudio,\n\nJ’ai utilisé le simulateur de prix"+(r.act?" pour mon activité : "+r.act.dataset.n:"")+".\n\n"+r.L.map(function(x){return "• "+x[0]+(x[1]?" : "+f(x[1])+" FCFA":" (incluse)")}).join("\n")+(r.m?"\n• Maintenance : "+f(+document.getElementById("s-mt").dataset.p)+" FCFA par mois":"")+"\n\nTotal estimé : "+f(r.t)+" FCFA\nAcompte (50 %) : "+f(Math.round(r.t/2))+" FCFA\nDélai estimé : environ "+r.j+" jours\n\nPouvez-vous me confirmer le devis ?";
@@ -142,6 +170,8 @@ if(rq)rq.addEventListener("submit",function(e){
     var b=this;
     try{navigator.clipboard.writeText(t).then(function(){b.textContent="Copié ✓"},function(){ta.select()})}catch(x){ta.select()}
   };
+  var bq=rq.querySelector("button[type=submit],button:not([type])");
+  if(bq&&!bq.classList.contains("fait")){var tq=bq.textContent;bq.classList.add("fait");bq.textContent="Message prêt ✓";setTimeout(function(){bq.classList.remove("fait");bq.textContent=tq},2600)}
   try{p.scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}
   try{a.click()}catch(x){}
 });
@@ -184,9 +214,10 @@ if(pay){
       d.innerHTML="<b>"+(ok?"Merci, c’est noté ✓":"Envoyez-nous la confirmation sur WhatsApp")+"</b><p>"+(ok?"Nous vérifions la réception de votre paiement et nous vous confirmons sur WhatsApp. Pour aller plus vite, envoyez-nous aussi la capture du SMS de confirmation.":"Votre déclaration n’a pas pu être enregistrée (connexion ?). Envoyez-nous le message ci-dessous, avec la capture du SMS de confirmation.")+'</p><div class="row"><a class="btn" target="_blank" rel="noopener">Envoyer la confirmation sur WhatsApp</a></div>';
       d.querySelector("a").href=WA+encodeURIComponent(msg);f.replaceWith(d);compter("paiement");
     };
-    btn.disabled=true;btn.textContent="Envoi…";
+    btn.disabled=true;btn.setAttribute("aria-label","Envoi en cours");var hb=btn.offsetHeight; // le bouton devient sa barre d'envoi
+    btn.style.width=btn.offsetWidth+"px";btn.style.height=hb+"px";btn.offsetWidth;btn.classList.add("enb");btn.style.height="14px";btn.style.marginBlock=(hb-14)/2+"px"; // même place prise : rien ne bouge autour
     fetch(SB_URL+"/rest/v1/paiements",{method:"POST",headers:{apikey:SB_CLE,Authorization:"Bearer "+SB_CLE,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(c)})
-      .then(function(r){fini(r.ok)},function(){fini(false)});
+      .then(function(r){if(!r.ok)return fini(false);btn.classList.add("fait");btn.style.height=hb+"px";btn.style.marginBlock="0px";btn.textContent="Enregistré ✓";setTimeout(function(){fini(true)},calme?0:900)},function(){fini(false)});
   });
 }
 
@@ -204,6 +235,15 @@ if(met){
   /* Les captures des autres métiers se chargent quand on approche : elles sont là au moment du choix. */
   if("IntersectionObserver" in window){var oM=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;oM.disconnect();met.querySelectorAll("img").forEach(function(im){im.loading="eager"})},{rootMargin:"300px"});OBS.push(oM);oM.observe(met)}
 }
+
+/* ---------- Captures : reflet pendant le chargement, puis l'image se découvre ---------- */
+document.querySelectorAll(".mp img,.phone img,.eqp img,.astd img").forEach(function(im){
+  if(im.complete&&im.naturalWidth)return;
+  im.classList.add("sq");
+  im.addEventListener("load",function(){im.classList.remove("sq");if(calme||!im.offsetParent)return;im.classList.add("dcv");im.addEventListener("animationend",function(){im.classList.remove("dcv")},{once:true})},{once:true});
+  im.addEventListener("error",function(){im.classList.remove("sq")},{once:true});
+});
+document.querySelectorAll(".mtabs,.c-tabs").forEach(function(l){OBS=OBS.concat(pastille(l,l,"[aria-selected=true]"))});
 
 /* ---------- Vignettes animées des en-têtes de page ---------- */
 /* Chaque page a sa petite interface (voir css/site.css, « Vignettes animées »). */
@@ -317,6 +357,19 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){
   },{passive:true});
 }
 
+/* ---------- Ordinateur : les boutons sont légèrement aimantés par la souris ---------- */
+if(!calme&&window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  var aim=null,lache=function(){if(aim){aim.classList.remove("aim");aim.style.translate="";aim=null}};
+  document.addEventListener("pointermove",function(e){
+    var b=e.target.closest&&e.target.closest(".btn");if(b!==aim)lache();if(!b||b.disabled)return;
+    if(!aim){aim=b;b.classList.add("aim")}
+    var r=b.getBoundingClientRect(),t=(b.style.translate||"0px 0px").split(" ");
+    var x=e.clientX-(r.left-(parseFloat(t[0])||0))-r.width/2,y=e.clientY-(r.top-(parseFloat(t[1])||0))-r.height/2;
+    b.style.translate=Math.max(-9,Math.min(9,x*.1)).toFixed(1)+"px "+Math.max(-6,Math.min(6,y*.22)).toFixed(1)+"px";
+  },{passive:true});
+  document.addEventListener("pointerleave",lache);
+}
+
 /* ---------- En-tête : ombre quand on descend ---------- */
 var top_=document.querySelector(".top"),prevu=false;
 var defile=function(){
@@ -324,6 +377,7 @@ var defile=function(){
   if(top_)top_.classList.toggle("scrolled",window.scrollY>8);
   if(barre&&art){var r=art.getBoundingClientRect(),h=r.height-window.innerHeight;barre.style.transform="scaleX("+Math.max(0,Math.min(1,h>0?-r.top/h:1))+")"}
 };
+if(top_)pastille(top_,document.getElementById("nv"),"#nv a.on,.tl.on");
 window.addEventListener("scroll",function(){if(!prevu){prevu=true;requestAnimationFrame(defile)}},{passive:true});
 
 /* L'intro (accueil, première visite) est retirée de la page une fois terminée. */

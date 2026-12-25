@@ -60,6 +60,8 @@ body{
 .astpic{background:radial-gradient(circle at 70% 20%,#e7eaee,#d5dbe2 60%,#c8d0d8)}
 .astd{box-shadow:0 30px 60px -30px rgba(11,26,43,.6)}
 .astm{border:5px solid #0b1a2b;box-shadow:0 24px 44px -20px rgba(11,26,43,.7)}
-.thsw i{background:#1b4f8a}
-.logo img{content:url(../logo-fleuve.svg)}.thsw i{background:#a6431f}.thsw i+i{background:#1b4f8a}circle[fill="#ffd08a"]{fill:#f2b134}
+.thsw{background:linear-gradient(90deg,#1b4f8a 50%,#1b4f8a 50%)}
+.thsw i::after{background:#1b4f8a}
+img.sq{background:linear-gradient(100deg,#0000 35%,rgba(255,255,255,.35) 50%,#0000 65%) 100% 0/300% 100% rgba(108,122,137,.35)}
+.logo img{content:url(../logo-fleuve.svg)}.thsw{background:linear-gradient(90deg,#a6431f 50%,#1b4f8a 50%)}.thsw i{transform:translateX(22px)}.thsw:active i{transform:translateX(12px)}.thsw i::after{background:#1b4f8a}circle[fill="#ffd08a"]{fill:#f2b134}
 #wcg stop:first-child,#wcg2 stop:first-child{stop-color:#2c6cb5}#wcg stop:last-child,#wcg2 stop:last-child{stop-color:#123661}
