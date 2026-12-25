@@ -27,9 +27,10 @@ def qr(adresse):
     try:
         import segno
     except ImportError:
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "segno"], check=True, env={**os.environ, "PIP_BREAK_SYSTEM_PACKAGES": "1"})
-        import importlib
-        importlib.invalidate_caches()
+        # Rangé dans un dossier à part, ajouté tout de suite au chemin de Python (l'installation normale n'est pas vue avant un redémarrage).
+        dossier = os.path.join(tempfile.gettempdir(), "plaquette-modules")
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", dossier, "segno"], check=True)
+        sys.path.insert(0, dossier)
         import segno
     return segno.make(adresse, error="m", micro=False).svg_inline(border=0, dark="#2a1b14", omitsize=True)
 
