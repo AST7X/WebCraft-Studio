@@ -383,10 +383,10 @@ body.swap main{animation:swap .45s ease}
 {const T=["quartier","para","garde"];let t=new URLSearchParams(location.search).get("theme");try{if(!T.includes(t))t=localStorage.getItem("wcs-pharmacie-theme")}catch(e){}if(T.includes(t))document.documentElement.dataset.style=t}
 </script>
 <script src="../perso.js"></script>
-<link rel="stylesheet" href="../vitrine.css"><script src="../vitrine.js"></script>
+<link rel="stylesheet" href="../vitrine.css?v=5"><link rel="stylesheet" href="../atelier.css?v=1"><script src="../vitrine.js?v=5"></script>
 </head>
 <body>
-<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Pharmacie du Fleuve</span> est imaginaire<span class="lg"> : nom, produits, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">← Quitter l’exemple</a></div></div>
+<div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Pharmacie du Fleuve</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">Quitter</a></div></div>
 
 <header class="top" id="top"><div class="in">
   <a class="brand" href="#accueil" data-t="brand">Pharmacie <span>du Fleuve</span></a>
@@ -498,7 +498,7 @@ body.swap main{animation:swap .45s ease}
 <section class="pitch band" id="exemple"><div class="in">
   <div>
     <span class="tag" style="background:var(--on-hi);color:var(--hi)">Ceci est un exemple</span>
-    <h2 style="margin-top:12px">Vous avez une pharmacie ? Ce site peut être <em>le vôtre.</em></h2>
+    <h2 style="margin-top:12px">Vous avez une pharmacie&nbsp;? Ce site peut être <em>le vôtre.</em></h2>
     <p><span data-t="name">Pharmacie du Fleuve</span> n’existe pas : c’est un exemple créé par WebCraftStudio. Nous faisons le même site avec votre nom, vos horaires, vos semaines de garde et vos produits. Vos clients vous envoient leurs ordonnances et leurs commandes sur <b>votre</b> WhatsApp, et vous trouvent sur Google quand ils cherchent une pharmacie ouverte.</p>
     <div class="prices">
       <div><span>Site vitrine : horaires, garde, adresse, bouton WhatsApp</span><b data-prix="vitrine">75 000 FCFA</b></div>
@@ -811,7 +811,7 @@ function monte(slot){const c=$("cart")||$("cartTpl").content.firstElementChild.c
     $$("[data-t=name]",c).forEach(e=>e.textContent=S.name)}
   $$("[name=mode]",c).forEach(r=>r.checked=+r.value===mode);
   calc()}
-const large=matchMedia("(min-width:981px)");
+const large={matches:false,addEventListener(){}}; /* le panier est toujours dans le tiroir : la vitrine prend toute la largeur */
 const place=()=>monte(large.matches?$("home"):$("cartSlot"));
 large.addEventListener("change",()=>{if(large.matches&&$("cartDlg").open)$("cartDlg").close();place()});
 const ouvrePan=()=>{monte($("cartSlot"));ouvre("cartDlg")};

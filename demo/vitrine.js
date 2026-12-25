@@ -174,7 +174,9 @@ function dessine(){if(!SC[D]||!bg)return;var k=style();if(k===dernier)return;der
 function virgule(){var e=document.querySelector(".hero .eye");if(e&&e.textContent.indexOf(" · ")>=0)e.textContent=e.textContent.split(" · ").join(", ")}
 /* Les émojis servant d'icônes décoratives sont masqués : ils font « modèle tout fait ». */
 var EMO=/^[\s\u200d\ufe0f]*(\p{Extended_Pictographic}[\s\u200d\ufe0f]*)+$/u;
-function sansEmoji(){document.querySelectorAll('main [aria-hidden="true"]:not(svg):not(.vit-bg),main .ic,main .ico').forEach(function(e){if(!e.children.length&&e.offsetHeight>0&&e.offsetHeight<=56&&EMO.test(e.textContent))e.style.display="none"})}
+/* Jamais de « ? », « ! », « : » ou « » » seuls au début d'une ligne */
+function insecables(){var m=document.querySelector("main");if(!m)return;var w=document.createTreeWalker(m,4),n;while(n=w.nextNode()){if(/[\w\u00C0-\u017F).] [?!:;»]|« /.test(n.data))n.data=n.data.replace(/ ([?!:;»])/g,"\u00a0$1").replace(/« /g,"«\u00a0")}}
+function sansEmoji(){insecables();document.querySelectorAll('main [aria-hidden="true"]:not(svg):not(.vit-bg),main .ic,main .ico').forEach(function(e){if(!e.children.length&&e.offsetHeight>0&&e.offsetHeight<=56&&EMO.test(e.textContent))e.style.display="none"})}
 function hauteur(){var t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}
 function init(){var h=document.querySelector(".hero");if(!h||!SC[D]){document.documentElement.classList.remove("vit","vit-haut","vit-over","vit-split");return}
   bg=document.createElement("div");bg.className="vit-bg";h.insertBefore(bg,h.firstChild);
@@ -183,6 +185,6 @@ function init(){var h=document.querySelector(".hero");if(!h||!SC[D]){document.do
   new MutationObserver(dessine).observe(document.documentElement,{attributes:true,attributeFilter:["data-style"]});
   addEventListener("resize",hauteur);
   var tk=0;
-  addEventListener("scroll",function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;document.documentElement.classList.toggle("vit-haut",scrollY<8)})},{passive:true})}
+  addEventListener("scroll",function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;document.documentElement.classList.toggle("vit-haut",scrollY<8);document.documentElement.classList.toggle("vit-bas",scrollY>innerHeight*.6)})},{passive:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
