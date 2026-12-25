@@ -14,7 +14,7 @@ html.vit .ex .thb i b{box-shadow:0 0 0 1.5px #1d1b19}
 html.vit .ex .exq{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}
 html.vit .ex .exq:hover,html.vit .ex .thb:hover{text-decoration:underline;text-underline-offset:4px}
 html.vit .ex a:not(:last-child),html.vit .exb,html.vit .thf,html.vit .styles{display:none!important}
-@media (max-width:600px){html.vit .ex .exn{display:none}html.vit .ex .in{gap:16px}}
+@media (max-width:600px){html.vit .ex .exn,html.vit .ex .thb i{display:none}html.vit .ex .in{gap:16px}}
 
 html.vit .pitch{background:#1d1b19;color:#c9c1b8;padding-block:clamp(64px,8vw,120px)}
 html.vit .pitch .in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,7vw,112px)}
