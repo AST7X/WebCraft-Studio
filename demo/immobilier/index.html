@@ -402,11 +402,11 @@ body.swap main{animation:swap .45s ease}
 {const T=["agence","meuble","terrains"];let t=new URLSearchParams(location.search).get("theme");try{if(!T.includes(t))t=localStorage.getItem("wcs-immo-theme")}catch(e){}if(T.includes(t))document.documentElement.dataset.style=t}
 </script>
 <script src="../perso.js"></script>
-<link rel="stylesheet" href="../vitrine.css"><script src="../vitrine.js"></script>
+<link rel="stylesheet" href="../vitrine.css?v=5"><link rel="stylesheet" href="../atelier.css?v=1"><script src="../vitrine.js?v=5"></script>
 <script src="photos/photos.js"></script><script src="../photos.js"></script>
 </head>
 <body>
-<div class="ex"><div class="in"><span><b>Ceci est un exemple.</b> <span data-t="name">Kanu Immobilier</span> est imaginaire<span class="lg"> : agence, biens, prix et adresse sont inventés. Site créé par WebCraftStudio pour vous montrer ce qu’on peut faire</span>.</span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">← Quitter l’exemple</a></div></div>
+<div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Kanu Immobilier</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">Quitter</a></div></div>
 
 <header class="top" id="top"><div class="in">
   <a class="brand" href="#accueil" data-t="brand">Kanu <span>Immobilier</span></a>
@@ -496,7 +496,7 @@ body.swap main{animation:swap .45s ease}
 <section class="pitch band" id="exemple"><div class="in">
   <div>
     <span class="tag" style="background:var(--on-hi);color:var(--hi)">Ceci est un exemple</span>
-    <h2 style="margin-top:12px">Vous êtes dans l’immobilier ? Ce site peut être <em>le vôtre.</em></h2>
+    <h2 style="margin-top:12px">Vous êtes dans l’immobilier&nbsp;? Ce site peut être <em>le vôtre.</em></h2>
     <p><span data-t="name">Kanu Immobilier</span> n’existe pas : c’est un exemple créé par WebCraftStudio. Nous faisons le même site avec votre nom, vos biens et vos vraies photos. Vos clients trient eux-mêmes par quartier et par budget, et les demandes de visite arrivent sur <b>votre</b> WhatsApp, avec le bien concerné.</p>
     <div class="prices">
       <div><span>Site vitrine : vos biens, photos, bouton WhatsApp</span><b data-prix="vitrine">75 000 FCFA</b></div>
@@ -754,7 +754,7 @@ function liste(){
   $("cnt").textContent=L.length+" bien"+(L.length>1?"s":"")+(qf!=="Tout"?" à "+qf:"")+(bud<budMax()?", jusqu’à "+court(bud):"");
   $("list").innerHTML=L.map(b=>`<div class="bien" role="button" tabindex="0" data-id="${b.id}" aria-label="${esc(b.t)}, ${esc(b.q)}"><div class="ph">${dessin(b,0)}<div class="bds">${(b.bd||[]).map((x,i)=>`<span class="bd${i===0&&/Nouveau|Exclusif|Prestige/.test(x)?" new":""}">${esc(x)}</span>`).join("")}</div></div>
     <button class="fav" type="button" data-fav="${b.id}" aria-pressed="${FAV.includes(b.id)}" aria-label="Ajouter aux favoris">${FAV.includes(b.id)?"♥":"♡"}</button>
-    <div class="bo"><span class="pr">${court(prix(b))} <small>${unite()}</small></span><b>${esc(b.t)}</b><span class="lo">📍 ${esc(b.q)}</span><div class="ft3">${b.ch?`<span>🛏 <b>${b.ch}</b> ch.</span>`:""}${b.sdb?`<span>🚿 <b>${b.sdb}</b></span>`:""}<span>📐 <b>${b.m2}</b> m²</span></div></div></div>`).join("")||
+    <div class="bo"><span class="pr">${court(prix(b))} <small>${unite()}</small></span><b>${esc(b.t)}</b><span class="lo">${esc(b.q)}</span><div class="ft3">${b.ch?`<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8M3 16h18M7 9V6h10v3"/></svg><b>${b.ch}</b> ch.</span>`:""}${b.sdb?`<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0"/></svg><b>${b.sdb}</b> sdb</span>`:""}<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h4M4 14h3M10 4v4M15 4v3"/></svg><b>${b.m2}</b> m²</span></div></div></div>`).join("")||
     `<div class="none"><p>Aucun bien ne correspond pour l’instant. De nouveaux biens arrivent chaque semaine : dites-nous ce que vous cherchez.</p><a class="btn" href="${wa(`Bonjour ${S.name}, je cherche : ${S.TX.find(t=>t[0]===tx)[1].toLowerCase()}, ${qf==="Tout"?"tous quartiers":qf}${chf?", "+chf+" chambres":""}, budget ${court(bud)}. Prévenez-moi si un bien correspond.`)}" target="_blank" rel="noopener">Me prévenir sur WhatsApp</a></div>`;
   revele(".bien")}
 $("fbar").addEventListener("click",e=>{const t=e.target.closest("[data-tx]"),c=e.target.closest("[data-ch]");
@@ -783,7 +783,7 @@ function fiche(id){B=S.B.find(b=>b.id===id);vue=0;const mode=S.CALC[S.tous?tx:B.
   const J=jours(),VN=B.k==="terrain"?VUET:VUES;
   $("fiche").innerHTML=`<div class="fic"><div><div class="gal"><div id="big"></div><span class="cap" id="cap"></span><button class="nav2 pv" type="button" data-v="-1" aria-label="Vue précédente">‹</button><button class="nav2 nx" type="button" data-v="1" aria-label="Vue suivante">›</button></div>
     <div class="thm">${[0,1,2].map(v=>`<button type="button" data-tv="${v}" aria-label="${VN[v]}" aria-pressed="${v===0}">${dessin(B,v)}</button>`).join("")}</div></div>
-    <div class="body"><span class="tag">${esc(S.TX.find(t=>t[0]===(S.tous?tx:B.tx))[1])}</span><h2 id="b-t" style="margin-top:10px">${esc(B.t)}</h2><p class="lo">📍 ${esc(B.q)}</p>
+    <div class="body"><span class="tag">${esc(S.TX.find(t=>t[0]===(S.tous?tx:B.tx))[1])}</span><h2 id="b-t" style="margin-top:10px">${esc(B.t)}</h2><p class="lo">${esc(B.q)}</p>
     <div class="pr">${court(prix(B))} <small style="font-size:15px;color:var(--muted)">${unite()}</small></div>
     <div class="kv">${B.ch?`<div><b>${B.ch}</b><span>chambres</span></div>`:""}${B.sdb?`<div><b>${B.sdb}</b><span>salles d’eau</span></div>`:""}<div><b>${B.m2}</b><span>m²</span></div>${B.dim?`<div><b>${String(B.dim[0]).replace(".",",")} × ${B.dim[1]}</b><span>mètres</span></div>`:""}${mode==="vente"?`<div><b>${court(Math.round(prix(B)/B.m2))}</b><span>le m²</span></div>`:""}</div>
     <p style="margin:0;color:var(--muted)">${esc(B.d)}</p>
