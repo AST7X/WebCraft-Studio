@@ -13,6 +13,10 @@
   var mots = nom.split(/\s+/);
   var marque = mots.length > 1 ? html(mots.slice(0, -1).join(" ")) + " <span>" + html(mots[mots.length - 1]) + "</span>" : "<span>" + html(nom) + "</span>";
 
+  /* Les prénoms et raccourcis propres à un exemple, qui n'ont rien à faire chez un autre commerce */
+  var propres = [[/au Grin(?! de)/g, "chez nous"], [/Le zamè de Mariam/g, "Le zamè maison"], [/Mariam a appris/g, "La cheffe a appris"], [/Mariam Coulibaly, cheffe et fondatrice/g, "La cheffe et fondatrice"],
+    [/aux <em>Baobabs<\/em>/g, "avec <em>nous</em>"], [/chez <em>Parlons<\/em>/g, "chez <em>nous</em>"], [/deuxième étage du centre Kanté/g, "deuxième étage"], [/galerie Sira, /g, ""], [/immeuble Kanu, /g, ""], [/résidence Sabali \(accueil au rez-de-chaussée\)/g, "accueil au rez-de-chaussée"]];
+
   /* Le site de l'exemple (S) est réécrit avant d'être affiché : nom partout (messages WhatsApp compris), quartier, adresse. */
   window.wcsPerso = function (S) {
     if (!S || S._perso) return S;
@@ -21,7 +25,15 @@
     if (m.length > 2) anciens.push(m.slice(1).join(" "), m.slice(0, -1).join(" "));
     anciens = anciens.filter(function (a) { return a && a.split(/\s+/).length > 1; });
     var remplace = function (v) {
-      if (typeof v === "string") { anciens.forEach(function (a) { v = v.split(a).join(nom); }); return v; }
+      if (typeof v === "string") {
+        anciens.forEach(function (a) {
+          v = v.split(a).join(nom);
+          /* Au milieu d'une phrase : « Bienvenue chez Mariam » → « Bienvenue chez Fatou » ou « Bienvenue chez Maquis Le Baobab » */
+          if (/^Chez /.test(a)) v = v.split("chez " + a.slice(5)).join(/^chez /i.test(nom) ? "chez " + nom.slice(5) : "chez " + nom);
+        });
+        propres.forEach(function (x) { v = v.replace(x[0], x[1]); });
+        return v;
+      }
       if (Array.isArray(v)) return v.map(remplace);
       if (v && typeof v === "object") { for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) v[k] = remplace(v[k]); }
       return v;
@@ -62,7 +74,7 @@
     var ex = document.querySelector(".ex .in > span");
     if (ex && !ex.dataset.perso) {
       ex.dataset.perso = 1;
-      ex.innerHTML = "<b>Aperçu préparé pour " + html(nom) + ".</b> Les produits, les prix et les photos sont des exemples<span class=\"lg\"> : sur votre site, ce seront les vôtres</span>.";
+      ex.innerHTML = "<b>Aperçu de votre site</b><span class=\"exn\">, préparé pour " + html(nom) + ". Les produits, les prix et les photos sont des exemples : ce seront les vôtres.</span>";
     }
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, L = [];
     while ((n = w.nextNode())) L.push(n);
