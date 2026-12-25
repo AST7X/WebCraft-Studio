@@ -54,6 +54,7 @@ ils seraient remplacés à la prochaine construction.
 | `demo/restaurant/` | La démo de site de restaurant (5 styles) |
 | `demo/boutique/`, `demo/salon/`, `demo/hotel/` | Les démos boutique, salon et hôtel (3 styles chacune) |
 | `outils/recuperer_reglages.py` | Copie les réglages de Supabase dans `donnees/` |
+| `outils/plaquette.py` | Refait `plaquette.pdf` (à envoyer) et `plaquette-a4.pdf` (à imprimer) à partir de `source/plaquette/`, seulement si un prix, un texte ou une image a changé |
 | `outils/construire_site.py` | Le programme qui fabrique le site. Contient aussi le menu, l’en-tête et le pied de page communs |
 | `css/site.css`, `js/site.js`, `js/stats.js` | Apparence, simulateur et animations, statistiques de visite |
 | `fonts/`, `logo.svg`, `favicon.svg`, `og-image.jpg` | Polices, logos, image d’aperçu de partage |

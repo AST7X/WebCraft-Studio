@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>WebCraftStudio, sites web au Mali</title>
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(../../fonts/barlow-400.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(../../fonts/barlow-600.woff2)}
+@font-face{font-family:BC;font-weight:700;src:url(../../fonts/barlow-condensed-700.woff2)}
+@font-face{font-family:BC;font-weight:800;src:url(../../fonts/barlow-condensed-800.woff2)}
+/*FORMAT*/
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:10.5pt/1.42 Barlow,sans-serif;color:#2a1b14}
+a{color:inherit;text-decoration:none}
+.p{position:relative;width:148.2mm;height:210mm;padding:12mm;overflow:hidden;background:#f5ede3}
+h1,h2,h3{font-family:BC,sans-serif;font-weight:800;line-height:.98;text-transform:uppercase}
+h2{font-size:29pt}
+.nb{white-space:nowrap}
+
+/* 1. Couverture */
+.c{background:#a6431f;color:#fff}
+.c .logo{display:flex;align-items:center;gap:3mm;font:700 15pt BC}
+.c .logo svg{width:10mm;height:10mm}
+.c h1{font-size:47pt;line-height:.93;margin-top:11mm}
+.c .s{font-size:13pt;line-height:1.38;margin-top:5mm;width:82mm}
+/* Image en fond : une <img> plus haute que la page serait repoussée à la page suivante. */
+.c .tel{position:absolute;right:9mm;top:98mm;width:66mm;height:112mm;background:#1d130e;border-radius:8mm 8mm 0 0;padding:2mm 2mm 0}
+.c .tel i{display:block;height:110mm;border-radius:6mm 6mm 0 0;background:url(restaurant.jpg) top/cover}
+.c .prix{position:absolute;left:12mm;bottom:12mm}
+.c .prix span{display:block;font-size:12pt}
+.c .prix b{display:block;font:800 40pt/.95 BC}
+.c .prix small{display:block;font:700 17pt/1.1 BC}
+.bul{position:absolute;left:12mm;top:114mm;width:59mm;background:#dcf5d0;color:#14230f;border-radius:4mm 4mm 4mm 1mm;padding:3.5mm 3.5mm;font-size:10pt;white-space:nowrap;line-height:1.42}
+
+/* 2. Métiers */
+.m .int,.f .int{font-size:11.5pt;margin-top:3mm;width:112mm}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm 4mm;margin-top:7mm}
+.g .v{height:46mm;border-radius:3mm;overflow:hidden;border:1.1mm solid #1d130e;background:#1d130e}
+.g .v img{display:block;width:100%;border-radius:1.8mm}
+.g b{display:block;font:700 13.5pt/1.1 BC;margin-top:2mm}
+.g p{font-size:9pt;line-height:1.28;color:#5c4a3d;margin-top:.6mm}
+.g .q{grid-column:auto}
+.qr{background:#fff;border-radius:3mm;padding:3mm}
+.qr svg{display:block;width:100%;height:auto}
+.bas{position:absolute;left:12mm;right:12mm;bottom:9mm;font-size:8.5pt;color:#6e5a4c}
+
+/* 3. Prix */
+.fo{margin-top:7mm;border-top:.6mm solid #2a1b14}
+.fo>div{display:grid;grid-template-columns:1fr auto;column-gap:6mm;padding:5mm 0;border-bottom:.25mm solid #cdb199}
+.fo h3{font-size:19pt}.fo p{color:#5c4a3d;margin-top:1mm}
+.fo .x{text-align:right;font:800 25pt/1 BC;color:#a6431f}.fo .x small{display:block;font:400 9.5pt/1.3 Barlow;color:#5c4a3d;margin-top:1mm}
+.op{margin-top:6mm}.op h3{font-size:14pt;margin-bottom:2mm}
+.op ul{list-style:none;columns:2;column-gap:8mm}
+.op li{display:flex;justify-content:space-between;gap:2mm;font-size:10pt;padding:1.25mm 0;break-inside:avoid}
+.op li b{font-weight:600;white-space:nowrap}
+.pay{position:absolute;left:0;right:0;bottom:0;background:#a6431f;color:#fff;padding:6.5mm 12mm 7.5mm}
+.pay h3{font-size:19pt}.pay p{margin-top:1.5mm;font-size:11pt}
+
+/* 4. Étapes et contact */
+.e{background:#2a1710;color:#f5ede3}
+.e ol{list-style:none;margin-top:7mm}
+.e li{display:grid;grid-template-columns:11mm 1fr;padding:2.9mm 0}
+.e li i{font:800 22pt/1 BC;color:#e9a05f}
+.e li b{font:700 14pt/1.1 BC;display:block}.e li span{color:#dcc9b8;font-size:10.3pt}
+.ast{display:flex;gap:5mm;align-items:center;margin-top:6mm;padding-top:7mm;border-top:.25mm solid #6b4a3a}
+.ast img{width:46mm;border-radius:1.5mm;display:block}
+.ast b{font:700 14pt/1.1 BC;display:block}.ast span{font-size:10pt;color:#dcc9b8}
+.fin{position:absolute;left:0;right:0;bottom:0;background:#f5ede3;color:#2a1b14;padding:7mm 12mm 5mm;display:grid;grid-template-columns:1fr 29mm;gap:3mm 8mm;align-items:center}
+.fin span{font-size:11.5pt}.fin .n{display:block;font:800 40pt/1 BC;color:#a6431f;white-space:nowrap}
+.fin .u{display:block;font-weight:600;font-size:10.3pt;margin-top:2.5mm}
+.fin .cr{grid-column:1/-1;font-size:6.6pt;line-height:1.35;color:#6e5a4c}
+</style></head><body>
+<!--P1-->
+<section class="p c">
+  <div class="logo"><svg viewBox="0 0 128 128"><rect width="128" height="128" rx="30" fill="#fff"/><path d="M26 42 46 94 64 58 82 94 102 42" fill="none" stroke="#a6431f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="32" r="8" fill="#e9a05f"/></svg>WebCraftStudio</div>
+  <h1>Vos clients vous écrivent sur WhatsApp</h1>
+  <p class="s">Un site web pour votre commerce, avec vos produits, vos prix et votre adresse à toute heure.</p>
+  <a class="tel" href="{{site}}demo/restaurant/"><i></i></a>
+  <div class="bul">Bonjour, je voudrais commander&nbsp;:<br>1 × Capitaine braisé<br>1 × Alloco<br><b>Total : 8 500 FCFA</b><br>Livraison à l’ACI 2000</div>
+  <div class="prix"><span>Votre site dès</span><b>{{prix_min}}</b><small>FCFA</small></div>
+</section>
+<!--P2-->
+<section class="p m">
+  <h2>Un site fait pour<br>votre métier</h2>
+  <p class="int">Voici sept exemples. Ouvrez celui qui vous ressemble et essayez-le comme un client.</p>
+  <div class="g">
+    <a href="{{site}}demo/restaurant/"><div class="v"><img src="restaurant.jpg" alt=""></div><b>Restaurant</b><p>Carte, commande et réservation</p></a>
+    <a href="{{site}}demo/boutique/"><div class="v"><img src="boutique.jpg" alt=""></div><b>Boutique</b><p>Articles, panier et livraison</p></a>
+    <a href="{{site}}demo/salon/"><div class="v"><img src="salon.jpg" alt=""></div><b>Salon</b><p>Tarifs et rendez&#8209;vous</p></a>
+    <a href="{{site}}demo/hotel/"><div class="v"><img src="hotel.jpg" alt=""></div><b>Hôtel</b><p>Chambres, dates et prix du séjour</p></a>
+    <a href="{{site}}demo/ecole/"><div class="v"><img src="ecole.jpg" alt=""></div><b>École</b><p>Classes, frais et pré-inscription</p></a>
+    <a href="{{site}}demo/pharmacie/"><div class="v"><img src="pharmacie.jpg" alt=""></div><b>Pharmacie</b><p>Ordonnances, produits et gardes</p></a>
+    <a href="{{site}}demo/immobilier/"><div class="v"><img src="immobilier.jpg" alt=""></div><b>Immobilier</b><p>Biens, filtres et visites</p></a>
+    <a href="{{site}}demos.html"><div class="qr">{QR:{{site}}demos.html}</div><b>Essayez-les</b><p>Touchez une image, ou scannez ce code avec votre téléphone</p></a>
+  </div>
+  <p class="bas">Les commerces de ces exemples sont inventés. Sur votre site, ce sont vos produits, vos prix et vos photos.</p>
+</section>
+<!--P3-->
+<section class="p f">
+  <h2>Des prix clairs</h2>
+  <div class="fo">
+    <div><div><h3>Vitrine</h3><p>Jusqu’à 3 pages, design personnalisé, formulaire et bouton WhatsApp</p></div><div class="x">{{prix_vitrine}} FCFA<small>prêt en {{jours_vitrine}} jours</small></div></div>
+    <div><div><h3>Business</h3><p>Jusqu’à 8 pages, référencement Google de base, statistiques de visites</p></div><div class="x">{{prix_business}} FCFA<small>prêt en {{jours_business}} jours</small></div></div>
+    <div><div><h3>Boutique</h3><p>Vente en ligne, gestion des produits, commandes reçues sur WhatsApp</p></div><div class="x">{{prix_boutique}} FCFA<small>prêt en {{jours_boutique}} jours</small></div></div>
+  </div>
+  <div class="op"><h3>En plus, si vous le voulez (en FCFA)</h3><ul>
+    <li>Rendez-vous en ligne <b>{{prix_reservation}}</b></li><li>Séance photo <b>{{prix_photos}}</b></li><li>Fiche Google Maps <b>{{prix_maps}}</b></li><li>Logo <b>{{prix_logo}}</b></li><li>Rédaction des textes <b>{{prix_textes}}</b></li>
+    <li>Référencement avancé <b>{{prix_referencement}}</b></li><li>Domaine, 1 an <b>{{prix_domaine}}</b></li><li>Page en plus <b>{{prix_page}}</b></li><li>Maintenance par mois <b>{{prix_maintenance}}</b></li></ul></div>
+  <a class="pay" href="{{site}}tarifs.html"><h3>La moitié au début, la moitié à la livraison</h3><p>Par Orange Money ou Wave, sans carte bancaire. Le devis est gratuit.</p></a>
+</section>
+<!--P4-->
+<section class="p e">
+  <h2>Comment ça se passe</h2>
+  <ol>
+    <li><i>1</i><div><b>On discute sur WhatsApp</b><span>Vous parlez de votre commerce, vous recevez un devis gratuit.</span></div></li>
+    <li><i>2</i><div><b>Vous réglez l’acompte de 50 %</b><span>Et vous envoyez vos prix, vos photos et vos horaires.</span></div></li>
+    <li><i>3</i><div><b>Vous voyez la maquette</b><span>Deux séries de modifications sont incluses.</span></div></li>
+    <li><i>4</i><div><b>Votre site est en ligne</b><span>Vous réglez le solde, nous vous remettons les accès. Le site vous appartient.</span></div></li>
+  </ol>
+  <a class="ast" href="{{site}}etude-de-cas-ast-gaming.html"><img src="../../img/ast-store-ordinateur.jpg" alt=""><div><b>Déjà en ligne : AST Gaming</b><span>Une boutique de matériel gaming au Mali. Les commandes arrivent sur WhatsApp.</span></div></a>
+  <div class="fin">
+    <a href="https://wa.me/{{telephone_wa}}?text=Bonjour%20WebCraftStudio%2C%20je%20voudrais%20un%20site%20web."><span>Écrivez-nous sur WhatsApp</span><b class="n">{{telephone_local}}</b><span class="u">{SITE}</span></a>
+    <div class="qr">{QR:https://wa.me/{{telephone_wa}}?text=Bonjour%20WebCraftStudio%2C%20je%20voudrais%20un%20site%20web.}</div>
+    <p class="cr">Photos des exemples, Wikimedia Commons : Karim Diarra, Lebou221, Seeeeck, Bigfall91 et Lifelame44 (CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0), Ji-Elle (domaine public), collection PD12M (CC0). Images recadrées.</p>
+  </div>
+</section>
+<!--FIN-->
+</body></html>

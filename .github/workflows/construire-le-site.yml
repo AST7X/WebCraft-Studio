@@ -30,6 +30,11 @@ jobs:
       - name: Construire les pages
         run: python3 outils/construire_site.py
 
+      - name: Refaire la plaquette PDF si un prix a changé
+        continue-on-error: true # une plaquette ratée ne bloque jamais le site : l'ancienne reste en ligne
+        timeout-minutes: 4
+        run: python3 outils/plaquette.py
+
       - name: Vérifier les pages (liens, prix remplacés, réglages complets)
         run: python3 outils/verifier_site.py
 
@@ -53,6 +58,7 @@ jobs:
             git reset -q --hard origin/main
             python3 outils/recuperer_reglages.py
             python3 outils/construire_site.py
+            python3 outils/plaquette.py || true
             python3 outils/verifier_site.py
           done
           echo "Échec après 3 essais."

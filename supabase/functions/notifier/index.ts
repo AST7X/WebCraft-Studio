@@ -60,6 +60,15 @@ const JOUR = 864e5;
 const auj = () => new Date().toISOString().slice(0, 10);
 const ecart = (d: string) => Math.round((new Date(d + "T12:00:00Z").getTime() - new Date(auj() + "T12:00:00Z").getTime()) / JOUR);
 
+// Même règle que statutVu dans admin/index.html : rappel arrivé, ou 3 jours sans nouvelles (2 relances au plus).
+type Prospect = { statut: string; dernier?: string; cree: string; rappel?: string; relances?: number };
+const aRelancer = (p: Prospect) => {
+  if (p.statut === "client" || p.statut === "non") return false;
+  if (p.rappel) return p.rappel <= auj();
+  if (Date.now() - new Date(p.dernier || p.cree).getTime() < 3 * JOUR) return false;
+  return p.statut === "interesse" || (p.statut === "envoye" && (p.relances || 0) < 2);
+};
+
 async function rappels() {
   const L: string[] = [];
   const { count } = await db.from("demandes").select("id", { count: "exact", head: true }).eq("statut", "nouvelle");
@@ -71,7 +80,7 @@ async function rappels() {
     if (!e.livre && c.livraison) { const j = ecart(c.livraison); if (j < 0) L.push(c.nom + " : livraison en retard"); else if (j <= 1) L.push(c.nom + " : site à livrer " + (j ? "demain" : "aujourd’hui")); }
     if (e.livre && +c.maint > 0 && c.echeance) { const m = ecart(c.echeance); if (m < 0) L.push(c.nom + " : maintenance non renouvelée"); else if (m <= 3) L.push(c.nom + " : maintenance à renouveler"); }
   }
-  const rel = (P.prospects || []).filter((p: { statut: string; dernier?: string; cree: string }) => p.statut === "envoye" && Date.now() - new Date(p.dernier || p.cree).getTime() >= 3 * JOUR).length;
+  const rel = (P.prospects || []).filter(aRelancer).length;
   if (rel) L.push(rel === 1 ? "1 prospect à relancer" : rel + " prospects à relancer");
   const { data: dv } = await db.from("demandes").select("email, devis_le, relance_le, relances").eq("statut", "devis").lt("relances", 2);
   const auto = !!(await lire("gmail_mdp"));
