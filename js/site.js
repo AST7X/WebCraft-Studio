@@ -145,6 +145,14 @@ if(cp)cp.addEventListener("click",function(){
   try{navigator.clipboard.writeText(n).then(function(){b.textContent="Copié ✓"},function(){window.prompt("Copiez ce numéro :",n)})}catch(x){window.prompt("Copiez ce numéro :",n)}
 });
 
+/* ---------- Activité au choix (contact) : un toucher remplit la case ---------- */
+document.querySelectorAll(".puces").forEach(function(z){
+  var ch=document.getElementById(z.dataset.pour),B=[].slice.call(z.querySelectorAll("button"));if(!ch)return;
+  var maj=function(){B.forEach(function(b){b.setAttribute("aria-pressed",b.textContent===ch.value)})};
+  B.forEach(function(b){b.addEventListener("click",function(){ch.value=ch.value===b.textContent?"":b.textContent;maj()})});
+  ch.addEventListener("input",maj);maj();
+});
+
 /* ---------- Formulaire de demande (contact) ---------- */
 var rq=document.getElementById("rq");
 if(rq)rq.addEventListener("submit",function(e){
@@ -274,7 +282,7 @@ document.querySelectorAll(".obj").forEach(function(o){
       '<div class="m"><span class="om"'+d(0)+'>Orange Money</span><span class="wv"'+d(3.2)+'>Wave</span></div>'+
       '<div class="okk vin"'+d(1.6)+'>'+ok+'Paiement reçu, on démarre</div></div>';
   }else if(t==="chat"){
-    h='<div class="vc vt"><div class="hd"><i></i><span>WebCraftStudio<small>répond en général dans l’heure</small></span></div><div class="bd">'+
+    h='<div class="vc vt"><div class="hd"><i></i><span>WebCraftStudio<small>votre agence web</small></span></div><div class="bd">'+
       '<div class="m r vin"'+d(0)+'>Bonjour, je veux un site pour mon commerce<small>10:02 ✓✓</small></div>'+
       '<div class="typ"><b></b><b></b><b></b></div>'+
       '<div class="m l vin"'+d(3.2)+'>Avec plaisir ! Dites-nous ce que vous vendez.</div>'+
@@ -590,7 +598,7 @@ if(top_&&window.fetch&&window.DOMParser&&history.pushState){(function(){
       var suite=function(){var u=L.shift();if(!u)return;
         cherche(u).then(function(h){ // les premières images aussi, pour qu'elles n'apparaissent pas en retard
           var d=new DOMParser().parseFromString(h,"text/html");
-          [].slice.call(d.querySelectorAll("main img"),0,2).forEach(function(i){var s=new URL(i.getAttribute("src"),u.href).href;if(!IM[s]){IM[s]=new Image();IM[s].src=s}});
+          [].slice.call(d.querySelectorAll("main img"),0,2).forEach(function(i){var q=i.parentNode.querySelector("source[media]"),s=new URL(q&&matchMedia(q.media).matches?q.getAttribute("srcset"):i.getAttribute("src"),u.href).href;if(!IM[s]){IM[s]=new Image();IM[s].src=s}});
         }).catch(function(){}).then(suite)};
       suite();
     };

@@ -229,8 +229,8 @@ def pied(pre, msg_wa):
     <div class="ft-b"><a class="logo" href="{pre or "./"}" aria-label="WebCraftStudio – accueil"><img src="{pre}logo.svg?v={version_de("logo.svg")}" alt="" width="190" height="36" loading="lazy"></a>
       <p>Des sites web rapides et solides pour les commerces et entreprises du Mali. Devis gratuit, paiement Orange Money ou Wave.</p>
       <a class="btn" href="{wa}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
-    <nav class="ft-c" aria-label="Pages du site"><b>Le site</b>{site}</nav>
-    <nav class="ft-c" aria-label="Démos"><b>Démos à essayer</b>{demos}<a href="{pre}demos.html">Toutes les démos</a></nav>
+    <nav class="ft-c ft-s" aria-label="Pages du site"><b>Le site</b>{site}</nav>
+    <nav class="ft-c ft-d" aria-label="Démos"><b>Démos à essayer</b>{demos}<a href="{pre}demos.html">Toutes les démos</a></nav>
     <div class="ft-c"><b>Contact</b><a href="{pre}contact.html">Nous écrire</a><a href="tel:{TELEPHONE}">{TELEPHONE_AFFICHE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><span>Bamako, Mali</span></div>
   </div>
   <div class="ft-bot"><span>© 2026 WebCraftStudio · fait avec soin au Mali</span><span>Taillé pour la route</span></div>
