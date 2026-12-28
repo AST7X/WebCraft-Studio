@@ -30,7 +30,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ast7x.github.io/WebCraft-Studio/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://ast7x.github.io/WebCraft-Studio/contact.html"}]}</script>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=18409a0b">
+<link rel="stylesheet" href="css/site.css?v=365482f4">
 <script>window.WCS_THF="css/theme-fleuve.css?v=d0df5c16";try{if(localStorage.getItem("wcs-theme")==="fleuve")document.write('<link id="thf" rel="stylesheet" href="'+WCS_THF+'">')}catch(e){}</script>
 <script>try{if(sessionStorage.getItem("wcs-vu"))document.documentElement.classList.add("deja");sessionStorage.setItem("wcs-vu","1")}catch(e){}</script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*/demo/*"},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
@@ -52,26 +52,28 @@
 </div></header>
 
 <main>
-  <div class="wrap page-h"><div class="obj" aria-hidden="true" data-t="chat" data-l="x"></div><h1>Prenons la route ensemble.</h1><p>Écrivez-nous comme vous parleriez à un ami : quelques mots suffisent. Une vraie personne vous répond, sans jargon.</p></div>
+  <div class="wrap page-h"><div class="obj" aria-hidden="true" data-t="chat" data-l="x"></div><h1>Prenons la route ensemble.</h1><p>Écrivez-nous comme vous parleriez à un ami : quelques mots suffisent. Une vraie personne vous répond, sans jargon.</p></div>
   <div class="wrap"><h2 class="vh">Nos coordonnées</h2><div class="contact-box">
     <div class="card"><h3>WhatsApp</h3><div class="big">+223 79 30 38 41</div>
       <p style="margin:-6px 0 16px"><a href="tel:+22379303841" style="color:var(--accent);font-weight:600">Appeler</a> · <button type="button" id="cp" class="lnk">Copier le numéro</button></p><a class="btn" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20souhaite%20un%20devis%20pour%20mon%20site%20web" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
-      <p style="margin-top:18px">Ou par e-mail :<br><a href="mailto:WebCraftStudio112@gmail.com" style="color:var(--accent);font-weight:600">WebCraftStudio112@gmail.com</a></p></div>
+      <p style="margin-top:18px">Ou par e-mail :<br><a href="mailto:WebCraftStudio112@gmail.com" style="color:var(--accent);font-weight:600">WebCraftStudio112@gmail.com</a></p></div>
     <div class="card"><h3>Paiement</h3><p>Le paiement se fait par <b>Orange Money</b> ou <b>Wave</b> : un acompte de 50 % pour lancer le travail, le reste à la livraison.</p><a class="btn ghost" href="payer.html">Payer un acompte</a></div>
   </div>
   <div class="card" style="margin-top:18px">
     <h3>Détaillez votre demande</h3>
-    <p>Remplissez ce formulaire : votre message complet s’ouvrira dans WhatsApp, prêt à être envoyé.</p>
+    <p>Remplissez ce formulaire : votre message complet s’ouvrira dans WhatsApp, prêt à être envoyé.</p>
     <form id="rq" class="fm">
       <label>Votre nom<input id="f-nom" required autocomplete="name" maxlength="80"></label>
       <label>Votre numéro WhatsApp<input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="Ex : 76 12 34 56"></label>
-      <label>Votre e-mail <small>(facultatif, pour recevoir le devis)</small><input id="f-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Ex : awa@gmail.com"></label>
-      <label>Offre souhaitée<select id="f-offre"><option>Vitrine (<span data-v="prix_vitrine">75 000</span> FCFA)</option><option>Business (<span data-v="prix_business">150 000</span> FCFA)</option><option>Boutique (<span data-v="prix_boutique">300 000</span> FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
       <label>Votre activité<input id="f-act" maxlength="120" placeholder="Ex : restaurant, boutique de vêtements…" required></label>
-      <label>Avez-vous déjà un nom de domaine ?<select id="f-dom"><option>Non</option><option>Oui</option><option>Je ne sais pas</option></select></label>
-      <label>Délai souhaité<select id="f-del"><option>Le plus vite possible</option><option>Sous 2 semaines</option><option>Sous 1 mois</option><option>Pas pressé</option></select></label>
+      <label>Offre souhaitée<select id="f-offre"><option>Vitrine (<span data-v="prix_vitrine">75 000</span> FCFA)</option><option>Business (<span data-v="prix_business">150 000</span> FCFA)</option><option>Boutique (<span data-v="prix_boutique">300 000</span> FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
+      <label class="full">Décrivez votre projet<textarea id="f-msg" rows="4" maxlength="2000" placeholder="Parlez-nous de votre activité, de vos couleurs préférées, de sites que vous aimez…"></textarea></label>
+      <details class="plus plusf"><summary>Ajouter des précisions (facultatif)</summary><div>
+      <label>Votre e-mail <small>(facultatif, pour recevoir le devis)</small><input id="f-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Ex : awa@gmail.com"></label>
+      <label>Avez-vous déjà un nom de domaine ?<select id="f-dom"><option value="">À préciser</option><option>Non</option><option>Oui</option></select></label>
+      <label>Délai souhaité<select id="f-del"><option value="">À préciser</option><option>Le plus vite possible</option><option>Sous 2 semaines</option><option>Sous 1 mois</option><option>Pas pressé</option></select></label>
       <label>Fonctionnalités voulues<input id="f-fon" maxlength="300" placeholder="Ex : vente en ligne, galerie photos, blog…"></label>
-      <label class="full">Décrivez votre projet<textarea id="f-msg" rows="5" maxlength="2000" placeholder="Parlez-nous de votre activité, de vos couleurs préférées, de sites que vous aimez…"></textarea></label>
+      </div></details>
       <button class="btn full" type="submit">Envoyer ma demande sur WhatsApp</button>
     </form>
   </div></div>
@@ -90,6 +92,6 @@
 </div></footer>
 <a class="wa" aria-label="Écrire sur WhatsApp" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20souhaite%20un%20devis%20pour%20mon%20site%20web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
 <script src="js/stats.js?v=86520245"></script>
-<script src="js/site.js?v=257cb1f8"></script>
+<script src="js/site.js?v=1c184e1d"></script>
 </body>
 </html>

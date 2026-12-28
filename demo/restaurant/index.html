@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE occasion : la vitrine chaleureuse d'un maquis de Bamako, appétissante et aussi simple qu'une appli de livraison
@@ -342,7 +342,7 @@ footer a{color:var(--cream)}
 </script>
 <script src="../perso.js?v=3"></script>
 <script src="plats/plats.js"></script>
-<link rel="stylesheet" href="../vitrine.css?v=5"><link rel="stylesheet" href="../atelier.css?v=2"><script src="../vitrine.js?v=5"></script>
+<link rel="stylesheet" href="../vitrine.css?v=5"><link rel="stylesheet" href="../atelier.css?v=2"><script src="../vitrine.js?v=6"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Chez Mariam</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>Changer le thème<i id="thbDots"></i></button><a href="#exemple">Le même pour mon restaurant →</a><a class="exq" href="../../demos.html">Quitter</a></div></div>
@@ -388,7 +388,7 @@ footer a{color:var(--cream)}
 </div></section>
 
 <section class="story band" id="histoire"><div class="in">
-  <img class="story-ph" src="plats/to.jpg" alt="Un plat de tô" width="480" height="480" loading="lazy" decoding="async">
+  <img class="story-ph" src="plats/to.webp" alt="Un plat de tô" width="480" height="480" loading="lazy" decoding="async">
   <div>
     <span class="tag">Texte d’exemple</span>
     <h2 style="margin-top:12px;font-size:clamp(28px,4vw,46px)" data-t="sh2">Les recettes de la grand-mère, <em>servies depuis 2012</em></h2>
@@ -787,7 +787,7 @@ function dish(it,cx,cy,R){
   for(let i=0;i<5;i++){const [x,y]=pt(R*.55*r(),r()*6.3);g+=`<circle cx="${x}" cy="${y}" r="${R*.05}" fill="${it.x}"/>`}
   return g;
 }
-const photoDe=it=>it.img||(window.PLATS&&PLATS[it.id]?"plats/"+it.id+".jpg":"");
+const photoDe=it=>it.img||(window.PLATS&&PLATS[it.id]?"plats/"+it.id+".webp":"");
 /* Plat sans vraie photo : pas d’image (plutôt qu’un dessin) */
 const icon=(it,s=84)=>photoDe(it)?`<img class="ph" src="${photoDe(it)}" alt="" width="${s}" height="${s}" loading="lazy">`:"";
 const steam=(x,y)=>`<g class="steam" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round">${[-18,0,18].map(d=>`<path d="M${x+d} ${y}q-9 -14 0 -28t0 -28"/>`).join("")}</g>`;
