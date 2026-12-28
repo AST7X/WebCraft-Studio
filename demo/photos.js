@@ -8,7 +8,7 @@
     var L=Object.keys(P).filter(function(x){return x===k||x.indexOf(k+"~")===0}).sort();
     if(!L.length)return "";
     var c=P[L[(n||0)%L.length]];
-    return '<img class="phx" src="photos/'+c.f+'" alt="" loading="lazy" decoding="async">';
+    return '<img class="phx" src="photos/'+c.f.replace(/\.jpg$/,".webp")+'" alt="" loading="lazy" decoding="async">';
   };
   var css=document.createElement("style");
   css.textContent=".phx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.credits-ph{flex-basis:100%;font-size:12px;opacity:.75;margin-top:6px}.credits-ph summary{cursor:pointer}.credits-ph p{margin:6px 0 0;line-height:1.5}.credits-ph a{color:inherit}";

@@ -147,6 +147,17 @@ MENU = [
 FICHIERS = {"accueil": "index.html", "blog": "blog/index.html"}  # les autres : source/pages/<nom>.html -> <nom>.html
 
 
+def typographie(page):
+    """Espaces insécables : jamais de « ? », « ! », « : » ou « » » seuls au début d'une ligne. Ne touche ni aux balises, ni aux scripts."""
+    def t(x):
+        return re.sub(r"« ", "«\u00a0", re.sub(r"(?<=\S) (?=[?!:;»](?:\s|$))", "\u00a0", x))
+    morceaux, fin = [], 0
+    for m in _BLOCS.finditer(page):
+        morceaux += [t(page[fin:m.start()]), m.group(0)]
+        fin = m.end()
+    return "".join(morceaux + [t(page[fin:])])
+
+
 def mots_animes(texte):
     """<h1 class="split">… : chaque mot dans son propre <span>, pour qu'il arrive l'un après l'autre (css/site.css)."""
     def h1(m):
@@ -348,7 +359,7 @@ def construire():
                 + pied(pre, "Bonjour WebCraftStudio, je souhaite un devis pour mon site web") + "\n" + scripts(pre))
         cible = os.path.join(RACINE, sortie)
         os.makedirs(os.path.dirname(cible), exist_ok=True)
-        open(cible, "w", encoding="utf-8").write(page)
+        open(cible, "w", encoding="utf-8").write(typographie(page))
         if indexer:
             plan.append((url, date_contenu(url, page)))
 
@@ -389,7 +400,7 @@ def construire():
 </main>
 
 """ + pied("../", msg) + "\n" + scripts("../"))
-        open(os.path.join(RACINE, "blog", a["slug"] + ".html"), "w", encoding="utf-8").write(page)
+        open(os.path.join(RACINE, "blog", a["slug"] + ".html"), "w", encoding="utf-8").write(typographie(page))
         plan.append((url, a.get("modifie", a["date"])))
 
     # ---------- Plan du site ----------

@@ -166,8 +166,9 @@ var PHOTO={restaurant:{src:"photo-mariam.jpg",pos:"50% 50%",cr:"Photo : CC0, Wik
   immobilier:{pos:"40% 55%",cr:"Photo : Ji-Elle, domaine public, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Ziguinchor-Hotel1.JPG"},
   salon:{pos:"50% 40%",cr:"Photo : Lifelame44, CC BY-SA 4.0, Wikimedia Commons",lien:"https://commons.wikimedia.org/wiki/File:Festival_Dialaw_Coiffure_Africaine_Tresse_01.png"}};
 function dessine(){if(!SC[D]||!bg)return;var k=style();if(k===dernier)return;dernier=k;
-  if(PHOTO[D]){var P=PHOTO[D];P=(P.th&&P.th[k])||P;var src=P.src||"photo.jpg";document.documentElement.classList.add("vit-photo");
-    var im=bg.querySelector("img");if(!im||im.getAttribute("src")!==src){bg.innerHTML='<img src="'+src+'" alt="" decoding="async" fetchpriority="high" style="object-position:'+P.pos+'">'}
+  if(PHOTO[D]){var P=PHOTO[D];P=(P.th&&P.th[k])||P;var src=(P.src||"photo.jpg").replace(".jpg",".webp");document.documentElement.classList.add("vit-photo");
+    var im=bg.querySelector("img");if(!im||im.getAttribute("src")!==src){/* Sur téléphone, une version plus légère (outils/alleger_images.py) */
+      bg.innerHTML='<picture><source media="(max-width:600px)" srcset="'+src.replace(".webp","-m.webp")+'"><img src="'+src+'" alt="" decoding="async" fetchpriority="high" style="object-position:'+P.pos+'"></picture>'}
     var a=bg.querySelector(".vit-cr");if(P.cr){if(!a){a=document.createElement("a");a.className="vit-cr";a.target="_blank";a.rel="noopener";bg.appendChild(a)}a.href=P.lien;a.textContent=P.cr}return}
   bg.innerHTML=SC[D](k)}
 /* « Résidence meublée · ACI 2000 » devient « Résidence meublée, ACI 2000 » */

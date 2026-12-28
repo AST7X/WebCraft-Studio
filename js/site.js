@@ -154,13 +154,13 @@ if(rq)rq.addEventListener("submit",function(e){
   /* Copie de la demande dans l'espace admin (onglet Demandes), en plus de WhatsApp. */
   if(!rq.getAttribute("data-envoye")){
     rq.setAttribute("data-envoye","1");
-    sbPost("demandes",{nom:w("f-nom",80)||"Sans nom",telephone:w("f-tel",30),email:(function(m){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)?m:""})(w("f-mail",120)),offre:w("f-offre",80),activite:w("f-act",120),domaine:w("f-dom",120),delai:w("f-del",60),fonctions:w("f-fon",300),message:w("f-msg",2000)});
+    sbPost("demandes",{nom:w("f-nom",80)||"Sans nom",telephone:w("f-tel",30),email:(function(m){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)?m:""})(w("f-mail",120)),offre:w("f-offre",80),activite:w("f-act",120),domaine:w("f-dom",120)||"-",delai:w("f-del",60)||"-",fonctions:w("f-fon",300)||"-",message:w("f-msg",2000)});
     compter("devis");
   }
   var t="Bonjour WebCraftStudio,\n\nVoici ma demande de site web :\n"+
    "• Nom : "+v("f-nom")+(w("f-tel",30)?"\n• WhatsApp : "+w("f-tel",30):"")+(w("f-mail",120)?"\n• E-mail : "+w("f-mail",120):"")+"\n• Offre : "+v("f-offre")+"\n• Activité : "+v("f-act")+
-   "\n• Nom de domaine : "+v("f-dom")+"\n• Délai : "+v("f-del")+"\n• Fonctionnalités : "+v("f-fon")+
-   "\n\nDescription du projet :\n"+v("f-msg");
+   (w("f-dom",120)?"\n• Nom de domaine : "+w("f-dom",120):"")+(w("f-del",60)?"\n• Délai : "+w("f-del",60):"")+(w("f-fon",300)?"\n• Fonctionnalités : "+w("f-fon",300):"")+
+   (w("f-msg",2000)?"\n\nMon projet :\n"+w("f-msg",2000):"");
   var p=document.getElementById("rs");
   if(!p){p=document.createElement("div");p.id="rs";p.className="rs";rq.appendChild(p)}
   p.innerHTML='<b>Votre message est prêt ✓</b><textarea readonly rows="8"></textarea><div class="row"><a class="btn" id="rs-a" target="_blank" rel="noopener">Ouvrir WhatsApp</a><button type="button" class="btn ghost" id="rs-c">Copier le message</button></div><small>Si WhatsApp ne s’ouvre pas, copiez le message et envoyez-le au '+TEL+'.</small>';
@@ -290,7 +290,7 @@ document.querySelectorAll(".obj").forEach(function(o){
     for(i=0;i<3;i++)h+='<div class="ar" style="--d:-'+(i*3)+'s;--c1:'+A[i][2]+';--c2:'+A[i][3]+';transform:translateY('+(i*16)+'px) scale('+(1-i*.06)+');z-index:'+(3-i)+'"><i></i><span><b>'+A[i][0]+'</b><small>'+A[i][1]+'</small></span></div>';
     h+='</div>';
   }else if(t==="phone"){
-    var demo=L[0]==="Démos",src=demo?"demo/restaurant/apercu.jpg":"img/ast-store-mobile.jpg";
+    var demo=L[0]==="Démos",src=demo?"demo/restaurant/apercu.webp":"img/ast-store-mobile.webp";
     h='<div class="vc vf"><div class="sc"><img src="'+src+'" alt="" loading="lazy" decoding="async"></div>'+
       '<span class="chip">'+ok+(demo?"7 démos à tester":"Commande WhatsApp")+'</span><span class="chip c2">'+ok+(demo?"Comme un vrai client":"Orange Money")+'</span></div>';
   }else if(t==="docs"){
