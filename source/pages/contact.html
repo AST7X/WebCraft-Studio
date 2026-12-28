@@ -3,21 +3,22 @@ titre: Devis gratuit pour votre site web au Mali | WebCraftStudio
 description: Demandez un devis gratuit pour votre site web au Mali : écrivez à WebCraftStudio sur WhatsApp au {{telephone_affiche}}. Réponse rapide, paiement Orange Money ou Wave.
 menu: contact
 -->
-  <div class="wrap page-h"><div class="obj" aria-hidden="true" data-t="chat" data-l="x"></div><h1>Prenons la route ensemble.</h1><p>Écrivez-nous comme vous parleriez à un ami : quelques mots suffisent. Une vraie personne vous répond, sans jargon.</p></div>
-  <div class="wrap"><h2 class="vh">Nos coordonnées</h2><div class="contact-box">
-    <div class="card"><h3>WhatsApp</h3><div class="big">{{telephone_affiche}}</div>
-      <p style="margin:-6px 0 16px"><a href="tel:{{telephone}}" style="color:var(--accent);font-weight:600">Appeler</a> · <button type="button" id="cp" class="lnk">Copier le numéro</button></p><a class="btn" href="{{whatsapp: Bonjour WebCraftStudio, je souhaite un devis pour mon site web}}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
-      <p style="margin-top:18px">Ou par e-mail :<br><a href="mailto:{{email}}" style="color:var(--accent);font-weight:600">{{email}}</a></p></div>
-    <div class="card"><h3>Paiement</h3><p>Le paiement se fait par <b>Orange Money</b> ou <b>Wave</b> : un acompte de 50 % pour lancer le travail, le reste à la livraison.</p><a class="btn ghost" href="payer.html">Payer un acompte</a></div>
-  </div>
-  <div class="card" style="margin-top:18px">
-    <h3>Détaillez votre demande</h3>
-    <p>Remplissez ce formulaire : votre message complet s’ouvrira dans WhatsApp, prêt à être envoyé.</p>
+  <div class="wrap page-h ph-l"><h1>Parlez-nous de votre commerce.</h1><p>Quelques mots suffisent. Une vraie personne vous répond, sans jargon.</p></div>
+  <div class="wrap ctc">
+    <section class="ctc-w"><h2>Le plus simple : WhatsApp</h2>
+      <a class="num" href="tel:{{telephone}}">{{telephone_affiche}}</a>
+      <div class="row"><a class="btn" href="{{whatsapp: Bonjour WebCraftStudio, je souhaite un devis pour mon site web}}" target="_blank" rel="noopener">Écrire sur WhatsApp</a><button type="button" id="cp" class="btn ghost">Copier le numéro</button></div>
+      <p>Ou par e-mail : <a href="mailto:{{email}}">{{email}}</a></p>
+      <h3>Et après ?</h3>
+      <ol><li>On vous pose deux ou trois questions sur WhatsApp.</li><li>Vous recevez un prix, gratuitement et sans engagement.</li><li>Si ça vous va, la moitié par Orange Money ou Wave et on démarre.</li></ol>
+      <p class="petit">Vous avez déjà un devis ? <a href="payer.html">Payer un acompte</a></p>
+    </section>
+    <section class="ctc-f"><h2>Ou décrivez votre projet ici</h2><p>Votre message s’ouvre tout rédigé dans WhatsApp, prêt à être envoyé.</p>
     <form id="rq" class="fm">
       <label>Votre nom<input id="f-nom" required autocomplete="name" maxlength="80"></label>
       <label>Votre numéro WhatsApp<input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="Ex : 76 12 34 56"></label>
-      <label>Votre activité<input id="f-act" maxlength="120" placeholder="Ex : restaurant, boutique de vêtements…" required></label>
-      <label>Offre souhaitée<select id="f-offre"><option>Vitrine ({{prix_vitrine}} FCFA)</option><option>Business ({{prix_business}} FCFA)</option><option>Boutique ({{prix_boutique}} FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
+      <div class="full choix"><label>Votre activité<input id="f-act" maxlength="120" placeholder="Ex : restaurant, boutique de vêtements…" required></label><div class="puces" data-pour="f-act" role="group" aria-label="Choisir une activité"><button type="button">Restaurant</button><button type="button">Boutique</button><button type="button">Salon de coiffure</button><button type="button">Hôtel</button><button type="button">École</button><button type="button">Pharmacie</button><button type="button">Immobilier</button></div></div>
+      <label class="full">Offre souhaitée<select id="f-offre"><option>Vitrine ({{prix_vitrine}} FCFA)</option><option>Business ({{prix_business}} FCFA)</option><option>Boutique ({{prix_boutique}} FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
       <label class="full">Décrivez votre projet<textarea id="f-msg" rows="4" maxlength="2000" placeholder="Parlez-nous de votre activité, de vos couleurs préférées, de sites que vous aimez…"></textarea></label>
       <details class="plus plusf"><summary>Ajouter des précisions (facultatif)</summary><div>
       <label>Votre e-mail <small>(facultatif, pour recevoir le devis)</small><input id="f-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Ex : awa@gmail.com"></label>
@@ -27,4 +28,5 @@ menu: contact
       </div></details>
       <button class="btn full" type="submit">Envoyer ma demande sur WhatsApp</button>
     </form>
-  </div></div>
+    </section>
+  </div>

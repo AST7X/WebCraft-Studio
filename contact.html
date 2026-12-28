@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ast7x.github.io/WebCraft-Studio/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://ast7x.github.io/WebCraft-Studio/contact.html"}]}</script>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=365482f4">
-<script>window.WCS_THF="css/theme-fleuve.css?v=d0df5c16";try{if(localStorage.getItem("wcs-theme")==="fleuve")document.write('<link id="thf" rel="stylesheet" href="'+WCS_THF+'">')}catch(e){}</script>
+<link rel="stylesheet" href="css/site.css?v=40332913">
+<script>window.WCS_THF="css/theme-fleuve.css?v=1f39d3d6";try{if(localStorage.getItem("wcs-theme")==="fleuve")document.write('<link id="thf" rel="stylesheet" href="'+WCS_THF+'">')}catch(e){}</script>
 <script>try{if(sessionStorage.getItem("wcs-vu"))document.documentElement.classList.add("deja");sessionStorage.setItem("wcs-vu","1")}catch(e){}</script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*/demo/*"},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -52,21 +52,22 @@
 </div></header>
 
 <main>
-  <div class="wrap page-h"><div class="obj" aria-hidden="true" data-t="chat" data-l="x"></div><h1>Prenons la route ensemble.</h1><p>Écrivez-nous comme vous parleriez à un ami : quelques mots suffisent. Une vraie personne vous répond, sans jargon.</p></div>
-  <div class="wrap"><h2 class="vh">Nos coordonnées</h2><div class="contact-box">
-    <div class="card"><h3>WhatsApp</h3><div class="big">+223 79 30 38 41</div>
-      <p style="margin:-6px 0 16px"><a href="tel:+22379303841" style="color:var(--accent);font-weight:600">Appeler</a> · <button type="button" id="cp" class="lnk">Copier le numéro</button></p><a class="btn" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20souhaite%20un%20devis%20pour%20mon%20site%20web" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
-      <p style="margin-top:18px">Ou par e-mail :<br><a href="mailto:WebCraftStudio112@gmail.com" style="color:var(--accent);font-weight:600">WebCraftStudio112@gmail.com</a></p></div>
-    <div class="card"><h3>Paiement</h3><p>Le paiement se fait par <b>Orange Money</b> ou <b>Wave</b> : un acompte de 50 % pour lancer le travail, le reste à la livraison.</p><a class="btn ghost" href="payer.html">Payer un acompte</a></div>
-  </div>
-  <div class="card" style="margin-top:18px">
-    <h3>Détaillez votre demande</h3>
-    <p>Remplissez ce formulaire : votre message complet s’ouvrira dans WhatsApp, prêt à être envoyé.</p>
+  <div class="wrap page-h ph-l"><h1>Parlez-nous de votre commerce.</h1><p>Quelques mots suffisent. Une vraie personne vous répond, sans jargon.</p></div>
+  <div class="wrap ctc">
+    <section class="ctc-w"><h2>Le plus simple : WhatsApp</h2>
+      <a class="num" href="tel:+22379303841">+223 79 30 38 41</a>
+      <div class="row"><a class="btn" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20souhaite%20un%20devis%20pour%20mon%20site%20web" target="_blank" rel="noopener">Écrire sur WhatsApp</a><button type="button" id="cp" class="btn ghost">Copier le numéro</button></div>
+      <p>Ou par e-mail : <a href="mailto:WebCraftStudio112@gmail.com">WebCraftStudio112@gmail.com</a></p>
+      <h3>Et après ?</h3>
+      <ol><li>On vous pose deux ou trois questions sur WhatsApp.</li><li>Vous recevez un prix, gratuitement et sans engagement.</li><li>Si ça vous va, la moitié par Orange Money ou Wave et on démarre.</li></ol>
+      <p class="petit">Vous avez déjà un devis ? <a href="payer.html">Payer un acompte</a></p>
+    </section>
+    <section class="ctc-f"><h2>Ou décrivez votre projet ici</h2><p>Votre message s’ouvre tout rédigé dans WhatsApp, prêt à être envoyé.</p>
     <form id="rq" class="fm">
       <label>Votre nom<input id="f-nom" required autocomplete="name" maxlength="80"></label>
       <label>Votre numéro WhatsApp<input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="Ex : 76 12 34 56"></label>
-      <label>Votre activité<input id="f-act" maxlength="120" placeholder="Ex : restaurant, boutique de vêtements…" required></label>
-      <label>Offre souhaitée<select id="f-offre"><option>Vitrine (<span data-v="prix_vitrine">75 000</span> FCFA)</option><option>Business (<span data-v="prix_business">150 000</span> FCFA)</option><option>Boutique (<span data-v="prix_boutique">300 000</span> FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
+      <div class="full choix"><label>Votre activité<input id="f-act" maxlength="120" placeholder="Ex : restaurant, boutique de vêtements…" required></label><div class="puces" data-pour="f-act" role="group" aria-label="Choisir une activité"><button type="button">Restaurant</button><button type="button">Boutique</button><button type="button">Salon de coiffure</button><button type="button">Hôtel</button><button type="button">École</button><button type="button">Pharmacie</button><button type="button">Immobilier</button></div></div>
+      <label class="full">Offre souhaitée<select id="f-offre"><option>Vitrine (<span data-v="prix_vitrine">75 000</span> FCFA)</option><option>Business (<span data-v="prix_business">150 000</span> FCFA)</option><option>Boutique (<span data-v="prix_boutique">300 000</span> FCFA)</option><option>Sur mesure / je ne sais pas encore</option></select></label>
       <label class="full">Décrivez votre projet<textarea id="f-msg" rows="4" maxlength="2000" placeholder="Parlez-nous de votre activité, de vos couleurs préférées, de sites que vous aimez…"></textarea></label>
       <details class="plus plusf"><summary>Ajouter des précisions (facultatif)</summary><div>
       <label>Votre e-mail <small>(facultatif, pour recevoir le devis)</small><input id="f-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Ex : awa@gmail.com"></label>
@@ -76,7 +77,8 @@
       </div></details>
       <button class="btn full" type="submit">Envoyer ma demande sur WhatsApp</button>
     </form>
-  </div></div>
+    </section>
+  </div>
 </main>
 
 <footer class="ft"><div class="wrap">
@@ -84,14 +86,14 @@
     <div class="ft-b"><a class="logo" href="./" aria-label="WebCraftStudio – accueil"><img src="logo.svg?v=3e6bbf5a" alt="" width="190" height="36" loading="lazy"></a>
       <p>Des sites web rapides et solides pour les commerces et entreprises du Mali. Devis gratuit, paiement Orange Money ou Wave.</p>
       <a class="btn" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20souhaite%20un%20devis%20pour%20mon%20site%20web" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
-    <nav class="ft-c" aria-label="Pages du site"><b>Le site</b><a href="./">Accueil</a><a href="services.html">Services</a><a href="realisations.html">Projets</a><a href="tarifs.html">Tarifs</a><a href="blog/">Blog</a><a href="a-propos.html">À propos</a><a href="comment-ca-marche.html">Comment ça marche</a><a href="conditions.html">Conditions</a></nav>
-    <nav class="ft-c" aria-label="Démos"><b>Démos à essayer</b><a href="demo/restaurant/">Restaurant</a><a href="demo/boutique/">Boutique</a><a href="demo/salon/">Salon de coiffure</a><a href="demo/hotel/">Hôtel et résidence</a><a href="demo/ecole/">École et formation</a><a href="demo/pharmacie/">Pharmacie</a><a href="demo/immobilier/">Agence immobilière</a><a href="demos.html">Toutes les démos</a></nav>
+    <nav class="ft-c ft-s" aria-label="Pages du site"><b>Le site</b><a href="./">Accueil</a><a href="services.html">Services</a><a href="realisations.html">Projets</a><a href="tarifs.html">Tarifs</a><a href="blog/">Blog</a><a href="a-propos.html">À propos</a><a href="comment-ca-marche.html">Comment ça marche</a><a href="conditions.html">Conditions</a></nav>
+    <nav class="ft-c ft-d" aria-label="Démos"><b>Démos à essayer</b><a href="demo/restaurant/">Restaurant</a><a href="demo/boutique/">Boutique</a><a href="demo/salon/">Salon de coiffure</a><a href="demo/hotel/">Hôtel et résidence</a><a href="demo/ecole/">École et formation</a><a href="demo/pharmacie/">Pharmacie</a><a href="demo/immobilier/">Agence immobilière</a><a href="demos.html">Toutes les démos</a></nav>
     <div class="ft-c"><b>Contact</b><a href="contact.html">Nous écrire</a><a href="tel:+22379303841">+223 79 30 38 41</a><a href="mailto:WebCraftStudio112@gmail.com">WebCraftStudio112@gmail.com</a><span>Bamako, Mali</span></div>
   </div>
   <div class="ft-bot"><span>© 2026 WebCraftStudio · fait avec soin au Mali</span><span>Taillé pour la route</span></div>
 </div></footer>
 <a class="wa" aria-label="Écrire sur WhatsApp" href="https://wa.me/22379303841?text=Bonjour%20WebCraftStudio%2C%20je%20souhaite%20un%20devis%20pour%20mon%20site%20web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
 <script src="js/stats.js?v=86520245"></script>
-<script src="js/site.js?v=1c184e1d"></script>
+<script src="js/site.js?v=4d97d8a6"></script>
 </body>
 </html>
