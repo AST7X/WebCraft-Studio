@@ -1,3 +1,7 @@
+/* Espacements : la suite de Fibonacci, comme sur le site (1 2 3 5 8 13 21 34 55 89).
+   --e34-55 vaut 34 sur téléphone et 55 sur ordinateur. */
+:root{--e21-34:21px;--e21-55:21px;--e34-55:34px;--e34-89:34px;--e55-89:55px}
+@media (min-width:861px){:root{--e21-34:34px;--e21-55:55px;--e34-55:55px;--e34-89:89px;--e55-89:89px}}
 /* Vitrine : le haut de page de chaque démo, avec sa vraie photo.
    Chaque démo a sa propre mise en page (classe vit-<démo> posée par vitrine.js) :
    - plein cadre : restaurant (texte en bas à gauche), hôtel (encart posé sur la photo), immobilier (recherche sur la photo)
@@ -10,15 +14,15 @@ html.vit .hero .art,html.vit .hero .skyline{display:none}
 html.vit .hero>.in{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0}
 html.vit .hero>.in>div:first-child{width:100%;max-width:620px}
 html.vit .hero h1{font-size:clamp(36px,4.3vw,62px);line-height:1.04;letter-spacing:-.02em;max-width:17ch;margin:0}
-html.vit .hero p{margin:18px 0 0;max-width:46ch;font-size:clamp(16px,1.3vw,18px);line-height:1.55}
-html.vit .hero .row{margin-top:28px;justify-content:flex-start}
-html.vit .hero .facts{margin-top:22px;gap:6px 20px}
+html.vit .hero p{margin:21px 0 0;max-width:46ch;font-size:clamp(16px,1.3vw,18px);line-height:1.55}
+html.vit .hero .row{margin-top:34px;justify-content:flex-start}
+html.vit .hero .facts{margin-top:21px;gap:5px 21px}
 html.vit .hero .cd,html.vit .hero .qs{margin-inline:0}
 /* Ligne « quoi et où », en texte simple */
-html.vit .hero .eye{display:block;font:500 15px/1.35 var(--bf,system-ui);letter-spacing:0;text-transform:none;color:inherit;opacity:.82;margin:0 0 12px}
+html.vit .hero .eye{display:block;font:500 15px/1.35 var(--bf,system-ui);letter-spacing:0;text-transform:none;color:inherit;opacity:.82;margin:0 0 13px}
 html.vit .hero .eye::before,html.vit .hero .eye::after{content:none}
 /* Ouvert / fermé : un point et du texte, sans pastille */
-html.vit .hero .status{background:none;border:0;padding:0;margin:0 0 22px;border-radius:0;backdrop-filter:none;color:inherit;font-size:14.5px}
+html.vit .hero .status{background:none;border:0;padding:0;margin:0 0 21px;border-radius:0;backdrop-filter:none;color:inherit;font-size:14.5px}
 
 /* Photo */
 .vit-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
@@ -40,7 +44,7 @@ html.vit section:not(.hero) .eye{display:none}
 html.vit-over .top{transition:background-color .3s,border-color .3s}
 html.vit-over.vit-haut .top{background:transparent;border-color:transparent;box-shadow:none}
 html.vit-over.vit-haut .top .mnav{background:transparent;border-color:transparent}
-html.vit-over .hero{margin-top:calc(-1 * var(--toph,64px));padding-top:calc(var(--toph,64px) + 48px);padding-bottom:clamp(44px,8vh,84px);
+html.vit-over .hero{margin-top:calc(-1 * var(--toph,55px));padding-top:calc(var(--toph,55px) + 55px);padding-bottom:55px;
   min-height:min(90svh,880px);align-items:flex-end;background:#1a1714;color:#fff}
 html.vit-over .hero>.in{max-width:1240px}
 html.vit-over .hero h1{color:#fff}
@@ -59,8 +63,8 @@ html.vit-restaurant .hero h1{font-size:clamp(46px,6.6vw,92px);max-width:12ch}
 /* Hôtel : encart clair posé en bas à gauche de la photo */
 html.vit-hotel .hero{padding-bottom:0;align-items:flex-end}
 html.vit-hotel .vit-bg::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 24%)}
-html.vit-hotel .hero>.in{width:auto;max-width:600px;margin:0;background:var(--bg);color:var(--ink);padding:clamp(28px,3.2vw,44px) clamp(24px,3.4vw,48px) clamp(28px,3vw,40px)}
-html.vit-hotel .hero{padding-inline:max(5vw,16px)}
+html.vit-hotel .hero>.in{width:auto;max-width:600px;margin:0;background:var(--bg);color:var(--ink);padding:34px var(--e21-55) 34px}
+html.vit-hotel .hero{padding-inline:max(5vw,21px)}
 html.vit-hotel .hero h1{color:var(--ink);font-size:clamp(38px,4.6vw,64px)}
 html.vit-hotel .hero p{color:var(--muted)}
 html.vit-hotel .hero .facts{color:var(--muted)}
@@ -72,11 +76,11 @@ html.vit-hotel .hero .eye{opacity:1;color:var(--muted)}
 html.vit-immobilier .hero{align-items:center;min-height:min(84svh,820px)}
 html.vit-immobilier .hero>.in>div:first-child{max-width:760px}
 html.vit-immobilier .hero h1{max-width:13ch}
-html.vit-immobilier .hero .qs{margin-top:30px}
+html.vit-immobilier .hero .qs{margin-top:34px}
 
 /* ---------- Côte à côte ---------- */
 html.vit-split .hero{background:var(--bg);color:var(--ink);padding:0;min-height:min(80svh,760px);align-items:center}
-html.vit-split .hero>.in{width:50%;max-width:none;margin:0;padding:clamp(40px,6vw,88px) clamp(28px,4.5vw,72px) clamp(40px,6vw,88px) max(5vw,16px)}
+html.vit-split .hero>.in{width:50%;max-width:none;margin:0;padding:var(--e34-89) var(--e34-55) var(--e34-89) max(5vw,21px)}
 html.vit-split .vit-bg{left:50%}
 html.vit-split .hero h1{color:var(--ink)}
 html.vit-split .hero p{color:var(--muted)}
@@ -88,19 +92,19 @@ html.vit-split .hero .eye{color:var(--muted);opacity:1}
 /* Salon : photo à gauche, texte à droite sur le fond sombre du style */
 html.vit-salon .hero{background:var(--dark);color:var(--cream)}
 html.vit-salon .vit-bg{left:0;right:50%}
-html.vit-salon .hero>.in{margin-left:50%;padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(40px,6vw,88px) clamp(28px,4.5vw,72px)}
+html.vit-salon .hero>.in{margin-left:50%;padding:var(--e34-89) max(5vw,21px) var(--e34-89) var(--e34-55)}
 html.vit-salon .hero h1{color:var(--cream)}
 html.vit-salon .hero p,html.vit-salon .hero .facts,html.vit-salon .hero .eye{color:var(--soft)}
 html.vit-salon .hero .facts b{color:var(--cream)}
 html.vit-salon .hero .btn.alt{border-color:currentColor;color:var(--cream)}
 
 /* Pharmacie : photo encadrée, avec une marge, à droite */
-html.vit-pharmacie .vit-bg{left:52%;right:max(5vw,16px);top:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,40px);border-radius:var(--r,14px)}
+html.vit-pharmacie .vit-bg{left:52%;right:max(5vw,21px);top:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,40px);border-radius:var(--r,14px)}
 
 /* École : texte en haut, photo en large bandeau dessous */
 html.vit-ecole .hero{flex-direction:column;align-items:stretch;min-height:0}
-html.vit-ecole .hero>.in{width:100%;max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(28px,3.5vw,48px)}
-html.vit-ecole .hero>.in>div:first-child{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);align-items:end}
+html.vit-ecole .hero>.in{width:100%;max-width:1240px;margin:0 auto;padding:var(--e34-55) max(5vw,21px) var(--e34-55)}
+html.vit-ecole .hero>.in>div:first-child{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:var(--e21-55);align-items:end}
 html.vit-ecole .hero>.in>div:first-child>*{grid-column:2}
 html.vit-ecole .hero>.in>div:first-child>.status,html.vit-ecole .hero>.in>div:first-child>.eye,html.vit-ecole .hero>.in>div:first-child>h1{grid-column:1}
 html.vit-ecole .hero>.in>div:first-child>h1{grid-row:3 / span 3;align-self:start;max-width:12ch}
@@ -113,13 +117,13 @@ html.vit-ecole .vit-bg{position:relative;inset:auto;order:2;height:clamp(240px,3
 @media (max-width:860px){
   html.vit-split .hero{flex-direction:column;align-items:stretch;min-height:0}
   html.vit-split .vit-bg{position:relative;inset:auto;order:-1;height:clamp(230px,56vw,380px);left:auto;right:auto}
-  html.vit-split .hero>.in{width:100%;margin:0;padding:30px max(5vw,16px) 40px}
-  html.vit-pharmacie .vit-bg{margin:16px max(5vw,16px) 0;border-radius:var(--r,14px)}
+  html.vit-split .hero>.in{width:100%;margin:0;padding:34px max(5vw,21px) 34px}
+  html.vit-pharmacie .vit-bg{margin:13px max(5vw,21px) 0;border-radius:var(--r,14px)}
   html.vit-ecole .vit-bg{order:2}
   html.vit-ecole .hero>.in>div:first-child{display:block}
-  html.vit-ecole .hero>.in>div:first-child>p{margin-top:16px}
+  html.vit-ecole .hero>.in>div:first-child>p{margin-top:13px}
   html.vit-hotel .hero{padding-inline:0;min-height:min(92svh,820px)}
-  html.vit-hotel .hero>.in{max-width:none;width:100%;padding:26px max(5vw,16px) 30px}
+  html.vit-hotel .hero>.in{max-width:none;width:100%;padding:21px max(5vw,21px) 34px}
   html.vit-over .hero{min-height:min(92svh,820px)}
   html.vit .hero h1{font-size:clamp(32px,8.6vw,46px)}
   html.vit-restaurant .hero h1{font-size:clamp(42px,12vw,64px)}
@@ -132,7 +136,7 @@ html.vit-split .hero .cd div{background:var(--card)}
 html.vit-split .hero .cd small,html.vit-split .hero .cd span,html.vit-split .hero .cd p{color:var(--muted)}
 
 /* Bandeau « Ceci est un exemple » : discret, une ligne, neutre */
-html.vit .ex{background:#24211f;color:#ece7e1;font-size:13px;padding:7px max(5vw,16px)}
+html.vit .ex{background:#24211f;color:#ece7e1;font-size:13px;padding:8px max(5vw,21px)}
 html.vit .ex b{color:#fff}
 html.vit .ex a,html.vit .ex button{font-size:13px}
 
