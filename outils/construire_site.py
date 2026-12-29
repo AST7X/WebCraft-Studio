@@ -150,6 +150,7 @@ FICHIERS = {"accueil": "index.html", "blog": "blog/index.html"}  # les autres : 
 def typographie(page):
     """Espaces insécables : jamais de « ? », « ! », « : » ou « » » seuls au début d'une ligne. Ne touche ni aux balises, ni aux scripts."""
     def t(x):
+        x = x.replace(" →", "\u00a0→")
         return re.sub(r"« ", "«\u00a0", re.sub(r"(?<=\S) (?=[?!:;»](?:\s|$))", "\u00a0", x))
     morceaux, fin = [], 0
     for m in _BLOCS.finditer(page):
