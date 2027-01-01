@@ -19,7 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="preload" as="image" href="photo-m.webp" media="(max-width:600px)" fetchpriority="high"><link rel="preload" as="image" href="photo.webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Urbanist:wght@700&display=swap">
 <style>
 /* AGENCE IMMOBILIÈRE D'EXEMPLE : des biens filtrés par quartier, budget et chambres, une fiche avec plusieurs vues,
    le calcul de ce qu'on paie à l'entrée (location) ou du paiement en plusieurs fois (vente), des favoris,
@@ -27,14 +27,14 @@
    THÈMES : agence location et vente, résidences meublées, terrains et maisons clés en main.
    Pour un client : garder un seul thème, supprimer le sélecteur, mettre ses biens (avec ses photos), ses quartiers et son numéro. */
 :root{color-scheme:light;--wa:#1a7a43;--bf:"Plus Jakarta Sans",system-ui,sans-serif;
-  --bg:#f8f7f4;--ink:#16181d;--muted:#5a5f6b;--card:#efede7;--line:#dfdbd1;
-  --dark:#16213a;--dark2:#24324f;--hi:#f6b93b;--on-hi:#1a1405;--hi-t:#9a6400;--acc:#2f6fed;--on-acc:#fff;--cream:#f6f3ec;--soft:#aab4c8;
+  --bg:#f8f9fb;--ink:#16181d;--muted:#5a5f6b;--card:#edf0f5;--line:#d9dee8;
+  --dark:#16213a;--dark2:#24324f;--hi:#f6b93b;--on-hi:#1a1405;--hi-t:#9a6400;--acc:#2f6fed;--on-acc:#fff;--cream:#f4f6fa;--soft:#aab4c8;
   --hf:Manrope,system-ui,sans-serif;--hw:800;--hw1:800;--em:normal;--r:18px}
-:root[data-style=meuble]{--bg:#faf7f2;--ink:#2a2420;--muted:#6a5f57;--card:#f1ebe2;--line:#e4dacd;
-  --dark:#2f3b33;--dark2:#435246;--hi:#e9c79a;--on-hi:#2a2016;--hi-t:#8f5a1e;--acc:#c0623f;--on-acc:#fff;--cream:#f8f2e8;--soft:#bfc9bf;
-  --hf:Fraunces,Georgia,serif;--hw:600;--hw1:600;--em:italic;--r:24px}
-:root[data-style=terrains]{--bg:#fbf7ef;--ink:#231a10;--muted:#665a4a;--card:#f3ead9;--line:#e5d8bf;
-  --dark:#3a2612;--dark2:#563a1e;--hi:#ffb347;--on-hi:#2a1806;--hi-t:#a35a00;--acc:#2e8b57;--on-acc:#fff;--cream:#fbf1e1;--soft:#d6c0a0;
+:root[data-style=meuble]{--bg:#f8faf8;--ink:#2a2420;--muted:#6a5f57;--card:#ecf1ed;--line:#d9e1db;
+  --dark:#2f3b33;--dark2:#435246;--hi:#e9c79a;--on-hi:#2a2016;--hi-t:#8f5a1e;--acc:#c0623f;--on-acc:#fff;--cream:#f3f7f4;--soft:#bfc9bf;
+  --hf:"Urbanist",system-ui,sans-serif;--hw:700;--hw1:700;--em:normal;--r:24px}
+:root[data-style=terrains]{--bg:#ffffff;--ink:#231a10;--muted:#665a4a;--card:#f5efed;--line:#e6dad5;
+  --dark:#3a2612;--dark2:#563a1e;--hi:#ffb347;--on-hi:#2a1806;--hi-t:#a35a00;--acc:#2e8b57;--on-acc:#fff;--cream:#ffffff;--soft:#d6c0a0;
   --hf:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--hw1:800;--em:normal;--r:12px;--r-btn:10px}
 @media (prefers-color-scheme:dark){
 :root,:root[data-style=agence]{color-scheme:dark;--bg:#0d121d;--ink:#eef1f7;--muted:#a9b1c3;--card:#161d2c;--line:#283247;--hi-t:#f6b93b;--acc-t:#7ea6ff}
@@ -47,7 +47,7 @@
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
 main,footer{overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:0;margin:0;text-wrap:balance}
 h4{font-family:var(--bf);letter-spacing:0;font-size:17px;line-height:1.25}
 h1 em,h2 em{font-style:var(--em);color:var(--hi);font-weight:var(--hw1)}
 a{color:inherit}
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:20;background:var(--dark);color:var(--cream);border-bottom:1px solid var(--dark2);transition:box-shadow .3s}
 .top.sc{box-shadow:0 10px 30px -14px rgba(0,0,0,.55)}
 .top .in{display:flex;align-items:center;gap:13px;height:64px;padding-inline:max(5vw,21px);max-width:none}
-.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:0;text-decoration:none;white-space:nowrap}
 .brand span{color:var(--hi);font-style:var(--em)}
 .top nav{display:flex;gap:21px;margin-left:auto}
 .top nav a{text-decoration:none;font-weight:600;opacity:.85;white-space:nowrap;padding:8px 0}
@@ -98,9 +98,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero h1{font-size:clamp(40px,6.6vw,78px);font-weight:var(--hw1)}
 .hero p{margin:13px 0 0;max-width:58ch;color:var(--soft);font-size:17px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-bottom:13px;padding:5px 13px;border-radius:999px;background:var(--dark2);font-weight:600;font-size:14px}
-.status i{width:9px;height:9px;border-radius:50%;background:var(--hi)}
-.status.open i{background:#5cc46f;box-shadow:0 0 0 0 #5cc46f;animation:pl 2s infinite}
-@keyframes pl{70%{box-shadow:0 0 0 8px rgba(92,196,111,0)}100%{box-shadow:0 0 0 0 rgba(92,196,111,0)}}
+.status i{display:none}
 .facts{display:flex;flex-wrap:wrap;gap:8px 21px;margin-top:21px;font-size:15px;color:var(--soft)}
 .facts b{color:var(--cream)}
 .hero .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -233,8 +231,6 @@ footer{background:var(--dark);color:var(--soft);padding:34px max(5vw,21px) 100px
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:13px}
 footer a{color:var(--cream)}
 /* Apparitions */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
-.rv.on{opacity:1;transform:none}
 body.swap main{animation:swap .45s ease}
 @keyframes swap{from{opacity:.25}}
 @media (max-width:980px){
@@ -261,7 +257,7 @@ body.swap main{animation:swap .45s ease}
   .dl{max-height:94vh}
   .cartb .lbl{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .sect h2 em{color:var(--hi-t,var(--hi))}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
@@ -276,7 +272,7 @@ body.swap main{animation:swap .45s ease}
 .wachat{margin:0 8px 8px;padding:13px 13px;border-radius:10px;background:#efeae2;display:flex;justify-content:flex-end}
 .bub{position:relative;max-width:92%;padding:8px 8px 21px;border-radius:10px 2px 10px 10px;background:#d9fdd3;color:#111b21;font:14px/1.4 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13)}
 .bub::after{content:attr(data-h) " ✓✓";position:absolute;right:8px;bottom:4px;font-size:11px;color:#667781}
-.bub.vide{background:#fff;color:#667781;font-style:italic;padding-bottom:8px}
+.bub.vide{background:#fff;color:#667781;font-style:normal;padding-bottom:8px}
 .bub.vide::after{content:none}
 @media (prefers-color-scheme:dark){
   .wachat{background:#0b141a}.bub{background:#005c4b;color:#e9edef}.bub::after{color:#8fbfb3}.bub.vide{background:#202c33;color:#8696a0}
@@ -402,9 +398,9 @@ body.swap main{animation:swap .45s ease}
 <script>
 {const T=["agence","meuble","terrains"];let t=new URLSearchParams(location.search).get("theme");try{if(!T.includes(t))t=localStorage.getItem("wcs-immo-theme")}catch(e){}if(T.includes(t))document.documentElement.dataset.style=t}
 </script>
-<script src="../perso.js?v=3"></script>
-<link rel="stylesheet" href="../vitrine.css?v=6"><link rel="stylesheet" href="../atelier.css?v=3"><script src="../vitrine.js?v=6"></script>
-<script src="photos/photos.js"></script><script src="../photos.js?v=2"></script>
+<script src="../perso.js?v=4"></script>
+<link rel="stylesheet" href="../vitrine.css?v=7"><link rel="stylesheet" href="../atelier.css?v=4"><script src="../vitrine.js?v=7"></script>
+<script src="photos/photos.js"></script><script src="../photos.js?v=3"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Kanu Immobilier</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">Quitter</a></div></div>
@@ -422,8 +418,7 @@ body.swap main{animation:swap .45s ease}
 <main>
 <section class="hero band" id="accueil"><div class="in">
   <div>
-    <div class="status" id="status"><i></i><span id="st-t"></span></div>
-    <span class="eye" data-t="eye"></span>
+    
     <h1 data-t="h1"></h1>
     <p data-t="hp"></p>
     <form class="qs" id="qs" role="search" aria-label="Recherche rapide">
@@ -432,6 +427,7 @@ body.swap main{animation:swap .45s ease}
       <select id="qs-b" aria-label="Budget"></select>
       <button class="btn" type="submit">Voir les biens</button>
     </form>
+    <div class="pied"><span class="eye" data-t="eye"></span><span class="status" id="status"><span id="st-t"></span></span></div>
   </div>
   <svg class="skyline" id="sky" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </div></section>
@@ -465,7 +461,7 @@ body.swap main{animation:swap .45s ease}
       <div class="safe"><b data-t="sft"></b><ul id="safe"></ul></div>
     </div>
     <form class="pan" id="cf" onsubmit="return false">
-      <h3 data-t="cft"></h3><p class="sub"><span data-t="name">Kanu Immobilier</span> · exemple</p>
+      <h3 data-t="cft"></h3><p class="sub"><span data-t="name">Kanu Immobilier</span>, exemple</p>
       <span class="lab">Je veux</span><div class="ch" id="cf-tx" role="group" aria-label="Louer ou vendre"></div>
       <label class="f">Type de bien<select id="cf-ty"></select></label>
       <div class="two"><label class="f">Quartier<input id="cf-q" placeholder="Ex. Sotuba"></label><label class="f" id="cf-pl">Prix souhaité<input id="cf-px" inputmode="numeric" placeholder="Ex. 250 000"></label></div>
@@ -520,11 +516,11 @@ body.swap main{animation:swap .45s ease}
 </div></section>
 </main>
 
-<footer><div class="in"><span><span data-t="name">Kanu Immobilier</span> est imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako · <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a> · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
+<footer><div class="in"><span><span data-t="name">Kanu Immobilier</span> est imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako. <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a>. WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
 <button class="thf" type="button" data-theme-open aria-label="Changer le style du site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg><span>Styles</span></button>
 <a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1.2 1.2c-.9.9-2.4 1.1-3.6.5a14.6 14.6 0 0 1-6.9-6.9c-.6-1.2-.4-2.7.5-3.6z" fill="currentColor"/></svg><span>WhatsApp</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="bar" id="bar" type="button" hidden><span id="bar-t">Favoris</span><span>Voir mes favoris →</span></button>
+<button class="bar" id="bar" type="button" hidden><span id="bar-t">Favoris</span><span>Voir mes favoris</span></button>
 
 <dialog id="bienDlg" aria-labelledby="b-t"><div class="dl" style="position:relative"><button class="x" type="button" data-close aria-label="Fermer">×</button><div id="fiche"></div></div></dialog>
 <dialog id="cartDlg" aria-label="Mes favoris"><div class="dl" id="cartSlot" style="position:relative"><button class="x" type="button" data-close aria-label="Fermer">×</button></div></dialog>
@@ -543,7 +539,7 @@ body.swap main{animation:swap .45s ease}
 </div></div></dialog>
 
 <template id="cartTpl"><div class="pan" id="cart">
-  <h3>Mes favoris</h3><p class="sub"><span data-t="name">Kanu Immobilier</span> · exemple</p>
+  <h3>Mes favoris</h3><p class="sub"><span data-t="name">Kanu Immobilier</span>, exemple</p>
   <ul class="lines" id="lines"></ul>
   <p class="empty" id="empty">Touchez le cœur d’un bien<br>pour le garder ici.</p>
   <label class="f">Votre nom<input id="nom" autocomplete="name" placeholder="Ex. Aïssata Cissé"></label>
@@ -587,9 +583,9 @@ function revele(sel){/* pas d’apparition animée des cartes */return;if(calme|
 {let t=0;addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;$("top").classList.toggle("sc",scrollY>8)})},{passive:true})}
 /* Ouvert ou fermé (H = [dim, lun, …, sam], chaque jour [ouverture, fermeture] en heures, ou null) */
 function etat(H){const d=new Date(),j=d.getDay(),h=d.getHours()+d.getMinutes()/60,x=H[j],f=v=>{const m=Math.round((v%1)*60);return Math.floor(v)+" h"+(m?String(m).padStart(2,"0"):"")};
-  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert · jusqu’à "+f(x[1])};
-  if(x&&h<x[0])return{o:0,t:"Fermé · ouvre à "+f(x[0])};
-  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé · ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
+  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert jusqu’à "+f(x[1])};
+  if(x&&h<x[0])return{o:0,t:"Fermé, ouvre à "+f(x[0])};
+  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé, ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
   return{o:0,t:"Fermé"}}
 function horaires(H,id){const N=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],j=new Date().getDay(),f=v=>{const m=Math.round((v%1)*60);return String(Math.floor(v)).padStart(2,"0")+":"+String(m).padStart(2,"0")};
   $(id).innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i===j?' class="now"':""}><td>${N[i]}</td><td>${H[i]?f(H[i][0])+" – "+f(H[i][1]):"Fermé"}</td></tr>`).join("")}
@@ -639,7 +635,7 @@ const h=b.h,mur=`hsl(${h} 45% 82%)`,mur2=`hsl(${h} 35% 68%)`,toit=`hsl(${(h+180)
     if(b.k==="terrain"){const w=b.dim||[20,15];return`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f4efe2"/><g stroke="#d8cfb8">${[...Array(16)].map((_,i)=>`<path d="M${i*20} 0v200M0 ${i*20}h320"/>`).join("")}</g><rect x="60" y="34" width="200" height="132" fill="hsl(${h} 50% 80% / .6)" stroke="#a35a00" stroke-width="3" stroke-dasharray="8 5"/>${[[60,34],[260,34],[260,166],[60,166]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#d62828"/>`).join("")}<text x="160" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2612">${w[0]} m</text><text x="276" y="104" font-size="14" font-weight="700" fill="#3a2612">${w[1]} m</text><text x="160" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#3a2612">${b.m2} m²</text><path d="M20 190h80" stroke="#3a2612" stroke-width="3"/><text x="104" y="194" font-size="11" fill="#3a2612">10 m</text><g transform="translate(292 30)"><path d="M0-14l6 16H-6z" fill="#3a2612"/><text y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2612">N</text></g></svg>`}
     const n=Math.max(1,b.ch||1),cw=200/n;return`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f7f4ec"/><g fill="none" stroke="#33302a" stroke-width="5"><rect x="40" y="24" width="240" height="152"/><path d="M40 100h${n>2?240:150}"/>${[...Array(n)].map((_,i)=>i?`<path d="M${40+i*240/n} 24v76"/>`:"").join("")}<path d="M190 100v76"/><path d="M230 100v76"/></g><g fill="#fff"><rect x="${40+240/n/2-14}" y="96" width="28" height="9"/><rect x="100" y="172" width="34" height="9"/></g><g font-size="12" font-weight="700" fill="#5a554a" text-anchor="middle">${[...Array(n)].map((_,i)=>`<text x="${40+240/n*(i+.5)}" y="66">${b.k==="studio"?"Pièce":"Ch. "+(i+1)}</text>`).join("")}<text x="115" y="142">Salon</text><text x="210" y="142">Cuis.</text><text x="255" y="142">S. d’eau</text></g><g fill="hsl(${h} 50% 70% / .45)"><rect x="44" y="104" width="142" height="68"/></g></svg>`}
   if(v===1){/* intérieur */
-    if(b.k==="terrain")return`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#e9dcc0"/><path d="M0 120h320" stroke="#b49a6a" stroke-width="2"/><g stroke="#7a6a50" stroke-width="2.5" fill="none"><path d="M30 160q60-30 120-10t150-20"/><path d="M0 70q90 30 200 0t120 10" stroke-dasharray="6 6"/></g><rect x="120" y="80" width="80" height="50" rx="4" fill="hsl(${h} 55% 60%)" stroke="#3a2612" stroke-width="3"/><circle cx="160" cy="105" r="8" fill="#d62828"/><g font-size="11" font-weight="700" fill="#3a2612"><text x="18" y="50">Route goudronnée</text><text x="210" y="190">École · 400 m</text><text x="20" y="190">Marché · 1 km</text></g><text x="160" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#3a2612">Votre terrain</text></svg>`;
+    if(b.k==="terrain")return`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#e9dcc0"/><path d="M0 120h320" stroke="#b49a6a" stroke-width="2"/><g stroke="#7a6a50" stroke-width="2.5" fill="none"><path d="M30 160q60-30 120-10t150-20"/><path d="M0 70q90 30 200 0t120 10" stroke-dasharray="6 6"/></g><rect x="120" y="80" width="80" height="50" rx="4" fill="hsl(${h} 55% 60%)" stroke="#3a2612" stroke-width="3"/><circle cx="160" cy="105" r="8" fill="#d62828"/><g font-size="11" font-weight="700" fill="#3a2612"><text x="18" y="50">Route goudronnée</text><text x="210" y="190">École, 400 m</text><text x="20" y="190">Marché, 1 km</text></g><text x="160" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#3a2612">Votre terrain</text></svg>`;
     return`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="${mur}"/><rect y="150" width="320" height="50" fill="hsl(${h} 25% 55%)"/><path d="M0 150h320" stroke="rgba(0,0,0,.15)" stroke-width="3"/><rect x="200" y="30" width="90" height="80" rx="4" fill="${ciel}" stroke="#fff" stroke-width="6"/><path d="M245 30v80M200 70h90" stroke="#fff" stroke-width="4"/><rect x="30" y="112" width="150" height="40" rx="12" fill="${toit}"/><rect x="30" y="92" width="150" height="30" rx="12" fill="${toit}" opacity=".85"/><rect x="44" y="100" width="36" height="22" rx="6" fill="hsl(${(h+40)%360} 60% 70%)"/><rect x="128" y="100" width="36" height="22" rx="6" fill="hsl(${(h+40)%360} 60% 70%)"/><rect x="70" y="164" width="90" height="10" rx="5" fill="#6b4a2a"/><path d="M290 150v-30" stroke="#3f6b3a" stroke-width="4"/><g fill="#4d8a46"><ellipse cx="282" cy="118" rx="12" ry="6"/><ellipse cx="298" cy="112" rx="12" ry="6"/></g><circle cx="110" cy="40" r="10" fill="#fff6c8"/><path d="M110 20v10" stroke="#555" stroke-width="2"/></svg>`}
   /* façade */
   const sky=nuit?"#1f2a4a":ciel;let x=`<rect width="320" height="200" fill="${sky}"/><circle cx="270" cy="40" r="18" fill="${nuit?"#f6f1d0":"#fff4c2"}"/><rect y="160" width="320" height="40" fill="${sol}"/>`;
@@ -661,7 +657,7 @@ function skyline(){let x="",X=0,i=0;while(X<1200){const w=50+((i*37)%60),h=40+((
    B = biens : t (titre), tx (type d'offre), q (quartier), px (prix ; à la nuit pour les meublés), pm (au mois, meublés), ch, sdb, m2, k (dessin), h (teinte), bd (badges), eq (équipements), d
    TX = [clé, libellé, unité]  CALC : "loc" coût d'entrée, "vente" paiement en plusieurs fois, "sejour" nuits ou mois ===== */
 const SITES={
-agence:{name:"Kanu Immobilier",brand:"Kanu <span>Immobilier</span>",eye:"Agence immobilière · ACI 2000",h1:"Villas et appartements à louer ou à vendre à Bamako",
+agence:{name:"Kanu Immobilier",brand:"Kanu <span>Immobilier</span>",eye:"Agence immobilière, ACI 2000",h1:"Villas et appartements à louer ou à vendre à Bamako",
   hp:"Villas, appartements et bureaux à louer ou à vendre à Bamako. Des biens visités et vérifiés par nos agents, des prix clairs, et la visite programmée en deux minutes.",
   navb:"Nos biens",navc:"Confier mon bien",beye:"Biens disponibles",bh2:"À louer et <em>à vendre</em>",qh2:"Combien coûte un loyer <em>par quartier</em> ?",qp:"Loyer moyen d’une villa de 3 chambres, d’après les biens que nous avons loués cette année.",
   ceye:"Propriétaires",ch2:"Confiez-nous <em>votre bien</em>",cft:"Mettre mon bien en location ou en vente",sft:"Nos engagements",ah2:"Ils ont trouvé <em>leur chez-eux</em>",dt:"Documents à prévoir",
@@ -686,7 +682,7 @@ agence:{name:"Kanu Immobilier",brand:"Kanu <span>Immobilier</span>",eye:"Agence 
   docs:[["Pièce d’identité","obligatoire"],["Justificatif de revenus","location"],["Caution et avance","à la signature"],["Attestation de titre foncier","achat"]],
   rev:[["En une semaine, nous avions visité trois villas et signé. Tout était clair dès le départ.","Famille Coulibaly"],["J’ai confié mon appartement : il a été loué en quatre jours.","M. Traoré, propriétaire"],["Pratique de trier par budget sans appeler dix agents.","Aïcha, Hamdallaye"]],
   faq:[["Combien faut-il payer pour entrer dans une location ?","En général deux mois de caution, un mois d’avance et un mois de frais d’agence. La fiche de chaque bien fait le calcul."],["Les visites sont-elles payantes ?","Non, jamais."],["Peut-on acheter en plusieurs fois ?","Oui, pour certains biens, avec un plan de paiement directement avec le vendeur. Sans intérêts bancaires, la fiche fait le calcul."],["Comment vérifiez-vous les biens ?","Un agent visite chaque bien et vérifie les papiers du propriétaire avant de le publier."]]},
-meuble:{name:"Résidences Sabali",brand:"Résidences <span>Sabali</span>",eye:"Appartements meublés · Hippodrome",h1:"Appartements meublés à l’Hippodrome, libres dès ce soir",
+meuble:{name:"Résidences Sabali",brand:"Résidences <span>Sabali</span>",eye:"Appartements meublés, Hippodrome",h1:"Appartements meublés à l’Hippodrome, libres dès ce soir",
   hp:"Appartements meublés et équipés pour quelques nuits ou plusieurs mois : missions, familles de passage, diaspora en vacances. Ménage, wifi et électricité compris.",
   navb:"Appartements",navc:"Propriétaires",beye:"Nos appartements",bh2:"Choisissez <em>votre appartement</em>",qh2:"Le prix d’une nuit <em>par quartier</em>",qp:"Prix moyen d’une nuit pour un appartement de 2 chambres.",
   ceye:"Propriétaires",ch2:"Votre appartement <em>rapporte plus</em> meublé",cft:"Faire gérer mon appartement",sft:"Inclus dans chaque séjour",ah2:"Ils ont séjourné <em>chez nous</em>",dt:"À votre arrivée",
@@ -709,7 +705,7 @@ meuble:{name:"Résidences Sabali",brand:"Résidences <span>Sabali</span>",eye:"A
   docs:[["Pièce d’identité","à l’arrivée"],["Caution","rendue au départ"],["Arrivée","à partir de 13 h"],["Départ","avant 11 h"]],
   rev:[["Venus de France pour les vacances, nous avions tout : climatisation, wifi, et un accueil adorable.","Famille Keïta, Paris"],["Trois mois de mission dans le studio affaires, rien à redire.","Paul, consultant"],["Le groupe électrogène a tout changé pendant les coupures.","Mariam, Dakar"]],
   faq:[["Peut-on réserver pour une seule nuit ?","Oui, à partir d’une nuit. Dès 7 nuits, 10 % de moins ; au mois, le tarif mensuel s’applique."],["Comment se passe l’arrivée ?","Un agent vous attend avec les clés à l’heure convenue, même tard le soir."],["Que comprend le prix ?","Électricité, eau, wifi, ménage et linge. Rien à ajouter."],["Comment payer ?","Orange Money, virement ou espèces à l’arrivée. Un acompte confirme la réservation."]]},
-terrains:{name:"Sahel Terrains & Construction",brand:"Sahel <span>Terrains</span>",eye:"Terrains et maisons clés en main · Kati",h1:"Terrains titrés et maisons clés en main à Kati",
+terrains:{name:"Sahel Terrains & Construction",brand:"Sahel <span>Terrains</span>",eye:"Terrains et maisons clés en main, Kati",h1:"Terrains titrés et maisons clés en main à Kati",
   hp:"Des parcelles avec papiers vérifiés, payables en plusieurs fois, et des maisons construites clés en main. Pour les familles d’ici et la diaspora.",
   navb:"Terrains",navc:"Vendre",beye:"Parcelles et maisons",bh2:"Des terrains <em>aux papiers vérifiés</em>",qh2:"Le prix d’une parcelle <em>par zone</em>",qp:"Prix moyen d’une parcelle de 300 m² viabilisée, cette année.",
   ceye:"Vendeurs",ch2:"Vous vendez <em>un terrain</em> ?",cft:"Proposer mon terrain",sft:"Avant d’acheter un terrain, vérifiez toujours",ah2:"Ils ont acheté <em>en confiance</em>",dt:"Papiers fournis",
@@ -800,7 +796,7 @@ function fiche(id){B=S.B.find(b=>b.id===id);vue=0;const mode=S.CALC[S.tous?tx:B.
       <p class="note"><b>Exemple :</b> la demande part chez WebCraftStudio. Sur votre site, elle arrive sur votre WhatsApp.</p></div>
     </div></div>`;
   montreVue();calcBien();ouvre("bienDlg");$("bienDlg").querySelector(".dl").scrollTop=0}
-function montreVue(){const VN=B.k==="terrain"?VUET:VUES;$("big").innerHTML=dessin(B,vue).replace("<svg ",'<svg class="big" ').replace('class="phx"','class="phx big"');$("cap").textContent=VN[vue]+" · "+(vue+1)+"/3";
+function montreVue(){const VN=B.k==="terrain"?VUET:VUES;$("big").innerHTML=dessin(B,vue).replace("<svg ",'<svg class="big" ').replace('class="phx"','class="phx big"');$("cap").textContent=VN[vue]+", "+(vue+1)+"/3";
   $$("#fiche [data-tv]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.tv===vue))}
 function calcBien(){const p=prix(B),c=$("calc");let h="",msg="";
   if(o.mode==="loc"){const E=S.ent,cau=p*E.cau,av=p*E.av,ag=p*E.ag,tot=cau+av+ag;
@@ -835,7 +831,7 @@ $("bienDlg").addEventListener("input",e=>{if(e.target.id==="v-nom")calcBien()});
 /* ===== Favoris ===== */
 function calc(){const n=FAV.length;$("cartN").textContent=n;$("bar").hidden=!n;document.body.classList.toggle("hasbar",n>0);$("bar-t").textContent=n?n+" favori"+(n>1?"s":""):"Favoris";
   if(!$("cart"))return;const L=FAV.map(id=>S.B.find(b=>b.id===id));
-  $("lines").innerHTML=L.map(b=>`<li>${dessin(b,0)}<span>${esc(b.t)}<small>${esc(b.q)} · ${court(prix(b))}${unite(b)?" "+unite(b):""}</small></span><button type="button" data-rm="${b.id}" aria-label="Retirer ${esc(b.t)}">×</button></li>`).join("");
+  $("lines").innerHTML=L.map(b=>`<li>${dessin(b,0)}<span>${esc(b.t)}<small>${esc(b.q)}, ${court(prix(b))}${unite(b)?" "+unite(b):""}</small></span><button type="button" data-rm="${b.id}" aria-label="Retirer ${esc(b.t)}">×</button></li>`).join("");
   $("empty").hidden=n>0;$("s-n").textContent=n;
   const nom=$("nom").value.trim(),w=!n?"":!nom?"Indiquez votre nom.":"";$("warn").textContent=w;$("send").setAttribute("aria-disabled",!n||!!w);
   $("send").href=wa(`Bonjour ${S.name}, je voudrais visiter ces biens :\n`+L.map(b=>`• ${b.t}, ${b.q} (réf. ${b.id.toUpperCase()}) : ${court(prix(b))}${unite(b)?" "+unite(b):""}`).join("\n")+`\n\nNom : ${nom}\nDisponibilités : ${$("dispo").value.trim()||"à convenir"}`)}
@@ -857,12 +853,9 @@ function cCalc(){const L=$$("[name=cftx]").map(r=>r.nextElementSibling.textConte
 $("cf").addEventListener("change",e=>{if(e.target.name==="cftx")cTx=+e.target.value;cCalc()});$("cf").addEventListener("input",cCalc);
 $("cf-send").addEventListener("click",e=>{if($("cf-send").getAttribute("aria-disabled")==="true"){e.preventDefault();($("cf-nom").value.trim()?$("cf-q"):$("cf-nom")).focus()}});
 
-/* ===== Prix par quartier : les barres se remplissent à l'arrivée ===== */
+/* ===== Prix par quartier ===== */
 function quartiers(){const m=Math.max(...S.QP.map(x=>x[1]));
-  $("qts").innerHTML=S.QP.map(x=>`<div class="qt"><b>${esc(x[0])}</b><div class="tr"><i data-w="${x[1]/m*100}"></i></div><span>${court(x[1])}</span></div>`).join("");
-  const go=()=>$$("#qts i").forEach((i,k)=>setTimeout(()=>i.style.width=i.dataset.w+"%",k*90));
-  if(calme||!("IntersectionObserver" in window)){go();return}
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){go();io.disconnect()}},{threshold:.3});io.observe($("qts"))}
+  $("qts").innerHTML=S.QP.map(x=>`<div class="qt"><b>${esc(x[0])}</b><div class="tr"><i style="width:${x[1]/m*100}%"></i></div><span>${court(x[1])}</span></div>`).join("")}
 function chiffres(){$("nums").innerHTML=S.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
 
 const THEMES=[{k:"agence",n:"Agence location et vente",d:"Villas, appartements et immeubles à louer ou à acheter.",ico:"🏢",c:["#16213a","#f6b93b","#2f6fed","#f8f7f4"]},

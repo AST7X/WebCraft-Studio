@@ -18,18 +18,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&family=Jost:wght@500&display=swap">
 <style>
 /* BOUTIQUE D'EXEMPLE : un catalogue qu'on parcourt comme sur une appli, et une commande qui part sur WhatsApp.
    THÈMES : un par type de boutique (mode wax, beauté, téléphones). Le thème vient de ?theme=… dans l'adresse, sinon du dernier choisi.
    Pour un client : garder un seul thème, supprimer le sélecteur, mettre ses produits, ses photos et son numéro. */
 :root{color-scheme:light;--wa:#1a7a43;--bf:Figtree,system-ui,sans-serif;
-  --bg:#fffaf3;--ink:#1c1a33;--muted:#5d5873;--card:#f8efe1;--line:#ecdfcc;
-  --dark:#1d1b4b;--dark2:#2e2c6a;--hi:#f2b134;--on-hi:#1d1b4b;--hi-t:#b97a06;--acc:#c63f25;--on-acc:#fff;--cream:#fdf6ea;--soft:#cfcbe8;
+  --bg:#ffffff;--ink:#1c1a33;--muted:#5d5873;--card:#f0f0f8;--line:#dedeee;
+  --dark:#1d1b4b;--dark2:#2e2c6a;--hi:#f2b134;--on-hi:#1d1b4b;--hi-t:#b97a06;--acc:#c63f25;--on-acc:#fff;--cream:#ffffff;--soft:#cfcbe8;
   --hf:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--hw1:800;--em:normal;--r:20px}
-:root[data-style=beaute]{--bg:#fdf9f6;--ink:#2c1c19;--muted:#6f5852;--card:#f6ece6;--line:#eadbd2;
-  --dark:#3b2420;--dark2:#563a33;--hi:#eebba5;--on-hi:#3b2420;--hi-t:#a5543c;--acc:#8e3b46;--on-acc:#fff;--cream:#fbf3ee;--soft:#e3cfc6;
-  --hf:"Cormorant Garamond",Georgia,serif;--hw:600;--hw1:500;--em:italic;--r:28px}
+:root[data-style=beaute]{--bg:#fdf9fa;--ink:#2c1c19;--muted:#6f5852;--card:#f6ebed;--line:#ead9dc;
+  --dark:#3b2420;--dark2:#563a33;--hi:#eebba5;--on-hi:#3b2420;--hi-t:#a5543c;--acc:#8e3b46;--on-acc:#fff;--cream:#fdf5f6;--soft:#e3cfc6;
+  --hf:"Jost",system-ui,sans-serif;--hw:500;--hw1:500;--em:normal;--r:28px}
 :root[data-style=tech]{--bg:#f5f7fb;--ink:#0d1321;--muted:#4b5870;--card:#e9eef6;--line:#d8e0eb;
   --dark:#0d1321;--dark2:#1d2840;--hi:#3ee08f;--on-hi:#0d1321;--hi-t:#0c8a4f;--acc:#2563eb;--on-acc:#fff;--cream:#eef2f8;--soft:#a9b4c8;
   --hf:"Space Grotesk",system-ui,sans-serif;--hw:700;--hw1:700;--em:normal;--r:14px}
@@ -46,7 +46,7 @@
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
 main,footer{overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:0;margin:0;text-wrap:balance}
 h4{font-family:var(--bf);letter-spacing:0;font-size:17px;line-height:1.25}
 h1 em,h2 em{font-style:var(--em);color:var(--hi);font-weight:var(--hw1)}
 a{color:inherit}
@@ -70,7 +70,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:20;background:var(--dark);color:var(--cream);border-bottom:1px solid var(--dark2);transition:box-shadow .3s}
 .top.sc{box-shadow:0 10px 30px -14px rgba(0,0,0,.55)}
 .top .in{display:flex;align-items:center;gap:13px;height:64px;padding-inline:max(5vw,21px);max-width:none}
-.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:0;text-decoration:none;white-space:nowrap}
 .brand span{color:var(--hi);font-style:var(--em)}
 .top nav{display:flex;gap:21px;margin-left:auto}
 .top nav a{text-decoration:none;font-weight:600;opacity:.85;white-space:nowrap;padding:8px 0}
@@ -97,9 +97,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero h1{font-size:clamp(40px,6.6vw,78px);font-weight:var(--hw1)}
 .hero p{margin:13px 0 0;max-width:58ch;color:var(--soft);font-size:17px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-bottom:13px;padding:5px 13px;border-radius:999px;background:var(--dark2);font-weight:600;font-size:14px}
-.status i{width:9px;height:9px;border-radius:50%;background:var(--hi)}
-.status.open i{background:#5cc46f;box-shadow:0 0 0 0 #5cc46f;animation:pl 2s infinite}
-@keyframes pl{70%{box-shadow:0 0 0 8px rgba(92,196,111,0)}100%{box-shadow:0 0 0 0 rgba(92,196,111,0)}}
+.status i{display:none}
 .facts{display:flex;flex-wrap:wrap;gap:8px 21px;margin-top:21px;font-size:15px;color:var(--soft)}
 .facts b{color:var(--cream)}
 .hero .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -232,8 +230,6 @@ footer{background:var(--dark);color:var(--soft);padding:34px max(5vw,21px) 100px
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:13px}
 footer a{color:var(--cream)}
 /* Apparitions */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
-.rv.on{opacity:1;transform:none}
 body.swap main{animation:swap .45s ease}
 @keyframes swap{from{opacity:.25}}
 @media (max-width:980px){
@@ -260,7 +256,7 @@ body.swap main{animation:swap .45s ease}
   .dl{max-height:94vh}
   .cartb .lbl{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .sect h2 em{color:var(--hi-t,var(--hi))}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
@@ -275,7 +271,7 @@ body.swap main{animation:swap .45s ease}
 .wachat{margin:0 8px 8px;padding:13px 13px;border-radius:10px;background:#efeae2;display:flex;justify-content:flex-end}
 .bub{position:relative;max-width:92%;padding:8px 8px 21px;border-radius:10px 2px 10px 10px;background:#d9fdd3;color:#111b21;font:14px/1.4 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13)}
 .bub::after{content:attr(data-h) " ✓✓";position:absolute;right:8px;bottom:4px;font-size:11px;color:#667781}
-.bub.vide{background:#fff;color:#667781;font-style:italic;padding-bottom:8px}
+.bub.vide{background:#fff;color:#667781;font-style:normal;padding-bottom:8px}
 .bub.vide::after{content:none}
 @media (prefers-color-scheme:dark){
   .wachat{background:#0b141a}.bub{background:#005c4b;color:#e9edef}.bub::after{color:#8fbfb3}.bub.vide{background:#202c33;color:#8696a0}
@@ -361,9 +357,9 @@ body.swap main{animation:swap .45s ease}
 <script>
 {const T=["tech","wax","beaute"];let t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.style=T.includes(t)?t:"tech"}
 </script>
-<script src="../perso.js?v=3"></script>
-<link rel="stylesheet" href="../vitrine.css?v=6"><link rel="stylesheet" href="../atelier.css?v=3"><script src="../vitrine.js?v=6"></script>
-<script src="photos/photos.js"></script><script src="../photos.js?v=2"></script>
+<script src="../perso.js?v=4"></script>
+<link rel="stylesheet" href="../vitrine.css?v=7"><link rel="stylesheet" href="../atelier.css?v=4"><script src="../vitrine.js?v=7"></script>
+<script src="photos/photos.js"></script><script src="../photos.js?v=3"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Kanté Mobile</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">Quitter</a></div></div>
@@ -381,13 +377,12 @@ body.swap main{animation:swap .45s ease}
 <main>
 <section class="hero band" id="accueil"><div class="in">
   <div>
-    <div class="status" id="status"><i></i><span>…</span></div>
-    <span class="eye" data-t="eye">Téléphones et accessoires · Bamako</span>
     <h1 data-t="h1">Téléphones neufs garantis 12 mois, livrés le jour même</h1>
     <p data-t="hp">…</p>
     <div class="facts" data-t="facts"></div>
   </div>
   <div class="row"><a class="btn" href="#catalogue">Voir le catalogue</a><a class="btn alt" id="heroWa" href="#" target="_blank" rel="noopener">Poser une question</a></div>
+    <div class="pied"><span class="eye" data-t="eye">Téléphones et accessoires, Bamako</span><span class="status" id="status"><span>…</span></span></div>
 </div></section>
 <svg class="scene" id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="La vitrine de la boutique"></svg>
 <section class="styles" aria-label="Styles du site"><div class="in"><p><b>Ce site existe en 3 styles</b><span class="lg"> : touchez pour changer</span></p><div class="sty" id="sty"></div></div></section>
@@ -463,11 +458,11 @@ body.swap main{animation:swap .45s ease}
 </div></section>
 </main>
 
-<footer><div class="in"><span><span data-t="name">Kanté Mobile</span> est une boutique imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako · <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a> · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
+<footer><div class="in"><span><span data-t="name">Kanté Mobile</span> est une boutique imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako. <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a>. WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
 <button class="thf" type="button" data-theme-open aria-label="Changer le style du site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg><span>Styles</span></button>
 <a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire à la boutique sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1.2 1.2c-.9.9-2.4 1.1-3.6.5a14.6 14.6 0 0 1-6.9-6.9c-.6-1.2-.4-2.7.5-3.6z" fill="currentColor"/></svg><span>WhatsApp</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="bar" id="bar" type="button" hidden><span id="bar-t">Panier</span><span>Voir →</span></button>
+<button class="bar" id="bar" type="button" hidden><span id="bar-t">Panier</span><span>Voir</span></button>
 
 <dialog id="prodDlg" aria-labelledby="pd-t"><div class="dl">
   <div class="pic"><div id="pd-pic"></div><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
@@ -490,7 +485,7 @@ body.swap main{animation:swap .45s ease}
 </div></div></dialog>
 
 <template id="cartTpl"><div class="pan" id="cart">
-  <h3>Votre panier</h3><p class="sub"><span data-t="name">Kanté Mobile</span> · exemple</p>
+  <h3>Votre panier</h3><p class="sub"><span data-t="name">Kanté Mobile</span>, exemple</p>
   <ul class="lines" id="lines"></ul>
   <p class="empty" id="empty">Votre panier est vide.<br>Touchez un produit pour l’ajouter.</p>
   <div class="free" id="free"></div>
@@ -541,9 +536,9 @@ function revele(sel){/* pas d’apparition animée des cartes */return;if(calme|
 {let t=0;addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;$("top").classList.toggle("sc",scrollY>8)})},{passive:true})}
 /* Ouvert ou fermé (H = [dim, lun, …, sam], chaque jour [ouverture, fermeture] en heures, ou null) */
 function etat(H){const d=new Date(),j=d.getDay(),h=d.getHours()+d.getMinutes()/60,x=H[j],f=v=>{const m=Math.round((v%1)*60);return Math.floor(v)+" h"+(m?String(m).padStart(2,"0"):"")};
-  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert · jusqu’à "+f(x[1])};
-  if(x&&h<x[0])return{o:0,t:"Fermé · ouvre à "+f(x[0])};
-  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé · ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
+  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert jusqu’à "+f(x[1])};
+  if(x&&h<x[0])return{o:0,t:"Fermé, ouvre à "+f(x[0])};
+  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé, ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
   return{o:0,t:"Fermé"}}
 function horaires(H,id){const N=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],j=new Date().getDay(),f=v=>{const m=Math.round((v%1)*60);return String(Math.floor(v)).padStart(2,"0")+":"+String(m).padStart(2,"0")};
   $(id).innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i===j?' class="now"':""}><td>${N[i]}</td><td>${H[i]?f(H[i][0])+" – "+f(H[i][1]):"Fermé"}</td></tr>`).join("")}
@@ -626,7 +621,7 @@ const UNIQUE={t:"Taille",c:[["Taille unique",0]],d:0};
 /* ===== Une boutique par thème ===== */
 const ZONES=[["Retrait en boutique",0],["Hamdallaye, ACI 2000",1000],["Badalabougou, Torokorobougou",1000],["Kalaban Coura, Baco Djicoroni",1500],["Faladié, Sotuba, Magnambougou",1500],["Kati, Sénou, Samé",2500]];
 const SITES={
-wax:{name:"Maison Kadia",brand:"Maison <span>Kadia</span>",eye:"Mode africaine · Bamako",h1:"Wax, bazin et boubous, coupés à vos mesures",
+wax:{name:"Maison Kadia",brand:"Maison <span>Kadia</span>",eye:"Mode africaine, Bamako",h1:"Wax, bazin et boubous, coupés à vos mesures",
   hp:"Robes, chemises et boubous cousus à Bamako dans des wax, des bazins et des bogolans choisis un par un. Sur mesure ou prêt-à-porter, livrés chez vous en 24 h.",
   facts:"<span><b>Cousu main</b> à Bamako</span><span>Livraison offerte <b class=\"nw\">dès 50 000 FCFA</b></span><span>Retouches <b>offertes</b></span>",
   ch2:"La collection <em>du moment</em>",clead:"Chaque modèle existe en plusieurs tissus. Touchez un article pour choisir la taille et la couleur.",
@@ -652,9 +647,9 @@ wax:{name:"Maison Kadia",brand:"Maison <span>Kadia</span>",eye:"Mode africaine �
     {id:"a1",n:"Sac cabas wax",d:"Grand sac doublé avec poche intérieure.",p:9000,k:"sac",m:"pois",o:[UNIQUE],cl:[["Indigo",0,"#273a8f","#f2b134"],["Terre",0,"#b5522b","#f6d58a"]]},
     {id:"a2",n:"Foulard tête",d:"Grand foulard à nouer, assorti aux robes.",p:5000,k:"foulard",m:"feuille",o:[UNIQUE],cl:[["Jaune",0,"#efb92c","#7b2f1c"],["Indigo",0,"#273a8f","#f2b134"],["Rouge",0,"#b8322a","#f6d58a"]]},
     {id:"a3",n:"Boucles créoles",d:"Créoles légères en laiton doré et perles de verre.",p:6500,k:"boucles",o:[UNIQUE],cl:[["Or",0,"#c9a24a","#b8322a"],["Argent",0,"#a8adb5","#273a8f"]],t:["Nouveau"]}]}]},
-beaute:{name:"Éclat de Fanta",brand:"Éclat de <span>Fanta</span>",eye:"Beauté naturelle · Bamako",h1:"Karité, savon noir et huiles, faits à Bamako",
+beaute:{name:"Éclat de Fanta",brand:"Éclat de <span>Fanta</span>",eye:"Beauté naturelle, Bamako",h1:"Karité, savon noir et huiles, faits à Bamako",
   hp:"Beurre de karité pur de Koutiala, savon noir, huiles et encens thiouraye préparés en petites séries. Des soins d’ici, pour la peau et les cheveux.",
-  facts:"<span><b>100 % naturel</b>, fait au Mali</span><span>Livraison offerte <b class=\"nw\">dès 25 000 FCFA</b></span><span>Conseils <b>sur WhatsApp</b></span>",
+  facts:"<span><b>Fait au Mali</b>, en petites séries</span><span>Livraison offerte <b class=\"nw\">dès 25 000 FCFA</b></span><span>Conseils <b>sur WhatsApp</b></span>",
   ch2:"Nos soins <em>préférés</em>",clead:"Touchez un produit pour choisir la contenance ou la teinte.",
   st1:"Contenance, teinte, quantité : ajoutez au panier.",st4:"Livré à Bamako en 24 h, ou retrait en boutique.",
   livp:"Livraison en 24 h, offerte dès 25 000 FCFA d’achat.",adr:"Boutique à l’ACI 2000, immeuble Kanté, rez-de-chaussée, en face de la station.",ret:"Un doute sur votre type de peau ? Écrivez-nous, on vous conseille.",
@@ -677,7 +672,7 @@ beaute:{name:"Éclat de Fanta",brand:"Éclat de <span>Fanta</span>",eye:"Beauté
   {n:"Encens et parfums",items:[
     {id:"e1",n:"Thiouraye de la maison",d:"Mélange secret, parfume la maison des heures.",p:3000,k:"encens",o:[{t:"Sachet",c:[["Petit",0],["Grand",3500]],d:0}],cl:[["Terre",0,"#b0704a","#3b2420"]],t:["Populaire"]},
     {id:"e2",n:"Coffret cadeau",d:"Karité, savon noir, encens et un mot de votre part.",p:15000,k:"sac",m:"pois",o:[UNIQUE],cl:[["Rose",0,"#e7a3a9","#fff"],["Or",0,"#d4a23c","#fff"]],t:["Nouveau"]}]}]},
-tech:{name:"Kanté Mobile",brand:"Kanté <span>Mobile</span>",eye:"Téléphones et accessoires · Bamako",h1:"Téléphones neufs garantis 12 mois, livrés le jour même",
+tech:{name:"Kanté Mobile",brand:"Kanté <span>Mobile</span>",eye:"Téléphones et accessoires, Bamako",h1:"Téléphones neufs garantis 12 mois, livrés le jour même",
   hp:"Smartphones neufs garantis 12 mois, écouteurs, chargeurs rapides et montres connectées. Livraison en moins de 3 heures dans Bamako, paiement à la réception.",
   facts:"<span>Garantie <b>12 mois</b></span><span>Livré <b class=\"nw\">en moins de 3 h</b></span><span>Livraison offerte <b class=\"nw\">dès 100 000 FCFA</b></span>",
   ch2:"Les plus <em>demandés</em>",clead:"Touchez un produit pour choisir la mémoire et la couleur.",
@@ -743,7 +738,7 @@ function vole(src){if(calme||!src||!src.animate)return;const r=src.getBoundingCl
   d.animate([{transform:"none",opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-80}px) scale(.55)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.12)`,opacity:.3}],{duration:750,easing:"cubic-bezier(.5,0,.4,1)"}).onfinish=()=>d.remove()}
 function choixDe(){const r={o:[],c:null};$$("#pd-o fieldset").forEach(f=>{const i=f.querySelector("input:checked");if(!i)return;if(f.dataset.cl)r.c=cur.cl[+i.value];else r.o.push(cur.o[+f.dataset.i].c[+i.value])});return r}
 function prixFiche(){const r=choixDe();return cur.p+r.o.reduce((s,c)=>s+c[1],0)}
-function majFiche(){const r=choixDe();$("pd-pic").innerHTML=dessin(cur,r.c);$("pd-p").textContent=fmt(prixFiche());$("pd-q").textContent=cq;$("pd-add").textContent="Ajouter · "+fmt(prixFiche()*cq)}
+function majFiche(){const r=choixDe();$("pd-pic").innerHTML=dessin(cur,r.c);$("pd-p").textContent=fmt(prixFiche());$("pd-q").textContent=cq;$("pd-add").textContent="Ajouter, "+fmt(prixFiche()*cq)}
 function fiche(id){cur=find(id);cq=1;$("pd-t").textContent=cur.n;$("pd-d").textContent=cur.d;
   $("pd-bd").innerHTML=(cur.t||[]).map(t=>`<span class="bd ${t==="Promo"||t==="Nouveau"?"new":"pop"}">${t}</span>`).join("")+(cur.p0?`<span class="old">au lieu de ${fmt(cur.p0)}</span>`:"");
   $("pd-low").textContent=cur.low?"Plus que "+cur.low+" en stock":"";
@@ -752,7 +747,7 @@ function fiche(id){cur=find(id);cq=1;$("pd-t").textContent=cur.n;$("pd-d").textC
   majFiche();ouvre("prodDlg")}
 $("pd-o").onchange=majFiche;
 $("pd-m").onclick=()=>{if(cq>1){cq--;majFiche()}};$("pd-pl").onclick=()=>{if(cq<20){cq++;majFiche()}};
-$("pd-add").onclick=()=>{const r=choixDe(),op=[...(r.c&&cur.cl.length>1?[r.c[0]]:[]),...r.o.filter(c=>c[0]!=="Taille unique").map(c=>c[0])].join(" · "),key=cur.id+"|"+op;
+$("pd-add").onclick=()=>{const r=choixDe(),op=[...(r.c&&cur.cl.length>1?[r.c[0]]:[]),...r.o.filter(c=>c[0]!=="Taille unique").map(c=>c[0])].join(", "),key=cur.id+"|"+op;
   const l=CART.find(x=>x.key===key);if(l)l.q+=cq;else CART.push({key,id:cur.id,n:cur.n,op,c:r.c,u:prixFiche(),q:cq});
   const pic=$("pd-pic"),r0=pic.getBoundingClientRect(),clone=pic.cloneNode(true);$("prodDlg").close();
   clone.style.cssText=`position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;opacity:0;pointer-events:none`;document.body.appendChild(clone);vole(clone);clone.remove();
@@ -769,11 +764,11 @@ function panier(){garde();const n=CART.reduce((s,l)=>s+l.q,0),sub=CART.reduce((s
   $("warn").textContent=manque;$("send").setAttribute("aria-disabled",!n||!!manque);
   $("send").href=wa(`Bonjour ${S.name}, je voudrais commander :\n`+CART.map(l=>`• ${l.q} × ${l.n}${l.op?" ("+l.op+")":""} = ${fmt(l.u*l.q)}`).join("\n")+
     `\n\nArticles : ${fmt(sub)}\n${zone===0?"Je viens chercher en boutique":"Livraison : "+z[0]+(liv?" ("+fmt(liv)+")":" (offerte)")+($("adr").value.trim()?"\nRepère : "+$("adr").value.trim():"")}\nTotal : ${fmt(sub+liv)}\nPaiement : ${pay}\nNom : ${nom}`);
-  $("bar").hidden=!n;document.body.classList.toggle("hasbar",n>0);$("bar-t").textContent=n+" article"+(n>1?"s":"")+" · "+fmt(sub+liv);
+  $("bar").hidden=!n;document.body.classList.toggle("hasbar",n>0);$("bar-t").textContent=n+" article"+(n>1?"s":"")+", "+fmt(sub+liv);
   $$(".prod").forEach(a=>a.classList.toggle("in-cart",CART.some(x=>x.id===a.dataset.id)))}
 function monte(slot){const c=$("cart")||$("cartTpl").content.firstElementChild.cloneNode(true);slot.appendChild(c);
   if(!c.dataset.ok){c.dataset.ok=1;
-    $("zone").innerHTML=ZONES.map((z,i)=>`<option value="${i}">${z[0]}${i?" · "+fmt(z[1]):""}</option>`).join("");
+    $("zone").innerHTML=ZONES.map((z,i)=>`<option value="${i}">${z[0]}${i?", "+fmt(z[1]):""}</option>`).join("");
     $("pays").innerHTML=["Orange Money","Moov Money","Espèces à la livraison"].map(p=>`<button type="button" aria-pressed="${p===pay}">${p}</button>`).join("");
     c.addEventListener("click",e=>{const m=e.target.closest("[data-m]"),p=e.target.closest("[data-p]"),y=e.target.closest("#pays button");
       if(m){const l=CART[+m.dataset.m];if(--l.q<1)CART.splice(+m.dataset.m,1);panier()}
@@ -804,7 +799,7 @@ themes({cle:"wcs-boutique-theme",defaut:1,
           {k:"beaute",n:"Beauté naturelle",d:"Karité, savons, huiles, maquillage et encens.",ico:ICO.beaute,c:["#3b2420","#eebba5","#8e3b46","#fdf9f6"]}],
   sites:SITES,
   rendu(s){S=s;cat=0;q="";$("q").value="";CART=reprend();FAV=favs();
-    const e=etat(S.H);$("status").className="status"+(e.o?" open":"");$("status").lastElementChild.textContent=e.t;horaires(S.H,"hours");
+    const e=etat(S.H);$("status").className="status"+(e.o?" open":"");$("status").querySelector("span").textContent=e.t;horaires(S.H,"hours");
     $("zonesL").innerHTML=ZONES.slice(1).map(z=>`<li><span>${z[0]}</span><span>${fmt(z[1])}</span></li>`).join("");
     $("revs").innerHTML=S.rev.map(r=>`<figure class="rev"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><p>« ${esc(r[0])} »</p><cite>${esc(r[1])}</cite></figure>`).join("");
     $("faqL").innerHTML=S.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");

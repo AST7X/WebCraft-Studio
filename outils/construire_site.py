@@ -159,20 +159,6 @@ def typographie(page):
     return "".join(morceaux + [t(page[fin:])])
 
 
-def mots_animes(texte):
-    """<h1 class="split">… : chaque mot dans son propre <span>, pour qu'il arrive l'un après l'autre (css/site.css)."""
-    def h1(m):
-        n = [0]
-        def mot(t):
-            def un(w):
-                n[0] += 1
-                return f'<span class="w"><span style="--i:{n[0] - 1}">{w}</span></span>'
-            return re.sub(r"[^\s]+", lambda x: un(x.group(0)), t)
-        corps = re.sub(r"(<[^>]+>)|([^<]+)", lambda x: x.group(1) or mot(x.group(2)), m.group(2))
-        return m.group(1) + corps + "</h1>"
-    return re.sub(r'(<h1 class="split">)(.*?)</h1>', h1, texte, flags=re.S)
-
-
 def lire_source(chemin):
     texte = remplir(open(chemin, encoding="utf-8").read(), os.path.relpath(chemin, RACINE), marquer=True)
     m = re.match(r"<!--\n(.*?)\n-->\n", texte, re.S)
@@ -183,7 +169,7 @@ def lire_source(chemin):
         if ":" in ligne:
             cle, val = ligne.split(":", 1)
             infos[cle.strip()] = val.strip()
-    corps = mots_animes(texte[m.end():])
+    corps = texte[m.end():]
     return infos, corps
 
 
@@ -234,7 +220,7 @@ def pied(pre, msg_wa):
     <nav class="ft-c ft-d" aria-label="Démos"><b>Démos à essayer</b>{demos}<a href="{pre}demos.html">Toutes les démos</a></nav>
     <div class="ft-c"><b>Contact</b><a href="{pre}contact.html">Nous écrire</a><a href="tel:{TELEPHONE}">{TELEPHONE_AFFICHE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><span>Bamako, Mali</span></div>
   </div>
-  <div class="ft-bot"><span>© 2026 WebCraftStudio · fait avec soin au Mali</span><span>Taillé pour la route</span></div>
+  <div class="ft-bot"><span>© 2026 WebCraftStudio, Bamako, Mali</span></div>
 </div></footer>
 <a class="wa" aria-label="Écrire sur WhatsApp" href="{wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>"""
 
@@ -274,7 +260,6 @@ def tete(pre, titre, desc, url, og_type="website", og_titre=None, extra="", inde
 <link rel="preload" href="{pre}fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}css/site.css?v={version_de("css/site.css")}">
 <script>window.WCS_THF="{pre}css/theme-fleuve.css?v={version_de("css/theme-fleuve.css")}";try{{if(localStorage.getItem("wcs-theme")==="fleuve")document.write('<link id="thf" rel="stylesheet" href="'+WCS_THF+'">')}}catch(e){{}}</script>
-<script>try{{if(sessionStorage.getItem("wcs-vu"))document.documentElement.classList.add("deja");sessionStorage.setItem("wcs-vu","1")}}catch(e){{}}</script>
 <script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*/demo/*"}},{{"not":{{"selector_matches":"[target=_blank],[download]"}}}}]}},"eagerness":"moderate"}}]}}</script>
 </head>"""
 
@@ -343,9 +328,9 @@ def construire():
         if "<!-- LISTE_ARTICLES -->" in corps:
             cartes = []
             for a in articles:
-                cartes.append(f'''    <article class="card post"><small>{e(a["categorie"])} · {a["lecture"]} min</small><h3><a href="{a["slug"]}.html">{e(a["titre"])}</a></h3>
+                cartes.append(f'''    <article class="card post"><small>{e(a["categorie"])}, {a["lecture"]} min</small><h3><a href="{a["slug"]}.html">{e(a["titre"])}</a></h3>
       <p>{e(a["resume"])}</p>
-      <a class="more" href="{a["slug"]}.html">Lire l’article →</a></article>''')
+      <a class="more" href="{a["slug"]}.html">Lire l’article</a></article>''')
             corps = corps.replace("<!-- LISTE_ARTICLES -->", '<h2 class="vh">Tous les articles</h2>\n' + "\n".join(cartes).lstrip())
         actif = menu if any(menu == m[0] for m in MENU) else ""
         if menu != "accueil" and infos.get("index", "oui") != "non":
@@ -379,7 +364,7 @@ def construire():
                 {"@type": "ListItem", "position": 2, "name": "Blog", "item": ADRESSE_SITE + "blog/"},
                 {"@type": "ListItem", "position": 3, "name": t, "item": url}]}])
         ld += f'<meta property="article:published_time" content="{a["date"]}">\n'
-        autres = "\n".join(f'    <a href="{o["slug"]}.html">{e(o["titre"])} →</a>' for o in [x for x in articles if x is not a][:4])
+        autres = "\n".join(f'    <a href="{o["slug"]}.html">{e(o["titre"])}</a>' for o in [x for x in articles if x is not a][:4])
         msg = f"Bonjour WebCraftStudio, j’ai lu votre article « {t} » et je souhaite un devis pour mon site web"
         page = (tete("../", t + " | WebCraftStudio", a["description"], url, og_type="article", og_titre=t, extra=ld)
                 + f'\n<body class="p-article" data-page="blog/{a["slug"]}">\n' + entete_menu("../", "blog") + annonce() + f"""
@@ -388,7 +373,7 @@ def construire():
 <article class="art">
   <div class="crumb"><a href="../">Accueil</a> › <a href="./">Blog</a> › {e(a["categorie"])}</div>
   <h1>{e(t)}</h1>
-  <p class="meta">Publié le <time datetime="{a["date"]}">{date_fr(a["date"])}</time> · {a["lecture"]} min de lecture · par l’équipe WebCraftStudio</p>
+  <p class="meta">Publié le <time datetime="{a["date"]}">{date_fr(a["date"])}</time> par l’équipe WebCraftStudio, {a["lecture"]} min de lecture</p>
 {a["corps"].strip()}
 </article>
 

@@ -18,27 +18,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Alegreya+Sans:wght@800&family=Josefin+Sans:wght@600&family=Jost:wght@400;500&display=swap">
 <style>
 /* VOICE occasion : la vitrine chaleureuse d'un maquis de Bamako, appétissante et aussi simple qu'une appli de livraison
    IDEA une nappe en bogolan dressée avec les plats, et une carte qu'on commande comme on parle au serveur
    PICTURE un bandeau de table vue de dessus, plats en rangée avec leur vapeur ; chaque plat de la carte a son assiette dessinée
    COLOUR terre de bogolan var(--on-acc) en grands bandeaux, blanc, ocre #e3a21a pour tout ce qui dit « exemple », piment #c4361c pour l'action
-   TYPE Fraunces (titres, avec italiques dorées) + Figtree (texte) ; lignes fines, beaucoup d'air, ombres douces
+   TYPE Alegreya Sans (titres) + Figtree (texte) ; lignes fines, beaucoup d'air, ombres douces
    LAYOUT ordinateur : titre puis table pleine largeur, carte à gauche et panier collant à droite ; téléphone : tout empilé, panier en tiroir depuis une barre en bas */
 /* THÈMES : un par type de restaurant. Le thème vient de ?theme=… dans l'adresse, sinon du dernier choisi, sinon Bogolan.
    Pour un client, garder un seul bloc et supprimer le sélecteur. */
 :root{color-scheme:light dark;--wa:#1a7a43;--bf:Figtree,system-ui,sans-serif;
-  --bg:light-dark(#fffcf7,#17100b);--ink:light-dark(#22150e,#f6ece1);--muted:light-dark(#6b5446,#c9b5a5);--card:light-dark(#f8f1e7,#211610);--line:light-dark(#e8ddcf,#36271c);--chili:light-dark(#8e2c1a,#e8957a);--on-chili:light-dark(#fff,#1a110c);
-  --earth:#22140d;--earth2:#33221a;--ochre:#d4ab5a;--on-acc:#22140d;--cream:#f6ece1;--soft:#e6d5c3;--hf:Fraunces,Georgia,serif;--hw:500;--hw1:400;--em:italic}
-:root[data-style=maquis]{--bg:light-dark(#fbfaf5,#0b1d17);--ink:light-dark(#10241d,#eef3ee);--muted:light-dark(#4d6359,#a9bfb4);--card:light-dark(#f1f4ec,#11291f);--line:light-dark(#dfe6da,#21392f);--chili:light-dark(#c9481a,#ff9b6a);--on-chili:light-dark(#fff,#0b1d17);
-  --earth:#0d2b22;--earth2:#173d31;--ochre:#f2a03d;--on-acc:#0d2b22;--cream:#f3f0e6;--soft:#cfe0d6;--hf:"Bricolage Grotesque",system-ui,sans-serif;--hw:700;--hw1:800;--em:normal}
+  --bg:light-dark(#ffffff,#17100b);--ink:light-dark(#22150e,#f6ece1);--muted:light-dark(#6b5446,#c9b5a5);--card:light-dark(#f6f0ee,#211610);--line:light-dark(#e8dcd8,#36271c);--chili:light-dark(#8e2c1a,#e8957a);--on-chili:light-dark(#fff,#1a110c);
+  --earth:#22140d;--earth2:#33221a;--ochre:#d4ab5a;--on-acc:#22140d;--cream:#ffffff;--soft:#e6d5c3;--hf:"Alegreya Sans",system-ui,sans-serif;--hw:800;--hw1:800;--em:normal}
+:root[data-style=maquis]{--bg:light-dark(#f9fcfa,#0b1d17);--ink:light-dark(#10241d,#eef3ee);--muted:light-dark(#4d6359,#a9bfb4);--card:light-dark(#edf4f0,#11291f);--line:light-dark(#d9e6de,#21392f);--chili:light-dark(#c9481a,#ff9b6a);--on-chili:light-dark(#fff,#0b1d17);
+  --earth:#0d2b22;--earth2:#173d31;--ochre:#f2a03d;--on-acc:#0d2b22;--cream:#f2f8f4;--soft:#cfe0d6;--hf:"Bricolage Grotesque",system-ui,sans-serif;--hw:700;--hw1:800;--em:normal}
 :root[data-style=fleuve]{--bg:light-dark(#fbfdfd,#0b1822);--ink:light-dark(#10222f,#eaf2f5);--muted:light-dark(#4f6470,#a9bcc6);--card:light-dark(#eff5f6,#112434);--line:light-dark(#dbe6ea,#213a4c);--chili:light-dark(#c8492f,#ff8f78);--on-chili:light-dark(#fff,#0b1822);
-  --earth:#0f2333;--earth2:#1b3548;--ochre:#7cc8c6;--on-acc:#0f2333;--cream:#eef4f6;--soft:#c5d6de;--hf:"Playfair Display",Georgia,serif;--hw:600;--hw1:500;--em:italic}
-:root[data-style=prestige]{--bg:light-dark(#fbfaf7,#0d0d0d);--ink:light-dark(#151515,#f1eee8);--muted:light-dark(#5d5a55,#aaa59c);--card:light-dark(#f3f1ec,#191919);--line:light-dark(#e4e0d8,#2c2c2c);--chili:light-dark(#151515,#c9b27c);--on-chili:light-dark(#fff,#111);
-  --earth:#111;--earth2:#232323;--ochre:#c9b27c;--on-acc:#111;--cream:#f4f1ea;--soft:#cfc9bd;--hf:"Cormorant Garamond",Georgia,serif;--hw:600;--hw1:500;--em:italic}
-:root[data-style=express]{--bg:light-dark(#fffaf2,#1a0b0b);--ink:light-dark(#2b0a0b,#fff1ea);--muted:light-dark(#7a4a45,#d9b3ab);--card:light-dark(#fff1e0,#2a1212);--line:light-dark(#f3dcc8,#40201f);--chili:light-dark(#1d1d1d,#ffc72c);--on-chili:light-dark(#fff,#1d1d1d);
-  --earth:#b5161b;--earth2:#8c0f13;--ochre:#ffc72c;--on-acc:#2b0a0b;--cream:#fff7ea;--soft:#ffe0d6;--hf:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--hw1:800;--em:normal}
+  --earth:#0f2333;--earth2:#1b3548;--ochre:#7cc8c6;--on-acc:#0f2333;--cream:#eef4f6;--soft:#c5d6de;--hf:"Josefin Sans",system-ui,sans-serif;--hw:600;--hw1:600;--em:normal}
+:root[data-style=prestige]{--bg:light-dark(#fafafa,#0d0d0d);--ink:light-dark(#151515,#f1eee8);--muted:light-dark(#5d5a55,#aaa59c);--card:light-dark(#f0f0f0,#191919);--line:light-dark(#e0e0e0,#2c2c2c);--chili:light-dark(#151515,#c9b27c);--on-chili:light-dark(#fff,#111);
+  --earth:#111;--earth2:#232323;--ochre:#c9b27c;--on-acc:#111;--cream:#f5f5f5;--soft:#cfc9bd;--hf:"Jost",system-ui,sans-serif;--hw:500;--hw1:400;--em:normal}
+:root[data-style=express]{--bg:light-dark(#ffffff,#1a0b0b);--ink:light-dark(#2b0a0b,#fff1ea);--muted:light-dark(#7a4a45,#d9b3ab);--card:light-dark(#fdeeeb,#2a1212);--line:light-dark(#f5d8d3,#40201f);--chili:light-dark(#1d1d1d,#ffc72c);--on-chili:light-dark(#fff,#1d1d1d);
+  --earth:#b5161b;--earth2:#8c0f13;--ochre:#ffc72c;--on-acc:#2b0a0b;--cream:#ffffff;--soft:#ffe0d6;--hf:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--hw1:800;--em:normal}
 :root[data-style=prestige] .hero .btn:not(.alt){background:var(--ochre);color:var(--on-acc)}
 /* Sélecteur de thème (outil de démonstration) */
 .thb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px 0 13px;border:0;border-radius:999px;background:var(--on-acc);color:var(--ochre);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -77,7 +77,7 @@
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
 main,footer{overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:0;margin:0;text-wrap:balance}
 h4{font-family:var(--bf);letter-spacing:0;font-size:17px;line-height:1.25}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -98,8 +98,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* En-tête */
 .top{position:sticky;top:0;z-index:20;background:var(--earth);color:var(--cream);border-bottom:1px solid var(--earth2)}
 .top .in{display:flex;align-items:center;gap:13px;height:64px;padding-inline:max(5vw,21px);max-width:none}
-.brand{font-family:var(--hf);font-weight:600;font-size:23px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-.brand span{color:var(--ochre);font-style:italic;font-weight:500}
+.brand{font-family:var(--hf);font-weight:600;font-size:23px;letter-spacing:0;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--ochre);font-style:normal;font-weight:500}
 h1 em,h2 em{font-style:var(--em);color:var(--ochre);font-weight:var(--hw1)}
 .eye{display:block;font:600 12px/1 Figtree,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);margin-bottom:13px}
 .eye::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:8px}
@@ -122,8 +122,7 @@ h1 em,h2 em{font-style:var(--em);color:var(--ochre);font-weight:var(--hw1)}
 .hero h1{font-size:clamp(42px,7vw,80px);font-weight:var(--hw1)}
 .hero p{margin:13px 0 0;max-width:58ch;color:var(--soft);font-size:17px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-bottom:13px;padding:5px 13px;border-radius:999px;background:var(--earth2);font-weight:600;font-size:14px}
-.status i{width:9px;height:9px;border-radius:50%;background:var(--ochre)}
-.status.open i{background:#5cc46f}
+.status i{display:none}
 .facts{display:flex;flex-wrap:wrap;gap:8px 21px;margin-top:21px;font-size:15px;color:var(--soft)}
 .facts b{color:var(--cream)}
 .hero .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -340,12 +339,12 @@ footer a{color:var(--cream)}
 <script>
 {const T=["bogolan","maquis","fleuve","prestige","express"];let t=new URLSearchParams(location.search).get("theme");try{if(!T.includes(t))t=localStorage.getItem("chezmariam-theme")}catch(e){}if(T.includes(t))document.documentElement.dataset.style=t}
 </script>
-<script src="../perso.js?v=3"></script>
+<script src="../perso.js?v=4"></script>
 <script src="plats/plats.js"></script>
-<link rel="stylesheet" href="../vitrine.css?v=6"><link rel="stylesheet" href="../atelier.css?v=3"><script src="../vitrine.js?v=6"></script>
+<link rel="stylesheet" href="../vitrine.css?v=7"><link rel="stylesheet" href="../atelier.css?v=4"><script src="../vitrine.js?v=7"></script>
 </head>
 <body>
-<div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Chez Mariam</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>Changer le thème<i id="thbDots"></i></button><a href="#exemple">Le même pour mon restaurant →</a><a class="exq" href="../../demos.html">Quitter</a></div></div>
+<div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Chez Mariam</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>Changer le thème<i id="thbDots"></i></button><a href="#exemple">Le même pour mon restaurant</a><a class="exq" href="../../demos.html">Quitter</a></div></div>
 
 <header class="top"><div class="in">
   <a class="brand" href="#accueil" data-t="brand">Chez <span>Mariam</span></a>
@@ -360,13 +359,13 @@ footer a{color:var(--cream)}
 <main>
 <section class="hero band" id="accueil"><div class="in">
   <div>
-    <div class="status" id="status"><i></i><span>…</span></div>
-    <span class="eye" data-t="eye">Cuisine malienne · Bamako</span>
+    
     <h1 data-t="h1"><em>I ni ce !</em> Bienvenue chez Mariam</h1>
     <p data-t="hp">La cuisine malienne comme à la maison : riz au gras, tô sauce gombo, capitaine braisé et jus de bissap maison. Sur place à Hamdallaye ACI 2000, à emporter ou livré partout à Bamako.</p>
     <div class="facts"><span><b>30 à 50 min</b> de livraison</span><span>Livraison offerte <b class="nw">dès 15 000 FCFA</b></span><span>Paiement <b>Orange Money</b>, Moov Money ou espèces</span></div>
   </div>
   <div class="row"><a class="btn" href="#carte">Commander</a><a class="btn alt" href="#reserver">Réserver une table</a></div>
+    <div class="pied"><span class="eye" data-t="eye">Cuisine malienne, Bamako</span><span class="status" id="status"><span>…</span></span></div>
 </div></section>
 <svg class="table" id="table" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Une table dressée avec les plats du restaurant"></svg>
 <section class="styles" aria-label="Styles du site"><div class="in"><p><b>Ce site existe en 5 styles</b><span class="lg"> : touchez pour changer</span></p><div class="sty" id="sty"></div></div></section>
@@ -473,11 +472,11 @@ footer a{color:var(--cream)}
 </div></section>
 </main>
 
-<footer><div class="in"><span><span data-t="name">Chez Mariam</span> est un restaurant imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako · <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a> · WhatsApp <span class="nw">+223 79 30 38 41</span></span><details class="credits" id="credits"><summary>Crédits photos</summary><p id="credits-l"></p></details></div></footer>
+<footer><div class="in"><span><span data-t="name">Chez Mariam</span> est un restaurant imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako. <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a>. WhatsApp <span class="nw">+223 79 30 38 41</span></span><details class="credits" id="credits"><summary>Crédits photos</summary><p id="credits-l"></p></details></div></footer>
 <button class="thf" type="button" data-theme-open aria-label="Changer le thème du site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg><span>Thèmes</span></button>
 <a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire au restaurant sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1 1c-.7.7-1.8.9-2.7.5-3.4-1.4-6-4-7.4-7.4-.4-.9-.2-2 .5-2.7z" fill="currentColor"/></svg><span>Une question ?</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="bar" id="bar" type="button" hidden><span id="bar-t">Panier</span><span>Panier →</span></button>
+<button class="bar" id="bar" type="button" hidden><span id="bar-t">Panier</span><span>Panier</span></button>
 
 <!-- Fiche d'un plat -->
 <dialog id="dishDlg" aria-labelledby="dd-t"><div class="dl">
@@ -510,7 +509,7 @@ footer a{color:var(--cream)}
 </div></div></dialog>
 
 <template id="cartTpl"><div class="cart" id="cart">
-  <h3>Votre commande</h3><p class="sub"><span data-t="name">Chez Mariam</span> · exemple</p>
+  <h3>Votre commande</h3><p class="sub"><span data-t="name">Chez Mariam</span>, exemple</p>
   <ul class="lines" id="lines"></ul>
   <p class="empty" id="empty">Votre panier est vide.<br>Touchez un plat de la carte pour l’ajouter.</p>
   <div class="ups" id="ups"><p>Avec ça ?</p><div id="ups-l"></div></div>
@@ -561,7 +560,7 @@ const OPTS={
 /* La carte. img = photo du plat (facultatif, remplace le dessin), b = couleur du plat, g = grains, c = morceaux, x = garniture, k = forme du dessin, o = options, t = étiquettes */
 /* Un restaurant d'exemple par thème : nom, textes et carte changent avec le thème */
 const SHOPS={
-bogolan:{q:"poisson",name:"Chez Mariam",brand:'Chez <span>Mariam</span>',eye:"Cuisine malienne · Bamako",
+bogolan:{q:"poisson",name:"Chez Mariam",brand:'Chez <span>Mariam</span>',eye:"Cuisine malienne, Bamako",
   h1:"<em>I ni ce !</em> Bienvenue chez Mariam",
   hp:"La cuisine malienne comme à la maison : riz au gras, tô sauce gombo, capitaine braisé et jus de bissap maison. Sur place à Hamdallaye ACI 2000, à emporter ou livré partout à Bamako.",
   sh2:"Les recettes de la grand-mère, <em>servies depuis 2012</em>",
@@ -594,7 +593,7 @@ bogolan:{q:"poisson",name:"Chez Mariam",brand:'Chez <span>Mariam</span>',eye:"Cu
  {cat:"Desserts",items:[
   {id:"degue",n:"Dégué",d:"Lait caillé sucré et grains de mil, servi très frais.",p:1000,b:"#f3ead8",g:"#d8c08a",c:"#d8c08a",x:"#f3ead8",t:["Fait maison"]},
   {id:"mangue",n:"Salade de mangues",d:"Mangues de saison, citron vert et menthe.",p:1000,b:"#f2a22a",g:"#f8c24a",c:"#e08a1a",x:"#4f8a3a",k:"cubes",t:["Végétarien"]}]}]},
-maquis:{q:"brochette",name:"Le Grin de Badala",brand:'Le Grin <span>de Badala</span>',eye:"Grillades au feu de bois · Badalabougou",
+maquis:{q:"brochette",name:"Le Grin de Badala",brand:'Le Grin <span>de Badala</span>',eye:"Grillades au feu de bois, Badalabougou",
   h1:"<em>Ça grille !</em> Bienvenue au Grin",
   hp:"Brochettes, choukouya, poulet braisé et capitaine au feu de bois, avec alloco et frites d’igname. Ambiance en terrasse jusqu’à minuit, à emporter ou livré dans tout Bamako.",
   sh2:"Un grin entre amis, <em>devenu le rendez-vous du quartier</em>",
@@ -621,7 +620,7 @@ maquis:{q:"brochette",name:"Le Grin de Badala",brand:'Le Grin <span>de Badala</s
   {id:"soda",n:"Soda bien frais",d:"Cola, orange ou citron, 33 cl.",p:600,b:"#3a1a10",g:"#6a3020",k:"glass"}]},
  {cat:"Desserts",items:[
   {id:"degue",n:"Dégué",d:"Lait caillé sucré et grains de mil.",p:1000,b:"#f3ead8",g:"#d8c08a",c:"#d8c08a",x:"#f3ead8",t:["Fait maison"]}]}]},
-fleuve:{q:"capitaine",name:"La Terrasse du Fleuve",brand:'La Terrasse <span>du Fleuve</span>',eye:"Poissons du Niger · Badalabougou",
+fleuve:{q:"capitaine",name:"La Terrasse du Fleuve",brand:'La Terrasse <span>du Fleuve</span>',eye:"Poissons du Niger, Badalabougou",
   h1:"Capitaine et carpe grillés, au bord du Niger",
   hp:"Capitaine braisé, carpe grillée, brochettes de poisson et attiéké, face au fleuve. Le poisson arrive chaque matin des pêcheurs : frais, simple et généreux.",
   sh2:"Le poisson arrive <em>chaque matin des pirogues</em>",
@@ -650,7 +649,7 @@ fleuve:{q:"capitaine",name:"La Terrasse du Fleuve",brand:'La Terrasse <span>du F
   {id:"cock",n:"Cocktail du Fleuve",d:"Mangue, gingembre et passion, sans alcool.",p:1500,b:"#f2a22a",g:"#f8d070",k:"glass",t:["Sans alcool"]}]},
  {cat:"Desserts",items:[
   {id:"ananas",n:"Ananas frais",d:"Ananas en cubes, citron vert et menthe.",p:1000,b:"#f2d04a",g:"#f8e070",c:"#e0b020",x:"#4f8a3a",k:"cubes",t:["Végétarien"]}]}]},
-prestige:{q:"fonio",name:"Maison Kanaga",brand:'Maison <span>Kanaga</span>',eye:"Cuisine malienne contemporaine · ACI 2000",
+prestige:{q:"fonio",name:"Maison Kanaga",brand:'Maison <span>Kanaga</span>',eye:"Cuisine malienne contemporaine, ACI 2000",
   h1:"La cuisine malienne de saison, servie à l’assiette",
   hp:"Un menu de saison qui revisite les classiques maliens : fonio, capitaine, karité, bissap. Dîner sur réservation, service à table, traiteur pour vos réceptions.",
   sh2:"Les produits du Mali, <em>avec le regard d’un chef</em>",
@@ -676,7 +675,7 @@ prestige:{q:"fonio",name:"Maison Kanaga",brand:'Maison <span>Kanaga</span>',eye:
   {id:"bisp",n:"Bissap pétillant",d:"Hibiscus, eau pétillante et zeste d’orange.",p:2500,b:"#8e1230",g:"#b52348",k:"glass",t:["Sans alcool"]},
   {id:"gingc",n:"Gingembre et citron vert",d:"Pressé à la minute, servi frappé.",p:2500,b:"#e6c77a",g:"#f2dc9c",k:"glass",t:["Sans alcool"]},
   {id:"eau",n:"Eau minérale",d:"Plate ou gazeuse, 75 cl.",p:1500,b:"#cfe8f5",g:"#e8f4fa",k:"glass"}]}]},
-express:{q:"burger",name:"Bamako Burger",brand:'Bamako <span>Burger</span>',eye:"Fast-food · Hamdallaye",
+express:{q:"burger",name:"Bamako Burger",brand:'Bamako <span>Burger</span>',eye:"Fast-food, Hamdallaye",
   h1:"<em>Faim ?</em> Livré en 30 minutes",
   hp:"Burgers, shawarmas, pizzas et dibi grillé, préparés à la minute. Commandez sur WhatsApp, payez par Orange Money, on livre partout à Bamako jusqu’à minuit.",
   sh2:"Du fast-food, <em>mais fait avec soin</em>",
@@ -814,7 +813,7 @@ ${steam(160,150)}${steam(215,140)}`;
 /* ---------- Ouvert / fermé et horaires ---------- */
 {
   const [o,c]=HOURS[dow];let txt;
-  if(isOpen)txt="Ouvert maintenant · jusqu’à "+hm(c);else if(mins<o)txt="Fermé · ouvre aujourd’hui à "+hm(o);else txt="Fermé · ouvre demain à "+hm(HOURS[(dow+1)%7][0]);
+  if(isOpen)txt="Ouvert maintenant jusqu’à "+hm(c);else if(mins<o)txt="Fermé, ouvre aujourd’hui à "+hm(o);else txt="Fermé, ouvre demain à "+hm(HOURS[(dow+1)%7][0]);
   $("status").classList.toggle("open",isOpen);$("status").querySelector("span").textContent=txt;
   $("hours").innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===dow?"now":""}"><td>${DAYS[d]}${d===dow?" (aujourd’hui)":""}</td><td>${hm(HOURS[d][0])} – ${hm(HOURS[d][1])}</td></tr>`).join("");
   $("zones").innerHTML=ZONES.map(z=>`<li><span>${z[0]}</span><span>${z[1]==null?"sur devis":fmt(z[1])}</span></li>`).join("");
@@ -838,7 +837,7 @@ function addLine(id,ch,q,note){
 let tabs=[];
 function buildMenu(){
   const it=byId[SHOP.pdj[dow]];
-  $("today").classList.toggle("np",!photoDe(it));$("today").innerHTML=`${icon(it,88)}<div><small>${SHOP.today} · ${DAYS[dow].toLowerCase()}</small><h3>${it.n}</h3><p>${it.d} <b class="price" style="color:var(--cream)">${fmt(it.p)}</b></p></div><button class="btn och" type="button" data-open="${it.id}">Ajouter</button>`;
+  $("today").classList.toggle("np",!photoDe(it));$("today").innerHTML=`${icon(it,88)}<div><small>${SHOP.today}, ${DAYS[dow].toLowerCase()}</small><h3>${it.n}</h3><p>${it.d} <b class="price" style="color:var(--cream)">${fmt(it.p)}</b></p></div><button class="btn och" type="button" data-open="${it.id}">Ajouter</button>`;
   $("tabs").innerHTML=MENU.map((c,i)=>`<button class="tab" type="button" data-go="c${i}" aria-current="${i===0}">${c.cat}</button>`).join("");
     $("cats").innerHTML=MENU.map((c,i)=>`<section class="cat" id="c${i}"><h3>${c.cat}</h3><div class="dishes">${c.items.map(it=>`<div class="dish${photoDe(it)?"":" np"}" data-id="${it.id}" data-s="${norm(it.n+" "+it.d+" "+c.cat)}"><button class="open" type="button" data-open="${it.id}" aria-label="${it.n} : voir le plat et les options">${icon(it,92)}<span><h4>${it.n}</h4>${it.t?`<span class="bds">${it.t.map(t=>`<span class="bd ${t==="Populaire"?"pop":t==="Végétarien"?"veg":""}">${t}</span>`).join("")}</span>`:""}<p>${it.d}</p></span></button><div class="foot"><span class="price">${fmt(it.p)}</span><span class="ctl" data-ctl="${it.id}"></span></div></div>`).join("")}</div></section>`).join("");
   tabs=[...document.querySelectorAll(".tab")];
@@ -867,7 +866,7 @@ function openDish(id){
   $("dd-note").value="";upDish();dlgOpen($("dishDlg"));
 }
 const curCh=()=>(cur.o||[]).map((k,i)=>+(document.querySelector(`#dd-opts input[name=o${i}]:checked`)||{value:OPTS[k].d}).value);
-function upDish(){const u=cur.p+(cur.o||[]).reduce((a,k,i)=>a+OPTS[k].c[curCh()[i]][1],0);$("dd-q").textContent=curQ;$("dd-add").textContent="Ajouter · "+fmt(u*curQ)}
+function upDish(){const u=cur.p+(cur.o||[]).reduce((a,k,i)=>a+OPTS[k].c[curCh()[i]][1],0);$("dd-q").textContent=curQ;$("dd-add").textContent="Ajouter, "+fmt(u*curQ)}
 $("dd-opts").addEventListener("change",upDish);
 $("dd-m").onclick=()=>{if(curQ>1){curQ--;upDish()}};$("dd-p").onclick=()=>{curQ++;upDish()};
 $("dd-add").onclick=()=>{addLine(cur.id,curCh(),curQ,$("dd-note").value.trim());$("dishDlg").close();flash();toast(curQ+" × "+cur.n+" ajouté"+(curQ>1?"s":""))};
@@ -876,7 +875,7 @@ function flash(){const b=matchMedia("(max-width:980px)").matches?$("bar"):$("car
 
 /* ---------- Panier : un seul panier, placé à droite sur ordinateur ou dans un tiroir sur téléphone ---------- */
 $("home").appendChild($("cartTpl").content.cloneNode(true));
-$("zone").innerHTML=ZONES.map((z,i)=>`<option value="${i}">${z[0]}${z[1]==null?" · sur devis":" · "+fmt(z[1])}</option>`).join("");
+$("zone").innerHTML=ZONES.map((z,i)=>`<option value="${i}">${z[0]}${z[1]==null?", sur devis":", "+fmt(z[1])}</option>`).join("");
 $("pays").innerHTML=PAYS.map((p,i)=>`<button type="button" data-pay="${i}">${p}</button>`).join("");
 ["zone","adr","nom","rem"].forEach(k=>{$(k).value=info[k];$(k).addEventListener("input",()=>{info[k]=k==="zone"?+$(k).value:$(k).value;render()})});
 const mq=matchMedia("(max-width:980px)");
@@ -913,7 +912,7 @@ function render(){
   if(info.rem.trim())m+="\nRemarque : "+info.rem.trim();
   send.href=ok?WA+encodeURIComponent(m):"#";
   $("cartN").textContent=count;
-  $("bar").hidden=!count;$("bar-t").textContent=count+" article"+(count>1?"s":"")+" · "+fmt(sub);
+  $("bar").hidden=!count;$("bar-t").textContent=count+" article"+(count>1?"s":"")+", "+fmt(sub);
   document.querySelectorAll("[data-ctl]").forEach(s=>{const id=s.dataset.ctl,it=byId[id],n=lines.filter(l=>l.id===id).reduce((a,l)=>a+l.q,0);s.closest(".dish").classList.toggle("in-cart",n>0);
     s.innerHTML=n?`<span class="step"><button type="button" data-less="${id}" aria-label="Retirer un ${it.n}">−</button><b aria-live="polite">${n}</b><button type="button" data-quick="${id}" aria-label="Ajouter un ${it.n}">+</button></span>`:`<button class="add" type="button" data-quick="${id}" aria-label="Ajouter ${it.n} au panier">+</button>`});
   document.body.classList.toggle("hasbar",count>0);
@@ -937,11 +936,11 @@ $("exBtn").onclick=()=>dlgOpen($("exDlg"));
 
 /* ---------- Thèmes ---------- */
 const THEMES=[
-  ["bogolan","Bogolan","Cuisine traditionnelle, maquis familial","Fraunces,serif",["#22140d","#d4ab5a","#8e2c1a","#fffcf7"]],
-  ["maquis","Maquis","Grillades, ambiance, sorties entre amis","'Bricolage Grotesque',sans-serif",["#0d2b22","#f2a03d","#c9481a","#fbfaf5"]],
-  ["fleuve","Fleuve","Poisson, terrasse au bord du Niger, lounge","'Playfair Display',serif",["#0f2333","#7cc8c6","#c8492f","#fbfdfd"]],
-  ["prestige","Prestige","Restaurant chic, hôtel, traiteur haut de gamme","'Cormorant Garamond',serif",["#111111","#c9b27c","#f4f1ea","#fbfaf7"]],
-  ["express","Express","Fast-food, dibiterie, burgers, pizzas","'Bricolage Grotesque',sans-serif",["#b5161b","#ffc72c","#1d1d1d","#fffaf2"]]];
+  ["bogolan","Bogolan","Cuisine traditionnelle, maquis familial","'Alegreya Sans',sans-serif",["#22140d","#d4ab5a","#8e2c1a","#ffffff"]],
+  ["maquis","Maquis","Grillades, ambiance, sorties entre amis","'Bricolage Grotesque',sans-serif",["#0d2b22","#f2a03d","#c9481a","#f9fcfa"]],
+  ["fleuve","Fleuve","Poisson, terrasse au bord du Niger, lounge","'Josefin Sans',sans-serif",["#0f2333","#7cc8c6","#c8492f","#fbfdfd"]],
+  ["prestige","Prestige","Restaurant chic, hôtel, traiteur haut de gamme","Jost,sans-serif",["#111111","#c9b27c","#f5f5f5","#fafafa"]],
+  ["express","Express","Fast-food, dibiterie, burgers, pizzas","'Bricolage Grotesque',sans-serif",["#b5161b","#ffc72c","#1d1d1d","#ffffff"]]];
 const curTheme=()=>document.documentElement.dataset.style||"bogolan";
 function setTheme(k){
   if(k==="bogolan")delete document.documentElement.dataset.style;else document.documentElement.dataset.style=k;
@@ -991,6 +990,6 @@ const jour=v=>{const d=new Date(v+"T12:00");return isNaN(d)?v:d.toLocaleDateStri
 useShop(curTheme());
 }
 </script>
-<script>{const l=document.getElementById("credits-l"),P=window.PLATS||{};const vus={};l.innerHTML=Object.values(P).filter(c=>vus[c.page]?0:vus[c.page]=1).map(c=>`<a href="${c.page}" target="_blank" rel="noopener">${c.t.replace(/\.[a-z]+$/i,"")}</a> : ${c.art||"auteur inconnu"}, ${c.lic}`).join(" · ")+" · Photos via Wikimedia Commons, recadrées par WebCraftStudio.";if(!Object.keys(P).length)document.getElementById("credits").hidden=true}</script>
+<script>{const l=document.getElementById("credits-l"),P=window.PLATS||{};const vus={};l.innerHTML=Object.values(P).filter(c=>vus[c.page]?0:vus[c.page]=1).map(c=>`<a href="${c.page}" target="_blank" rel="noopener">${c.t.replace(/\.[a-z]+$/i,"")}</a> : ${c.art||"auteur inconnu"}, ${c.lic}`).join(" ; ")+". Photos via Wikimedia Commons, recadrées par WebCraftStudio.";if(!Object.keys(P).length)document.getElementById("credits").hidden=true}</script>
 </body>
 </html>
