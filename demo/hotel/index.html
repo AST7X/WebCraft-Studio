@@ -19,21 +19,21 @@
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="preload" as="image" href="photo-m.webp" media="(max-width:600px)" fetchpriority="high"><link rel="preload" as="image" href="photo.webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Figtree:wght@400;600;700&family=Red+Hat+Display:wght@700&family=Cabin:wght@700&display=swap">
 <style>
 /* HÔTEL D'EXEMPLE : on choisit ses dates, on compare les chambres avec le prix total, et la demande part sur WhatsApp.
    THÈMES : un par type d'hébergement (résidence meublée, hôtel d'affaires, écolodge). Le thème vient de ?theme=… dans l'adresse, sinon du dernier choisi.
    Pour un client : garder un seul thème, supprimer le sélecteur, mettre ses chambres, ses photos, ses prix et son numéro. */
 :root{color-scheme:light;--wa:#1a7a43;--bf:Figtree,system-ui,sans-serif;
-  --bg:#fbf9f5;--ink:#15263a;--muted:#55657a;--card:#f1ede4;--line:#e3ddd0;
-  --dark:#18324a;--dark2:#24476a;--hi:#f0c987;--on-hi:#18324a;--hi-t:#a0691a;--acc:#b5532f;--on-acc:#fff;--cream:#f8f3ea;--soft:#bccbd9;
-  --hf:Fraunces,Georgia,serif;--hw:600;--hw1:500;--em:italic;--r:22px}
+  --bg:#f9fbfd;--ink:#15263a;--muted:#55657a;--card:#ebf1f6;--line:#d8e2eb;
+  --dark:#18324a;--dark2:#24476a;--hi:#f0c987;--on-hi:#18324a;--hi-t:#a0691a;--acc:#b5532f;--on-acc:#fff;--cream:#f4f8fb;--soft:#bccbd9;
+  --hf:"Red Hat Display",system-ui,sans-serif;--hw:700;--hw1:700;--em:normal;--r:22px}
 :root[data-style=affaires]{--bg:#f7f7f8;--ink:#111827;--muted:#4b5563;--card:#ecedf0;--line:#dcdee3;
   --dark:#111827;--dark2:#1f2937;--hi:#c9a96e;--on-hi:#111827;--hi-t:#8a6a2e;--acc:#0f766e;--on-acc:#fff;--cream:#f3f4f6;--soft:#a7b0bf;
   --hf:Manrope,system-ui,sans-serif;--hw:800;--hw1:800;--em:normal;--r:12px;--r-btn:10px}
-:root[data-style=lodge]{--bg:#fbf6ee;--ink:#2e2216;--muted:#6b5a47;--card:#f2e8d8;--line:#e4d6c0;
-  --dark:#3b2a1a;--dark2:#58402a;--hi:#e9b44c;--on-hi:#3b2a1a;--hi-t:#9a6a10;--acc:#577526;--on-acc:#fff;--cream:#fbf3e4;--soft:#d9c6a8;
-  --hf:"Cormorant Garamond",Georgia,serif;--hw:600;--hw1:500;--em:italic;--r:26px}
+:root[data-style=lodge]{--bg:#f9fbf7;--ink:#2e2216;--muted:#6b5a47;--card:#ecf1e5;--line:#dae2cf;
+  --dark:#3b2a1a;--dark2:#58402a;--hi:#e9b44c;--on-hi:#3b2a1a;--hi-t:#9a6a10;--acc:#577526;--on-acc:#fff;--cream:#f5f8f0;--soft:#d9c6a8;
+  --hf:"Cabin",system-ui,sans-serif;--hw:700;--hw1:700;--em:normal;--r:26px}
 /* Mode sombre : suit le réglage du téléphone ou de l'ordinateur. */
 @media (prefers-color-scheme:dark){
 :root{color-scheme:dark;--bg:#0f1b28;--ink:#eef2f6;--muted:#a9b8c9;--card:#182a3d;--line:#2a4058;--hi-t:#f0c987;--acc-t:#f0966f}
@@ -47,7 +47,7 @@
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
 main,footer{overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:0;margin:0;text-wrap:balance}
 h4{font-family:var(--bf);letter-spacing:0;font-size:17px;line-height:1.25}
 h1 em,h2 em{font-style:var(--em);color:var(--hi);font-weight:var(--hw1)}
 a{color:inherit}
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:20;background:var(--dark);color:var(--cream);border-bottom:1px solid var(--dark2);transition:box-shadow .3s}
 .top.sc{box-shadow:0 10px 30px -14px rgba(0,0,0,.55)}
 .top .in{display:flex;align-items:center;gap:13px;height:64px;padding-inline:max(5vw,21px);max-width:none}
-.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:0;text-decoration:none;white-space:nowrap}
 .brand span{color:var(--hi);font-style:var(--em)}
 .top nav{display:flex;gap:21px;margin-left:auto}
 .top nav a{text-decoration:none;font-weight:600;opacity:.85;white-space:nowrap;padding:8px 0}
@@ -98,9 +98,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero h1{font-size:clamp(40px,6.6vw,78px);font-weight:var(--hw1)}
 .hero p{margin:13px 0 0;max-width:58ch;color:var(--soft);font-size:17px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-bottom:13px;padding:5px 13px;border-radius:999px;background:var(--dark2);font-weight:600;font-size:14px}
-.status i{width:9px;height:9px;border-radius:50%;background:var(--hi)}
-.status.open i{background:#5cc46f;box-shadow:0 0 0 0 #5cc46f;animation:pl 2s infinite}
-@keyframes pl{70%{box-shadow:0 0 0 8px rgba(92,196,111,0)}100%{box-shadow:0 0 0 0 rgba(92,196,111,0)}}
+.status i{display:none}
 .facts{display:flex;flex-wrap:wrap;gap:8px 21px;margin-top:21px;font-size:15px;color:var(--soft)}
 .facts b{color:var(--cream)}
 .hero .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -233,8 +231,6 @@ footer{background:var(--dark);color:var(--soft);padding:34px max(5vw,21px) 100px
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:13px}
 footer a{color:var(--cream)}
 /* Apparitions */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
-.rv.on{opacity:1;transform:none}
 body.swap main{animation:swap .45s ease}
 @keyframes swap{from{opacity:.25}}
 @media (max-width:980px){
@@ -261,7 +257,7 @@ body.swap main{animation:swap .45s ease}
   .dl{max-height:94vh}
   .cartb .lbl{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .sect h2 em{color:var(--hi-t,var(--hi))}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
@@ -276,7 +272,7 @@ body.swap main{animation:swap .45s ease}
 .wachat{margin:0 8px 8px;padding:13px 13px;border-radius:10px;background:#efeae2;display:flex;justify-content:flex-end}
 .bub{position:relative;max-width:92%;padding:8px 8px 21px;border-radius:10px 2px 10px 10px;background:#d9fdd3;color:#111b21;font:14px/1.4 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13)}
 .bub::after{content:attr(data-h) " ✓✓";position:absolute;right:8px;bottom:4px;font-size:11px;color:#667781}
-.bub.vide{background:#fff;color:#667781;font-style:italic;padding-bottom:8px}
+.bub.vide{background:#fff;color:#667781;font-style:normal;padding-bottom:8px}
 .bub.vide::after{content:none}
 @media (prefers-color-scheme:dark){
   .wachat{background:#0b141a}.bub{background:#005c4b;color:#e9edef}.bub::after{color:#8fbfb3}.bub.vide{background:#202c33;color:#8696a0}
@@ -366,7 +362,6 @@ body.swap main{animation:swap .45s ease}
 /* Services, plan */
 .svs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px;margin-top:21px}
 .sv{padding:21px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
-.sv svg{width:30px;height:30px;color:var(--acc-t,var(--acc));margin-bottom:8px}
 .sv b{display:block;font-size:17px}
 .sv span{color:var(--muted);font-size:14px}
 .plan{display:grid;grid-template-columns:minmax(0,21fr) minmax(0,13fr);gap:21px;margin-top:21px;align-items:start}
@@ -374,9 +369,6 @@ body.swap main{animation:swap .45s ease}
 .plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .plan li{display:flex;justify-content:space-between;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
 .plan li span:last-child{font-weight:700;white-space:nowrap}
-.note10{display:inline-flex;align-items:center;gap:8px;margin-top:13px}
-.note10 b{display:grid;place-items:center;width:52px;height:52px;border-radius:14px 14px 14px 4px;background:var(--dark);color:var(--hi);font-size:20px}
-.note10 span{color:var(--muted)}
 .scene .lt{animation:lt 5s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes lt{0%,100%{opacity:.25}50%{opacity:1}}
 .scene .wv{animation:wv 6s linear infinite}
@@ -391,9 +383,9 @@ body.swap main{animation:swap .45s ease}
 <script>
 {const T=["residence","affaires","lodge"];let t=new URLSearchParams(location.search).get("theme");try{if(!T.includes(t))t=localStorage.getItem("wcs-hotel-theme")}catch(e){}if(T.includes(t))document.documentElement.dataset.style=t}
 </script>
-<script src="../perso.js?v=3"></script>
-<link rel="stylesheet" href="../vitrine.css?v=6"><link rel="stylesheet" href="../atelier.css?v=3"><script src="../vitrine.js?v=6"></script>
-<script src="photos/photos.js"></script><script src="../photos.js?v=2"></script>
+<script src="../perso.js?v=4"></script>
+<link rel="stylesheet" href="../vitrine.css?v=7"><link rel="stylesheet" href="../atelier.css?v=4"><script src="../vitrine.js?v=7"></script>
+<script src="photos/photos.js"></script><script src="../photos.js?v=3"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Résidence Les Hirondelles</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">Quitter</a></div></div>
@@ -411,13 +403,13 @@ body.swap main{animation:swap .45s ease}
 <main>
 <section class="hero band" id="accueil"><div class="in">
   <div>
-    <div class="status open" id="status"><i></i><span>Réception ouverte 24 h/24</span></div>
-    <span class="eye" data-t="eye"></span>
+    
     <h1 data-t="h1"></h1>
     <p data-t="hp"></p>
     <div class="facts" data-t="facts"></div>
   </div>
   <div class="row"><a class="btn" href="#chambres">Voir les chambres</a><a class="btn alt" id="heroWa" href="#" target="_blank" rel="noopener">Poser une question</a></div>
+    <div class="pied"><span class="eye" data-t="eye"></span><span class="status" id="status"><span>Réception ouverte 24 h/24</span></span></div>
 </div></section>
 <svg class="scene" id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="L’établissement"></svg>
 <section class="styles" aria-label="Styles du site"><div class="in"><p><b>Ce site existe en 3 styles</b><span class="lg"> : touchez pour changer</span></p><div class="sty" id="sty"></div></div></section>
@@ -456,7 +448,6 @@ body.swap main{animation:swap .45s ease}
 <section class="band sect" id="avis" style="background:var(--card)"><div class="in">
   <span class="eye">Avis des voyageurs</span>
   <h2>Ils ont <em>séjourné</em></h2>
-  <div class="note10"><b data-t="note">9,2</b><span data-t="noteT"></span></div>
   <div class="revs" id="revs"></div>
 </div></section>
 
@@ -495,11 +486,11 @@ body.swap main{animation:swap .45s ease}
 </div></section>
 </main>
 
-<footer><div class="in"><span><span data-t="name">Résidence Les Hirondelles</span> est un hébergement imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako · <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a> · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
+<footer><div class="in"><span><span data-t="name">Résidence Les Hirondelles</span> est un hébergement imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako. <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a>. WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
 <button class="thf" type="button" data-theme-open aria-label="Changer le style du site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg><span>Styles</span></button>
 <a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire à la réception sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1.2 1.2c-.9.9-2.4 1.1-3.6.5a14.6 14.6 0 0 1-6.9-6.9c-.6-1.2-.4-2.7.5-3.6z" fill="currentColor"/></svg><span>WhatsApp</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="bar" id="bar" type="button" hidden><span id="bar-t">Réservation</span><span>Réserver →</span></button>
+<button class="bar" id="bar" type="button" hidden><span id="bar-t">Réservation</span><span>Réserver</span></button>
 
 <dialog id="cartDlg" aria-label="Ma réservation"><div class="dl" id="cartSlot" style="position:relative"><button class="x" type="button" data-close aria-label="Fermer">×</button></div></dialog>
 <dialog id="thDlg" class="exd" aria-labelledby="th-t"><div class="dl"><div class="body">
@@ -517,7 +508,7 @@ body.swap main{animation:swap .45s ease}
 </div></div></dialog>
 
 <template id="cartTpl"><div class="pan" id="cart">
-  <h3>Ma réservation</h3><p class="sub"><span data-t="name">Résidence Les Hirondelles</span> · exemple</p>
+  <h3>Ma réservation</h3><p class="sub"><span data-t="name">Résidence Les Hirondelles</span>, exemple</p>
   <div id="stay"></div>
   <p class="empty" id="empty">Choisissez une chambre<br>pour voir le prix de votre séjour.</p>
   <span class="lab">Options</span><div class="xtr" id="xtr"></div>
@@ -562,9 +553,9 @@ function revele(sel){/* pas d’apparition animée des cartes */return;if(calme|
 {let t=0;addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;$("top").classList.toggle("sc",scrollY>8)})},{passive:true})}
 /* Ouvert ou fermé (H = [dim, lun, …, sam], chaque jour [ouverture, fermeture] en heures, ou null) */
 function etat(H){const d=new Date(),j=d.getDay(),h=d.getHours()+d.getMinutes()/60,x=H[j],f=v=>{const m=Math.round((v%1)*60);return Math.floor(v)+" h"+(m?String(m).padStart(2,"0"):"")};
-  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert · jusqu’à "+f(x[1])};
-  if(x&&h<x[0])return{o:0,t:"Fermé · ouvre à "+f(x[0])};
-  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé · ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
+  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert jusqu’à "+f(x[1])};
+  if(x&&h<x[0])return{o:0,t:"Fermé, ouvre à "+f(x[0])};
+  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé, ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
   return{o:0,t:"Fermé"}}
 function horaires(H,id){const N=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],j=new Date().getDay(),f=v=>{const m=Math.round((v%1)*60);return String(Math.floor(v)).padStart(2,"0")+":"+String(m).padStart(2,"0")};
   $(id).innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i===j?' class="now"':""}><td>${N[i]}</td><td>${H[i]?f(H[i][0])+" – "+f(H[i][1]):"Fermé"}</td></tr>`).join("")}
@@ -637,12 +628,12 @@ const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 /* Chambre : n, d, p (prix par nuit), cap (personnes), dispo (nombre libre), s (surface), am (équipements), dessin (k, w, b…) */
 /* x = options : n, p, u (par : nuit, pers (personne et nuit), sejour) */
 const SITES={
-residence:{name:"Résidence Les Hirondelles",brand:"Les <span>Hirondelles</span>",eye:"Résidence meublée · ACI 2000, Bamako",h1:"Un appartement meublé, pour une nuit ou pour six mois",
+residence:{name:"Résidence Les Hirondelles",brand:"Les <span>Hirondelles</span>",eye:"Résidence meublée, ACI 2000, Bamako",h1:"Un appartement meublé, pour une nuit ou pour six mois",
   hp:"Studios et appartements meublés à l’ACI 2000, pour quelques nuits ou plusieurs mois. Cuisine équipée, wifi fibre, groupe électrogène et gardien jour et nuit.",
   facts:"<span>Groupe électrogène <b>24 h/24</b></span><span><b>−10 %</b> dès 7 nuits, <b>−25 %</b> dès 30 nuits</span><span>Ménage <b>2 fois par semaine</b></span>",
   ch2:"Studios et <em>appartements</em>",sh2:"Tout est <em>prévu</em>",
   adr:"ACI 2000, rue 345, derrière la BDM. À 25 minutes de l’aéroport, 5 minutes des ambassades et des banques.",
-  note:"9,2",noteT:"Excellent · 148 avis",cin:"Arrivée à partir de 14 h, départ avant 12 h. Arrivée tardive possible : prévenez-nous.",pay:"Acompte de la première nuit par Orange Money pour confirmer. Le reste à l’arrivée.",ann:"Gratuite jusqu’à 48 heures avant l’arrivée. Ensuite, la première nuit est due.",
+  cin:"Arrivée à partir de 14 h, départ avant 12 h. Arrivée tardive possible : prévenez-nous.",pay:"Acompte de la première nuit par Orange Money pour confirmer. Le reste à l’arrivée.",ann:"Gratuite jusqu’à 48 heures avant l’arrivée. Ensuite, la première nuit est due.",
   q:"Bonjour Les Hirondelles, avez-vous un appartement libre le mois prochain ?",
   remise:[[30,25],[7,10]],
   rooms:[{id:"st",n:"Studio Confort",d:"Un grand lit, coin cuisine, idéal pour une personne en mission.",p:25000,cap:2,dispo:3,s:28,am:["wifi","clim","cuis","tv"],k:"lit",w:"#e9dfcf",b:"#c8603a"},
@@ -653,12 +644,12 @@ residence:{name:"Résidence Les Hirondelles",brand:"Les <span>Hirondelles</span>
   dist:[["Aéroport Modibo Keïta","25 min"],["ACI 2000, banques","5 min"],["Grand Marché","15 min"],["Bord du fleuve","10 min"]],
   rev:[["Trois mois de mission, je me suis senti chez moi. Le groupe électrogène change tout.","Thomas, consultant"],["Appartement propre, bien placé, et le prix au mois est honnête.","Aïcha, Dakar"],["Réservé sur WhatsApp en dix minutes, la navette m’attendait à l’aéroport.","Karim, Abidjan"]],
   faq:[["Y a-t-il des tarifs au mois ?","Oui : −10 % à partir de 7 nuits et −25 % à partir de 30 nuits, déjà calculés dans le prix affiché."],["Le ménage est-il compris ?","Deux fois par semaine, draps et serviettes compris. Le ménage quotidien est en option."],["Peut-on cuisiner ?","Oui, chaque logement a une cuisine équipée."],["Acceptez-vous les sociétés et ONG ?","Oui, avec facture au nom de votre structure."]]},
-affaires:{name:"Hôtel Kanaga Business",brand:"Kanaga <span>Business</span>",eye:"Hôtel d’affaires · Hamdallaye ACI",h1:"Des chambres calmes, à cinq minutes des bureaux de l’ACI",
+affaires:{name:"Hôtel Kanaga Business",brand:"Kanaga <span>Business</span>",eye:"Hôtel d’affaires, Hamdallaye ACI",h1:"Des chambres calmes, à cinq minutes des bureaux de l’ACI",
   hp:"Chambres calmes, wifi fibre, salle de réunion et navette aéroport, au cœur du quartier des affaires. Facture au nom de votre société.",
   facts:"<span>Navette aéroport <b>offerte</b></span><span>Salle de réunion <b>20 places</b></span><span>Petit-déjeuner <b>dès 6 h</b></span>",
   ch2:"Nos <em>chambres</em>",sh2:"Pensé pour les <em>déplacements pro</em>",
   adr:"Hamdallaye ACI 2000, avenue du Mali, à côté de la Cité administrative.",
-  note:"8,9",noteT:"Très bien · 212 avis",cin:"Arrivée à partir de 13 h, départ avant 12 h. Départ tardif jusqu’à 16 h en option.",pay:"Carte bancaire, Orange Money, virement pour les sociétés. Facture sur demande.",ann:"Gratuite jusqu’à 24 heures avant l’arrivée.",
+  cin:"Arrivée à partir de 13 h, départ avant 12 h. Départ tardif jusqu’à 16 h en option.",pay:"Carte bancaire, Orange Money, virement pour les sociétés. Facture sur demande.",ann:"Gratuite jusqu’à 24 heures avant l’arrivée.",
   q:"Bonjour Kanaga Business, avez-vous une chambre et la salle de réunion le mardi ?",
   remise:[],
   rooms:[{id:"cl",n:"Chambre Classique",d:"Lit double, bureau, douche à l’italienne.",p:45000,cap:2,dispo:6,s:24,am:["wifi","clim","bur","tv","sdb"],k:"lit",w:"#e5e7eb",b:"#1f2937",h:"#3a3f4a"},
@@ -669,12 +660,12 @@ affaires:{name:"Hôtel Kanaga Business",brand:"Kanaga <span>Business</span>",eye
   dist:[["Aéroport Modibo Keïta","20 min"],["Cité administrative","3 min"],["Centre de conférences","10 min"],["Ambassades","8 min"]],
   rev:[["Navette à l’heure à 2 h du matin, chambre calme, wifi qui marche. Tout ce qu’on demande.","Jean-Marc, Paris"],["Nous y logeons nos équipes depuis deux ans. Facturation simple.","Fatoumata, ONG"],["La salle de réunion est parfaite pour nos ateliers.","Sékou, Bamako"]],
   faq:[["La navette est-elle vraiment offerte ?","Oui, à l’arrivée, si vous nous donnez votre numéro de vol."],["Faites-vous des factures pour les sociétés ?","Oui, au nom de votre société ou de votre ONG, avec NIF."],["Peut-on louer la salle sans dormir à l’hôtel ?","Oui, demandez-nous sur WhatsApp."],["Le petit-déjeuner est-il compris ?","Non, il est en option : 7 500 FCFA par personne et par nuit."]]},
-lodge:{name:"Kôrè Lodge",brand:"Kôrè <span>Lodge</span>",eye:"Écolodge au bord du Niger · Ségou",h1:"Des cases au bord du Niger, à Ségou",
+lodge:{name:"Kôrè Lodge",brand:"Kôrè <span>Lodge</span>",eye:"Écolodge au bord du Niger, Ségou",h1:"Des cases au bord du Niger, à Ségou",
   hp:"Cases en banco au bord du Niger, à Ségou. Balades en pinasse, visite des potières de Kalabougou, dîners sous les étoiles. Le Mali, en douceur.",
   facts:"<span><b>8 cases</b> seulement</span><span>Énergie <b>solaire</b></span><span>Petit-déjeuner <b>compris</b></span>",
   ch2:"Nos <em>cases</em>",sh2:"Vivre le <em>fleuve</em>",
   adr:"Quartier Somono, Ségou, au bout de la route du fleuve. À 3 h 30 de Bamako par la route nationale 6.",
-  note:"9,6",noteT:"Exceptionnel · 87 avis",cin:"Arrivée à partir de 12 h, départ avant 11 h. On vous attend même tard.",pay:"Acompte de 30 % par Orange Money pour confirmer, le reste sur place.",ann:"Gratuite jusqu’à 7 jours avant l’arrivée.",
+  cin:"Arrivée à partir de 12 h, départ avant 11 h. On vous attend même tard.",pay:"Acompte de 30 % par Orange Money pour confirmer, le reste sur place.",ann:"Gratuite jusqu’à 7 jours avant l’arrivée.",
   q:"Bonjour Kôrè Lodge, je voudrais venir un week-end, avez-vous de la place ?",
   remise:[],
   rooms:[{id:"cs",n:"Case Banco",d:"Case ronde en terre, fraîche le jour, lit double et moustiquaire.",p:30000,cap:2,dispo:3,s:20,am:["ven","sdb","dejc"],k:"case",w:"#b8774a",b:"#e9b44c",t:"Populaire"},
@@ -720,7 +711,7 @@ $("cal").onclick=e=>{const nv=e.target.closest("[data-nv]");if(nv){calM=Math.max
 function dates(){if(!$("d1").value)$("d1").value=iso(jour(1));
   if(!$("d2").value||nuits()<1){const d=lit($("d1").value);d.setDate(d.getDate()+1);$("d2").value=iso(d)}
   $("d2").min=(()=>{const d=lit($("d1").value);d.setDate(d.getDate()+1);return iso(d)})();
-  const n=nuits(),r=remise(n);$("nights").innerHTML=`<b>${n} nuit${n>1?"s":""}</b> · du ${jolie(lit($("d1").value))} au ${jolie(lit($("d2").value))} · ${gN} personne${gN>1?"s":""}`+(r?` · <b style="color:var(--acc-t,var(--acc))">−${r} % long séjour</b>`:"")+(S.remise.length&&!r?` · −${S.remise[S.remise.length-1][1]} % dès ${S.remise[S.remise.length-1][0]} nuits`:"");
+  const n=nuits(),r=remise(n);$("nights").innerHTML=`<b>${n} nuit${n>1?"s":""}</b>, du ${jolie(lit($("d1").value))} au ${jolie(lit($("d2").value))}, ${gN} personne${gN>1?"s":""}`+(r?`, <b style="color:var(--acc-t,var(--acc))">−${r} % long séjour</b>`:"")+(S.remise.length&&!r?`, −${S.remise[S.remise.length-1][1]} % dès ${S.remise[S.remise.length-1][0]} nuits`:"");
   $("gN").textContent=gN;chambres();resa();cal()}
 $("d1").onchange=$("d2").onchange=dates;
 $("g-").onclick=()=>{if(gN>1){gN--;dates()}};$("g+").onclick=()=>{if(gN<10){gN++;dates()}};
@@ -736,17 +727,17 @@ $("rooms").onclick=e=>{const b=e.target.closest(".room .btn");if(!b)return;const
 function resa(){const r=S.rooms.find(x=>x.id===room);$("cartN").textContent=r?1:0;
   if(!$("cart"))return;
   const v=r?sejour(r):null,n=nuits();
-  $("stay").innerHTML=r?`<div class="stay">${chambre(r)}<div><b>${esc(r.n)}${v.q>1?" × "+v.q:""}</b><small>${jolie(lit($("d1").value))} → ${jolie(lit($("d2").value))}<br>${n} nuit${n>1?"s":""} · ${gN} pers.</small></div></div>`:"";
+  $("stay").innerHTML=r?`<div class="stay">${chambre(r)}<div><b>${esc(r.n)}${v.q>1?" × "+v.q:""}</b><small>${jolie(lit($("d1").value))} au ${jolie(lit($("d2").value))}<br>${n} nuit${n>1?"s":""}, ${gN} pers.</small></div></div>`:"";
   $("empty").hidden=!!r;
   const xp=x=>x.u==="nuit"?x.p*n*(v?v.q:1):x.u==="pers"?x.p*n*gN:x.p;
   if(!$("xtr").dataset.k||$("xtr").dataset.k!==K){$("xtr").dataset.k=K;X=[];
-    $("xtr").innerHTML=S.x.map((x,i)=>`<label><input type="checkbox" data-x="${i}"><span>${esc(x.n)}<small>${x.d?esc(x.d)+" · ":""}${fmt(x.p)} ${x.u==="nuit"?"par nuit":x.u==="pers"?"par personne"+(x.n.includes("Balade")||x.n.includes("Dîner")?"":" et par nuit"):"pour le séjour"}</small></span><b class="price" data-xp="${i}"></b></label>`).join("")}
+    $("xtr").innerHTML=S.x.map((x,i)=>`<label><input type="checkbox" data-x="${i}"><span>${esc(x.n)}<small>${x.d?esc(x.d)+", ":""}${fmt(x.p)} ${x.u==="nuit"?"par nuit":x.u==="pers"?"par personne"+(x.n.includes("Balade")||x.n.includes("Dîner")?"":" et par nuit"):"pour le séjour"}</small></span><b class="price" data-xp="${i}"></b></label>`).join("")}
   $$("[data-xp]").forEach(e=>e.textContent=fmt(xp(S.x[+e.dataset.xp])));
   const ex=X.map(i=>S.x[i]),xt=ex.reduce((a,x)=>a+xp(x),0),tot=v?v.tot+xt:0;
   $("sum").innerHTML=r?`<div><span>${fmt(r.p)} × ${n} nuit${n>1?"s":""}${v.q>1?" × "+v.q:""}</span><span>${fmt(v.base)}</span></div>${v.rm?`<div class="disc"><span>Long séjour −${remise(n)} %</span><span>−${fmt(v.rm)}</span></div>`:""}${ex.map(x=>`<div><span>${esc(x.n)}</span><span>${fmt(xp(x))}</span></div>`).join("")}<div class="tot"><span>Total</span><span>${fmt(tot)}</span></div>`:"";
   const nom=$("nom").value.trim(),w=!r?"":!nom?"Indiquez votre nom pour envoyer la demande.":"";
   $("warn").textContent=w;$("send").setAttribute("aria-disabled",!r||!!w);
-  $("bar").hidden=!r;document.body.classList.toggle("hasbar",!!r);if(r)$("bar-t").textContent=r.n+" · "+fmt(tot);
+  $("bar").hidden=!r;document.body.classList.toggle("hasbar",!!r);if(r)$("bar-t").textContent=r.n+", "+fmt(tot);
   if(r)$("send").href=wa(`Bonjour ${S.name}, je voudrais réserver :\n• ${r.n}${v.q>1?" × "+v.q:""}\n• Du ${lit($("d1").value).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} au ${lit($("d2").value).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} (${n} nuit${n>1?"s":""})\n• ${gN} personne${gN>1?"s":""}`+
     (ex.length?"\nOptions : "+ex.map(x=>x.n).join(", "):"")+(v.rm?`\nRemise long séjour : −${fmt(v.rm)}`:"")+`\nTotal estimé : ${fmt(tot)}\nArrivée prévue : ${$("arr").value}\nNom : ${nom}\n\nPouvez-vous me confirmer la disponibilité ?`)}
 function monte(slot){const c=$("cart")||$("cartTpl").content.firstElementChild.cloneNode(true);slot.appendChild(c);
@@ -786,7 +777,7 @@ const THEMES=[{k:"residence",n:"Résidence meublée",d:"Studios et appartements,
   {k:"lodge",n:"Écolodge",d:"Cases au bord du fleuve, excursions, nature.",ico:"🌅",c:["#3b2a1a","#e9b44c","#5f7f2a","#fbf6ee"]}];
 themes({cle:"wcs-hotel-theme",themes:THEMES,sites:SITES,
   rendu(s,k){S=s;K=k;room=null;X=[];pick=null;if($("xtr"))$("xtr").dataset.k="";
-    $("svs").innerHTML=S.sv.map(v=>`<div class="sv">${ico(v[0])}<b>${esc(v[1])}</b><span>${esc(v[2])}</span></div>`).join("");
+    $("svs").innerHTML=S.sv.map(v=>`<div class="sv"><b>${esc(v[1])}</b><span>${esc(v[2])}</span></div>`).join("");
     $("revs").innerHTML=S.rev.map(r=>`<figure class="rev"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><p>« ${esc(r[0])} »</p><cite>${esc(r[1])}</cite></figure>`).join("");
     $("faqL").innerHTML=S.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
     $("heroWa").href=$("waF").href=wa(S.q);

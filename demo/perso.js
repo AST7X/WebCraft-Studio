@@ -1,7 +1,7 @@
 /* DÉMO À SON NOM : le même exemple, affiché avec le nom du commerce qu'on démarche.
    Le lien est créé dans l'espace admin (onglet Prospects, « Démo à son nom »), par exemple :
      demo/pharmacie/?theme=quartier&pour=Pharmacie%20Kanu&q=Hamdallaye&c=1f7a4a&p=abc123
-   pour = nom du commerce · q = quartier · c = couleur principale (sans #) · p = numéro du prospect (pour savoir quand il ouvre sa démo)
+   pour = nom du commerce, q = quartier, c = couleur principale (sans #), p = numéro du prospect (pour savoir quand il ouvre sa démo)
    Sans « pour », ce fichier ne change rien. Les prix, produits et photos restent ceux de l'exemple. */
 (function () {
   var P = new URLSearchParams(location.search);
@@ -41,7 +41,7 @@
     for (var k in S) if (Object.prototype.hasOwnProperty.call(S, k) && k !== "name") S[k] = remplace(S[k]);
     S.name = nom; S.brand = marque; S._perso = 1;
     if (quartier) {
-      if (typeof S.eye === "string") S.eye = S.eye.indexOf("·") > -1 ? S.eye.replace(/·[^·]*$/, "· " + html(quartier)) : S.eye + " · " + html(quartier);
+      if (typeof S.eye === "string") S.eye = S.eye.replace(/,.*$/, "") + ", " + html(quartier);
       if (typeof S.adr === "string") S.adr = html(quartier) + ", Bamako. L’adresse exacte et votre plan Google Maps seront sur votre site.";
     }
     return S;

@@ -171,8 +171,6 @@ function dessine(){if(!SC[D]||!bg)return;var k=style();if(k===dernier)return;der
       bg.innerHTML='<picture><source media="(max-width:600px)" srcset="'+src.replace(".webp","-m.webp")+'"><img src="'+src+'" alt="" decoding="async" fetchpriority="high" style="object-position:'+P.pos+'"></picture>'}
     var a=bg.querySelector(".vit-cr");if(P.cr){if(!a){a=document.createElement("a");a.className="vit-cr";a.target="_blank";a.rel="noopener";bg.appendChild(a)}a.href=P.lien;a.textContent=P.cr}return}
   bg.innerHTML=SC[D](k)}
-/* « Résidence meublée · ACI 2000 » devient « Résidence meublée, ACI 2000 » */
-function virgule(){var e=document.querySelector(".hero .eye");if(e&&e.textContent.indexOf(" · ")>=0)e.textContent=e.textContent.split(" · ").join(", ")}
 /* Les émojis servant d'icônes décoratives sont masqués : ils font « modèle tout fait ». */
 var EMO=/^[\s\u200d\ufe0f]*(\p{Extended_Pictographic}[\s\u200d\ufe0f]*)+$/u;
 /* Jamais de « ? », « ! », « : » ou « » » seuls au début d'une ligne */
@@ -181,8 +179,7 @@ function sansEmoji(){insecables();document.querySelectorAll('main [aria-hidden="
 function hauteur(){var t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}
 function init(){var h=document.querySelector(".hero");if(!h||!SC[D]){document.documentElement.classList.remove("vit","vit-haut","vit-over","vit-split");return}
   bg=document.createElement("div");bg.className="vit-bg";h.insertBefore(bg,h.firstChild);
-  dessine();hauteur();virgule();sansEmoji();var te=0;new MutationObserver(function(){clearTimeout(te);te=setTimeout(sansEmoji,60)}).observe(document.body,{childList:true,subtree:true});
-  var e=h.querySelector(".eye");if(e)new MutationObserver(virgule).observe(e,{childList:true,characterData:true,subtree:true});
+  dessine();hauteur();sansEmoji();var te=0;new MutationObserver(function(){clearTimeout(te);te=setTimeout(sansEmoji,60)}).observe(document.body,{childList:true,subtree:true});
   new MutationObserver(dessine).observe(document.documentElement,{attributes:true,attributeFilter:["data-style"]});
   addEventListener("resize",hauteur);
   var tk=0;

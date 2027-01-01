@@ -19,7 +19,7 @@ html.vit .ex a:not(:last-child),html.vit .exb,html.vit .thf,html.vit .styles{dis
 html.vit .pitch{background:#1d1b19;color:#c9c1b8;padding-block:var(--e55-89)}
 html.vit .pitch .in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--e34-89)}
 html.vit .pitch .tag{display:none}
-html.vit .pitch h2{margin:0!important;color:#fff;font:700 clamp(30px,3.8vw,50px)/1.08 Figtree,system-ui,sans-serif;letter-spacing:-.025em}
+html.vit .pitch h2{margin:0!important;color:#fff;font:700 clamp(30px,3.8vw,50px)/1.08 Figtree,system-ui,sans-serif;letter-spacing:0}
 html.vit .pitch b{color:#fff}
 html.vit .pitch p{font-size:16px}
 html.vit .pitch .prices div{border-color:rgba(255,255,255,.16);padding:8px 0}
@@ -48,7 +48,7 @@ html.vit .top nav:not(.mnav) a{font-weight:500;font-size:15.5px;opacity:1}
   html.vit .top nav:not(.mnav) a{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/0 1.5px no-repeat;transition:background-size .3s}
   html.vit .top nav:not(.mnav) a:hover{background-size:100% 1.5px}
 }
-html.vit .sect h2,html.vit .story h2,html.vit .trait h2{font-size:clamp(36px,5.2vw,70px);line-height:1;letter-spacing:-.028em;max-width:16ch}
+html.vit .sect h2,html.vit .story h2,html.vit .trait h2{font-size:clamp(36px,5.2vw,70px);line-height:1;letter-spacing:0;max-width:16ch}
 html.vit .lead{font-size:clamp(16px,1.35vw,19px);margin-top:21px;max-width:50ch}
 html.vit .btn{min-height:52px;padding:0 21px;letter-spacing:0;transition:filter .2s}
 html.vit .btn:hover{transform:none}
@@ -63,7 +63,7 @@ html.vit .pay,html.vit .chips{gap:5px 21px}
 
 /* Questions : titre à gauche, réponses à droite */
 html.vit .faq{max-width:none;margin-top:var(--e55-89)!important}
-html.vit .faq>h3{font-size:clamp(28px,3.2vw,42px)!important;letter-spacing:-.02em}
+html.vit .faq>h3{font-size:clamp(28px,3.2vw,42px)!important;letter-spacing:0}
 html.vit .faq details,html.vit #faqL details{border-bottom:1px solid var(--line);padding:0}
 html.vit #faqL,html.vit .faq>div{margin-top:0!important;max-width:none}
 html.vit details>summary{list-style:none}
@@ -86,7 +86,7 @@ html.vit #faqL details p,html.vit .faq details p{margin:-5px 0 21px;font-size:16
 html.vit .revs{gap:var(--e34-55);margin-top:var(--e34-55)}
 html.vit .rev{padding:0;background:none;border:0;border-radius:0;display:flex;flex-direction:column}
 html.vit .rev .st{font-size:14px;letter-spacing:3px}
-html.vit .rev p{text-wrap:pretty;font-family:var(--hf);font-weight:var(--hw1);font-size:clamp(20px,1.75vw,25px);line-height:1.34;letter-spacing:-.01em;margin:13px 0 21px}
+html.vit .rev p{text-wrap:pretty;font-family:var(--hf);font-weight:var(--hw1);font-size:clamp(20px,1.75vw,25px);line-height:1.34;letter-spacing:0;margin:13px 0 21px}
 html.vit .rev cite{margin-top:auto;font-weight:500}
 
 /* Panneau commande / réservation */
@@ -108,13 +108,13 @@ html.vit .bd{font-size:12.5px;font-weight:600;letter-spacing:0;border-radius:3px
 html.vit-restaurant .today{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:var(--e21-55);padding:0 var(--e21-55) 0 0;margin-top:var(--e34-55);overflow:hidden;border-radius:14px}
 html.vit-restaurant .today .ph{width:100%;height:clamp(230px,25vw,330px);border-radius:0}
 html.vit-restaurant .today small{color:var(--soft);font-weight:500;font-size:15px}
-html.vit-restaurant .today h3{font-size:clamp(30px,3.6vw,50px);letter-spacing:-.02em;margin:8px 0 13px}
+html.vit-restaurant .today h3{font-size:clamp(30px,3.6vw,50px);letter-spacing:0;margin:8px 0 13px}
 html.vit-restaurant .today p{font-size:17px}
 html.vit-restaurant .today.np{grid-template-columns:minmax(0,1fr) auto;padding:34px}
 html.vit-restaurant .shop{gap:var(--e34-55);margin-top:21px}
 html.vit-restaurant .tab{font-size:16px;margin-right:21px}
 html.vit-restaurant .cat{padding-top:21px}
-html.vit-restaurant .cat h3{font-style:normal;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;margin:13px 0 21px}
+html.vit-restaurant .cat h3{font-style:normal;font-size:clamp(28px,3vw,40px);letter-spacing:0;margin:13px 0 21px}
 html.vit-restaurant .dishes{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 21px}
 html.vit-restaurant .dish{position:relative;border:0;background:none;border-radius:0}
 html.vit-restaurant .dish:hover{box-shadow:none;transform:none}
@@ -184,7 +184,7 @@ html.vit-boutique .prod .fav{background:none;box-shadow:none}
 html.vit-boutique .add{background:var(--ink);color:var(--bg);border:0}
 html.vit .steps li{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
 html.vit-boutique .steps{gap:var(--e34-55);margin-top:var(--e34-55)}
-html.vit-boutique .steps li::before{width:auto;height:auto;display:block;background:none;color:var(--ink);font:var(--hw1) clamp(48px,5vw,76px)/1 var(--hf);letter-spacing:-.04em;margin-bottom:21px}
+html.vit-boutique .steps li::before{width:auto;height:auto;display:block;background:none;color:var(--ink);font:var(--hw1) clamp(48px,5vw,76px)/1 var(--hf);letter-spacing:0;margin-bottom:21px}
 html.vit-boutique .steps b{font-size:19px}
 @media (max-width:1080px){html.vit-boutique .prods{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){
@@ -199,7 +199,7 @@ html.vit-boutique .steps b{font-size:19px}
 html.vit-salon .shop{gap:var(--e34-55);margin-top:var(--e21-34)}
 html.vit-salon .cats{display:none}
 html.vit-salon .grp+.grp{margin-top:55px}
-html.vit-salon .grp h3{font-style:normal;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;margin:0 0 8px}
+html.vit-salon .grp h3{font-style:normal;font-size:clamp(28px,3vw,40px);letter-spacing:0;margin:0 0 8px}
 html.vit-salon .svcs{gap:0}
 html.vit-salon .svc{padding:21px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;align-items:start}
 html.vit-salon .svc:hover{transform:none}
@@ -207,13 +207,13 @@ html.vit-salon .svc:hover b{text-decoration:underline;text-decoration-thickness:
 html.vit-salon .svc b{font-size:19px;font-weight:600}
 html.vit-salon .svc .d{font-size:15.5px}
 html.vit-salon .svc .r{flex-direction:row;align-items:center;gap:21px;grid-row:1/span 2}
-html.vit-salon .svc .price{font:var(--hw1) 23px/1 var(--hf);letter-spacing:-.01em}
+html.vit-salon .svc .price{font:var(--hw1) 23px/1 var(--hf);letter-spacing:0}
 html.vit-salon .svc .ck{width:40px;height:40px;border-color:var(--line)}
 html.vit-salon .svc[aria-pressed=true] .ck{border-color:var(--acc)}
 html.vit .mem{padding:0;background:none;border:0;border-radius:0;text-align:left}
 html.vit .mem svg{display:none}
 html.vit .team{gap:var(--e21-55);margin-top:var(--e34-55)}
-html.vit .mem b{font:var(--hw1) clamp(24px,4.6vw,62px)/1 var(--hf);letter-spacing:-.03em;margin-bottom:13px}
+html.vit .mem b{font:var(--hw1) clamp(24px,4.6vw,62px)/1 var(--hf);letter-spacing:0;margin-bottom:13px}
 html.vit .mem span{font-size:16px}
 html.vit-salon .gal{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;margin-top:34px}
 html.vit-salon .gal figure{background:none;border-radius:0;overflow:visible}
@@ -249,7 +249,7 @@ html.vit-hotel .room.sel{box-shadow:none}
 html.vit-hotel .room.sel .ph{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--acc)}
 html.vit-hotel .room .tx{padding:21px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 34px}
 html.vit-hotel .room .tx>*{grid-column:1}
-html.vit-hotel .room h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.02em}
+html.vit-hotel .room h3{font-size:clamp(28px,3vw,40px);letter-spacing:0}
 html.vit-hotel .room .d{font-size:16.5px}
 html.vit-hotel .ams{font-size:15px;margin-top:5px}
 html.vit-hotel .room .ft{grid-column:2;grid-row:1/span 3;border:0;padding:0;margin:0;flex-direction:column;align-items:flex-end;text-align:right;gap:13px}
@@ -274,7 +274,7 @@ html.vit-ecole .prg{border:0;border-radius:calc(var(--r)*1.1);padding:21px;gap:1
 html.vit-ecole .prg:nth-child(4n+2),html.vit-ecole .prg:nth-child(4n+3){background:var(--card)}
 html.vit-ecole .prg:nth-child(5n+4){background:color-mix(in srgb,var(--acc) 13%,var(--bg))}
 html.vit-ecole .prg:hover{transform:none;box-shadow:none;filter:brightness(.98)}
-html.vit-ecole .prg b{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(22px,2.1vw,29px);letter-spacing:-.015em;padding-right:0}
+html.vit-ecole .prg b{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(22px,2.1vw,29px);letter-spacing:0;padding-right:0}
 html.vit-ecole .prg .d{font-size:15.5px;color:var(--ink);opacity:.78}
 html.vit-ecole .prg .m{gap:2px 13px}
 html.vit-ecole .prg .m .bd{background:none;padding:0;font-size:14px;color:var(--ink);font-weight:500;opacity:.78}
@@ -341,7 +341,7 @@ html.vit-immobilier .biens{grid-template-columns:repeat(2,minmax(0,1fr));gap:55p
 html.vit-immobilier .bien{border:0;border-radius:0;background:none;box-shadow:none!important;transform:none!important;overflow:visible}
 html.vit-immobilier .bien .ph{aspect-ratio:3/2;height:auto;border-radius:8px;overflow:hidden}
 html.vit-immobilier .bien .bo{padding:21px 0 0}
-html.vit-immobilier .bien .pr{font:var(--hw1) clamp(24px,2.5vw,34px)/1.05 var(--hf);letter-spacing:-.025em;color:var(--ink)}
+html.vit-immobilier .bien .pr{font:var(--hw1) clamp(24px,2.5vw,34px)/1.05 var(--hf);letter-spacing:0;color:var(--ink)}
 html.vit-immobilier .bien .pr small{font:500 16px var(--bf);letter-spacing:0}
 html.vit-immobilier .bien .bo>b{font-size:18px;font-weight:600}
 html.vit-immobilier .bien .lo{font-size:16px}
@@ -374,4 +374,4 @@ html.vit-ecole .prg .ic{display:none!important}
 
 /* Téléphone : ces textes ont leur propre ligne, alignés sur le bord gauche */
 html.vit legend{padding-inline:0}
-@media (max-width:860px){html.vit-pharmacie .garde-b:not([hidden]){display:flex;width:fit-content;margin-left:0}html.vit-ecole .hero .cd>div:last-child{flex-basis:100%;padding:5px 0 0}}
+@media (max-width:860px){html.vit-ecole .hero .cd>div:last-child{flex-basis:100%;padding:5px 0 0}}

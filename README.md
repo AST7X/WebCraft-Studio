@@ -79,6 +79,8 @@ Dans les messages rapides, les mots sont `{site}` et `{prix_vitrine}` (une seule
 
 Reconstruire le site sur son ordinateur : `python3 outils/construire_site.py`, puis le contrôler : `python3 outils/verifier_site.py`.
 
+Les règles de style du site et des démos (les 20 signes d’un site « fait par une IA » à éviter, les espacements, les couleurs) sont dans `CLAUDE.md`. Le contrôle : `python3 outils/verifier_style.py`.
+
 Ajouter un article de blog : copier un fichier de `source/blog/` sous un nouveau nom (qui devient l’adresse),
 changer le bloc d’informations en haut (titre, description, catégorie, durée de lecture, date, résumé) et le texte, puis reconstruire.
 

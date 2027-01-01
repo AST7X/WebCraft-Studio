@@ -19,22 +19,22 @@
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="preload" as="image" href="photo-m.webp" media="(max-width:600px)" fetchpriority="high"><link rel="preload" as="image" href="photo.webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@500;700&family=Nunito+Sans:wght@400;600;700;800&family=Sen:wght@700&display=swap">
 <style>
 /* ÉCOLE OU CENTRE DE FORMATION D'EXEMPLE : les classes ou formations avec leurs frais, le calcul de ce qu'on paie
    chaque mois, et une pré-inscription qui part sur WhatsApp.
    THÈMES : école privée, centre de formation professionnelle, cours de langues et soutien scolaire.
    Pour un client : garder un seul thème, supprimer le sélecteur, mettre ses classes, ses frais et son numéro. */
 :root{color-scheme:light;--wa:#1a7a43;--bf:"Nunito Sans",system-ui,sans-serif;
-  --bg:#fffdf6;--ink:#14213d;--muted:#56607a;--card:#f4f1e6;--line:#e6e0cc;
-  --dark:#1d3557;--dark2:#2b4a73;--hi:#ffd166;--on-hi:#1d3557;--hi-t:#a26b00;--acc:#e63946;--on-acc:#fff;--cream:#fdf8ec;--soft:#c3d0e4;
+  --bg:#ffffff;--ink:#14213d;--muted:#56607a;--card:#f0f4f9;--line:#dbe3ee;
+  --dark:#1d3557;--dark2:#2b4a73;--hi:#ffd166;--on-hi:#1d3557;--hi-t:#a26b00;--acc:#e63946;--on-acc:#fff;--cream:#ffffff;--soft:#c3d0e4;
   --hf:Fredoka,system-ui,sans-serif;--hw:600;--hw1:600;--em:normal;--r:22px}
 :root[data-style=formation]{--bg:#f6f8fa;--ink:#0b1f2a;--muted:#4f6270;--card:#e9eef2;--line:#d6dee5;
   --dark:#0b1f2a;--dark2:#18344a;--hi:#2ee6a6;--on-hi:#062018;--hi-t:#0b7a55;--acc:#2563eb;--on-acc:#fff;--cream:#eef6f3;--soft:#a9c0cf;
   --hf:"Space Grotesk",system-ui,sans-serif;--hw:700;--hw1:700;--em:normal;--r:12px;--r-btn:10px}
-:root[data-style=langues]{--bg:#fbf8f4;--ink:#2b2d42;--muted:#5f6075;--card:#f2ece4;--line:#e4dccf;
-  --dark:#2b2d42;--dark2:#41435e;--hi:#f4a261;--on-hi:#2b2d42;--hi-t:#b15a17;--acc:#2a9d8f;--on-acc:#fff;--cream:#fbf3ea;--soft:#c9c9d8;
-  --hf:"DM Serif Display",Georgia,serif;--hw:400;--hw1:400;--em:italic;--r:18px}
+:root[data-style=langues]{--bg:#fafafd;--ink:#2b2d42;--muted:#5f6075;--card:#eeeff6;--line:#dddfea;
+  --dark:#2b2d42;--dark2:#41435e;--hi:#f4a261;--on-hi:#2b2d42;--hi-t:#b15a17;--acc:#2a9d8f;--on-acc:#fff;--cream:#f7f7fc;--soft:#c9c9d8;
+  --hf:"Sen",system-ui,sans-serif;--hw:700;--hw1:700;--em:normal;--r:18px}
 @media (prefers-color-scheme:dark){
 :root,:root[data-style=ecole]{color-scheme:dark;--bg:#0f1a2c;--ink:#eef2f8;--muted:#b0bcd0;--card:#18263d;--line:#2a3b58;--hi-t:#ffd166;--acc-t:#ff7b84}
 :root[data-style=formation]{--bg:#081720;--ink:#e8f1f5;--muted:#9fb4c1;--card:#0f2431;--line:#1f3a4c;--hi-t:#2ee6a6;--acc-t:#7aa5ff}
@@ -46,7 +46,7 @@
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
 main,footer{overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:0;margin:0;text-wrap:balance}
 h4{font-family:var(--bf);letter-spacing:0;font-size:17px;line-height:1.25}
 h1 em,h2 em{font-style:var(--em);color:var(--hi);font-weight:var(--hw1)}
 a{color:inherit}
@@ -70,7 +70,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:20;background:var(--dark);color:var(--cream);border-bottom:1px solid var(--dark2);transition:box-shadow .3s}
 .top.sc{box-shadow:0 10px 30px -14px rgba(0,0,0,.55)}
 .top .in{display:flex;align-items:center;gap:13px;height:64px;padding-inline:max(5vw,21px);max-width:none}
-.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:0;text-decoration:none;white-space:nowrap}
 .brand span{color:var(--hi);font-style:var(--em)}
 .top nav{display:flex;gap:21px;margin-left:auto}
 .top nav a{text-decoration:none;font-weight:600;opacity:.85;white-space:nowrap;padding:8px 0}
@@ -97,9 +97,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero h1{font-size:clamp(40px,6.6vw,78px);font-weight:var(--hw1)}
 .hero p{margin:13px 0 0;max-width:58ch;color:var(--soft);font-size:17px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-bottom:13px;padding:5px 13px;border-radius:999px;background:var(--dark2);font-weight:600;font-size:14px}
-.status i{width:9px;height:9px;border-radius:50%;background:var(--hi)}
-.status.open i{background:#5cc46f;box-shadow:0 0 0 0 #5cc46f;animation:pl 2s infinite}
-@keyframes pl{70%{box-shadow:0 0 0 8px rgba(92,196,111,0)}100%{box-shadow:0 0 0 0 rgba(92,196,111,0)}}
+.status i{display:none}
 .facts{display:flex;flex-wrap:wrap;gap:8px 21px;margin-top:21px;font-size:15px;color:var(--soft)}
 .facts b{color:var(--cream)}
 .hero .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -232,8 +230,6 @@ footer{background:var(--dark);color:var(--soft);padding:34px max(5vw,21px) 100px
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:13px}
 footer a{color:var(--cream)}
 /* Apparitions */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
-.rv.on{opacity:1;transform:none}
 body.swap main{animation:swap .45s ease}
 @keyframes swap{from{opacity:.25}}
 @media (max-width:980px){
@@ -260,7 +256,7 @@ body.swap main{animation:swap .45s ease}
   .dl{max-height:94vh}
   .cartb .lbl{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .sect h2 em{color:var(--hi-t,var(--hi))}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
@@ -275,7 +271,7 @@ body.swap main{animation:swap .45s ease}
 .wachat{margin:0 8px 8px;padding:13px 13px;border-radius:10px;background:#efeae2;display:flex;justify-content:flex-end}
 .bub{position:relative;max-width:92%;padding:8px 8px 21px;border-radius:10px 2px 10px 10px;background:#d9fdd3;color:#111b21;font:14px/1.4 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13)}
 .bub::after{content:attr(data-h) " ✓✓";position:absolute;right:8px;bottom:4px;font-size:11px;color:#667781}
-.bub.vide{background:#fff;color:#667781;font-style:italic;padding-bottom:8px}
+.bub.vide{background:#fff;color:#667781;font-style:normal;padding-bottom:8px}
 .bub.vide::after{content:none}
 @media (prefers-color-scheme:dark){
   .wachat{background:#0b141a}.bub{background:#005c4b;color:#e9edef}.bub::after{color:#8fbfb3}.bub.vide{background:#202c33;color:#8696a0}
@@ -360,8 +356,8 @@ body.swap main{animation:swap .45s ease}
 <script>
 {const T=["ecole","formation","langues"];let t=new URLSearchParams(location.search).get("theme");try{if(!T.includes(t))t=localStorage.getItem("wcs-ecole-theme")}catch(e){}if(T.includes(t))document.documentElement.dataset.style=t}
 </script>
-<script src="../perso.js?v=3"></script>
-<link rel="stylesheet" href="../vitrine.css?v=6"><link rel="stylesheet" href="../atelier.css?v=3"><script src="../vitrine.js?v=6"></script>
+<script src="../perso.js?v=4"></script>
+<link rel="stylesheet" href="../vitrine.css?v=7"><link rel="stylesheet" href="../atelier.css?v=4"><script src="../vitrine.js?v=7"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Groupe scolaire Les Baobabs</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">Quitter</a></div></div>
@@ -379,12 +375,12 @@ body.swap main{animation:swap .45s ease}
 <main>
 <section class="hero band" id="accueil"><div class="in">
   <div>
-    <div class="status open" id="status"><i></i><span data-t="stat"></span></div>
-    <span class="eye" data-t="eye"></span>
+    
     <h1 data-t="h1"></h1>
     <p data-t="hp"></p>
     <div class="cd" id="cd" aria-live="off"></div>
     <div class="row" style="margin-top:21px"><a class="btn" href="#offre" data-t="cta">Voir les classes et les frais</a><a class="btn alt" id="heroWa" href="#" target="_blank" rel="noopener">Poser une question</a></div>
+    <div class="pied"><span class="eye" data-t="eye"></span><span class="status" id="status"><span data-t="stat"></span></span></div>
   </div>
   <svg class="art" id="art" viewBox="0 0 340 300" aria-hidden="true"></svg>
 </div></section>
@@ -459,11 +455,11 @@ body.swap main{animation:swap .45s ease}
 </div></section>
 </main>
 
-<footer><div class="in"><span><span data-t="name">Groupe scolaire Les Baobabs</span> est imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako · <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a> · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
+<footer><div class="in"><span><span data-t="name">Groupe scolaire Les Baobabs</span> est imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako. <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a>. WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
 <button class="thf" type="button" data-theme-open aria-label="Changer le style du site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg><span>Styles</span></button>
 <a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1.2 1.2c-.9.9-2.4 1.1-3.6.5a14.6 14.6 0 0 1-6.9-6.9c-.6-1.2-.4-2.7.5-3.6z" fill="currentColor"/></svg><span>WhatsApp</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="bar" id="bar" type="button" hidden><span id="bar-t">Inscription</span><span>Continuer →</span></button>
+<button class="bar" id="bar" type="button" hidden><span id="bar-t">Inscription</span><span>Continuer</span></button>
 
 <dialog id="cartDlg" aria-label="Ma pré-inscription"><div class="dl" id="cartSlot" style="position:relative"><button class="x" type="button" data-close aria-label="Fermer">×</button></div></dialog>
 <dialog id="thDlg" class="exd" aria-labelledby="th-t"><div class="dl"><div class="body">
@@ -481,7 +477,7 @@ body.swap main{animation:swap .45s ease}
 </div></div></dialog>
 
 <template id="cartTpl"><div class="pan" id="cart">
-  <h3>Ma pré-inscription</h3><p class="sub"><span data-t="name">Groupe scolaire Les Baobabs</span> · exemple</p>
+  <h3>Ma pré-inscription</h3><p class="sub"><span data-t="name">Groupe scolaire Les Baobabs</span>, exemple</p>
   <ul class="lines" id="lines"></ul>
   <p class="empty" id="empty">Touchez une carte<br>pour commencer.</p>
   <span class="lab">Horaire souhaité</span><div class="ch" id="hor" role="group" aria-label="Horaire"></div>
@@ -533,9 +529,9 @@ function revele(sel){/* pas d’apparition animée des cartes */return;if(calme|
 {let t=0;addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;$("top").classList.toggle("sc",scrollY>8)})},{passive:true})}
 /* Ouvert ou fermé (H = [dim, lun, …, sam], chaque jour [ouverture, fermeture] en heures, ou null) */
 function etat(H){const d=new Date(),j=d.getDay(),h=d.getHours()+d.getMinutes()/60,x=H[j],f=v=>{const m=Math.round((v%1)*60);return Math.floor(v)+" h"+(m?String(m).padStart(2,"0"):"")};
-  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert · jusqu’à "+f(x[1])};
-  if(x&&h<x[0])return{o:0,t:"Fermé · ouvre à "+f(x[0])};
-  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé · ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
+  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert jusqu’à "+f(x[1])};
+  if(x&&h<x[0])return{o:0,t:"Fermé, ouvre à "+f(x[0])};
+  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé, ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
   return{o:0,t:"Fermé"}}
 function horaires(H,id){const N=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],j=new Date().getDay(),f=v=>{const m=Math.round((v%1)*60);return String(Math.floor(v)).padStart(2,"0")+":"+String(m).padStart(2,"0")};
   $(id).innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i===j?' class="now"':""}><td>${N[i]}</td><td>${H[i]?f(H[i][0])+" – "+f(H[i][1]):"Fermé"}</td></tr>`).join("")}
@@ -586,7 +582,7 @@ function art(k){
 
 /* ===== Un établissement par thème. P = classes/formations : n, c (catégorie), d, ic, ins (inscription), mens (par mois), mois, h (horaires), t (badge), pl (places) ===== */
 const SITES={
-ecole:{name:"Groupe scolaire Les Baobabs",brand:"Les <span>Baobabs</span>",eye:"École privée · Sébénikoro",h1:"Une école à taille humaine, à Sébénikoro",
+ecole:{name:"Groupe scolaire Les Baobabs",brand:"Les <span>Baobabs</span>",eye:"École privée, Sébénikoro",h1:"Une école à taille humaine, à Sébénikoro",
   hp:"De la petite section à la 9e année, dans une école à taille humaine : 25 élèves par classe au maximum, cantine, transport et suivi des parents sur WhatsApp.",
   stat:"Inscriptions ouvertes",cta:"Voir les classes et les frais",navo:"Classes et frais",oeye:"Classes et frais de scolarité",oh2:"Une place pour <em>chaque âge</em>",
   jh2:"Une journée aux <em>Baobabs</em>",eh2:"Des enseignants <em>engagés</em>",ah2:"Ce qu’en disent les <em>parents</em>",eleve:"Nom de l’élève",niv:"Âge ou classe actuelle",nivp:"Ex. 7 ans, CE1",
@@ -608,7 +604,7 @@ ecole:{name:"Groupe scolaire Les Baobabs",brand:"Les <span>Baobabs</span>",eye:"
   vie:[["⚽","Sport chaque jour","Football, basket et athlétisme dans la grande cour."],["💻","Salle informatique","20 ordinateurs, initiation dès le CE1."],["📱","Parents informés","Notes, absences et annonces envoyées sur WhatsApp."]],
   rev:[["Mon fils lisait déjà à Noël de son année de CP. Les maîtresses sont patientes et disponibles.","Mariam, maman d’Ibrahim"],["Les frais sont clairs dès le départ, et on peut payer par mois avec Orange Money.","Seydou, papa de deux élèves"],["Le transport scolaire est ponctuel, c’est un vrai soulagement pour nous.","Kadiatou, Lafiabougou"]],
   faq:[["Quels papiers faut-il pour inscrire mon enfant ?","Un extrait d’acte de naissance, deux photos et le dernier bulletin (à partir du CP)."],["Peut-on payer par mois ?","Oui, ou par trimestre (3 % de moins) ou pour l’année (8 % de moins)."],["Les élèves portent-ils un uniforme ?","Oui, il est vendu au secrétariat à 7 500 FCFA."],["Peut-on visiter l’école avant ?","Bien sûr, du lundi au vendredi de 8 h à 12 h, ou sur rendez-vous."]]},
-formation:{name:"Centre Kalanso Pro",brand:"Kalanso<span>Pro</span>",eye:"Formation professionnelle · ACI 2000",h1:"Un métier du numérique <em>en 3 à 6 mois</em>",
+formation:{name:"Centre Kalanso Pro",brand:"Kalanso<span>Pro</span>",eye:"Formation professionnelle, ACI 2000",h1:"Un métier du numérique <em>en 3 à 6 mois</em>",
   hp:"Bureautique, développement web, graphisme et comptabilité informatisée. Des formations pratiques, le soir ou le week-end, avec une attestation et un stage à la clé.",
   stat:"Prochaine session bientôt",cta:"Voir les formations",navo:"Formations et prix",oeye:"Formations et prix",oh2:"Choisissez votre <em>formation</em>",
   jh2:"Une soirée de <em>formation</em>",eh2:"Des formateurs <em>du métier</em>",ah2:"Ils ont trouvé du <em>travail</em>",eleve:"Votre nom",niv:"Votre niveau",nivp:"Ex. BAC, licence",
@@ -629,7 +625,7 @@ formation:{name:"Centre Kalanso Pro",brand:"Kalanso<span>Pro</span>",eye:"Format
   vie:[["🎓","Attestation reconnue","Remise en fin de formation, après un projet final."],["🤝","Stage en entreprise","Nous vous mettons en relation avec nos partenaires."],["🔁","Séance ratée ?","La vidéo et les exercices sont envoyés sur WhatsApp."]],
   rev:[["Après la formation web, j’ai fait le site de mon oncle, puis trois autres. J’ai maintenant ma petite activité.","Boubacar, 24 ans"],["Les cours du soir m’ont permis de me former sans quitter mon travail.","Awa, secrétaire"],["La comptabilité sur logiciel m’a ouvert les portes d’un cabinet à Hamdallaye.","Moussa, comptable"]],
   faq:[["Faut-il un ordinateur ?","Non, chaque élève a un ordinateur au centre. Avoir le sien aide pour s’entraîner."],["Quel niveau faut-il ?","Savoir lire et écrire le français. Pour le web et la comptabilité, le niveau BAC est conseillé."],["Peut-on payer en plusieurs fois ?","Oui : inscription au départ, puis chaque mois. En une fois, vous avez 8 % de réduction."],["Les entreprises peuvent-elles inscrire leurs employés ?","Oui, nous faisons aussi des formations sur mesure dans vos locaux."]]},
-langues:{name:"Institut Parlons",brand:"Institut <span>Parlons</span>",eye:"Langues et soutien scolaire · Hamdallaye",h1:"Cours d’anglais et soutien scolaire à Hamdallaye",
+langues:{name:"Institut Parlons",brand:"Institut <span>Parlons</span>",eye:"Langues et soutien scolaire, Hamdallaye",h1:"Cours d’anglais et soutien scolaire à Hamdallaye",
   hp:"Anglais, français, arabe, et cours de soutien pour réussir le DEF et le BAC. Petits groupes, professeurs diplômés, horaires après l’école et le samedi.",
   stat:"Groupes en cours de formation",cta:"Voir les cours",navo:"Cours et tarifs",oeye:"Cours et tarifs",oh2:"Un cours pour <em>chaque objectif</em>",
   jh2:"Un cours chez <em>Parlons</em>",eh2:"Nos <em>professeurs</em>",ah2:"Ils ont <em>progressé</em>",eleve:"Nom de l’élève",niv:"Niveau ou classe",nivp:"Ex. débutant, 9e",
@@ -708,17 +704,9 @@ large.addEventListener("change",()=>{if(large.matches&&$("cartDlg").open)$("cart
 const ouvreIns=()=>{monte($("cartSlot"));ouvre("cartDlg")};
 $("cartBtn").onclick=ouvreIns;$("bar").onclick=ouvreIns;
 $("cartDlg").addEventListener("close",place);
-/* Journée type : la ligne se remplit quand on arrive dessus */
-function journee(){$("day").innerHTML=S.day.map(d=>`<div class="slot"><time>${esc(d[0])}</time><b>${esc(d[1])}</b><p>${esc(d[2])}</p></div>`).join("");
-  const el=$("day");el.style.setProperty("--p","0%");
-  if(calme||!("IntersectionObserver" in window)){el.style.setProperty("--p","100%");return}
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){el.style.setProperty("--p","100%");io.disconnect()}},{threshold:.4});io.observe(el)}
-/* Chiffres qui défilent */
-function chiffres(){$("nums").innerHTML=S.nums.map(n=>`<div><b data-n="${esc(n[0])}">${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("");
-  if(calme||!("IntersectionObserver" in window))return;
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,t=b.dataset.n,m=t.match(/[\d\s]+/);if(!m)return;
-    const v=+m[0].replace(/\s/g,""),t0=performance.now();const f=x=>{const k=Math.min(1,(x-t0)/1200),c=Math.round(v*(1-Math.pow(1-k,3)));b.textContent=t.replace(m[0],c.toLocaleString("fr-FR").replace(/[  ]/g," ")+(m[0].endsWith(" ")?" ":""));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.6});
-  $$("#nums b").forEach(b=>io.observe(b))}
+/* Journée type */
+function journee(){$("day").innerHTML=S.day.map(d=>`<div class="slot"><time>${esc(d[0])}</time><b>${esc(d[1])}</b><p>${esc(d[2])}</p></div>`).join("");$("day").style.setProperty("--p","100%")}
+function chiffres(){$("nums").innerHTML=S.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
 
 const THEMES=[{k:"ecole",n:"École privée",d:"Maternelle, primaire et collège, cantine et transport.",ico:"🏫",c:["#1d3557","#ffd166","#e63946","#fffdf6"]},
   {k:"formation",n:"Centre de formation",d:"Formations courtes aux métiers du numérique et de la gestion.",ico:"💻",c:["#0b1f2a","#2ee6a6","#2563eb","#f6f8fa"]},

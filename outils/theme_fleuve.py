@@ -12,9 +12,9 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 # Couleur Terre cuite -> couleur Fleuve
 PALETTE = {
-    "#f5ede3": "#eef2f5", "#fdf8f2": "#fbfcfd", "#2a1b14": "#0f1e2e", "#6e5a4c": "#52606e",
-    "#a6431f": "#1b4f8a", "#7a2f14": "#123661", "#c4612f": "#2c6cb5", "#e2cdb8": "#cfd9e3",
-    "#f3dccb": "#dce7f2", "#2a1710": "#0b1a2b", "#3a1f14": "#10263f", "#1e0f09": "#06121f",
+    "#f8f3f2": "#f1f5f9", "#2a1b14": "#0f1e2e", "#6e5a4c": "#52606e",
+    "#a6431f": "#1b4f8a", "#7a2f14": "#123661", "#c4612f": "#2c6cb5", "#e6d6d1": "#d3dde7",
+    "#f5e1db": "#dce7f2", "#2a1710": "#0b1a2b", "#3a1f14": "#10263f", "#1e0f09": "#06121f",
     "#140a06": "#040c15", "#d1b9a8": "#a9b8c8", "#f2b134": "#f2b134", "#ffd08a": "#f2b134",
 }
 # Couleurs de marques et de démos à ne jamais toucher

@@ -19,7 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="preload" as="image" href="photo-m.webp" media="(max-width:600px)" fetchpriority="high"><link rel="preload" as="image" href="photo.webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Archivo:wght@700;800&family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Archivo:wght@700;800&family=Figtree:wght@400;600;700;800&family=Jost:wght@500&display=swap">
 <style>
 /* PHARMACIE D'EXEMPLE : ouverte ou fermée en direct, semaines de garde, ordonnance envoyée en photo sur WhatsApp,
    recherche de produits sans ordonnance avec un panier, et livraison par quartier.
@@ -30,9 +30,9 @@
   --bg:#f7fbf8;--ink:#10241b;--muted:#4f6359;--card:#e9f3ed;--line:#d3e3d9;
   --dark:#0d3b2a;--dark2:#175239;--hi:#7ee2a8;--on-hi:#0a2e20;--hi-t:#0e7a4b;--acc:#e8503a;--on-acc:#fff;--cream:#f1faf4;--soft:#a9cdb9;
   --hf:Outfit,system-ui,sans-serif;--hw:700;--hw1:700;--em:normal;--r:20px}
-:root[data-style=para]{--bg:#fdf8f6;--ink:#2e1f24;--muted:#6b5a5f;--card:#f6ece8;--line:#ead9d2;
-  --dark:#3b2530;--dark2:#553846;--hi:#f2c4b4;--on-hi:#3b2530;--hi-t:#a24f3a;--acc:#b5446e;--on-acc:#fff;--cream:#fdf3ef;--soft:#d9bcc4;
-  --hf:"Cormorant Garamond",Georgia,serif;--hw:600;--hw1:600;--em:italic;--r:26px}
+:root[data-style=para]{--bg:#fdf9fb;--ink:#2e1f24;--muted:#6b5a5f;--card:#f6ecf1;--line:#ead9e1;
+  --dark:#3b2530;--dark2:#553846;--hi:#f2c4b4;--on-hi:#3b2530;--hi-t:#a24f3a;--acc:#b5446e;--on-acc:#fff;--cream:#fdf5f9;--soft:#d9bcc4;
+  --hf:"Jost",system-ui,sans-serif;--hw:500;--hw1:500;--em:normal;--r:26px}
 :root[data-style=garde]{--bg:#f4f6fb;--ink:#0f1630;--muted:#525a78;--card:#e8ecf6;--line:#d5dbea;
   --dark:#0b1026;--dark2:#1b2346;--hi:#3ef08a;--on-hi:#04210f;--hi-t:#0a8a45;--acc:#ff4d6d;--on-acc:#fff;--cream:#eef1fb;--soft:#a3acd0;
   --hf:Archivo,system-ui,sans-serif;--hw:800;--hw1:800;--em:normal;--r:14px;--r-btn:10px}
@@ -47,7 +47,7 @@
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
 main,footer{overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;letter-spacing:0;margin:0;text-wrap:balance}
 h4{font-family:var(--bf);letter-spacing:0;font-size:17px;line-height:1.25}
 h1 em,h2 em{font-style:var(--em);color:var(--hi);font-weight:var(--hw1)}
 a{color:inherit}
@@ -71,7 +71,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:20;background:var(--dark);color:var(--cream);border-bottom:1px solid var(--dark2);transition:box-shadow .3s}
 .top.sc{box-shadow:0 10px 30px -14px rgba(0,0,0,.55)}
 .top .in{display:flex;align-items:center;gap:13px;height:64px;padding-inline:max(5vw,21px);max-width:none}
-.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand{font-family:var(--hf);font-weight:var(--hw);font-size:23px;letter-spacing:0;text-decoration:none;white-space:nowrap}
 .brand span{color:var(--hi);font-style:var(--em)}
 .top nav{display:flex;gap:21px;margin-left:auto}
 .top nav a{text-decoration:none;font-weight:600;opacity:.85;white-space:nowrap;padding:8px 0}
@@ -98,9 +98,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero h1{font-size:clamp(40px,6.6vw,78px);font-weight:var(--hw1)}
 .hero p{margin:13px 0 0;max-width:58ch;color:var(--soft);font-size:17px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-bottom:13px;padding:5px 13px;border-radius:999px;background:var(--dark2);font-weight:600;font-size:14px}
-.status i{width:9px;height:9px;border-radius:50%;background:var(--hi)}
-.status.open i{background:#5cc46f;box-shadow:0 0 0 0 #5cc46f;animation:pl 2s infinite}
-@keyframes pl{70%{box-shadow:0 0 0 8px rgba(92,196,111,0)}100%{box-shadow:0 0 0 0 rgba(92,196,111,0)}}
+.status i{display:none}
 .facts{display:flex;flex-wrap:wrap;gap:8px 21px;margin-top:21px;font-size:15px;color:var(--soft)}
 .facts b{color:var(--cream)}
 .hero .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -233,8 +231,6 @@ footer{background:var(--dark);color:var(--soft);padding:34px max(5vw,21px) 100px
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:13px}
 footer a{color:var(--cream)}
 /* Apparitions */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
-.rv.on{opacity:1;transform:none}
 body.swap main{animation:swap .45s ease}
 @keyframes swap{from{opacity:.25}}
 @media (max-width:980px){
@@ -261,7 +257,7 @@ body.swap main{animation:swap .45s ease}
   .dl{max-height:94vh}
   .cartb .lbl{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .sect h2 em{color:var(--hi-t,var(--hi))}
 #home{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
 @media (max-width:440px){.top .exb{display:none}.brand{font-size:20px;overflow:hidden;text-overflow:ellipsis}}
@@ -276,7 +272,7 @@ body.swap main{animation:swap .45s ease}
 .wachat{margin:0 8px 8px;padding:13px 13px;border-radius:10px;background:#efeae2;display:flex;justify-content:flex-end}
 .bub{position:relative;max-width:92%;padding:8px 8px 21px;border-radius:10px 2px 10px 10px;background:#d9fdd3;color:#111b21;font:14px/1.4 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13)}
 .bub::after{content:attr(data-h) " ✓✓";position:absolute;right:8px;bottom:4px;font-size:11px;color:#667781}
-.bub.vide{background:#fff;color:#667781;font-style:italic;padding-bottom:8px}
+.bub.vide{background:#fff;color:#667781;font-style:normal;padding-bottom:8px}
 .bub.vide::after{content:none}
 @media (prefers-color-scheme:dark){
   .wachat{background:#0b141a}.bub{background:#005c4b;color:#e9edef}.bub::after{color:#8fbfb3}.bub.vide{background:#202c33;color:#8696a0}
@@ -286,7 +282,7 @@ body.swap main{animation:swap .45s ease}
 .hero .art{width:min(320px,36vw);height:auto;display:block}
 @media (max-width:760px){.hero .art{display:none}}
 .hero .in{align-items:center}
-.garde-b{display:inline-flex;align-items:center;gap:5px;margin:0 0 13px 8px;padding:5px 13px;border-radius:999px;background:var(--acc);color:var(--on-acc);font-weight:700;font-size:14px}
+.garde-b{display:inline-flex;align-items:center;gap:5px;margin:0;padding:3px 13px;border-radius:999px;background:var(--acc);color:var(--on-acc);font-weight:700;font-size:14px}
 .garde-b[hidden]{display:none}
 .facts b{font-variant-numeric:tabular-nums}
 /* Services rapides */
@@ -314,7 +310,7 @@ body.swap main{animation:swap .45s ease}
 .pan .ch input:checked+span{background:var(--hi);color:var(--on-hi);border-color:var(--hi)}
 .pan .ck{display:flex;gap:8px;align-items:flex-start;margin-top:13px;font-size:14px;cursor:pointer}
 .pan .ck input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--hi);flex:none}
-.legal{margin-top:13px;padding:13px 13px;border-radius:14px;background:color-mix(in srgb,var(--hi) 14%,transparent);font-size:13px;color:var(--cream)}
+.legal{margin-top:13px;font-size:13px;color:var(--cream)}
 /* Produits */
 .shop{display:grid;grid-template-columns:minmax(0,21fr) minmax(340px,13fr);gap:34px;align-items:start;margin-top:21px}
 .srch{position:relative}
@@ -334,9 +330,7 @@ body.swap main{animation:swap .45s ease}
 .prd b{font-size:16px;line-height:1.25}
 .prd .d{color:var(--muted);font-size:13px;line-height:1.4}
 .prd .av{font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px}
-.prd .av::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fb36b}
-.prd .av.low::before{background:#f2a516}
-.prd .av.cmd::before{background:var(--muted)}
+.prd .av.cmd{color:var(--muted)}
 .prd .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px}
 .prd .add{min-width:46px;height:42px;padding:0 13px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s}
 .prd .add:active{transform:scale(.92)}
@@ -383,8 +377,8 @@ body.swap main{animation:swap .45s ease}
 <script>
 {const T=["quartier","para","garde"];let t=new URLSearchParams(location.search).get("theme");try{if(!T.includes(t))t=localStorage.getItem("wcs-pharmacie-theme")}catch(e){}if(T.includes(t))document.documentElement.dataset.style=t}
 </script>
-<script src="../perso.js?v=3"></script>
-<link rel="stylesheet" href="../vitrine.css?v=6"><link rel="stylesheet" href="../atelier.css?v=3"><script src="../vitrine.js?v=6"></script>
+<script src="../perso.js?v=4"></script>
+<link rel="stylesheet" href="../vitrine.css?v=7"><link rel="stylesheet" href="../atelier.css?v=4"><script src="../vitrine.js?v=7"></script>
 </head>
 <body>
 <div class="ex"><div class="in"><span><b>Exemple de site</b><span class="exn"> : <span data-t="name">Pharmacie du Fleuve</span> est imaginaire, tout le reste fonctionne vraiment.</span></span><button class="thb" type="button" data-theme-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Changer de style</button><a class="exq" href="../../demos.html">Quitter</a></div></div>
@@ -402,12 +396,12 @@ body.swap main{animation:swap .45s ease}
 <main>
 <section class="hero band" id="accueil"><div class="in">
   <div>
-    <div><div class="status" id="status"><i></i><span id="st-t"></span></div><span class="garde-b" id="gardeB" hidden>✚ <span data-t="gb">De garde cette semaine</span></span></div>
-    <span class="eye" data-t="eye"></span>
+    
     <h1 data-t="h1"></h1>
     <p data-t="hp"></p>
     <div class="facts" id="facts"></div>
     <div class="row" style="margin-top:21px"><a class="btn" href="#ordonnance">Envoyer mon ordonnance</a><a class="btn alt" href="#produits" data-t="cta">Chercher un produit</a></div>
+    <div class="pied"><span class="eye" data-t="eye"></span><span class="status" id="status"><span id="st-t"></span></span><span class="garde-b" id="gardeB" hidden>✚ <span data-t="gb">De garde cette semaine</span></span></div>
   </div>
   <svg class="art" id="art" viewBox="0 0 320 300" aria-hidden="true"></svg>
 </div></section>
@@ -430,7 +424,7 @@ body.swap main{animation:swap .45s ease}
       <div class="phone"><svg viewBox="0 0 80 110" aria-hidden="true"><rect x="8" y="2" width="64" height="106" rx="12" fill="var(--dark2)"/><rect x="14" y="14" width="52" height="80" rx="4" fill="var(--cream)"/><rect x="20" y="22" width="40" height="52" rx="2" fill="#fff" stroke="var(--soft)"/><path d="M25 32h22M25 40h30M25 48h26M25 56h18" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/><path d="M42 64l6 4 8-10" stroke="var(--hi-t)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="84" r="5" fill="var(--wa)"/></svg><p><b>Astuce :</b> posez l’ordonnance à plat près d’une fenêtre, et prenez la photo d’en haut pour que tout soit lisible.</p></div>
     </div>
     <div class="pan" id="ordoPan">
-      <h3>Envoyer une ordonnance</h3><p class="sub"><span data-t="name">Pharmacie du Fleuve</span> · exemple</p>
+      <h3>Envoyer une ordonnance</h3><p class="sub"><span data-t="name">Pharmacie du Fleuve</span>, exemple</p>
       <label class="f">Votre nom<input id="o-nom" autocomplete="name" placeholder="Ex. Fatoumata Diarra"></label>
       <span class="lab">Comment la récupérer ?</span>
       <div class="ch" id="o-mode" role="group" aria-label="Retrait ou livraison"><label><input type="radio" name="omode" value="0" checked><span>Je passe la chercher</span></label><label><input type="radio" name="omode" value="1"><span>Livraison</span></label></div>
@@ -522,11 +516,11 @@ body.swap main{animation:swap .45s ease}
 </div></section>
 </main>
 
-<footer><div class="in"><span><span data-t="name">Pharmacie du Fleuve</span> est imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako · <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a> · WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
+<footer><div class="in"><span><span data-t="name">Pharmacie du Fleuve</span> est imaginaire : ce site est un exemple.</span><span>Créé par <a href="https://ast7x.github.io/WebCraft-Studio/">WebCraftStudio</a>, Bamako. <a href="https://ast7x.github.io/WebCraft-Studio/demos.html">Toutes nos démos</a>. WhatsApp <span class="nw">+223 79 30 38 41</span></span></div></footer>
 <button class="thf" type="button" data-theme-open aria-label="Changer le style du site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg><span>Styles</span></button>
 <a class="waf" id="waF" href="#" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg class="wai" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.6 2.3c.3.4.2.9-.1 1.2l-.9.9c.8 1.7 2.1 3 3.8 3.8l.9-.9c.3-.3.8-.4 1.2-.1l2.3 1.6c.4.3.4.9 0 1.3l-1.2 1.2c-.9.9-2.4 1.1-3.6.5a14.6 14.6 0 0 1-6.9-6.9c-.6-1.2-.4-2.7.5-3.6z" fill="currentColor"/></svg><span>WhatsApp</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="bar" id="bar" type="button" hidden><span id="bar-t">Panier</span><span>Voir le panier →</span></button>
+<button class="bar" id="bar" type="button" hidden><span id="bar-t">Panier</span><span>Voir le panier</span></button>
 
 <dialog id="cartDlg" aria-label="Mon panier"><div class="dl" id="cartSlot" style="position:relative"><button class="x" type="button" data-close aria-label="Fermer">×</button></div></dialog>
 <dialog id="thDlg" class="exd" aria-labelledby="th-t"><div class="dl"><div class="body">
@@ -544,7 +538,7 @@ body.swap main{animation:swap .45s ease}
 </div></div></dialog>
 
 <template id="cartTpl"><div class="pan" id="cart">
-  <h3>Mon panier</h3><p class="sub"><span data-t="name">Pharmacie du Fleuve</span> · exemple</p>
+  <h3>Mon panier</h3><p class="sub"><span data-t="name">Pharmacie du Fleuve</span>, exemple</p>
   <ul class="lines" id="lines"></ul>
   <p class="empty" id="empty">Ajoutez un produit<br>pour commencer.</p>
   <span class="lab">Retrait ou livraison</span>
@@ -594,9 +588,9 @@ function revele(sel){/* pas d’apparition animée des cartes */return;if(calme|
 {let t=0;addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;$("top").classList.toggle("sc",scrollY>8)})},{passive:true})}
 /* Ouvert ou fermé (H = [dim, lun, …, sam], chaque jour [ouverture, fermeture] en heures, ou null) */
 function etat(H){const d=new Date(),j=d.getDay(),h=d.getHours()+d.getMinutes()/60,x=H[j],f=v=>{const m=Math.round((v%1)*60);return Math.floor(v)+" h"+(m?String(m).padStart(2,"0"):"")};
-  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert · jusqu’à "+f(x[1])};
-  if(x&&h<x[0])return{o:0,t:"Fermé · ouvre à "+f(x[0])};
-  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé · ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
+  if(x&&h>=x[0]&&h<x[1])return{o:1,t:"Ouvert jusqu’à "+f(x[1])};
+  if(x&&h<x[0])return{o:0,t:"Fermé, ouvre à "+f(x[0])};
+  for(let i=1;i<8;i++){const y=H[(j+i)%7];if(y)return{o:0,t:"Fermé, ouvre "+(i===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(j+i)%7])+" à "+f(y[0])}}
   return{o:0,t:"Fermé"}}
 function horaires(H,id){const N=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],j=new Date().getDay(),f=v=>{const m=Math.round((v%1)*60);return String(Math.floor(v)).padStart(2,"0")+":"+String(m).padStart(2,"0")};
   $(id).innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i===j?' class="now"':""}><td>${N[i]}</td><td>${H[i]?f(H[i][0])+" – "+f(H[i][1]):"Fermé"}</td></tr>`).join("")}
@@ -647,10 +641,10 @@ function art(k){
    P = produits : n, c (catégorie), d, ic, px (prix), st (stock : 0 = sur commande), t (badge), k (mots de recherche)
    Z = quartiers livrés : [nom, prix] (null = prix confirmé sur WhatsApp) ===== */
 const SITES={
-quartier:{name:"Pharmacie du Fleuve",brand:"Pharmacie <span>du Fleuve</span>",eye:"Pharmacie · Badalabougou",h1:"La pharmacie de Badalabougou, aussi sur WhatsApp",
+quartier:{name:"Pharmacie du Fleuve",brand:"Pharmacie <span>du Fleuve</span>",eye:"Pharmacie, Badalabougou",h1:"La pharmacie de Badalabougou, aussi sur WhatsApp",
   hp:"Envoyez votre ordonnance sur WhatsApp, vérifiez qu’un produit est disponible avant de vous déplacer, et faites-vous livrer dans le quartier.",
   cta:"Chercher un produit",navp:"Produits",navg:"Garde",gb:"De garde cette semaine",
-  facts:[["4 000","produits en rayon"],["30 min","pour préparer une ordonnance"],["2","pharmaciens diplômés"]],
+  facts:[["Ordonnance","préparée avant votre passage"],["Livraison","dans le quartier"],["Conseil","du pharmacien sur WhatsApp"]],
   oh2:"Votre ordonnance, <em>sans attendre</em>",rep:"En 15 minutes environ, avec la disponibilité, le prix, et un générique si vous l’acceptez.",
   peye:"Produits sans ordonnance",ph2:"Disponible ? <em>Vérifiez avant de venir</em>",
   geye:"Pharmacie de garde",gh2:"Nos semaines <em>de garde</em>",gp:"Les semaines de garde, la pharmacie reste ouverte toute la nuit et le dimanche. Le calendrier est mis à jour chaque mois.",
@@ -678,10 +672,10 @@ quartier:{name:"Pharmacie du Fleuve",brand:"Pharmacie <span>du Fleuve</span>",ey
         ["❤️","Tension artérielle",["Contrôle gratuit à la pharmacie, sans rendez-vous.","Moins de sel, plus de marche.","Prenez votre traitement chaque jour, même sans symptôme."],"Contrôle gratuit"]],
   rev:[["J’ai envoyé la photo de l’ordonnance de ma mère à 19 h, tout était prêt à 19 h 30. Plus besoin d’attendre au comptoir.","Aminata, Badalabougou"],["Pratique de vérifier si le lait de bébé est là avant de traverser le pont.","Ibrahim, Torokorobougou"],["Ils m’ont proposé un générique deux fois moins cher. Toujours de bons conseils.","Mme Sidibé, cliente fidèle"]],
   faq:[["Puis-je vous envoyer mon ordonnance sur WhatsApp ?","Oui. Envoyez la photo, on prépare et on vous dit le prix. L’ordonnance originale est demandée au moment de la remise."],["Livrez-vous les médicaments sur ordonnance ?","Oui, le livreur récupère l’ordonnance originale à la livraison. Pour certains médicaments, il faut passer à la pharmacie."],["Comment savoir quelle pharmacie est de garde ?","Nos semaines de garde sont sur ce site. Les autres semaines, la liste officielle est affichée sur notre porte."],["Prenez-vous l’assurance maladie (AMO) ?","Oui, apportez votre carte AMO et votre ordonnance : vous ne payez que votre part."]]},
-para:{name:"Pharma Beauté Sira",brand:"Pharma <span>Beauté Sira</span>",eye:"Pharmacie et parapharmacie · ACI 2000",h1:"Soins du visage, des cheveux et du bébé, conseillés par nos pharmaciens",
+para:{name:"Pharma Beauté Sira",brand:"Pharma <span>Beauté Sira</span>",eye:"Pharmacie et parapharmacie, ACI 2000",h1:"Soins du visage, des cheveux et du bébé, conseillés par nos pharmaciens",
   hp:"Soins du visage, du corps et des cheveux choisis par nos pharmaciennes, des produits authentiques et des conseils adaptés aux peaux noires et métissées.",
   cta:"Voir les soins",navp:"Soins",navg:"Ouverture",gb:"De garde cette semaine",
-  facts:[["100 %","produits authentiques"],["Conseil","peau offert"],["Livraison","dans tout Bamako"]],
+  facts:[["Ordonnance","préparée le jour même"],["Conseil","peau offert"],["Livraison","dans tout Bamako"]],
   oh2:"Votre ordonnance <em>aussi</em>",rep:"Dans la demi-heure, avec la disponibilité et le prix. On vous conseille aussi les soins qui vont avec.",
   peye:"Parapharmacie",ph2:"Nos soins <em>préférés</em>",
   geye:"Pharmacie de garde",gh2:"Nos semaines <em>de garde</em>",gp:"Les semaines de garde, nous restons ouverts la nuit et le dimanche pour les ordonnances urgentes.",
@@ -690,7 +684,7 @@ para:{name:"Pharma Beauté Sira",brand:"Pharma <span>Beauté Sira</span>",eye:"P
   H:[null,[9,21],[9,21],[9,21],[9,21],[9,21],[9,20]],q:"Bonjour Pharma Beauté Sira, je voudrais un conseil pour ma peau.",gratuit:25000,
   Z:[["ACI 2000",1000],["Hamdallaye",1000],["Badalabougou",1500],["Baco Djicoroni",2000],["Kalaban Coura",2000],["Autre quartier",null]],
   qd:["Dès que possible","Cet après-midi","Demain"],
-  svc:[["✨","Conseil peau","Gratuit, en cabine ou sur WhatsApp.","#conseils"],["🧴","Soins visage","Hydratants, taches, écrans solaires.","#produits"],["🎁","Coffrets cadeaux","Composés et emballés pour vous.","#produits"],["📸","Ordonnance","Envoyez la photo, on prépare.","#ordonnance"]],
+  svc:[["","Conseil peau","Gratuit, en cabine ou sur WhatsApp.","#conseils"],["🧴","Soins visage","Hydratants, taches, écrans solaires.","#produits"],["🎁","Coffrets cadeaux","Composés et emballés pour vous.","#produits"],["📸","Ordonnance","Envoyez la photo, on prépare.","#ordonnance"]],
   cats:["Visage","Corps","Cheveux","Bébé","Coffrets"],
   P:[{id:"p1",n:"Crème hydratante au karité",c:"Visage",d:"Pot de 50 ml, peaux sèches, sans parfum.",ic:"🧴",px:6500,st:14,t:"Coup de cœur",k:"creme karite peau seche"},
      {id:"p2",n:"Sérum anti-taches vitamine C",c:"Visage",d:"Flacon de 30 ml, unifie le teint en 4 semaines.",ic:"💧",px:12500,st:4,k:"taches teint serum"},
@@ -709,10 +703,10 @@ para:{name:"Pharma Beauté Sira",brand:"Pharma <span>Beauté Sira</span>",eye:"P
         ["💆🏾‍♀️","Cheveux crépus",["Hydratez souvent, avec de l’eau puis une huile.","Évitez les shampoings trop décapants.","Desserrez les tresses trop tendues."],"Routine simple et efficace"]],
   rev:[["On m’a enfin conseillé un sérum qui marche sur mes taches, sans abîmer ma peau.","Kadidia, 31 ans"],["Les coffrets sont magnifiques, mon cadeau a fait sensation.","Oumar, ACI 2000"],["Je commande sur WhatsApp et je suis livrée au bureau. Très pratique.","Nana, Hamdallaye"]],
   faq:[["Vos produits sont-ils authentiques ?","Oui, achetés uniquement auprès des laboratoires et des grossistes agréés."],["Pouvez-vous me conseiller sans venir ?","Oui, envoyez une photo de votre peau à la lumière du jour sur WhatsApp : une pharmacienne vous répond."],["Faites-vous des emballages cadeaux ?","Oui, offerts pour tous les coffrets et dès 15 000 FCFA d’achat."],["Vendez-vous aussi des médicaments ?","Oui, nous sommes une vraie pharmacie : envoyez votre ordonnance comme sur cette page."]]},
-garde:{name:"Pharmacie Nuit & Jour",brand:"Nuit <span>&amp; Jour</span>",eye:"Pharmacie ouverte 24 h/24 · Hippodrome",h1:"Ouvert <em>jour et nuit</em>, 7 jours sur 7",
+garde:{name:"Pharmacie Nuit & Jour",brand:"Nuit <span>&amp; Jour</span>",eye:"Pharmacie ouverte 24 h/24, Hippodrome",h1:"Ouvert <em>jour et nuit</em>, 7 jours sur 7",
   hp:"Un enfant qui a de la fièvre à 3 h du matin ? Nous sommes ouverts, toujours. Envoyez l’ordonnance pendant le trajet : tout sera prêt à votre arrivée.",
   cta:"Produits de nuit",navp:"Produits",navg:"La nuit",gb:"Toujours de garde",h24:1,
-  facts:[["24 h/24","même les jours de fête"],["10 min","pour une ordonnance urgente"],["Livraison","de nuit"]],
+  facts:[["24 h/24","même les jours de fête"],["Urgence","on prépare pendant que vous venez"],["Livraison","de nuit"]],
   oh2:"Urgent ? <em>On prépare pendant que vous venez</em>",rep:"En moins de 10 minutes, jour et nuit, avec la disponibilité et le prix.",
   peye:"Produits disponibles",ph2:"L’essentiel, <em>à toute heure</em>",
   geye:"La nuit",gh2:"Ouvert quand <em>tout est fermé</em>",gp:"Pas de calendrier de garde à retenir : nous sommes ouverts toutes les nuits, les dimanches et les jours de fête.",
@@ -747,8 +741,8 @@ const nuit=()=>{const h=new Date().getHours();return h>=22||h<6};
 /* Semaines de garde : une semaine sur trois (pour un client : sa vraie liste de garde) */
 const lundi=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
 const deGarde=d=>Math.floor(lundi(d).getTime()/6048e5)%3===0;
-function statut(){const e=S.h24?{o:1,t:"Ouvert · 24 h/24, 7 j/7"}:etat(S.H),g=!S.h24&&deGarde(new Date());
-  if(g&&!e.o)Object.assign(e,{o:1,t:"Ouvert cette nuit · pharmacie de garde"});
+function statut(){const e=S.h24?{o:1,t:"Ouvert 24 h/24, 7 j/7"}:etat(S.H),g=!S.h24&&deGarde(new Date());
+  if(g&&!e.o)Object.assign(e,{o:1,t:"Ouvert cette nuit, pharmacie de garde"});
   $("status").className="status"+(e.o?" open":"");$("st-t").textContent=e.t;$("gardeB").hidden=!(g||S.h24)}
 function garde(){
   if(S.h24){$("gardeZ").innerHTML=`<div class="night"><div><b>24 h/24</b><p>Ouvert toutes les nuits, sans exception.</p></div><div><b>365 j</b><p>Dimanches et jours de fête compris.</p></div><div><b>10 min</b><p>Pour préparer une ordonnance envoyée sur WhatsApp.</p></div></div>`;return}
@@ -790,11 +784,11 @@ $("q-x").onclick=()=>{$("q").value="";q="";$("q-x").hidden=true;liste();$("q").f
 function fraisLiv(st){if(!mode)return 0;const z=S.Z[zone];if(!z||z[1]==null)return null;if(S.gratuit&&st>=S.gratuit)return 0;return z[1]+(S.nuit&&nuit()?S.nuit:0)}
 function calc(){const ids=Object.keys(CART),nb=ids.reduce((a,id)=>a+CART[id],0),st=ids.reduce((a,id)=>a+CART[id]*prod(id).px,0),lv=fraisLiv(st),tot=st+(lv||0);
   $("cartN").textContent=nb;$("bar").hidden=!nb;document.body.classList.toggle("hasbar",nb>0);
-  $("bar-t").textContent=nb?nb+" article"+(nb>1?"s":"")+" · "+fmt(st):"Panier";
+  $("bar-t").textContent=nb?nb+" article"+(nb>1?"s":"")+", "+fmt(st):"Panier";
   if(!$("cart"))return;
   $("lines").innerHTML=ids.map(id=>{const p=prod(id);return`<li><span>${esc(p.n)}<small>${fmt(p.px)} l’unité</small></span><span class="qty"><button type="button" data-m="${id}" aria-label="Retirer un ${esc(p.n)}">−</button><span>${CART[id]}</span><button type="button" data-p="${id}" aria-label="Ajouter un ${esc(p.n)}">+</button></span></li>`}).join("");
   $("empty").hidden=nb>0;
-  $("zone").innerHTML=S.Z.map((z,i)=>`<option value="${i}"${i===zone?" selected":""}>${esc(z[0])} · ${z[1]==null?"prix à confirmer":fmt(z[1])}</option>`).join("");
+  $("zone").innerHTML=S.Z.map((z,i)=>`<option value="${i}"${i===zone?" selected":""}>${esc(z[0])}, ${z[1]==null?"prix à confirmer":fmt(z[1])}</option>`).join("");
   $("l-zone").hidden=$("l-adr").hidden=!mode;
   $("s-st").textContent=fmt(st);
   $("s-liv").textContent=!mode?"Retrait sur place":lv==null?"À confirmer":lv===0?"Offerte":fmt(lv)+(S.nuit&&nuit()?" (nuit)":"");
@@ -821,7 +815,7 @@ $("cartDlg").addEventListener("close",place);
 /* ===== Ordonnance ===== */
 let oMode=0,oQd=0;
 function ordo(){
-  $("o-zone").innerHTML=S.Z.map((z,i)=>`<option value="${i}">${esc(z[0])} · ${z[1]==null?"prix à confirmer":fmt(z[1])}</option>`).join("");
+  $("o-zone").innerHTML=S.Z.map((z,i)=>`<option value="${i}">${esc(z[0])}, ${z[1]==null?"prix à confirmer":fmt(z[1])}</option>`).join("");
   $("o-qd").innerHTML=S.qd.map((t,i)=>`<label><input type="radio" name="oqd" value="${i}"${i===oQd?" checked":""}><span>${esc(t)}</span></label>`).join("");
   oCalc()}
 function oCalc(){const nom=$("o-nom").value.trim(),z=S.Z[+$("o-zone").value||0],adr=$("o-adr").value.trim();
@@ -838,7 +832,7 @@ $("o-send").addEventListener("click",e=>{if($("o-send").getAttribute("aria-disab
   setTimeout(()=>{const st=$$("#steps li");st.forEach((li,i)=>li.classList.toggle("on",i===2));toast("Envoyez maintenant la photo de l’ordonnance")},400)});
 
 const THEMES=[{k:"quartier",n:"Pharmacie de quartier",d:"Ordonnances, produits du quotidien, garde et livraison.",ico:"✚",c:["#0d3b2a","#7ee2a8","#e8503a","#f7fbf8"]},
-  {k:"para",n:"Parapharmacie et beauté",d:"Soins du visage, du corps et des cheveux, coffrets cadeaux.",ico:"✨",c:["#3b2530","#f2c4b4","#b5446e","#fdf8f6"]},
+  {k:"para",n:"Parapharmacie et beauté",d:"Soins du visage, du corps et des cheveux, coffrets cadeaux.",ico:"🧴",c:["#3b2530","#f2c4b4","#b5446e","#fdf8f6"]},
   {k:"garde",n:"Ouverte jour et nuit",d:"Pharmacie 24 h/24, urgences et livraison de nuit.",ico:"🌙",c:["#0b1026","#3ef08a","#ff4d6d","#f4f6fb"]}];
 themes({cle:"wcs-pharmacie-theme",themes:THEMES,sites:SITES,
   rendu(s,k){S=s;K=k;cat="Tout";q="";CART={};mode=0;zone=0;oMode=0;oQd=0;

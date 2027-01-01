@@ -21,7 +21,7 @@
     d.querySelector("p").innerHTML=cles.map(function(k){return P[k]}).filter(function(c){return vus[c.page]?0:(vus[c.page]=1)}).map(function(c){
       var e=function(t){return String(t).replace(/[&<>"]/g,function(x){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]})};
       return '<a href="'+e(c.page)+'" target="_blank" rel="noopener">'+e(c.t.replace(/\.[a-z]+$/i,""))+"</a> : "+e(c.art||"auteur inconnu")+", "+e(c.lic);
-    }).join(" · ")+". Photos via Wikimedia Commons, recadrées par WebCraftStudio.";
+    }).join(" ; ")+". Photos via Wikimedia Commons, recadrées par WebCraftStudio.";
     f.appendChild(d);
   });
 })();

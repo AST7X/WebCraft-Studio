@@ -309,38 +309,11 @@ document.querySelectorAll(".obj").forEach(function(o){
   o.innerHTML=h;
 });
 
-/* ---------- Animations au défilement ---------- */
-/* Les blocs encore sous l'écran apparaissent en glissant quand on arrive dessus, les uns après les autres.
-   Rien ne bouge si la personne a demandé « moins d'animations » sur son appareil. */
+/* Rien n'apparaît en fondu quand on descend : tout est déjà là. Seule exception, le dessin « avant / après » (les messages y arrivent un par un). */
 if(!calme&&"IntersectionObserver" in window){
-  var compte=function(el){ // les prix comptent jusqu'à leur valeur
-    var t=el.firstChild;if(t&&t.nodeType===1&&t.hasAttribute("data-v"))t=t.firstChild;if(!t||t.nodeType!==3)return;
-    var fin=parseInt(t.nodeValue.replace(/\D/g,""),10);if(!fin)return;
-    var reste=t.nodeValue.replace(/[\d\s  ]+/,""),d=600,t0=null;
-    var pas=function(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),v=Math.round(fin*(1-Math.pow(1-k,3)));
-      t.nodeValue=v.toLocaleString("fr-FR").replace(/\s/g," ")+" "+reste.trim()+(reste.trim()?" ":"");if(k<1)requestAnimationFrame(pas);else t.nodeValue=fin.toLocaleString("fr-FR").replace(/\s/g," ")+" "};
-    requestAnimationFrame(pas);
-  };
-  var obs=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return;var el=e.target;obs.unobserve(el);el.classList.add("in");
-    el.querySelectorAll(".price,.cnt").forEach(compte);
-    setTimeout(function(){el.classList.remove("rv","in","zoom","left");el.style.removeProperty("--i")},800+(+el.style.getPropertyValue("--i")||0)*45);
-  })},{rootMargin:"0px 0px -8% 0px",threshold:.08});
-  OBS.push(obs);
   var av=document.querySelector(".avap"); // avant / après : les messages arrivent quand on les voit
   if(av&&av.getBoundingClientRect().top>window.innerHeight*.8){av.classList.add("pret");
     var oA=new IntersectionObserver(function(es){if(es[0].isIntersecting){oA.disconnect();av.classList.add("joue")}},{threshold:.35});OBS.push(oA);oA.observe(av)}
-  var bas=window.innerHeight;
-  [["main section.s h2,.faq>h2,.more-posts h2",""],
-   [".grid>*,.steps li,.flow li,.faq details,.opts>label,.acts>label,.post,.case,.more-posts a,.pay2>*,.duo>*,.ft-g>*",""],
-   [".cta","zoom"],[".page-h .obj","zoom"]].forEach(function(g){
-    document.querySelectorAll(g[0]).forEach(function(el){
-      if(el.closest(".rv,.c-track")||el.getBoundingClientRect().top<bas)return; // les démos du carrousel restent affichées : pas d'attente en changeant d'onglet // déjà visible au chargement : on n'y touche pas
-      var freres=Array.prototype.filter.call(el.parentNode.children,function(x){return x.matches(g[0])});
-      el.style.setProperty("--i",Math.min(freres.indexOf(el),5));
-      el.classList.add("rv");if(g[1])el.classList.add(g[1]);obs.observe(el);
-    });
-  });
 }
 
 /* ---------- Articles : barre de lecture ---------- */
@@ -356,14 +329,6 @@ if("IntersectionObserver" in window){
 }
 carrousel();
 };
-
-/* ---------- Cartes : un reflet suit la souris ---------- */
-if(window.matchMedia&&matchMedia("(hover:hover)").matches){
-  document.addEventListener("pointermove",function(e){
-    var c=e.target.closest&&e.target.closest(".card,.dcard");if(!c)return;
-    var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");
-  },{passive:true});
-}
 
 /* ---------- Ordinateur : les boutons sont légèrement aimantés par la souris ---------- */
 if(!calme&&window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches){
@@ -536,7 +501,6 @@ if(top_&&window.fetch&&window.DOMParser&&history.pushState){(function(){
     var neuf=d.querySelector("main"),vieux=document.querySelector("main");
     OBS.forEach(function(o){o.disconnect()});OBS=[];if(barre){barre.remove();barre=null}
     var it=document.getElementById("intro");if(it)it.remove();
-    document.documentElement.classList.add("deja");
     document.title=d.title;
     ['meta[name="description"]','link[rel="canonical"]'].forEach(function(q){var a=document.querySelector(q),b=d.querySelector(q);if(a&&b){var t=a.tagName==="META"?"content":"href";a.setAttribute(t,b.getAttribute(t))}});
     document.body.className=d.body.className;document.body.setAttribute("data-page",d.body.getAttribute("data-page")||"");
